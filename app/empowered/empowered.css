@@ -146,7 +146,8 @@
   gap: 12px;
   min-height: 36px;
 }
-.et-topbar a {
+.et-topbar a,
+.et-topbar span span {
   text-decoration: none;
   margin-right: 18px;
 }
@@ -226,7 +227,7 @@
     width: 50px;
     height: 50px;
   }
-  .et-topbar a:nth-child(2) {
+  .et-topbar span span {
     display: none;
   }
 }

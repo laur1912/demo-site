@@ -26,8 +26,8 @@ const jsonLd = {
       url: brand.liveSite,
       slogan: brand.tagline.join(", "),
       description,
-      telephone: "+1-312-702-7809",
-      faxNumber: "+1-312-312-7064",
+      telephone: "+1-312-555-0142",
+      faxNumber: "+1-312-555-0143",
       email: brand.email,
       founder: { "@type": "Person", name: brand.founder },
       address: {
@@ -101,11 +101,9 @@ export default function EmpoweredHome() {
         <div className="et-wrap et-topbar-row">
           <span>
             <a href={brand.phoneHref}>{brand.phone}</a>
-            <a href={`mailto:${brand.email}`}>{brand.email}</a>
+            <span>{brand.email}</span>
           </span>
-          <a href={brand.liveSite} className="et-topbar-promo">
-            Get a copy of The Clinician&rsquo;s Guide To Business!
-          </a>
+          <span className="et-topbar-promo">Get a copy of The Clinician&rsquo;s Guide To Business!</span>
         </div>
       </div>
       <header className="et-header">
@@ -320,9 +318,6 @@ export default function EmpoweredHome() {
                 <a href={brand.phoneHref} className="et-btn">
                   Call {brand.phone}
                 </a>
-                <a href={`mailto:${brand.email}`} className="et-btn et-btn-ghost">
-                  Email us
-                </a>
               </div>
               <p className="et-label">We also make using insurance easy</p>
               <ul className="et-tags">
@@ -331,7 +326,7 @@ export default function EmpoweredHome() {
                 ))}
               </ul>
               <p className="et-small">
-                Insurance questions? Email <a href={`mailto:${brand.billingEmail}`}>{brand.billingEmail}</a>.
+                Insurance questions? Email {brand.billingEmail}.
               </p>
             </div>
           </div>
@@ -359,7 +354,7 @@ export default function EmpoweredHome() {
               <br />
               Fax {brand.fax}
               <br />
-              <a href={`mailto:${brand.email}`}>{brand.email}</a>
+              {brand.email}
             </p>
           </div>
           <div>
