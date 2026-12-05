@@ -22,6 +22,12 @@ export const examples: Example[] = [
     href: "/services/trauma-emdr",
     note: "Service page for a made-up Boulder and Denver practice.",
   },
+  {
+    title: "Homepage redesign",
+    brand: "Empowered Therapy (Chicago)",
+    href: "/empowered",
+    note: "Playful homepage with a breathing orb, a feelings picker and hands-on specialty cards.",
+  },
 ];
 
 export const gallery = {
