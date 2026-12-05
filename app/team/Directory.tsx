@@ -168,7 +168,7 @@ function Card({ c, highlight }: { c: Clinician; highlight: string[] }) {
   return (
     <article className="fc-card">
       <Link href={`${basePath}/${c.slug}`} className="fc-card-photo" tabIndex={-1} aria-hidden="true">
-        <Portrait look={c.look} label="" />
+        <Portrait c={c} alt="" sizes="(max-width: 600px) 92vw, 300px" />
         <span className={`fc-badge ${c.accepting === "yes" ? "is-open" : "is-wait"}`}>
           {c.accepting === "yes" ? "Taking new clients" : "Waitlist"}
         </span>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { basePath, brand, clinicians, getClinician, labelFor, reviewer } from "../data";
-import { Portrait } from "../Portrait";
+import { PhotoCredit, Portrait } from "../Portrait";
 import { clinicNode, personId, personNode, teamUrl } from "../schema";
 
 export function generateStaticParams() {
@@ -82,11 +82,14 @@ export default async function BioPage({ params }: PageProps<"/team/[slug]">) {
         </div>
         <header className="fc-wrap fc-bio-head">
           <div className="fc-bio-photo">
-            <Portrait look={c.look} label={`Illustrated portrait of ${c.name}`} />
+            <Portrait c={c} alt={`${c.name}, ${c.credentials}`} sizes="(max-width: 900px) 300px, 340px" eager />
             <span className={`fc-badge ${c.accepting === "yes" ? "is-open" : "is-wait"}`}>
               {c.accepting === "yes" ? "Taking new clients" : "Waitlist"}
             </span>
           </div>
+          <p className="fc-photo-credit">
+            <PhotoCredit c={c} />
+          </p>
           <div>
             <p className="fc-eyebrow">{c.role}</p>
             <h1>
@@ -202,7 +205,7 @@ export default async function BioPage({ params }: PageProps<"/team/[slug]">) {
               {others.map((o) => (
                 <li key={o.slug}>
                   <Link href={`${basePath}/${o.slug}`}>
-                    <Portrait look={o.look} label="" />
+                    <Portrait c={o} alt="" sizes="64px" />
                     <span>
                       <b>{o.name}</b>
                       <small>

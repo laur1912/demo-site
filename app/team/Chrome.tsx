@@ -82,7 +82,7 @@ export function SiteFooter() {
       </div>
       <div className="fc-wrap fc-footer-fine">
         <span>Sample practice made for the LMR demo. People, licenses and addresses are fictional.</span>
-        <span>Portraits are original illustrations drawn for this demo.</span>
+        <span>Clinician photos are Unsplash stock images of models, credited on each bio page.</span>
       </div>
     </footer>
   );

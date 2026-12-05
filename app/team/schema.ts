@@ -43,6 +43,7 @@ export function personNode(c: Clinician) {
     jobTitle: c.licenseType,
     description: c.summary,
     url: `${teamUrl}/${c.slug}`,
+    image: `https://images.unsplash.com/${c.photo.id}?w=720&h=792&fit=crop&crop=faces&q=70&auto=format`,
     worksFor: { "@id": clinicId },
     workLocation: c.where
       .filter((w) => w !== "virtual")

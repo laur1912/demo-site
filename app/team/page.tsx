@@ -111,7 +111,7 @@ export default function TeamPage() {
           <div className="fc-hero-art" aria-hidden="true">
             {faces.map((c, i) => (
               <div key={c.slug} className={`fc-face fc-face-${i + 1}`}>
-                <Portrait look={c.look} label="" />
+                <Portrait c={c} alt="" sizes="220px" eager={i < 2} />
               </div>
             ))}
             <div className="fc-hero-note">

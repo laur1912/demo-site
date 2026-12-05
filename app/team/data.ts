@@ -97,17 +97,8 @@ export const filterGroups: { key: FilterKey; label: string; options: { id: strin
 export const labelFor = (key: FilterKey, id: string) =>
   filterGroups.find((g) => g.key === key)?.options.find((o) => o.id === id)?.label ?? id;
 
-// ----- Portrait illustration settings ---------------------------------------
-
-export type Look = {
-  skin: string;
-  hair: string;
-  style: "bob" | "long" | "bun" | "short" | "curls" | "waves" | "crop" | "locs";
-  shirt: string;
-  bg: string;
-  beard?: boolean;
-  glasses?: boolean;
-};
+// Stock photos (Unsplash License), hotlinked per Unsplash guidelines.
+export type Photo = { id: string; credit: string; creditUrl: string };
 
 // ----- Clinicians ------------------------------------------------------------
 
@@ -135,7 +126,7 @@ export type Clinician = {
   quote: string;
   bio: string[];
   qa: { q: string; a: string }[];
-  look: Look;
+  photo: Photo;
 };
 
 export const clinicians: Clinician[] = [
@@ -177,7 +168,7 @@ export const clinicians: Clinician[] = [
         a: "Yes. EMDR is a well-studied treatment for trauma, and many parents find the memory of the birth feels less raw after several sessions. We spend the first few meetings on coping skills before any memory work.",
       },
     ],
-    look: { skin: "#C48A62", hair: "#2A1B16", style: "waves", shirt: "#5A2D47", bg: "#F2C9A6", glasses: true },
+    photo: { id: "photo-1760543998147-117ae5649c5c", credit: "arthur henrique", creditUrl: "https://unsplash.com/photos/a-professional-woman-in-a-white-suit-smiles-SLd8M9knkGc" },
   },
   {
     slug: "elise-marchetti",
@@ -217,7 +208,7 @@ export const clinicians: Clinician[] = [
         a: "Yes. Some couples come to decide whether to stay together, and some come to learn how to co-parent with less conflict. Both are good reasons to start.",
       },
     ],
-    look: { skin: "#F0C7A8", hair: "#8A4B2A", style: "bob", shirt: "#2F5D57", bg: "#CFE0CF" },
+    photo: { id: "photo-1580489944761-15a19d654956", credit: "Jake Nackos", creditUrl: "https://unsplash.com/photos/woman-in-white-crew-neck-shirt-smiling-IF9TK5Uy-KI" },
   },
   {
     slug: "owen-lindqvist",
@@ -257,7 +248,7 @@ export const clinicians: Clinician[] = [
         a: "Mostly. I explain the limits of privacy on day one, including safety concerns I'd need to share. Parents get general updates, and teens know what I'll pass along before I do.",
       },
     ],
-    look: { skin: "#F3D2B8", hair: "#C9A46A", style: "short", shirt: "#3A4E6E", bg: "#F6DFA8", beard: true },
+    photo: { id: "photo-1500648767791-00dcc994a43e", credit: "Jurica Koletić", creditUrl: "https://unsplash.com/photos/man-wearing-henley-top-portrait-7YVZYZeITc8" },
   },
   {
     slug: "priya-raman",
@@ -297,7 +288,7 @@ export const clinicians: Clinician[] = [
         a: "Very normal. Anxiety in a pregnancy after loss is common and often eases with support. We work on getting through each milestone without needing to feel calm first.",
       },
     ],
-    look: { skin: "#9C6A48", hair: "#1C1414", style: "long", shirt: "#B8573B", bg: "#E9D3E6" },
+    photo: { id: "photo-1758600587839-56ba05596c69", credit: "Vitaly Gariev", creditUrl: "https://unsplash.com/photos/a-woman-with-glasses-smiles-against-a-gray-background-s3aDHKxHZSc" },
   },
   {
     slug: "jasmine-okafor",
@@ -337,7 +328,7 @@ export const clinicians: Clinician[] = [
         a: "Yes. Babies are welcome in session, in person or on video. Feeding, rocking and stepping away are all fine.",
       },
     ],
-    look: { skin: "#6B4330", hair: "#1A1210", style: "locs", shirt: "#E2A23B", bg: "#C9DCE6" },
+    photo: { id: "photo-1573496359142-b8d87734a5a2", credit: "Christina @ wocintechchat.com", creditUrl: "https://unsplash.com/photos/shallow-focus-photo-of-woman-in-gray-jacket-0Zx1bDv5BNY" },
   },
   {
     slug: "hannah-brandt",
@@ -377,7 +368,7 @@ export const clinicians: Clinician[] = [
         a: "It's usually three to five weeks. Our intake coordinator can match you with someone sooner if timing matters more than seeing me.",
       },
     ],
-    look: { skin: "#F5D6C0", hair: "#E0B868", style: "bun", shirt: "#7B8F5A", bg: "#F3CFC3", glasses: true },
+    photo: { id: "photo-1699899657680-421c2c2d5064", credit: "Giorgio Trovato", creditUrl: "https://unsplash.com/photos/a-woman-with-long-blonde-hair-wearing-a-black-shirt-VzusBjHlKM8" },
   },
   {
     slug: "marisol-vega",
@@ -417,7 +408,7 @@ export const clinicians: Clinician[] = [
         a: "Yes. Video sessions from the hospital work well, and we keep them flexible around rounds and feeding times.",
       },
     ],
-    look: { skin: "#C9926A", hair: "#3A2218", style: "curls", shirt: "#2E4A6B", bg: "#F4E2B4" },
+    photo: { id: "photo-1494790108377-be9c29b29330", credit: "Michael Dam", creditUrl: "https://unsplash.com/photos/closeup-photography-of-woman-smiling-mEZ3PoFGs_k" },
   },
   {
     slug: "cal-thompson",
@@ -457,7 +448,7 @@ export const clinicians: Clinician[] = [
         a: "Not directly. I offer private pay at $110 per session, reduced fee spots, and a superbill you can submit for out-of-network reimbursement.",
       },
     ],
-    look: { skin: "#E8B996", hair: "#4A2E5C", style: "crop", shirt: "#D88A6A", bg: "#D7E3C4" },
+    photo: { id: "photo-1611178204388-1deef70ec66a", credit: "Noah Blaine Clark", creditUrl: "https://unsplash.com/photos/man-in-white-crew-neck-shirt-woODqesB-Eo" },
   },
 ];
 
