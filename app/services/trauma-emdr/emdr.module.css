@@ -73,18 +73,46 @@
   margin-inline: auto;
 }
 
-/* Brand bar */
-.brandbar {
+/* Cairnline header */
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   background: var(--cl-basalt);
   color: var(--cl-bone);
   padding: 12px 0;
   font-size: 15px;
+  border-bottom: 1px solid #2a3832;
 }
-.brandbar .wrap {
+.headerInner {
   display: flex;
   align-items: center;
-  gap: 12px 20px;
+  gap: 12px 24px;
+}
+.headerNav {
+  display: flex;
+  gap: 4px 20px;
+  margin-left: auto;
   flex-wrap: wrap;
+}
+.page .headerNav a,
+.page .footLinks a {
+  color: var(--cl-bone);
+  text-decoration: none;
+  font-weight: 500;
+}
+.page .headerNav a:hover,
+.page .footLinks a:hover {
+  color: var(--cl-lime);
+}
+.page .siteHeader .btnLime {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+.page .brandname {
+  color: var(--cl-bone);
+  text-decoration: none;
 }
 .brandname {
   display: flex;
@@ -117,7 +145,6 @@
   padding: 3px 10px;
 }
 .page .brandphone {
-  margin-left: auto;
   color: var(--cl-lime);
   font-weight: 600;
   text-decoration: none;
@@ -758,7 +785,101 @@
   margin-top: 48px;
 }
 
+/* Byline and facts */
+.byline {
+  font-size: 14px;
+  color: var(--cl-stone);
+  margin: 0 0 18px !important;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+}
+.facts div {
+  background: var(--cl-basalt);
+  color: var(--cl-bone);
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+.facts dt {
+  font: 600 13px/1.2 var(--cl-display);
+  color: var(--cl-lime);
+  margin-bottom: 6px;
+}
+.facts dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Cairnline footer */
+.siteFooter {
+  background: #0d1612;
+  color: #c9c0ad;
+  padding: 56px 0 28px;
+  font-size: 15px;
+}
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+}
+.footNote {
+  margin-top: 14px !important;
+  max-width: 34ch;
+}
+.footHead {
+  font: 700 14px var(--cl-display);
+  color: var(--cl-lime);
+  margin-bottom: 10px !important;
+}
+.footAddr {
+  font-style: normal;
+  line-height: 1.7;
+}
+.page .footAddr a {
+  color: var(--cl-bone);
+}
+.footLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 2;
+}
+.footBottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-top: 1px solid #2a3832;
+  margin-top: 36px;
+  padding-top: 20px;
+  font-size: 13px;
+}
+.footBottom p {
+  margin: 0;
+}
+.footBottom b {
+  color: var(--cl-bone);
+}
+
+@media (max-width: 1100px) {
+  .headerNav {
+    display: none;
+  }
+  .page .brandphone {
+    margin-left: auto;
+  }
+}
 @media (max-width: 900px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
   .bento,
   .answerGrid,
   .split,
@@ -808,6 +929,9 @@
   .page .brandphone {
     display: none;
   }
+  .page .siteHeader .btnLime {
+    margin-left: auto;
+  }
   .answer {
     font-size: 18px;
     padding: 24px;
@@ -822,4 +946,15 @@
 .page .dark .btnLime,
 .page .dark .btnLime:hover {
   color: var(--cl-basalt);
+}
+
+.btnLime,
+.btnGhost,
+.btnDark {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .siteHeader .brandname small {
+    display: none;
+  }
 }
