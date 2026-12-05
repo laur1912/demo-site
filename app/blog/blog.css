@@ -316,3 +316,9 @@
   .sb-stat { opacity: 1; transform: none; }
   .sb-fill { width: var(--w); }
 }
+.sb-nav .sb-btn { white-space: nowrap; }
+@media (max-width: 420px) {
+  .sb-logo b { font-size: 18px; }
+  .sb-mark { width: 36px; height: 36px; }
+  .sb-nav .sb-btn-sm { padding: 8px 12px; font-size: 13px; }
+}
