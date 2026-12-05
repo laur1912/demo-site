@@ -42,6 +42,14 @@ export const examples: Example[] = [
     href: "/blog",
     note: "Journal index plus sourced articles with answer-first sections, FAQ, quizzes and clinician review lines.",
   },
+  {
+    title: "Contact page",
+    brand: "Marigold House Counseling (Asheville, NC)",
+    href: "/contact",
+    kind: "Contact page",
+    swatch: ["#3b2338", "#e7a93c", "#f2d9c8"],
+    note: "Contact page with a short intake form, step tabs, a therapy-fit picker and answer-first FAQ.",
+  },
 ];
 
 export const gallery = {
