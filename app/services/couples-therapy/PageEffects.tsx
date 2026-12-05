@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 
 // Scroll reveal, "On this page" scroll spy, and the floating CTA.
 // Ported from the inline script in the Divi export.
@@ -70,8 +69,8 @@ export default function PageEffects({ ctaHref }: { ctaHref: string }) {
   }, []);
 
   return (
-    <Link className={`dcc-float${showFloat ? " dcc-show" : ""}`} href={ctaHref} aria-hidden={!showFloat} tabIndex={showFloat ? 0 : -1}>
+    <a className={`dcc-float${showFloat ? " dcc-show" : ""}`} href={ctaHref} aria-hidden={!showFloat} tabIndex={showFloat ? 0 : -1}>
       Reach Out Now
-    </Link>
+    </a>
   );
 }
