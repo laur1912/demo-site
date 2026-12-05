@@ -27,7 +27,7 @@ const OPTIONS = [
 ];
 
 const STEPS = [
-  { name: "AEO audit", body: "We review every page you have today and send a page plan with your final price." },
+  { name: "AEO audit", body: "We map out every page you have today, how to improve each one, and which pages we can combine into one." },
   { name: "Design", body: "You approve a home page design and the inner page designs before we build." },
   { name: "Build", body: "Pages are rebuilt on a private preview link so you can review each one." },
   { name: "Launch", body: "We go live and point any merged or removed pages to their new home." },
@@ -49,9 +49,6 @@ export default function GalleryHome() {
             <div className={styles.actions}>
               <a href="#examples" className={styles.btn}>
                 Browse the examples
-              </a>
-              <a href="#aeo" className={styles.btnLine}>
-                How AEO changes a page
               </a>
             </div>
           </div>
@@ -140,22 +137,6 @@ export default function GalleryHome() {
         </div>
       </section>
 
-      <section className={styles.cta}>
-        <div className={styles.wrap}>
-          <h2>Ready to talk about your site?</h2>
-          <p>Reply to your proposal email or reach out to your LMR account manager. We start with an audit of the pages you have today.</p>
-          <a href="https://marketinglmr.com/" className={styles.btnMint}>
-            Visit marketinglmr.com
-          </a>
-        </div>
-      </section>
-
-      <footer className={styles.footer}>
-        <div className={styles.wrap}>
-          <span>&copy; 2026 LMR</span>
-          <span>Example pages use sample practice details for illustration.</span>
-        </div>
-      </footer>
     </div>
   );
 }
