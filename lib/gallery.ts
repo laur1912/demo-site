@@ -37,6 +37,14 @@ export const examples: Example[] = [
     note: "Playful homepage with a breathing orb, a feelings picker and hands-on specialty cards.",
   },
   {
+    title: "Homepage before and after",
+    brand: "Empowered Therapy (Chicago)",
+    href: "/compare/home",
+    kind: "Before and after",
+    swatch: ["#061826", "#904c77", "#bfe6d2"],
+    note: "The live homepage next to the redesign, with numbered notes on what changed for AEO.",
+  },
+  {
     title: "Therapy blog",
     brand: "Saltbox Counseling (Portland, ME)",
     href: "/blog",

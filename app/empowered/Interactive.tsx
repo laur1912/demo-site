@@ -88,8 +88,8 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
       </div>
       <div className="et-wrap et-hero-grid">
         <div className="et-hero-copy">
-          <p className="et-eyebrow">Trauma-informed therapy in Chicago</p>
           <h1 className="et-h1">
+            <span className="et-eyebrow et-h1-kicker">Trauma-informed therapy in Chicago</span>
             <span className="et-h1-lead">Let&rsquo;s</span>
             <span className="et-verbs" aria-live="polite">
               {words.map((w, i) => (
@@ -184,7 +184,6 @@ export function BreathOrb() {
 /* ------------------------------------------------------------------ */
 export function FeelingPicker() {
   const [active, setActive] = useState(feelings[0].id);
-  const f = feelings.find((x) => x.id === active)!;
   return (
     <div className="et-picker">
       <div className="et-chips" role="tablist" aria-label="What brings you here">
@@ -195,7 +194,7 @@ export function FeelingPicker() {
             type="button"
             id={`chip-${x.id}`}
             aria-selected={x.id === active}
-            aria-controls="et-feeling-panel"
+            aria-controls={`panel-${x.id}`}
             className={`et-chip${x.id === active ? " is-on" : ""}`}
             onClick={() => setActive(x.id)}
           >
@@ -203,25 +202,28 @@ export function FeelingPicker() {
           </button>
         ))}
       </div>
-      <div
-        className="et-match"
-        id="et-feeling-panel"
-        role="tabpanel"
-        aria-labelledby={`chip-${f.id}`}
-        key={f.id}
-      >
-        <p className="et-match-kicker">Here&rsquo;s where we&rsquo;d start</p>
-        <h3 className="et-match-title">{f.title}</h3>
-        <p className="et-match-body">{f.body}</p>
-        <ul className="et-tags">
-          {f.services.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        <a className="et-btn et-btn-solid" href="#start">
-          Talk to our intake team
-        </a>
-      </div>
+      {feelings.map((x) => (
+        <div
+          className="et-match"
+          id={`panel-${x.id}`}
+          role="tabpanel"
+          aria-labelledby={`chip-${x.id}`}
+          key={x.id}
+          hidden={x.id !== active}
+        >
+          <p className="et-match-kicker">Here&rsquo;s where we&rsquo;d start</p>
+          <h3 className="et-match-title">{x.title}</h3>
+          <p className="et-match-body">{x.body}</p>
+          <ul className="et-tags">
+            {x.services.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <a className="et-btn et-btn-solid" href="#start">
+            Talk to our intake team
+          </a>
+        </div>
+      ))}
     </div>
   );
 }
@@ -433,7 +435,7 @@ export function MeetToggle() {
             <span className="et-screen-bar" />
           </div>
           <h3>Secure video sessions</h3>
-          <p>From your couch, your car or your lunch break, anywhere in Illinois.</p>
+          <p>From your couch, your car or your lunch break, anywhere in Illinois, Michigan, Ohio, Vermont, Minnesota and PsyPact states.</p>
           <p className="et-muted">Lots of clients mix the two depending on the week.</p>
         </div>
       </div>

@@ -6,7 +6,7 @@ import "./empowered.css";
 
 const title = "Empowered Therapy | Trauma-Informed Therapy in Chicago";
 const description =
-  "Trauma-informed therapy for individuals and couples in Chicago's Loop and online across Illinois. Anxiety, depression, couples, trauma, EMDR, IFS, art and dance movement therapy.";
+  "Trauma-informed therapy for individuals and couples in Chicago's Loop and online in Illinois and other PsyPact states. Anxiety, depression, couples, trauma, EMDR, IFS, art and dance movement therapy.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -39,7 +39,7 @@ const jsonLd = {
       },
       areaServed: [
         { "@type": "City", name: "Chicago" },
-        { "@type": "State", name: "Illinois" },
+        ...["Illinois", "Michigan", "Ohio", "Vermont", "Minnesota"].map((name) => ({ "@type": "State", name })),
       ],
       medicalSpecialty: "Psychiatric",
       paymentAccepted: insurance.join(", "),
@@ -116,7 +116,7 @@ export default function EmpoweredHome() {
           <HeroStage>
             <p className="et-lede">
               Experienced, trauma-informed therapists for individuals and couples. Meet us in The Loop or on
-              video anywhere in Illinois.
+              video across Illinois and beyond.
             </p>
             <div className="et-hero-actions">
               <a href="#start" className="et-btn et-btn-solid">
@@ -241,20 +241,20 @@ export default function EmpoweredHome() {
           </div>
         </section>
 
-        <section className="et-section et-section-tint" aria-labelledby="reviews-h">
+        <section id="reviews" className="et-section et-section-tint" aria-labelledby="reviews-h">
           <div className="et-wrap">
             <div className="et-section-head" data-reveal>
               <p className="et-eyebrow">Kind words</p>
               <h2 className="et-h2" id="reviews-h">
-                What clients mention on Google
+                Trusted by the Chicago community
               </h2>
             </div>
             <div className="et-reviews">
               {reviews.map((r, i) => (
                 <figure className="et-review" key={r.name} data-reveal style={{ ["--d" as string]: `${i * 120}ms` }}>
                   <Stars />
-                  <p className="et-review-text">{r.summary}</p>
-                  <figcaption>{r.name}, 5-star Google review (summary)</figcaption>
+                  <blockquote className="et-review-text">{r.quote}</blockquote>
+                  <figcaption>{r.name}, 5-star Google review</figcaption>
                 </figure>
               ))}
             </div>

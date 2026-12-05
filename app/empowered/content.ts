@@ -118,16 +118,20 @@ export const journey = [
   { title: "Stay supported", body: "Keep going, taper down, or check in now and then. It's your call." },
 ];
 
+// Quoted as they appear on empoweredtherapy.org.
 export const reviews = [
   {
     name: "Morgan T.",
-    summary: "Credits Linda on the intake team with a personal onboarding that made finding the right therapist feel easy.",
+    quote:
+      "Linda was great getting me onboarded. She made it very personal and after calling multiple therapy offices, I feel like she made it very easy for me to find somewhere I would be comfortable. Looking forward to starting therapy now!",
   },
   {
     name: "Rebeka M.",
-    summary: "Did both individual and couples counseling at Empowered and had a great experience with each.",
+    quote: "I utilized Empowered therapy for both individual and couples counseling and had wonderful experiences with both!",
   },
 ];
+
+export const telehealthStates = "Illinois, Michigan, Ohio, Vermont, Minnesota and PsyPact states";
 
 export const insurance = ["BCBS PPO", "United PPO", "Aetna", "United Healthcare / Optum", "Private pay"];
 
@@ -138,7 +142,7 @@ export const faqs = [
   },
   {
     q: "Can I do therapy online?",
-    a: "Yes. Video sessions run on a secure telehealth platform and are open to clients across Illinois. Many people mix video with visits to our Loop office.",
+    a: "Yes. Video sessions run on a secure telehealth platform for clients in Illinois, Michigan, Ohio, Vermont, Minnesota and PsyPact states. Many Chicago clients mix video with visits to our Loop office.",
   },
   {
     q: "Is what I say confidential?",
@@ -167,7 +171,7 @@ export const quickAnswers = [
   },
   {
     q: "Where is Empowered Therapy located?",
-    a: "The office is at 155 Michigan Ave, Suite 444, Chicago, IL 60601, in The Loop. Video sessions are available across Illinois.",
+    a: "The office is at 155 Michigan Ave, Suite 444, Chicago, IL 60601, in The Loop. Video sessions are available in Illinois, Michigan, Ohio, Vermont, Minnesota and PsyPact states.",
   },
   {
     q: "Does Empowered Therapy take insurance?",
