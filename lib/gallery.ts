@@ -68,6 +68,14 @@ export const examples: Example[] = [
     swatch: ["#3f1f2c", "#b8573a", "#ffd84d"],
     note: "One couples page for an insurance-friendly practice: dated original, rebrand only, and rebrand plus AEO, with a merge demo and before/after callouts.",
   },
+  {
+    title: "Contact page",
+    brand: "Marigold House Counseling (Asheville, NC)",
+    href: "/contact",
+    kind: "Contact page",
+    swatch: ["#2f2c63", "#e7a93c", "#e3ddf6"],
+    note: "Contact page with a short intake form, step tabs, a therapy-fit picker and answer-first FAQ.",
+  },
 ];
 
 export const gallery = {
