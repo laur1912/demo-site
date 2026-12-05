@@ -76,6 +76,14 @@ export const examples: Example[] = [
     swatch: ["#2f2c63", "#e7a93c", "#e3ddf6"],
     note: "Contact page with a short intake form, step tabs, a therapy-fit picker and answer-first FAQ.",
   },
+  {
+    title: "Find a therapist page",
+    brand: "Ferncroft Family Therapy (Minneapolis, MN)",
+    href: "/team",
+    kind: "Team directory",
+    swatch: ["#4a2a52", "#f2a77c", "#fbf4ec"],
+    note: "Filterable clinician directory for a made-up Twin Cities group practice, with quick-start buttons, bio pages and Person schema for every therapist.",
+  },
 ];
 
 export const gallery = {
