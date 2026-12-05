@@ -20,6 +20,9 @@ export const brand = {
     name: "Nadia Okafor",
     role: "Client care coordinator",
     initials: "NO",
+    photo: "https://images.unsplash.com/photo-1758876019290-be620a8971f3",
+    credit: "Vitaly Gariev on Unsplash",
+    creditUrl: "https://unsplash.com/photos/a-woman-smiles-with-arms-crossed-in-an-office-H4pu_HlwZNY",
   },
 };
 

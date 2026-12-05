@@ -73,8 +73,16 @@ export const examples: Example[] = [
     brand: "Marigold House Counseling (Asheville, NC)",
     href: "/contact",
     kind: "Contact page",
-    swatch: ["#2f2c63", "#e7a93c", "#e3ddf6"],
+    swatch: ["#383c4f", "#e2a640", "#f4eee5"],
     note: "Contact page with a short intake form, step tabs, a therapy-fit picker and answer-first FAQ.",
+  },
+  {
+    title: "Find a therapist page",
+    brand: "Ferncroft Family Therapy (Minneapolis, MN)",
+    href: "/team",
+    kind: "Team directory",
+    swatch: ["#4a2a52", "#f2a77c", "#fbf4ec"],
+    note: "Filterable clinician directory for a made-up Twin Cities group practice, with quick-start buttons, bio pages and Person schema for every therapist.",
   },
 ];
 

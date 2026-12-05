@@ -182,3 +182,11 @@ export const quickAnswers = [
     a: "Along with talk therapy, clinicians offer art therapy, EMDR, Internal Family Systems (IFS) and Dance Movement Therapy.",
   },
 ];
+
+export const glance = [
+  { k: "Who it's for", v: "Adults, teens and couples, with a special focus on women" },
+  { k: "What we treat", v: "Anxiety, depression, relationships, trauma, grief, life changes, eating disorders and more" },
+  { k: "Approaches", v: "Talk therapy, EMDR, IFS, art therapy and Dance Movement Therapy" },
+  { k: "Where", v: "155 Michigan Ave, Suite 444, in The Loop, and online in IL, MI, OH, VT, MN and PsyPact states" },
+  { k: "Insurance", v: "BCBS PPO, United PPO, Aetna and United Healthcare / Optum. Private pay too." },
+];
