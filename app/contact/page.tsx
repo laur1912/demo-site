@@ -227,6 +227,7 @@ export default function ContactPage() {
             <aside className="mh-side" aria-label="Other ways to reach us">
               <div className="mh-side-card">
                 <h2 className="mh-h3">Other ways to reach us</h2>
+                <p className="mh-side-note">Sample details for a made-up practice. The number, email and address are not real.</p>
                 <dl className="mh-dl">
                   <div>
                     <dt>Call</dt>

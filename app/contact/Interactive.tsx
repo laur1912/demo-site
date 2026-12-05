@@ -200,9 +200,9 @@ export function ContactForm() {
     return (
       <div className="mh-done" tabIndex={-1} ref={doneRef} role="status">
         <SunMark />
-        <h3 className="mh-h3">Thank you, {sent.name}. Your note is with Nadia.</h3>
+        <h3 className="mh-h3">Thank you, {sent.name}. On a real site, your note would now be with Nadia.</h3>
         <p>
-          She will {sent.method === "email" ? "email" : sent.method === "text" ? "text" : "call"} you within one business
+          On a live site she would {sent.method === "email" ? "email" : sent.method === "text" ? "text" : "call"} you within one business
           day. Messages sent before 3 pm usually hear back the same day.
         </p>
         <ol className="mh-done-steps">
@@ -210,7 +210,7 @@ export function ContactForm() {
           <li>She calls for your free 15-minute consult.</li>
           <li>You book a first session, usually within a week.</li>
         </ol>
-        <p className="mh-demo-note">This is a demo page, so nothing was sent.</p>
+        <p className="mh-demo-note">This is a sample form on a demo page. Nothing was sent or saved, and no one will contact you.</p>
         <button
           type="button"
           className="mh-btn mh-btn-ghost"
@@ -228,7 +228,11 @@ export function ContactForm() {
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
-    <form ref={formRef} className="mh-form" onSubmit={onSubmit} noValidate aria-describedby="mh-form-note">
+    <form ref={formRef} className="mh-form" onSubmit={onSubmit} noValidate aria-describedby="mh-sample-note mh-form-note">
+      <p className="mh-sample" id="mh-sample-note">
+        <strong>Sample form.</strong> This is a demo page for a made-up practice. Nothing you type here is sent or
+        saved.
+      </p>
       {hasErrors && (
         <div className="mh-error-box" role="alert" tabIndex={-1} ref={errRef}>
           <strong>A couple of things to fix:</strong>
