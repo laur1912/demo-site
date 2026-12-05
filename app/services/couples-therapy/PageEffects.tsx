@@ -6,12 +6,22 @@ import Link from "next/link";
 // Scroll reveal, "On this page" scroll spy, and the floating CTA.
 // Ported from the inline script in the Divi export.
 export default function PageEffects({ ctaHref }: { ctaHref: string }) {
-  const [showFloat, setShowFloat] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+  const showFloat = scrolled && !footerVisible;
 
   useEffect(() => {
-    const onScroll = () => setShowFloat(window.scrollY > 400);
+    const onScroll = () => setScrolled(window.scrollY > 400);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // Hide the floating CTA once the site footer scrolls into view so it never covers it.
+    const footer = document.querySelector("footer");
+    let footerIo: IntersectionObserver | undefined;
+    if (footer && "IntersectionObserver" in window) {
+      footerIo = new IntersectionObserver(([e]) => setFooterVisible(e.isIntersecting));
+      footerIo.observe(footer);
+    }
 
     const reveals = document.querySelectorAll<HTMLElement>(".dct-reveal");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,6 +65,7 @@ export default function PageEffects({ ctaHref }: { ctaHref: string }) {
       window.removeEventListener("scroll", onScroll);
       io?.disconnect();
       spy?.disconnect();
+      footerIo?.disconnect();
     };
   }, []);
 
