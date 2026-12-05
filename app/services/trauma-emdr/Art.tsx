@@ -84,8 +84,8 @@ export function TrailMap({ className }: ArtProps) {
         <path d="M330 34 c-14 0 -24 10 -24 23 c0 17 24 37 24 37 s24 -20 24 -37 c0 -13 -10 -23 -24 -23 Z" />
       </g>
       <circle cx="330" cy="57" r="8" fill="var(--cl-lime)" />
-      <text x="54" y="252" fontFamily="var(--cl-sans)" fontSize="13" fontWeight="600" fill="var(--cl-basalt)">Denver, 30 min</text>
-      <text x="312" y="118" textAnchor="end" fontFamily="var(--cl-sans)" fontSize="13" fontWeight="600" fill="var(--cl-basalt)">Cairnline, Boulder</text>
+      <text x="54" y="252" fontFamily="var(--cl-sans)" fontSize="13" fontWeight="600" fill="var(--cl-basalt)">Dallas, 25 min</text>
+      <text x="312" y="118" textAnchor="end" fontFamily="var(--cl-sans)" fontSize="13" fontWeight="600" fill="var(--cl-basalt)">Cairnline, Plano</text>
     </svg>
   );
 }

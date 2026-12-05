@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { clinician, practice as site, routes } from "./content";
 import PageEffects from "./PageEffects";
+import { BrandFooter, BrandHeader } from "./BrandChrome";
 import couplesPhoto from "@/public/images/couples/couples.jpg";
 import embracePhoto from "@/public/images/couples/practice-space.jpg";
 import "./couples.css";
@@ -10,9 +10,18 @@ import "./couples.css";
 const clinicianFull = `${clinician.name}, ${clinician.credentials}`;
 
 export const metadata: Metadata = {
-  title: "Couples Therapy in Boulder and Across Colorado",
-  description: `Couples therapy in ${site.city} and online anywhere in Colorado. Gottman tools, Emotionally Focused Therapy, clinical sexology and mediation with ${clinicianFull}.`,
+  // Absolute title: this page carries its own brand, not the shared site name.
+  title: { absolute: `Couples Therapy in Bellingham and Across Washington State | ${site.name}` },
+  description: `Couples therapy in ${site.city} and online anywhere in Washington. Gottman tools, Emotionally Focused Therapy, clinical sexology and mediation with ${clinicianFull}.`,
   alternates: { canonical: routes.couples },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: "Couples Therapy in Bellingham and Across Washington State",
+    description: "Gottman tools, Emotionally Focused Therapy, clinical sexology and mediation, by secure video anywhere in Washington.",
+    url: routes.couples,
+    images: [{ url: couplesPhoto.src, width: couplesPhoto.width, height: couplesPhoto.height }],
+  },
 };
 
 const faqs = [
@@ -25,8 +34,8 @@ const faqs = [
     a: "I don’t quote a single number, because every couple and every study measures success differently. What I pay attention to is whether both of you are willing to try something new for a few months. That willingness tends to matter more than how rough things feel on day one.",
   },
   {
-    q: "Can we do couples therapy online if we live in different Colorado cities?",
-    a: "Yes. Sessions happen by secure video, so each of you can log in from wherever you are. The one rule is that you both need to be physically in Colorado during the session.",
+    q: "Can we do couples therapy online if we live in different WA cities?",
+    a: "Yes. Sessions happen by secure video, so each of you can log in from wherever you are. The one rule is that you both need to be physically in Washington State during the session.",
   },
   {
     q: "Do we have to be married to do couples therapy?",
@@ -52,9 +61,68 @@ const toc = [
 ] as const;
 
 const pageUrl = new URL(routes.couples, site.url).toString();
+const businessId = `${pageUrl}#practice`;
+const clinicianId = `${pageUrl}#clinician`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": pageUrl,
+      url: pageUrl,
+      name: "Couples Therapy in Bellingham and Across Washington State",
+      about: { "@id": `${pageUrl}#service` },
+      mainEntity: { "@id": `${pageUrl}#faq` },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: "Couples therapy", item: pageUrl },
+      ],
+    },
+    {
+      "@type": "MedicalBusiness",
+      "@id": businessId,
+      name: site.name,
+      url: pageUrl,
+      telephone: site.phone,
+      email: site.email,
+      address: { "@type": "PostalAddress", addressLocality: "Bellingham", addressRegion: "WA", addressCountry: "US" },
+      areaServed: { "@type": "State", name: site.state },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Tuesday", "Wednesday", "Thursday"],
+        opens: "09:00",
+        closes: "15:00",
+      },
+      employee: { "@id": clinicianId },
+    },
+    {
+      "@type": "Person",
+      "@id": clinicianId,
+      name: clinician.name,
+      honorificSuffix: clinician.credentials,
+      jobTitle: "Licensed Independent Clinical Social Worker",
+      worksFor: { "@id": businessId },
+      knowsAbout: ["Gottman Method", "Emotionally Focused Therapy", "Clinical sexology", "Mediation"],
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Couples Therapy",
+      serviceType: "Couples therapy",
+      url: pageUrl,
+      provider: { "@id": businessId },
+      areaServed: [
+        { "@type": "City", name: site.city },
+        { "@type": "State", name: site.state },
+      ],
+      availableChannel: { "@type": "ServiceChannel", name: "Secure video sessions" },
+    },
     {
       "@type": "FAQPage",
       "@id": `${pageUrl}#faq`,
@@ -64,24 +132,14 @@ const jsonLd = {
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
-    {
-      "@type": "Service",
-      "@id": `${pageUrl}#service`,
-      name: "Couples Therapy",
-      serviceType: "Couples therapy",
-      url: pageUrl,
-      areaServed: [
-        { "@type": "City", name: site.city },
-        { "@type": "State", name: site.state },
-      ],
-      provider: { "@type": "Person", name: clinician.name, honorificSuffix: clinician.credentials },
-    },
   ],
 };
 
 export default function CouplesTherapyPage() {
   return (
-    <main>
+    <div className="couples-brand" id="top">
+      <BrandHeader />
+      <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -91,26 +149,26 @@ export default function CouplesTherapyPage() {
         <div className="dct-wrap">
           <div>
             <p className="dcc-crumbs">
-              <Link href={routes.home}>Home</Link> / Couples therapy
+              <a href={routes.home}>Home</a> / Couples therapy
             </p>
             <h1 id="dcc-h1">
               <span>
-                <i>Couples Therapy in Boulder</i>
+                <i>Couples Therapy in Bellingham</i>
               </span>
               <span>
-                <i>and Across Colorado</i>
+                <i>and Across Washington State</i>
               </span>
             </h1>
             <p className="dcc-answer">
-              <Link href={routes.home}>{site.name}</Link> offers couples therapy for partners in Boulder
-              and anywhere in Colorado, by secure video. {clinicianFull}, uses Gottman relationship tools,
+              <a href={routes.home}>{site.name}</a> offers couples therapy for partners in Bellingham
+              and anywhere in Washington State, by secure video. {clinicianFull}, uses Gottman relationship tools,
               Emotionally Focused Therapy, advanced clinical sexology training and mediation skills to help you stop
               the same fight on repeat and feel like a team again.
             </p>
             <div className="dct-actions">
-              <Link className="dct-btn dct-btn-primary" href={routes.contact}>
+              <a className="dct-btn dct-btn-primary" href={routes.contact}>
                 Book a free couples consult
-              </Link>
+              </a>
               <a className="dct-btn dct-btn-line" href="#first-session">
                 What the first session is like
               </a>
@@ -157,9 +215,9 @@ export default function CouplesTherapyPage() {
               <span>
                 {clinician.experience} {clinician.license}.
               </span>
-              <Link className="dct-btn dct-btn-dark" href={routes.contact}>
+              <a className="dct-btn dct-btn-dark" href={routes.contact}>
                 Book a free consult
-              </Link>
+              </a>
             </div>
           </aside>
 
@@ -172,7 +230,7 @@ export default function CouplesTherapyPage() {
                 breathe and be heard.
               </p>
               <p>
-                I’m based in Boulder and see couples online anywhere in Colorado, so you can log in from your
+                I’m based in Bellingham and see couples online anywhere in Washington, so you can log in from your
                 living room, your car in the driveway, or two different cities. We start with a free consult, then
                 spend the first few sessions learning how the two of you work: where you connect easily and where
                 things tend to go sideways.
@@ -189,7 +247,7 @@ export default function CouplesTherapyPage() {
               <span className="dcc-num">02</span>
               <h2>Signs It’s Time for Couples Counseling</h2>
               <p>
-                Couples counseling in Colorado helps at almost any stage, and you don’t need to wait for a crisis.
+                Couples counseling in Washington helps at almost any stage, and you don’t need to wait for a crisis.
                 Many couples reach out when they notice one or more of these:
               </p>
               <ul className="dcc-signs">
@@ -356,7 +414,7 @@ export default function CouplesTherapyPage() {
                 <div className="dcc-col">
                   <h2>Who I Work With</h2>
                   <p>
-                    I work with adult couples across Colorado, married or not, at any stage of commitment. Most of
+                    I work with adult couples across Washington, married or not, at any stage of commitment. Most of
                     the people I see are BIPOC, and many couples come to me because they’re navigating two cultures,
                     two families or two very different ideas of how conflict should sound.
                   </p>
@@ -400,10 +458,10 @@ export default function CouplesTherapyPage() {
 
             <section className="dcc-sec dct-reveal" id="marriage">
               <span className="dcc-num">08</span>
-              <h2>Marriage Counseling in Boulder and Online</h2>
+              <h2>Marriage Counseling in Bellingham and Online</h2>
               <p>
-                If you’re looking for marriage counseling in Boulder, I offer the same approach for married
-                partners, whether you’ve been together two years or thirty. Sessions are online, so busy Boulder
+                If you’re looking for marriage counseling in Bellingham, I offer the same approach for married
+                partners, whether you’ve been together two years or thirty. Sessions are online, so busy Whatcom
                 County couples can skip the drive and the babysitter scramble. Couples elsewhere in the state meet
                 with me the same way.
               </p>
@@ -416,9 +474,9 @@ export default function CouplesTherapyPage() {
                 I’m in network with Kaiser and Premera. Couples sessions are covered differently from plan to plan, so
                 we’ll check your benefits together during the free consult before you commit to anything. If you’re
                 searching for a{" "}
-                <Link className="dcc-link" href={routes.faq}>
+                <a className="dcc-link" href={routes.faq}>
                   therapist that takes Kaiser insurance
-                </Link>
+                </a>
                 , the FAQ has the full list of plans and fees.
               </p>
               <dl className="dct-facts">
@@ -428,7 +486,7 @@ export default function CouplesTherapyPage() {
                 </div>
                 <div>
                   <dt>Format</dt>
-                  <dd>Secure video sessions anywhere in Colorado</dd>
+                  <dd>Secure video sessions anywhere in Washington</dd>
                 </div>
                 <div>
                   <dt>Hours</dt>
@@ -469,18 +527,20 @@ export default function CouplesTherapyPage() {
               together, no diagnosis required.
             </p>
             <div className="dct-actions">
-              <Link className="dct-btn dct-btn-primary" href={routes.contact}>
+              <a className="dct-btn dct-btn-primary" href={routes.contact}>
                 Book a free consult
-              </Link>
-              <Link className="dct-btn dct-btn-ghost" href={routes.about}>
+              </a>
+              <a className="dct-btn dct-btn-ghost" href={routes.about}>
                 Meet {clinician.firstName}
-              </Link>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
+      </main>
+      <BrandFooter />
       <PageEffects ctaHref={routes.contact} />
-    </main>
+    </div>
   );
 }
