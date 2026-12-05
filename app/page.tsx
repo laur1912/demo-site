@@ -1,18 +1,32 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { routes, site } from "@/lib/site";
+import { examples, gallery } from "@/lib/gallery";
+import styles from "@/components/gallery/gallery.module.css";
 
-// Temporary home page until the homepage thread ships its design.
-export default function Home() {
+export const metadata: Metadata = {
+  title: { absolute: gallery.name },
+};
+
+// Gallery index: one card per example page, each with its own brand.
+export default function GalleryIndex() {
   return (
-    <main style={{ padding: "96px 24px", maxWidth: 720, margin: "0 auto" }}>
-      <h1 style={{ fontFamily: "var(--serif)", fontWeight: 300, color: "var(--night)", fontSize: 48 }}>
-        {site.practiceName}
-      </h1>
-      <p>
-        <Link href={routes.couples} style={{ color: "var(--persimmon-text)", fontWeight: 600 }}>
-          Couples therapy
-        </Link>
-      </p>
+    <main className={styles.index}>
+      <div className={styles.inner} style={{ display: "block" }}>
+        <h1>{gallery.name}</h1>
+        <p>{gallery.blurb}</p>
+        <ul className={styles.grid}>
+          {examples.map((e) => (
+            <li key={e.href}>
+              <Link href={e.href} className={styles.card}>
+                <b>{e.title}</b>
+                <span>{e.brand}</span>
+                {e.note ? <span>{e.note}</span> : null}
+                <code>{e.href}</code>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
   );
 }
