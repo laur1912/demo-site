@@ -2,11 +2,11 @@
 
 export const brand = {
   name: "Cairnline Therapy",
-  tagline: "EMDR and trauma care in Boulder",
-  phone: "(303) 555-0148",
-  phoneHref: "+13035550148",
-  street: "2150 Foothill Ridge Rd, Suite 210",
-  zip: "80304",
+  tagline: "EMDR and trauma care in Plano",
+  phone: "(972) 555-0148",
+  phoneHref: "+19725550148",
+  street: "5000 Legacy Ridge Dr, Suite 210",
+  zip: "75093",
   hours: "Mon to Thu, 9 am to 6 pm",
   clinician: "Mara Ellison, MA, LPC",
   reviewed: "2026-12-05",
@@ -18,7 +18,7 @@ export const facts = [
   { k: "Session length", v: "50 minutes" },
   { k: "Fee", v: "$225 per session, private pay" },
   { k: "Insurance", v: "Out-of-network, monthly superbill" },
-  { k: "Where", v: "Boulder office or virtual anywhere in Colorado" },
+  { k: "Where", v: "Plano office or virtual anywhere in Texas" },
   { k: "First step", v: "Free 15-minute consult" },
 ];
 
@@ -39,7 +39,7 @@ export const toc = [
   { id: "virtual", label: "Can EMDR Therapy Be Done Virtually?" },
   { id: "recovery", label: "What Does Recovery Feel Like?" },
   { id: "cost", label: "How Much Does EMDR Therapy Cost?" },
-  { id: "office", label: "EMDR Therapy Near Denver: My Boulder Office" },
+  { id: "office", label: "EMDR Therapy Near Dallas: My Plano Office" },
   { id: "faq", label: "EMDR Therapy FAQ" },
 ];
 

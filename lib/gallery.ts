@@ -20,7 +20,7 @@ export const examples: Example[] = [
     title: "EMDR therapy page",
     brand: "Cairnline Therapy",
     href: "/services/trauma-emdr",
-    note: "Service page for a made-up Boulder and Denver practice.",
+    note: "Service page for a made-up Plano and Dallas practice.",
   },
 ];
 

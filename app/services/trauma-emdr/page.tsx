@@ -11,12 +11,12 @@ const display = Outfit({ subsets: ["latin"], variable: "--cl-font-display", weig
 const sans = Geist({ subsets: ["latin"], variable: "--cl-font-sans" });
 
 const answerText =
-  "EMDR (Eye Movement Desensitization and Reprocessing) is an evidence-based therapy that helps your brain reprocess painful memories so they lose their emotional charge. I offer EMDR therapy at my Boulder office, a short drive from Denver, and virtually anywhere in Colorado, for trauma, PTSD, complex PTSD (C-PTSD) and anxiety.";
+  "EMDR (Eye Movement Desensitization and Reprocessing) is an evidence-based therapy that helps your brain reprocess painful memories so they lose their emotional charge. I offer EMDR therapy at my Plano office, a short drive from Dallas, and virtually anywhere in Texas, for trauma, PTSD, complex PTSD (C-PTSD) and anxiety.";
 
 export const metadata: Metadata = {
-  title: { absolute: "EMDR Therapy in Boulder & Denver, CO | Cairnline Therapy" },
+  title: { absolute: "EMDR Therapy in Plano & Dallas, TX | Cairnline Therapy" },
   description:
-    "EMDR therapy in Boulder for trauma, PTSD, C-PTSD and anxiety with Mara Ellison, LPC. Near Denver or virtual across Colorado. Free 15-min consult.",
+    "EMDR therapy in Plano for trauma, PTSD, C-PTSD and anxiety with Mara Ellison, LPC. Near Dallas or virtual across Texas. Free 15-min consult.",
   alternates: { canonical: "/services/trauma-emdr" },
 };
 
@@ -29,7 +29,7 @@ const jsonLd = {
       "@type": "MedicalWebPage",
       "@id": `${pageUrl}#page`,
       url: pageUrl,
-      name: "EMDR Therapy in Boulder & Denver for Trauma and PTSD",
+      name: "EMDR Therapy in Plano & Dallas for Trauma and PTSD",
       description: answerText,
       inLanguage: "en-US",
       lastReviewed: brand.reviewed,
@@ -75,15 +75,15 @@ const jsonLd = {
       address: {
         "@type": "PostalAddress",
         streetAddress: brand.street,
-        addressLocality: "Boulder",
-        addressRegion: "CO",
+        addressLocality: "Plano",
+        addressRegion: "TX",
         postalCode: brand.zip,
         addressCountry: "US",
       },
       areaServed: [
-        { "@type": "City", name: "Boulder" },
-        { "@type": "City", name: "Denver" },
-        { "@type": "State", name: "Colorado" },
+        { "@type": "City", name: "Plano" },
+        { "@type": "City", name: "Dallas" },
+        { "@type": "State", name: "Texas" },
       ],
     },
     {
@@ -137,7 +137,7 @@ export default function EmdrPage() {
               <Link href="/">Home</Link> / <Link href="/services">Services</Link> / <span>EMDR</span>
             </nav>
             <p className={s.eyebrow}>EMDR Therapy | Trauma Recovery</p>
-            <h1>EMDR Therapy in Boulder &amp; Denver for Trauma and PTSD</h1>
+            <h1>EMDR Therapy in Plano &amp; Dallas for Trauma and PTSD</h1>
             <p className={s.lede}>
               For capable adults who look steady from the outside and still carry the weight of what happened. EMDR
               helps your nervous system settle so old experiences stop steering your days.
@@ -170,7 +170,7 @@ export default function EmdrPage() {
             </span>
             <p>
               <b>Mara Ellison, MA, LPC</b>
-              EMDR-trained therapist, Boulder office
+              EMDR-trained therapist, Plano office
             </p>
           </div>
         </div>
@@ -351,7 +351,7 @@ export default function EmdrPage() {
             </div>
             <div>
               <p className={s.big}>
-                Yes. I offer virtual EMDR to clients anywhere in Colorado, and it follows the same phases as
+                Yes. I offer virtual EMDR to clients anywhere in Texas, and it follows the same phases as
                 in-office work.
               </p>
               <p>
@@ -373,10 +373,10 @@ export default function EmdrPage() {
             <HikerGlyph className={s.hiker} />
             <div>
               <p className={s.flag}>Composite example. Details are combined from several clients and changed.</p>
-              <h2>An EMDR Example: Back on US-36</h2>
+              <h2>An EMDR Example: Back on the Tollway</h2>
               <p>
                 A client came in a year after a highway crash. She was driving again, but gripped the wheel at every
-                merge and had started turning down plans in Denver.
+                merge and had started turning down plans in Dallas.
               </p>
               <dl className={s.timeline}>
                 <div>
@@ -394,7 +394,7 @@ export default function EmdrPage() {
                   <dt>Later sessions</dt>
                   <dd>
                     We worked on the belief that she was only safe when she was in control, then rehearsed a future
-                    drive. A few weeks on, she drove to Denver for a friend&rsquo;s birthday.
+                    drive. A few weeks on, she drove to Dallas for a friend&rsquo;s birthday.
                   </dd>
                 </div>
               </dl>
@@ -440,8 +440,8 @@ export default function EmdrPage() {
             <div className={s.costTile}>
               <h3>A Safe Environment for Healing</h3>
               <p>
-                In-person sessions happen in my private Boulder office. HIPAA-compliant virtual EMDR is open to
-                clients elsewhere in Colorado.
+                In-person sessions happen in my private Plano office. HIPAA-compliant virtual EMDR is open to
+                clients elsewhere in Texas.
               </p>
             </div>
             <div className={`${s.costTile} ${s.costPrice}`}>
@@ -464,17 +464,17 @@ export default function EmdrPage() {
         <section id="office" className={`${s.section} ${s.wrap} ${s.split}`}>
           <div>
             <p className={s.num}>08</p>
-            <h2>EMDR Therapy Near Denver: My Boulder Office</h2>
+            <h2>EMDR Therapy Near Dallas: My Plano Office</h2>
             <p>
-              My office sits in north Boulder, about 30 minutes from downtown Denver on US-36, with free parking out
-              front. Clients come from Longmont, Louisville, Broomfield and Westminster.
+              My office sits in west Plano, about 25 minutes from downtown Dallas on the Dallas North Tollway, with
+              free parking out front. Clients come from Richardson, Frisco, Allen and Addison.
             </p>
             <address className={s.address}>
               {brand.name}
               <br />
               {brand.street}
               <br />
-              Boulder, CO {brand.zip}
+              Plano, TX {brand.zip}
               <br />
               <a href={`tel:${brand.phoneHref}`}>{brand.phone}</a>
             </address>
@@ -571,14 +571,14 @@ export default function EmdrPage() {
                 <small>{brand.tagline}</small>
               </span>
             </span>
-            <p className={s.footNote}>EMDR and trauma therapy in Boulder, CO and online across Colorado.</p>
+            <p className={s.footNote}>EMDR and trauma therapy in Plano, TX and online across Texas.</p>
           </div>
           <div>
             <p className={s.footHead}>Visit</p>
             <address className={s.footAddr}>
               {brand.street}
               <br />
-              Boulder, CO {brand.zip}
+              Plano, TX {brand.zip}
               <br />
               <a href={`tel:${brand.phoneHref}`}>{brand.phone}</a>
               <br />
