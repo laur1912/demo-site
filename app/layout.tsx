@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Karla } from "next/font/google";
 import { site } from "@/lib/site";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -27,10 +29,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${karla.variable}`}>
-      <body>
-        {/* Site header mounts here (menu/footer thread). */}
-        {children}
-        {/* Site footer mounts here (menu/footer thread). */}
+      <body className="site-body">
+        <SiteHeader />
+        <div id="main" className="site-main">
+          {children}
+        </div>
+        <SiteFooter />
       </body>
     </html>
   );

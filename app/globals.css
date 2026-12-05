@@ -38,3 +38,13 @@ body {
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Site shell (menu/footer thread): keeps the footer at the bottom on short pages. */
+.site-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.site-main {
+  flex: 1 0 auto;
+}
