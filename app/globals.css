@@ -1,0 +1,40 @@
+:root {
+  --night: #1e3b32;
+  --night-2: #16302a;
+  --night-3: #244a3f;
+  --jade: #2f6b57;
+  --persimmon: #e07034;
+  --persimmon-soft: #e58448;
+  --persimmon-text: #a9481b;
+  --plaster: #f3ebdd;
+  --plaster-2: #eae0cd;
+  --celadon: #cfddc9;
+  --teak: #5a3a24;
+  --body: #4e3a2c;
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-karla), "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--plaster);
+  color: var(--body);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
