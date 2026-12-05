@@ -28,6 +28,12 @@ export const examples: Example[] = [
     href: "/empowered",
     note: "Playful homepage with a breathing orb, a feelings picker and hands-on specialty cards.",
   },
+  {
+    title: "Therapy blog",
+    brand: "Saltbox Counseling (Portland, ME)",
+    href: "/blog",
+    note: "Journal index plus sourced articles with answer-first sections, FAQ, quizzes and clinician review lines.",
+  },
 ];
 
 export const gallery = {
