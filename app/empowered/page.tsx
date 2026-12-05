@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { brand, nav, journey, reviews, insurance, faqs, quickAnswers } from "./content";
-import { PageEffects, HeroStage, FeelingPicker, SpecialtyCards, MeetToggle } from "./Interactive";
-import { etDisplay, etText } from "./fonts";
+import { brand, journey, reviews, insurance, faqs, quickAnswers, glance } from "./content";
+import { PageEffects, HeroVerbs, FeelingPicker, SpecialtyCards, StepTracker, BeforeAfterSwitch } from "./Interactive";
+import beforeImg from "@/public/images/compare/empowered-home-before.jpg";
+import { etDisplay, etUi, etText } from "./fonts";
 import "./empowered.css";
 
 const title = "Empowered Therapy | Trauma-Informed Therapy in Chicago";
@@ -76,9 +77,17 @@ const jsonLd = {
   ],
 };
 
+const nav = [
+  { label: "Home", href: "#top" },
+  { label: "About Us", href: "#story" },
+  { label: "All Services", href: "#services" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact Us", href: "#start" },
+];
+
 export default function EmpoweredHome() {
   return (
-    <div className={`et ${etDisplay.variable} ${etText.variable}`}>
+    <div className={`et ${etDisplay.variable} ${etUi.variable} ${etText.variable}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -88,6 +97,17 @@ export default function EmpoweredHome() {
         Skip to content
       </a>
 
+      <div className="et-topbar">
+        <div className="et-wrap et-topbar-row">
+          <span>
+            <a href={brand.phoneHref}>{brand.phone}</a>
+            <a href={`mailto:${brand.email}`}>{brand.email}</a>
+          </span>
+          <a href={brand.liveSite} className="et-topbar-promo">
+            Get a copy of The Clinician&rsquo;s Guide To Business!
+          </a>
+        </div>
+      </div>
       <header className="et-header">
         <div className="et-wrap et-header-row">
           <a href="#top" className="et-logo" aria-label={`${brand.name}, top of page`}>
@@ -100,70 +120,57 @@ export default function EmpoweredHome() {
               </a>
             ))}
           </nav>
-          <div className="et-header-cta">
-            <a href={brand.phoneHref} className="et-phone">
-              {brand.phone}
-            </a>
-            <a href="#start" className="et-btn et-btn-solid et-btn-sm">
-              Get started
-            </a>
-          </div>
+          <a href="#start" className="et-btn et-btn-sm et-header-cta">
+            Request an appointment
+          </a>
         </div>
       </header>
 
       <main id="et-main">
-        <section id="top" aria-label="Introduction">
-          <HeroStage>
-            <p className="et-lede">
-              Experienced, trauma-informed therapists for individuals and couples. Meet us in The Loop or on
-              video across Illinois and beyond.
-            </p>
-            <div className="et-hero-actions">
-              <a href="#start" className="et-btn et-btn-solid">
-                Get started
-              </a>
-              <a href="#services" className="et-btn et-btn-ghost">
-                Find your fit
-              </a>
+        <section id="top" className="et-hero" aria-label="Introduction">
+          <div className="et-hero-art" aria-hidden="true">
+            <span className="et-ring r1" />
+            <span className="et-ring r2" />
+            <Skyline />
+          </div>
+          <div className="et-wrap et-hero-grid">
+            <div>
+              <HeroVerbs />
+              <p className="et-lede">
+                Experienced, trauma-informed therapists for individuals and couples dealing with anxiety, depression,
+                relationship challenges and life changes. Meet in person in The Loop or virtually.
+              </p>
+              <div className="et-actions">
+                <a href="#start" className="et-btn">
+                  Request an appointment
+                </a>
+                <a href={brand.phoneHref} className="et-btn et-btn-outline">
+                  Call {brand.phone}
+                </a>
+              </div>
             </div>
-            <ul className="et-trust">
-              <li>
-                <Stars /> 5-star Google reviews
-              </li>
-              <li>In network with BCBS, Aetna and United</li>
-            </ul>
-          </HeroStage>
+            <aside className="et-card et-glance" aria-labelledby="glance-h">
+              <h2 id="glance-h">Empowered Therapy, at a glance</h2>
+              <dl>
+                {glance.map((g) => (
+                  <div key={g.k}>
+                    <dt>{g.k}</dt>
+                    <dd>{g.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
         </section>
 
-        <div className="et-marquee" aria-hidden="true">
-          <div className="et-marquee-track">
-            {Array.from({ length: 2 }, (_, k) => (
-              <span key={k}>
-                {[
-                  "Anxiety",
-                  "Couples",
-                  "Women's issues",
-                  "Grief",
-                  "Perinatal",
-                  "Trauma",
-                  "LGBTQIA+ affirming",
-                  "Eating disorders",
-                  "Medication management",
-                  "Life transitions",
-                ].map((w) => (
-                  <em key={w + k}>{w}</em>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <section id="services" className="et-section">
+        <section id="services" className="et-section et-peach">
           <div className="et-wrap">
-            <div className="et-section-head" data-reveal>
-              <p className="et-eyebrow">Overcome life&rsquo;s challenges</p>
-              <h2 className="et-h2">What&rsquo;s going on for you right now?</h2>
-              <p className="et-sub">Pick whatever feels closest. We&rsquo;ll show you where we&rsquo;d start.</p>
+            <div className="et-head" data-reveal>
+              <h2>What brings you to therapy?</h2>
+              <p>
+                Our services support individuals and couples through anxiety, depression, women&rsquo;s issues, life
+                changes and relationship concerns. Choose what sounds closest to see where we&rsquo;d start.
+              </p>
             </div>
             <div data-reveal>
               <FeelingPicker />
@@ -171,89 +178,87 @@ export default function EmpoweredHome() {
           </div>
         </section>
 
-        <section id="specialties" className="et-section et-section-tint">
+        <section id="specialties" className="et-section">
           <div className="et-wrap">
-            <div className="et-section-head" data-reveal>
-              <p className="et-eyebrow">Specialties</p>
-              <h2 className="et-h2">More than talking on a couch</h2>
-              <p className="et-sub">
-                Our clinicians bring creative and body-based approaches into the room. Play with the cards to get a
-                feel for each one.
+            <div className="et-head" data-reveal>
+              <h2>What kinds of therapy does Empowered offer?</h2>
+              <p>
+                Along with talk therapy, our clinicians bring creative and body-based approaches into sessions. Try
+                each card to get a feel for it.
               </p>
             </div>
             <SpecialtyCards />
           </div>
         </section>
 
-        <section id="journey" className="et-section">
-          <div className="et-wrap et-journey-grid">
-            <div className="et-section-head et-sticky" data-reveal>
-              <p className="et-eyebrow">How therapy works</p>
-              <h2 className="et-h2">Your path, one step at a time</h2>
-              <p className="et-sub">Scroll to walk it. You can stop, rest or circle back whenever you need.</p>
+        <section id="meet" className="et-section et-dark">
+          <div className="et-wrap et-split">
+            <div data-reveal>
+              <h2>Therapy in The Loop, and online across Illinois and beyond</h2>
+              <p className="et-on-dark">
+                Meet your therapist at our downtown Chicago office, from home, or a mix of both. Many clients switch
+                between them as work and life change.
+              </p>
             </div>
-            <ol className="et-journey">
-              <span className="et-journey-line" aria-hidden="true" />
-              {journey.map((s, i) => (
-                <li key={s.title} className="et-step">
-                  <span className="et-step-num">{i + 1}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="et-meet" data-reveal>
+              <div className="et-meet-card">
+                <h3>In person</h3>
+                <p>
+                  {brand.address.street}
+                  <br />
+                  {brand.address.city}
+                </p>
+              </div>
+              <div className="et-meet-card">
+                <h3>Virtual</h3>
+                <p>Secure video sessions in Illinois, Michigan, Ohio, Vermont, Minnesota and PsyPact states.</p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section id="meet" className="et-section et-section-dark">
-          <div className="et-wrap et-meet-grid">
-            <div data-reveal>
-              <p className="et-eyebrow">Hybrid by design</p>
-              <h2 className="et-h2">Meet us where life happens</h2>
-              <p className="et-sub">
-                Sit down with us in person downtown, or log in from home. Same therapist, same care.
-              </p>
+        <section id="journey" className="et-section et-mist">
+          <div className="et-wrap">
+            <div className="et-head" data-reveal>
+              <h2>How does therapy work at Empowered?</h2>
+              <p>Therapy follows a clear structure and moves at a pace that fits you. Tap each step to see what happens.</p>
             </div>
             <div data-reveal>
-              <MeetToggle />
+              <StepTracker />
             </div>
           </div>
         </section>
 
         <section id="story" className="et-section">
-          <div className="et-wrap et-story">
-            <div className="et-story-card" data-reveal>
-              <p className="et-eyebrow">Our story</p>
-              <h2 className="et-h2">Built by a therapist who wanted more room for people</h2>
+          <div className="et-wrap et-split">
+            <div data-reveal>
+              <h2>Our story</h2>
               <p>
-                {brand.founder} started Empowered Therapy as a solo practice. As more people found their way to her
-                door, she brought on therapists who shared her approach, and the practice grew into the team it is
-                today.
+                Founder {brand.founder} has long been sought out for comfort and advice. As the practice grew, she
+                built a team of highly qualified therapists, each bringing their own experience, to create a
+                supportive place for people across Chicago.
               </p>
             </div>
-            <div className="et-story-card et-mission" data-reveal style={{ ["--d" as string]: "120ms" }}>
-              <p className="et-eyebrow">Our mission</p>
-              <p className="et-big">
-                Helping people move through anxiety, change and relationship strain, with a special focus on women
-                and couples.
+            <div className="et-card et-mission" data-reveal>
+              <h3>Our mission</h3>
+              <p>
+                To help each client move through anxiety, life changes, relationship concerns and other challenges.
+                We work with all people and focus on women and couples who are ready to face their worries.
               </p>
             </div>
           </div>
         </section>
 
-        <section id="reviews" className="et-section et-section-tint" aria-labelledby="reviews-h">
+        <section id="reviews" className="et-section et-peach" aria-labelledby="reviews-h">
           <div className="et-wrap">
-            <div className="et-section-head" data-reveal>
-              <p className="et-eyebrow">Kind words</p>
-              <h2 className="et-h2" id="reviews-h">
-                Trusted by the Chicago community
-              </h2>
+            <div className="et-head" data-reveal>
+              <h2 id="reviews-h">Trusted by the Chicago community</h2>
             </div>
             <div className="et-reviews">
               {reviews.map((r, i) => (
-                <figure className="et-review" key={r.name} data-reveal style={{ ["--d" as string]: `${i * 120}ms` }}>
+                <figure className="et-card et-review" key={r.name} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }}>
                   <Stars />
-                  <blockquote className="et-review-text">{r.quote}</blockquote>
+                  <blockquote>{r.quote}</blockquote>
                   <figcaption>{r.name}, 5-star Google review</figcaption>
                 </figure>
               ))}
@@ -262,10 +267,9 @@ export default function EmpoweredHome() {
         </section>
 
         <section id="faq" className="et-section">
-          <div className="et-wrap et-faq-grid">
+          <div className="et-wrap et-split et-split-top">
             <div data-reveal>
-              <p className="et-eyebrow">Quick answers</p>
-              <h2 className="et-h2">Good questions to ask a therapy practice</h2>
+              <h2>Frequently asked questions</h2>
               <dl className="et-quick">
                 {quickAnswers.map((f) => (
                   <div key={f.q}>
@@ -289,41 +293,45 @@ export default function EmpoweredHome() {
           </div>
         </section>
 
-        <section id="start" className="et-section et-start">
-          <div className="et-wrap">
-            <div className="et-start-card" data-reveal>
-              <div className="et-blobs small" aria-hidden="true">
-                <span className="et-blob b1" />
-                <span className="et-blob b2" />
-              </div>
-              <p className="et-eyebrow">Start the process</p>
-              <h2 className="et-h2">Ready when you are</h2>
+        <section id="start" className="et-section et-dark">
+          <div className="et-wrap et-split et-split-top">
+            <div data-reveal>
+              <h2>Start the process</h2>
+              <p className="et-on-dark">Reaching out is the first step, and you don&rsquo;t need the words for everything yet.</p>
               <ol className="et-start-steps">
                 <li>
-                  <strong>Contact us.</strong> Call, email or fill out our form.
+                  <b>Contact us</b>
+                  <span>Call, email or request an appointment. Our intake team will get back to you.</span>
                 </li>
                 <li>
-                  <strong>First session.</strong> Meet your therapist and set your goals.
+                  <b>First session</b>
+                  <span>Share your concerns in a confidential, safe space and set goals with your therapist.</span>
                 </li>
                 <li>
-                  <strong>Keep going.</strong> Ongoing support that adjusts as you grow.
+                  <b>Ongoing support</b>
+                  <span>Your therapist sets a steady schedule so you keep moving forward.</span>
                 </li>
               </ol>
-              <div className="et-hero-actions">
-                <a href={brand.phoneHref} className="et-btn et-btn-solid">
+            </div>
+            <div className="et-card et-contact" data-reveal>
+              <h3>Request an appointment</h3>
+              <p>We&rsquo;ll reach out to schedule a time that works for you.</p>
+              <div className="et-actions">
+                <a href={brand.phoneHref} className="et-btn">
                   Call {brand.phone}
                 </a>
                 <a href={`mailto:${brand.email}`} className="et-btn et-btn-ghost">
                   Email us
                 </a>
               </div>
-              <p className="et-insurance">
-                <span>We accept</span>
+              <p className="et-label">We also make using insurance easy</p>
+              <ul className="et-tags">
                 {insurance.map((i) => (
-                  <span key={i} className="et-ins">
-                    {i}
-                  </span>
+                  <li key={i}>{i}</li>
                 ))}
+              </ul>
+              <p className="et-small">
+                Insurance questions? Email <a href={`mailto:${brand.billingEmail}`}>{brand.billingEmail}</a>.
               </p>
             </div>
           </div>
@@ -337,7 +345,7 @@ export default function EmpoweredHome() {
             <p className="et-footer-tag">{brand.tagline.join(" · ")}</p>
           </div>
           <div>
-            <h3>Visit</h3>
+            <h3>Location</h3>
             <p>
               {brand.address.street}
               <br />
@@ -352,25 +360,22 @@ export default function EmpoweredHome() {
               Fax {brand.fax}
               <br />
               <a href={`mailto:${brand.email}`}>{brand.email}</a>
-              <br />
-              Billing: <a href={`mailto:${brand.billingEmail}`}>{brand.billingEmail}</a>
             </p>
           </div>
           <div>
-            <h3>Crisis?</h3>
+            <h3>In crisis?</h3>
             <p>
-              If you are in crisis, call or text <a href="tel:988">988</a> or dial 911. Our team does not offer
-              emergency services.
+              Call or text <a href="tel:988">988</a>, or dial 911. Our team does not offer emergency services.
             </p>
           </div>
         </div>
-        <div className="et-wrap et-footer-base">
-          <span>
-            © 2026 {brand.name}. Demo redesign concept.
-          </span>
-          <a href={brand.liveSite}>Visit the current site</a>
+        <div className="et-footer-base">
+          <div className="et-wrap">
+            Site owned by Empowered Therapy, Inc. | Designed by <b>LMR Digital Marketing</b>
+          </div>
         </div>
       </footer>
+      <BeforeAfterSwitch before={beforeImg} />
     </div>
   );
 }
@@ -383,7 +388,15 @@ function Stars() {
   );
 }
 
-// Vector redraw of the armchair logo on empoweredtherapy.org, plus a wordmark.
+function Skyline() {
+  return (
+    <svg className="et-skyline" viewBox="0 0 600 160" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 160V110h30V80h24v30h20V60h34v100h14V92h30V40h12V22h8v18h12v120h18V100h26v60h16V70h36v90h16V104h26v56h22V84h32v76h14V50h18V30h6v20h18v110h20V96h28v64h18V76h30v84h20V112h30v48z" />
+    </svg>
+  );
+}
+
+// Vector redraw of the armchair logo on empoweredtherapy.org.
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className={`et-wordmark${light ? " is-light" : ""}`}>
@@ -400,9 +413,7 @@ function Logo({ light = false }: { light?: boolean }) {
           <rect x="30" y="32" width="3" height="3.5" rx="1" />
         </g>
       </svg>
-      <span>
-        Empowered<b>Therapy</b>
-      </span>
+      <span className="et-wordmark-text">Empowered Therapy</span>
     </span>
   );
 }

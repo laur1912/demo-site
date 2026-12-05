@@ -32,7 +32,7 @@ export default function CompareHome({
     if (!doc || doc.getElementById("cmp-embed")) return;
     const st = doc.createElement("style");
     st.id = "cmp-embed";
-    st.textContent = "[data-gallery-bar]{display:none!important}";
+    st.textContent = "[data-gallery-bar],.et-ba{display:none!important}";
     doc.head.appendChild(st);
   }, []);
 

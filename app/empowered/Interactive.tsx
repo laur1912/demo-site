@@ -1,36 +1,23 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { feelings, specialties, brand } from "./content";
+import { feelings, specialties, journey, brand } from "./content";
 
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ------------------------------------------------------------------ */
-/* Page effects: scroll reveals, header state, journey progress        */
+/* Page effects: scroll reveals and header shadow                      */
 /* ------------------------------------------------------------------ */
 export function PageEffects() {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".et");
     const header = document.querySelector<HTMLElement>(".et-header");
-    const journey = document.querySelector<HTMLElement>(".et-journey");
-
-    const onScroll = () => {
-      header?.classList.toggle("is-scrolled", window.scrollY > 24);
-      if (journey) {
-        const r = journey.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
-        journey.style.setProperty("--p", p.toFixed(3));
-        journey.querySelectorAll<HTMLElement>(".et-step").forEach((s, i, all) => {
-          s.classList.toggle("is-lit", p >= i / all.length + 0.02);
-        });
-      }
-    };
+    const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    const els = root?.querySelectorAll<HTMLElement>("[data-reveal]") ?? [];
+    const els = document.querySelectorAll<HTMLElement>(".et [data-reveal]");
     let io: IntersectionObserver | undefined;
     if (reduceMotion() || !("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-in"));
@@ -56,10 +43,9 @@ export function PageEffects() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero: rotating verbs + blobs that lean toward the pointer           */
+/* Hero headline: Heal, Rebuild, Change spin in one after another      */
 /* ------------------------------------------------------------------ */
-export function HeroStage({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
+export function HeroVerbs() {
   const [verb, setVerb] = useState(0);
   const [paused, setPaused] = useState(false);
   const words = brand.tagline;
@@ -70,117 +56,35 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
     return () => clearInterval(t);
   }, [paused, words.length]);
 
-  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el || reduceMotion()) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-    el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-  };
-
   return (
-    <div className="et-hero" ref={ref} onPointerMove={onMove} data-verb={verb}>
-      <div className="et-blobs" aria-hidden="true">
-        <span className="et-blob b1" />
-        <span className="et-blob b2" />
-        <span className="et-blob b3" />
-        <span className="et-grain" />
-      </div>
-      <div className="et-wrap et-hero-grid">
-        <div className="et-hero-copy">
-          <h1 className="et-h1">
-            <span className="et-eyebrow et-h1-kicker">Trauma-informed therapy in Chicago</span>
-            <span className="et-h1-lead">Let&rsquo;s</span>
-            <span className="et-verbs" aria-live="polite">
-              {words.map((w, i) => (
-                <button
-                  key={w}
-                  type="button"
-                  className={`et-verb${i === verb ? " is-on" : ""}`}
-                  aria-pressed={i === verb}
-                  onClick={() => {
-                    setVerb(i);
-                    setPaused(true);
-                  }}
-                >
-                  {w.toLowerCase()}
-                  <span className="et-verb-dot" aria-hidden="true">.</span>
-                </button>
-              ))}
+    <h1 className="et-h1">
+      <span className="et-h1-kicker">Trauma-informed therapy in Chicago</span>
+      <span className="et-h1-lead">Let&rsquo;s</span>
+      <span className="et-verbs" data-verb={verb}>
+        {words.map((w, i) => (
+          <button
+            key={w}
+            type="button"
+            className={`et-verb${i === verb ? " is-on" : ""}`}
+            aria-pressed={i === verb}
+            onClick={() => {
+              setVerb(i);
+              setPaused(true);
+            }}
+          >
+            {w.toLowerCase()}
+            <span className="et-verb-dot" aria-hidden="true">
+              .
             </span>
-          </h1>
-          {children}
-        </div>
-        <BreathOrb />
-      </div>
-    </div>
+          </button>
+        ))}
+      </span>
+    </h1>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Breathing orb: a one minute reset right in the hero                 */
-/* ------------------------------------------------------------------ */
-const PHASES = [
-  { label: "Breathe in", ms: 4000, cls: "in" },
-  { label: "Hold", ms: 4000, cls: "hold" },
-  { label: "Breathe out", ms: 6000, cls: "out" },
-];
-
-export function BreathOrb() {
-  const [running, setRunning] = useState(false);
-  const [phase, setPhase] = useState(0);
-  const [rounds, setRounds] = useState(0);
-
-  useEffect(() => {
-    if (!running) return;
-    const t = setTimeout(() => {
-      const next = (phase + 1) % PHASES.length;
-      if (next === 0) setRounds((r) => r + 1);
-      setPhase(next);
-    }, PHASES[phase].ms);
-    return () => clearTimeout(t);
-  }, [running, phase]);
-
-  useEffect(() => {
-    if (rounds >= 4) setRunning(false);
-  }, [rounds]);
-
-  const p = PHASES[phase];
-  const state = running ? p.cls : "idle";
-  return (
-    <div className="et-orb-wrap">
-      <button
-        type="button"
-        className={`et-orb is-${state}`}
-        style={{ ["--dur" as string]: `${p.ms}ms` }}
-        onClick={() => {
-          if (running) {
-            setRunning(false);
-          } else {
-            setPhase(0);
-            setRounds(0);
-            setRunning(true);
-          }
-        }}
-        aria-label={running ? "Stop breathing exercise" : "Start a one minute breathing exercise"}
-      >
-        <span className="et-orb-ring r1" aria-hidden="true" />
-        <span className="et-orb-ring r2" aria-hidden="true" />
-        <span className="et-orb-core">
-          <span className="et-orb-label" aria-live="polite">
-            {running ? p.label : rounds >= 4 ? "Nice work" : "Tap to breathe"}
-          </span>
-          <span className="et-orb-sub">
-            {running ? `Round ${rounds + 1} of 4` : rounds >= 4 ? "Tap to go again" : "A one minute reset"}
-          </span>
-        </span>
-      </button>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* "What's going on?" picker                                          */
+/* "What brings you here?" picker (every answer stays in the HTML)     */
 /* ------------------------------------------------------------------ */
 export function FeelingPicker() {
   const [active, setActive] = useState(feelings[0].id);
@@ -204,24 +108,21 @@ export function FeelingPicker() {
       </div>
       {feelings.map((x) => (
         <div
-          className="et-match"
+          className="et-card et-match"
           id={`panel-${x.id}`}
           role="tabpanel"
           aria-labelledby={`chip-${x.id}`}
           key={x.id}
           hidden={x.id !== active}
         >
-          <p className="et-match-kicker">Here&rsquo;s where we&rsquo;d start</p>
-          <h3 className="et-match-title">{x.title}</h3>
-          <p className="et-match-body">{x.body}</p>
+          <h3>{x.title}</h3>
+          <p>{x.body}</p>
+          <p className="et-label">Where we&rsquo;d start</p>
           <ul className="et-tags">
             {x.services.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
-          <a className="et-btn et-btn-solid" href="#start">
-            Talk to our intake team
-          </a>
         </div>
       ))}
     </div>
@@ -229,13 +130,12 @@ export function FeelingPicker() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Specialty cards, each with its own little interaction              */
+/* Specialty cards, each with a small hands-on demo                    */
 /* ------------------------------------------------------------------ */
 function ArtCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
   const last = useRef<{ x: number; y: number } | null>(null);
-  const hue = useRef(0);
-  const drawing = useRef(false);
+  const n = useRef(0);
 
   useEffect(() => {
     const c = ref.current!;
@@ -244,43 +144,24 @@ function ArtCanvas() {
       const dpr = window.devicePixelRatio || 1;
       c.width = r.width * dpr;
       c.height = r.height * dpr;
-      c.getContext("2d")!.scale(dpr, dpr);
+      const ctx = c.getContext("2d")!;
+      ctx.scale(dpr, dpr);
+      // Starter strokes so the card never looks empty.
+      const css = getComputedStyle(c);
+      ["--et-teal", "--et-tan", "--et-blue"].forEach((v, k) => {
+        ctx.strokeStyle = css.getPropertyValue(v).trim();
+        ctx.lineWidth = 7;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        const y = r.height * (0.32 + k * 0.16);
+        ctx.moveTo(r.width * 0.16, y);
+        ctx.bezierCurveTo(r.width * 0.36, y - 24, r.width * 0.56, y + 24, r.width * (0.72 + k * 0.04), y - 4);
+        ctx.stroke();
+      });
     };
     fit();
-    // A starter doodle so the card never looks empty.
-    const ctx0 = c.getContext("2d")!;
-    const r0 = c.getBoundingClientRect();
-    const css0 = getComputedStyle(c);
-    ["--et-a", "--et-b", "--et-c"].forEach((v, k) => {
-      ctx0.strokeStyle = css0.getPropertyValue(v).trim();
-      ctx0.lineWidth = 10;
-      ctx0.lineCap = "round";
-      ctx0.beginPath();
-      const y = r0.height * (0.3 + k * 0.17);
-      ctx0.moveTo(r0.width * 0.15, y);
-      ctx0.bezierCurveTo(r0.width * 0.35, y - 30, r0.width * 0.55, y + 30, r0.width * (0.7 + k * 0.05), y - 6);
-      ctx0.stroke();
-    });
-    let raf = 0;
-    const fade = () => {
-      if (!drawing.current) {
-        raf = requestAnimationFrame(fade);
-        return;
-      }
-      const ctx = c.getContext("2d")!;
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.fillStyle = "rgba(0,0,0,0.018)";
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.restore();
-      raf = requestAnimationFrame(fade);
-    };
-    raf = requestAnimationFrame(fade);
     window.addEventListener("resize", fit);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", fit);
-    };
+    return () => window.removeEventListener("resize", fit);
   }, []);
 
   const draw = (e: RPointerEvent<HTMLCanvasElement>) => {
@@ -289,20 +170,17 @@ function ArtCanvas() {
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     const ctx = c.getContext("2d")!;
-    drawing.current = true;
-    const names = ["--et-a", "--et-b", "--et-c"];
-    const pick = names[Math.floor(hue.current / 40) % names.length];
-    ctx.strokeStyle = getComputedStyle(c).getPropertyValue(pick).trim() || "#888";
-    ctx.lineWidth = 10;
+    const names = ["--et-teal", "--et-tan", "--et-blue"];
+    ctx.strokeStyle = getComputedStyle(c).getPropertyValue(names[Math.floor(n.current / 40) % 3]).trim() || "#2e8276";
+    ctx.lineWidth = 7;
     ctx.lineCap = "round";
-    ctx.lineJoin = "round";
     const from = last.current ?? { x, y };
     ctx.beginPath();
     ctx.moveTo(from.x, from.y);
     ctx.lineTo(x, y);
     ctx.stroke();
     last.current = { x, y };
-    hue.current += 1;
+    n.current += 1;
   };
 
   return (
@@ -362,17 +240,6 @@ const playgrounds: Record<string, () => React.ReactElement> = {
 };
 
 export function SpecialtyCards() {
-  const tilt = (e: RPointerEvent<HTMLElement>) => {
-    if (reduceMotion() || e.pointerType !== "mouse") return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--rx", `${(((e.clientY - r.top) / r.height - 0.5) * -6).toFixed(2)}deg`);
-    el.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(2)}deg`);
-  };
-  const reset = (e: RPointerEvent<HTMLElement>) => {
-    e.currentTarget.style.setProperty("--rx", "0deg");
-    e.currentTarget.style.setProperty("--ry", "0deg");
-  };
   return (
     <div className="et-spec-grid">
       {specialties.map((s, i) => {
@@ -380,11 +247,9 @@ export function SpecialtyCards() {
         return (
           <article
             key={s.id}
-            className={`et-spec et-spec-${s.id}`}
-            onPointerMove={tilt}
-            onPointerLeave={reset}
+            className={`et-card et-spec et-spec-${s.id}`}
             data-reveal
-            style={{ ["--d" as string]: `${i * 90}ms` }}
+            style={{ ["--d" as string]: `${i * 80}ms` }}
           >
             <div className="et-spec-play">
               <Play />
@@ -400,45 +265,115 @@ export function SpecialtyCards() {
 }
 
 /* ------------------------------------------------------------------ */
-/* In person or video toggle                                           */
+/* Step tracker: tap a step to see what happens                        */
 /* ------------------------------------------------------------------ */
-export function MeetToggle() {
-  const [mode, setMode] = useState<"office" | "video">("office");
+export function StepTracker() {
+  const [step, setStep] = useState(0);
+  const s = journey[step];
   return (
-    <div className={`et-meet is-${mode}`}>
-      <div className="et-switch" role="radiogroup" aria-label="How would you like to meet?">
-        <button type="button" role="radio" aria-checked={mode === "office"} onClick={() => setMode("office")}>
-          In the Loop
-        </button>
-        <button type="button" role="radio" aria-checked={mode === "video"} onClick={() => setMode("video")}>
-          On video
-        </button>
-        <span className="et-switch-pill" aria-hidden="true" />
-      </div>
-      <div className="et-meet-stage">
-        <div className="et-meet-card" hidden={mode !== "office"}>
-          <svg viewBox="0 0 240 120" className="et-skyline" aria-hidden="true">
-            <path d="M0 120V70h18V44h14v26h12V30h22v90h8V56h20V18h8v-8h6v8h8v102h10V64h18v56h10V40h24v80h10V74h16v46h14V52h22v68z" />
-          </svg>
-          <h3>Our Loop office</h3>
-          <p>
-            {brand.address.street}
-            <br />
-            {brand.address.city}
-          </p>
-          <p className="et-muted">Right on Michigan Avenue, easy to reach by L, bus or Metra.</p>
+    <div className="et-steps">
+      <ol className="et-steps-bar" style={{ ["--p" as string]: step / (journey.length - 1) }}>
+        {journey.map((j, i) => (
+          <li key={j.title}>
+            <button
+              type="button"
+              className={`et-step-dot${i <= step ? " is-done" : ""}${i === step ? " is-on" : ""}`}
+              aria-current={i === step ? "step" : undefined}
+              onClick={() => setStep(i)}
+            >
+              <span className="et-step-n">{i + 1}</span>
+              <span className="et-step-t">
+                Step {i + 1}: {j.title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="et-card et-step-card" key={step} aria-live="polite">
+        <span className="et-step-big" aria-hidden="true">
+          {step + 1}
+        </span>
+        <div>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
         </div>
-        <div className="et-meet-card" hidden={mode !== "video"}>
-          <div className="et-screen" aria-hidden="true">
-            <span className="et-screen-face a" />
-            <span className="et-screen-face b" />
-            <span className="et-screen-bar" />
-          </div>
-          <h3>Secure video sessions</h3>
-          <p>From your couch, your car or your lunch break, anywhere in Illinois, Michigan, Ohio, Vermont, Minnesota and PsyPact states.</p>
-          <p className="et-muted">Lots of clients mix the two depending on the week.</p>
+        <div className="et-step-nav">
+          <button type="button" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>
+            Back
+          </button>
+          <button
+            type="button"
+            onClick={() => setStep(Math.min(journey.length - 1, step + 1))}
+            disabled={step === journey.length - 1}
+          >
+            Next step
+          </button>
         </div>
       </div>
+      {/* Every step stays readable for search engines and screen readers. */}
+      <ol className="et-sr">
+        {journey.map((j) => (
+          <li key={j.title}>
+            {j.title}: {j.body}
+          </li>
+        ))}
+      </ol>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Before / after switch: shows today's homepage over the redesign     */
+/* ------------------------------------------------------------------ */
+export function BeforeAfterSwitch({ before }: { before: StaticImageData }) {
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <div className="et-ba" role="group" aria-label="Compare with the current homepage">
+        <span className="et-ba-label">Homepage</span>
+        <button type="button" aria-pressed={open} onClick={() => setOpen(true)}>
+          Before
+        </button>
+        <button type="button" aria-pressed={!open} onClick={() => setOpen(false)}>
+          After
+        </button>
+      </div>
+      {open && (
+        <div className="et-ba-overlay" role="dialog" aria-modal="true" aria-label="Current homepage (before)">
+          <div className="et-ba-top">
+            <span>
+              <b>Before:</b> empoweredtherapy.org today
+            </span>
+            <a href="/compare/home">See what changed, with notes</a>
+            <button ref={closeRef} type="button" onClick={() => setOpen(false)}>
+              Back to the redesign
+            </button>
+          </div>
+          <div className="et-ba-scroll">
+            <Image
+              src={before}
+              alt="Full-page screenshot of the current empoweredtherapy.org homepage"
+              sizes="100vw"
+              placeholder="blur"
+              priority
+            />
+          </div>
+        </div>
+      )}
+    </>
   );
 }
