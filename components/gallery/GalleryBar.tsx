@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { examples } from "@/lib/gallery";
 import { lmrFontVars } from "@/lib/lmr-fonts";
@@ -9,8 +10,8 @@ export function GalleryBar() {
   return (
     <div className={`${styles.bar} ${lmrFontVars}`} data-gallery-bar>
       <div className={styles.inner}>
-        <Link href="/" className={styles.home} aria-label="LMR 2027 website examples, home">
-          <span className={styles.mark}>LMR</span>
+        <Link href="/" className={styles.home} >
+          <Image src="/brand/lmr-logo.png" alt="LMR Digital Marketing" width={315} height={119} className={styles.logo} priority />
           <span className={styles.homeText}>2027 website examples</span>
         </Link>
         <details className={styles.menu}>

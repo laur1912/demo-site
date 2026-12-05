@@ -3,8 +3,9 @@
 .bar {
   position: relative;
   z-index: 1000;
-  background: #061826;
-  color: #fff4ed;
+  background: #fff4ed;
+  color: #061826;
+  border-bottom: 1px solid #ecdfd4;
   font: 500 13.5px/1.3 var(--font-lmr-sans), system-ui, sans-serif;
 }
 .inner {
@@ -14,7 +15,7 @@
   gap: 16px;
   width: min(1200px, 100% - 32px);
   margin-inline: auto;
-  min-height: 40px;
+  min-height: 56px;
 }
 .home {
   display: flex;
@@ -23,13 +24,15 @@
   color: inherit;
   text-decoration: none;
 }
-.mark {
-  font: 400 18px/1 var(--font-lmr-serif), Georgia, serif;
-  color: #bfe6d2;
-  letter-spacing: 0.02em;
+.logo {
+  display: block;
+  height: 40px;
+  width: auto;
 }
 .homeText {
-  opacity: 0.9;
+  padding-left: 12px;
+  border-left: 1px solid #ecdfd4;
+  color: #4f586b;
 }
 .home:hover .homeText {
   text-decoration: underline;
@@ -44,8 +47,9 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 4px;
+  font-weight: 600;
 }
 .menu summary::-webkit-details-marker {
   display: none;
@@ -100,15 +104,15 @@
   padding-top: 4px;
 }
 .bar :focus-visible {
-  outline: 2px solid #bfe6d2;
+  outline: 2px solid #904c77;
   outline-offset: 2px;
   border-radius: 4px;
 }
 .menu ul :focus-visible {
   outline-color: #904c77;
 }
-@media (max-width: 420px) {
+@media (max-width: 460px) {
   .homeText {
-    font-size: 12.5px;
+    display: none;
   }
 }
