@@ -40,7 +40,17 @@ export const examples: Example[] = [
     title: "Therapy blog",
     brand: "Saltbox Counseling (Portland, ME)",
     href: "/blog",
+    kind: "Blog",
+    swatch: ["#13293d", "#a94a32", "#cfe4dc"],
     note: "Journal index plus sourced articles with answer-first sections, FAQ, quizzes and clinician review lines.",
+  },
+  {
+    title: "Blog: before and after",
+    brand: "Saltbox Counseling (Portland, ME)",
+    href: "/compare/blog",
+    kind: "Compare",
+    swatch: ["#f4f4f4", "#3a6f8f", "#13293d"],
+    note: "A typical older post next to the showcase post, with a toggle and 14 numbered notes on what the AEO version adds.",
   },
 ];
 
