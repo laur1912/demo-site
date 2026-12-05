@@ -42,6 +42,14 @@ export const examples: Example[] = [
     href: "/blog",
     note: "Journal index plus sourced articles with answer-first sections, FAQ, quizzes and clinician review lines.",
   },
+  {
+    title: "Service page three ways",
+    brand: "Two Larks Counseling (Columbus, OH)",
+    href: "/compare/service",
+    kind: "Comparison",
+    swatch: ["#3f1f2c", "#b8573a", "#ffd84d"],
+    note: "One couples page for an insurance-friendly practice: dated original, rebrand only, and rebrand plus AEO, with a merge demo and before/after callouts.",
+  },
 ];
 
 export const gallery = {
