@@ -503,9 +503,26 @@ export default function EmdrPage() {
 
         <section id="meet" className={`${s.section} ${s.dark}`}>
           <div className={`${s.wrap} ${s.meet}`}>
-            <span className={s.portrait} aria-hidden="true">
-              <CairnMark className={s.portraitMark} />
-            </span>
+            <figure className={s.portrait}>
+              {/* Stock photo (Unsplash License), hotlinked per Unsplash guidelines. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={brand.photo.src}
+                alt="Portrait of Mara Ellison, smiling in soft outdoor light"
+                width={640}
+                height={640}
+                loading="lazy"
+                decoding="async"
+              />
+              <CairnMark className={s.portraitMark} title="" />
+              <figcaption>
+                Stock photo by{" "}
+                <a href={brand.photo.creditUrl} target="_blank" rel="noopener noreferrer">
+                  {brand.photo.credit}
+                </a>{" "}
+                on Unsplash
+              </figcaption>
+            </figure>
             <div>
               <p className={s.flagDark}>Sample clinician</p>
               <h2>Meet Mara Ellison, MA, LPC</h2>

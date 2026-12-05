@@ -7,6 +7,8 @@ export type Example = {
   brand: string; // the made-up or client brand the page uses
   href: string;
   note?: string;
+  kind?: string; // "Service page", "Homepage", "Blog post" ...
+  swatch?: string[]; // 2 or 3 brand colors shown on the gallery card
 };
 
 export const examples: Example[] = [
@@ -14,18 +16,24 @@ export const examples: Example[] = [
     title: "Couples therapy page",
     brand: "Tidewater Therapy",
     href: "/services/couples-therapy",
+    kind: "Service page",
+    swatch: ["#16302A", "#E58448", "#F3EBDD"],
     note: "Service page for a made-up Bellingham, WA practice, with a side rail, FAQ and floating consult button.",
   },
   {
     title: "EMDR therapy page",
     brand: "Cairnline Therapy",
     href: "/services/trauma-emdr",
+    kind: "Service page",
+    swatch: ["#15201b", "#cdf564", "#f4efe4"],
     note: "Service page for a made-up Plano and Dallas practice.",
   },
   {
     title: "Homepage redesign",
     brand: "Empowered Therapy (Chicago)",
     href: "/empowered",
+    kind: "Homepage",
+    swatch: ["#1e4f57", "#38a399", "#dca57d"],
     note: "Playful homepage with a breathing orb, a feelings picker and hands-on specialty cards.",
   },
   {
@@ -39,5 +47,5 @@ export const examples: Example[] = [
 export const gallery = {
   name: "LMR 2027 website examples",
   blurb:
-    "Pages rebuilt the way we'd modernize your site for 2027: a current design, and copy set up for AEO so Google and AI tools can quote your answers. Each example uses a different practice's brand.",
+    "Sample pages that show how LMR modernizes a therapy practice website for 2027, with a current design and copy set up for AEO so Google and AI tools can quote your answers.",
 };

@@ -716,15 +716,34 @@
   align-items: center;
 }
 .portrait {
+  position: relative;
+  margin: 0;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 1;
+  object-fit: cover;
   border-radius: 50% 50% 28px 28px;
   background: var(--cl-ochre);
-  display: grid;
-  place-items: center;
+  border: 6px solid var(--cl-ochre);
 }
 .portraitMark {
-  width: 45%;
-  height: auto;
+  position: absolute;
+  right: -8px;
+  top: 58%;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.35));
+}
+.portrait figcaption {
+  font-size: 13px;
+  color: var(--cl-stone);
+  margin-top: 10px;
+}
+.page .portrait figcaption a {
+  color: var(--cl-stone);
 }
 
 .related {

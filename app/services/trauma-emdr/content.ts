@@ -11,6 +11,11 @@ export const brand = {
   clinician: "Mara Ellison, MA, LPC",
   reviewed: "2026-12-05",
   reviewedLabel: "December 2026",
+  photo: {
+    src: "https://images.unsplash.com/photo-1748159997943-968c9271a3a8?w=640&h=640&fit=crop&crop=faces&q=70&auto=format",
+    credit: "Dmitry Reshetnikov",
+    creditUrl: "https://unsplash.com/photos/woman-smiles-radiantly-with-dappled-light-D_nNuNsqExM",
+  },
 };
 
 // Short facts block. Each line answers one common question on its own.
