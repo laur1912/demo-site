@@ -52,6 +52,14 @@ export const examples: Example[] = [
     swatch: ["#f4f4f4", "#3a6f8f", "#13293d"],
     note: "A typical older post next to the showcase post, with a toggle and 14 numbered notes on what the AEO version adds.",
   },
+  {
+    title: "Find a therapist page",
+    brand: "Ferncroft Perinatal & Family Therapy",
+    href: "/team",
+    kind: "Team directory",
+    swatch: ["#4a2a52", "#f2a77c", "#fbf4ec"],
+    note: "Filterable clinician directory for a made-up Twin Cities group practice, with quick-start buttons, bio pages and Person schema for every therapist.",
+  },
 ];
 
 export const gallery = {
