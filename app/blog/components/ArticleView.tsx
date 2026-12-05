@@ -3,7 +3,7 @@ import { people } from "../brand";
 import { posts } from "../posts";
 import type { Post } from "../posts/types";
 import { Blocks } from "./Blocks";
-import { HeroArt } from "./HeroArt";
+import { HeroImage } from "./HeroArt";
 import { Rich } from "./Rich";
 
 const fmt = (d: string) =>
@@ -57,7 +57,7 @@ export function ArticleView({ post, embed = false }: { post: Post; embed?: boole
               </li>
             </ul>
           </div>
-          <HeroArt kind={post.art} label={post.heroAlt} />
+          <HeroImage post={post} label={post.heroAlt} eager credit />
         </header>
 
         <div className="sb-body">
@@ -193,7 +193,7 @@ export function ArticleView({ post, embed = false }: { post: Post; embed?: boole
           <div className="sb-post-grid">
             {related.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="sb-post-card">
-                <HeroArt kind={p.art} label="" />
+                <HeroImage post={p} label="" />
                 <span className="sb-kicker">{p.category}</span>
                 <b>{p.title}</b>
                 <span className="sb-small">{p.readMinutes} min read</span>

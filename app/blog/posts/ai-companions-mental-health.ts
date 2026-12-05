@@ -15,7 +15,12 @@ export const aiCompanions: Post = {
   author: "imani",
   reviewer: "theo",
   art: "orbit",
-  heroAlt: "Illustration of a person and a chatbot face orbiting each other",
+  heroAlt: "Person holding a smartphone in both hands",
+  photo: {
+    src: "https://images.unsplash.com/photo-1488509082528-cefbba5ad692",
+    credit: "Priscilla Du Preez",
+    creditUrl: "https://unsplash.com/photos/person-using-smartphone-BjhUu6BpUZA",
+  },
   summary:
     "Chatbot friends can help people feel heard. Heavy daily use tells a different story. A psychologist walks through the research and the warning signs.",
   intro: [

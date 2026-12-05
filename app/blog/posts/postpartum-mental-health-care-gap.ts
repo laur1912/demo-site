@@ -18,7 +18,12 @@ export const postpartumGap: Post = {
   author: "rosa",
   reviewer: "imani",
   art: "cradle",
-  heroAlt: "Illustration of a parent holding a sleeping baby under a warm sun",
+  heroAlt: "A mother holding her baby close",
+  photo: {
+    src: "https://images.unsplash.com/photo-1535571393765-ea44927160be",
+    credit: "Zach Lucero",
+    creditUrl: "https://unsplash.com/photos/woman-holding-baby-fwjsBPbRm4g",
+  },
   summary:
     "A new study of 13,000 mothers found far more needed mental health care than screening suggests, and most who missed out were blocked by time, child care and cost.",
   intro: [
