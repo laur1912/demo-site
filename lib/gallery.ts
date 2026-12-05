@@ -12,9 +12,9 @@ export type Example = {
 export const examples: Example[] = [
   {
     title: "Couples therapy page",
-    brand: "Solo couples practice",
+    brand: "Tidewater Therapy",
     href: "/services/couples-therapy",
-    note: "Service page with a side rail, FAQ and floating consult button.",
+    note: "Service page for a made-up Bellingham, WA practice, with a side rail, FAQ and floating consult button.",
   },
   {
     title: "EMDR therapy page",

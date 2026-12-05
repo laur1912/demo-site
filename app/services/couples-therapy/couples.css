@@ -43,7 +43,7 @@
 .dcc-window img{height:auto;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;border-radius:999px 999px 6px 6px;box-shadow:0 30px 60px -30px rgba(30,59,50,.4)}
 .dcc-body{background:var(--plaster);padding:clamp(60px,7vw,100px) 0 clamp(70px,8vw,120px)}
 .dcc-body > .dct-wrap{display:grid;grid-template-columns:260px 1fr;gap:clamp(40px,6vw,90px);align-items:start}
-.dcc-rail{position:sticky;top:110px}
+.dcc-rail{position:sticky;top:32px}
 .dcc-rail h2{font:italic 400 20px/1.2 var(--serif);color:var(--jade);margin-bottom:14px}
 .dcc-toc{border-left:1px solid #D3C3A6}
 .dcc-toc a{display:block;padding:7px 0 7px 18px;margin-left:-1px;border-left:2px solid transparent;font-size:15.5px;line-height:1.35;color:var(--teak);text-decoration:none;transition:color .2s,border-color .2s}
