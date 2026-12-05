@@ -1,0 +1,98 @@
+/* Version 1: an older WordPress-theme look. System fonts, a teal and orange
+   palette, beveled buttons, centered banner, cramped content column. */
+.page {
+  background: #fff;
+  color: #444;
+  font: 15px/1.6 Arial, Helvetica, sans-serif;
+}
+.wrap {
+  width: min(980px, 100% - 30px);
+  margin-inline: auto;
+}
+.page a { color: #1a8a9a; }
+.util {
+  background: #1a8a9a;
+  color: #fff;
+  font-size: 12px;
+}
+.util .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 5px 0; }
+.util a { color: #fff; text-decoration: none; }
+.utilLinks { opacity: 0.95; }
+.header { background: #fff; border-bottom: 4px solid #f08a24; box-shadow: 0 2px 4px rgb(0 0 0 / 0.15); }
+.headRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 0; }
+.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.logoIcon {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(#2fb3c4, #137180); color: #fff; font-size: 20px;
+}
+.logo b { display: block; font: bold 24px/1 Georgia, "Times New Roman", serif; color: #137180; }
+.logo small { display: block; font-size: 11px; color: #888; letter-spacing: 0.08em; text-transform: uppercase; }
+.nav { display: flex; flex-wrap: wrap; gap: 2px; }
+.nav a {
+  color: #555 !important; text-decoration: none; font-size: 13px; font-weight: bold; text-transform: uppercase;
+  padding: 8px 9px;
+}
+.nav a:hover, .navOn { background: #1a8a9a; color: #fff !important; }
+.banner {
+  background: linear-gradient(180deg, #2fb3c4 0%, #137180 100%);
+  color: #fff;
+  text-align: center;
+  padding: 40px 0 44px;
+  text-shadow: 1px 1px 2px rgb(0 0 0 / 0.35);
+}
+.banner h1 { font: bold 40px/1.1 Georgia, serif; margin: 0 0 10px; }
+.banner h2 { font-size: 17px; font-weight: normal; margin: 0 auto 22px; max-width: 760px; }
+.btn, .btnGrey {
+  display: inline-block;
+  background: linear-gradient(#f7a24a, #e0761a);
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 12px 22px;
+  border: 1px solid #c4630f;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 2px 3px rgb(0 0 0 / 0.25);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.25);
+}
+.btnGrey { background: linear-gradient(#f4f4f4, #ddd); color: #555 !important; border-color: #bbb; text-shadow: none; }
+.body { padding: 18px 0 40px; }
+.crumbs { font-size: 12px; color: #999; }
+.h {
+  color: #137180;
+  font: bold 22px Georgia, serif;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 4px;
+  margin: 28px 0 10px;
+}
+.body h4 { color: #f08a24; margin: 14px 0 2px; font-size: 16px; }
+.list { padding-left: 20px; }
+.list li { list-style: square; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.photo { border: 6px solid #fff; box-shadow: 0 0 0 1px #ddd, 3px 3px 8px rgb(0 0 0 / 0.2); margin-top: 28px; }
+.photo img { display: block; width: 100%; height: auto; }
+.ctaBox {
+  background: #fdf3e7; border: 2px dashed #f08a24; text-align: center; padding: 16px; margin: 26px 0;
+}
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.steps li { background: #f2f2f2; padding: 14px 8px; font-weight: bold; }
+.steps span {
+  display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 6px; border-radius: 50%;
+  background: #f08a24; color: #fff;
+}
+.faq { border: 1px solid #ddd; margin-bottom: 4px; background: #fafafa; }
+.faq summary { padding: 10px; cursor: pointer; font-weight: bold; color: #137180; }
+.faq p { padding: 0 10px 8px; margin: 0; }
+.blogs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.blog { display: grid; gap: 4px; text-decoration: none; border: 1px solid #e3e3e3; padding: 8px; }
+.blog b { color: #333; font-size: 14px; }
+.thumb { aspect-ratio: 4 / 3; background: repeating-linear-gradient(45deg, #d7e9ec, #d7e9ec 8px, #e7f2f4 8px, #e7f2f4 16px); }
+.center { text-align: center; margin-top: 18px; }
+.footer { background: #333; color: #bbb; font-size: 13px; padding-top: 24px; }
+.footer h4 { color: #fff; text-transform: uppercase; font-size: 14px; border-bottom: 2px solid #f08a24; display: inline-block; }
+.footCols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.copy { background: #222; text-align: center; padding: 12px 15px; margin: 20px 0 0; font-size: 12px; }
+@media (max-width: 760px) {
+  .two, .footCols, .steps, .blogs { grid-template-columns: 1fr; }
+  .banner h1 { font-size: 32px; }
+}
