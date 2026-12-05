@@ -168,9 +168,26 @@ export default function ContactPage() {
             </div>
 
             <aside className="mh-hero-card" aria-label="Who you'll talk to">
-              <div className="mh-portrait" aria-hidden="true">
-                <PortraitArt />
-              </div>
+              <figure className="mh-portrait">
+                {/* Stock photo (Unsplash License), hotlinked per Unsplash guidelines. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${brand.coordinator.photo}?w=720&h=780&fit=crop&crop=faces&q=70&auto=format`}
+                  srcSet={`${brand.coordinator.photo}?w=480&h=520&fit=crop&crop=faces&q=70&auto=format 480w, ${brand.coordinator.photo}?w=720&h=780&fit=crop&crop=faces&q=70&auto=format 720w`}
+                  sizes="(max-width: 900px) 92vw, 460px"
+                  alt={`${brand.coordinator.name}, our client care coordinator, smiling in the office`}
+                  width={720}
+                  height={780}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <figcaption>
+                  Stock photo by{" "}
+                  <a href={brand.coordinator.creditUrl} target="_blank" rel="noopener noreferrer">
+                    {brand.coordinator.credit}
+                  </a>
+                </figcaption>
+              </figure>
               <div className="mh-hero-card-body">
                 <p className="mh-hero-card-name">
                   {brand.coordinator.name}
@@ -258,7 +275,7 @@ export default function ContactPage() {
         </section>
 
         {/* ---------- Next steps ---------- */}
-        <section id="next" className="mh-section mh-section-plum" aria-labelledby="mh-next-h">
+        <section id="next" className="mh-section" aria-labelledby="mh-next-h">
           <div className="mh-wrap">
             <div className="mh-section-head" data-reveal>
               <p className="mh-eyebrow">The process</p>
@@ -277,7 +294,7 @@ export default function ContactPage() {
         </section>
 
         {/* ---------- Not sure ---------- */}
-        <section id="unsure" className="mh-section" aria-labelledby="mh-unsure-h">
+        <section id="unsure" className="mh-section mh-section-oat" aria-labelledby="mh-unsure-h">
           <div className="mh-wrap">
             <div className="mh-section-head" data-reveal>
               <p className="mh-eyebrow">Finding your fit</p>
@@ -296,7 +313,7 @@ export default function ContactPage() {
         </section>
 
         {/* ---------- Fit ---------- */}
-        <section id="fit" className="mh-section mh-section-oat" aria-labelledby="mh-fit-h">
+        <section id="fit" className="mh-section" aria-labelledby="mh-fit-h">
           <div className="mh-wrap mh-fit-grid">
             <div data-reveal>
               <p className="mh-eyebrow">Who we see</p>
@@ -314,13 +331,21 @@ export default function ContactPage() {
               </ul>
             </div>
             <div className="mh-map-card" data-reveal>
-              <MapArt />
+              <FakeMap />
               <div className="mh-map-body">
-                <p className="mh-map-title">Downtown Asheville, by the Grove Arcade</p>
+                <p className="mh-map-title">Downtown Asheville, off Broadway</p>
                 <p>
                   {brand.address.street}, {brand.address.locality}, {brand.address.region} {brand.address.postalCode}
                 </p>
                 <p className="mh-map-remote">Video sessions anywhere in North Carolina</p>
+                <a
+                  className="mh-map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=48+Broadway+St+Asheville+NC+28801"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get directions
+                </a>
               </div>
             </div>
           </div>
@@ -437,40 +462,97 @@ function LogoMark() {
   );
 }
 
-function PortraitArt() {
-  return (
-    <svg viewBox="0 0 320 360" role="presentation" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="360" fill="var(--mh-blush)" />
-      <path d="M40 360V170a120 120 0 0 1 240 0v190Z" fill="var(--mh-gold)" opacity=".9" />
-      <circle cx="250" cy="70" r="34" fill="var(--mh-clay)" opacity=".85" />
-      <path d="M0 300 Q80 260 160 300 T320 290 V360 H0Z" fill="var(--mh-sage)" />
-      {/* Simple seated figure */}
-      <circle cx="160" cy="170" r="38" fill="var(--mh-plum)" />
-      <path d="M92 360c0-70 30-120 68-120s68 50 68 120Z" fill="var(--mh-plum)" />
-      <path d="M128 250c18 14 46 14 64 0" stroke="var(--mh-gold)" strokeWidth="6" fill="none" strokeLinecap="round" />
-    </svg>
+// Sample map in a standard web-map style. Street names are real downtown
+// Asheville streets, but the layout is simplified and not to scale.
+function FakeMap() {
+  const street = (d: string, w = 9) => (
+    <>
+      <path d={d} stroke="#d9d4ca" strokeWidth={w + 2} fill="none" strokeLinecap="round" />
+      <path d={d} stroke="#fff" strokeWidth={w} fill="none" strokeLinecap="round" />
+    </>
   );
-}
-
-function MapArt() {
+  const label = (x: number, y: number, t: string, rot = 0, size = 11) => (
+    <text
+      x={x}
+      y={y}
+      transform={rot ? `rotate(${rot} ${x} ${y})` : undefined}
+      fontSize={size}
+      fill="#6b6b73"
+      stroke="#f4f1ea"
+      strokeWidth="3"
+      paintOrder="stroke"
+      fontFamily="var(--mh-sans)"
+      fontWeight="600"
+    >
+      {t}
+    </text>
+  );
   return (
-    <svg viewBox="0 0 400 220" className="mh-map-art" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="220" fill="var(--mh-cream)" />
-      <path d="M0 170 Q100 120 200 150 T400 120 V220 H0Z" fill="var(--mh-sage)" opacity=".55" />
-      <path d="M0 190 Q120 150 230 180 T400 160 V220 H0Z" fill="var(--mh-sage)" />
-      <g stroke="var(--mh-line)" strokeWidth="10" fill="none" strokeLinecap="round">
-        <path d="M-10 80 H410" />
-        <path d="M140 -10 V230" />
-        <path d="M260 -10 L300 230" />
-      </g>
-      <g stroke="#fff" strokeWidth="3" fill="none" strokeDasharray="6 8">
-        <path d="M-10 80 H410" />
-        <path d="M140 -10 V230" />
-      </g>
-      <g transform="translate(200 56)">
-        <path d="M0 52C-16 30-24 18-24 6a24 24 0 0 1 48 0c0 12-8 24-24 46Z" fill="var(--mh-clay)" />
-        <circle cx="0" cy="4" r="9" fill="var(--mh-gold)" />
-      </g>
-    </svg>
+    <div className="mh-map" role="img" aria-label="Map of downtown Asheville with a pin on Broadway St, a block north of Pack Square Park">
+      <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="340" fill="#f4f1ea" />
+        {/* city blocks */}
+        <g fill="#ebe7de">
+          <rect x="20" y="20" width="150" height="88" rx="3" />
+          <rect x="196" y="20" width="96" height="88" rx="3" />
+          <rect x="318" y="20" width="120" height="88" rx="3" />
+          <rect x="464" y="20" width="130" height="88" rx="3" />
+          <rect x="20" y="134" width="150" height="70" rx="3" />
+          <rect x="196" y="134" width="96" height="70" rx="3" />
+          <rect x="464" y="134" width="130" height="70" rx="3" />
+          <rect x="20" y="230" width="150" height="100" rx="3" />
+          <rect x="196" y="230" width="96" height="100" rx="3" />
+        </g>
+        {/* park */}
+        <rect x="318" y="134" width="120" height="70" rx="4" fill="#d6e6c8" />
+        <circle cx="356" cy="166" r="7" fill="#c3dab0" />
+        <circle cx="398" cy="178" r="9" fill="#c3dab0" />
+        {/* river */}
+        <path d="M600 250 C 520 262, 470 300, 430 340 L 600 340 Z" fill="#c9dcec" />
+        {/* streets */}
+        {street("M0 121 H600")}
+        {street("M0 217 H600")}
+        {street("M183 0 V340")}
+        {street("M305 0 V340")}
+        {street("M451 0 V250")}
+        {/* interstate */}
+        <path d="M0 300 C 160 300, 260 280, 330 250 S 470 238, 600 232" stroke="#e8c97a" strokeWidth="14" fill="none" />
+        <path d="M0 300 C 160 300, 260 280, 330 250 S 470 238, 600 232" stroke="#f7e2a6" strokeWidth="10" fill="none" />
+        <g>
+          <rect x="90" y="288" width="34" height="18" rx="4" fill="#2f5aa8" />
+          <text x="107" y="301" fontSize="11" fill="#fff" textAnchor="middle" fontFamily="var(--mh-sans)" fontWeight="700">
+            240
+          </text>
+        </g>
+        {label(30, 116, "Patton Ave")}
+        {label(470, 116, "College St")}
+        {label(30, 212, "Aston St")}
+        {label(301, 104, "Broadway St", -90)}
+        {label(179, 108, "Lexington Ave", -90)}
+        {label(447, 100, "Spruce St", -90)}
+        {label(334, 196, "Pack Square Park", 0, 10)}
+        {label(520, 290, "French Broad", -14, 10)}
+        {/* pin */}
+        <g transform="translate(305 70)">
+          <ellipse cx="0" cy="34" rx="9" ry="3" fill="rgba(0,0,0,.18)" />
+          <path d="M0 34C-13 16-19 7-19-3a19 19 0 0 1 38 0c0 10-6 19-19 37Z" fill="#d9483b" />
+          <circle cx="0" cy="-3" r="7" fill="#fff" />
+        </g>
+        <g transform="translate(328 54)">
+          <rect width="168" height="40" rx="8" fill="#fff" stroke="#e0dbd1" />
+          <text x="12" y="17" fontSize="12" fontWeight="700" fill="#2a2c37" fontFamily="var(--mh-sans)">
+            Marigold House Counseling
+          </text>
+          <text x="12" y="31" fontSize="10.5" fill="#6b6b73" fontFamily="var(--mh-sans)">
+            48 Broadway St, Suite 210
+          </text>
+        </g>
+      </svg>
+      <div className="mh-map-zoom" aria-hidden="true">
+        <span>+</span>
+        <span>&minus;</span>
+      </div>
+      <span className="mh-map-credit" aria-hidden="true">Sample map, not to scale</span>
+    </div>
   );
 }

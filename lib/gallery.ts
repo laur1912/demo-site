@@ -73,7 +73,7 @@ export const examples: Example[] = [
     brand: "Marigold House Counseling (Asheville, NC)",
     href: "/contact",
     kind: "Contact page",
-    swatch: ["#2f2c63", "#e7a93c", "#e3ddf6"],
+    swatch: ["#383c4f", "#e2a640", "#f4eee5"],
     note: "Contact page with a short intake form, step tabs, a therapy-fit picker and answer-first FAQ.",
   },
   {
