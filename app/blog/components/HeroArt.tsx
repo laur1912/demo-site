@@ -1,5 +1,36 @@
 import type { Post } from "../posts/types";
 
+// Post image: the Unsplash photo when the post has one, otherwise the drawn art.
+export function HeroImage({ post, label, eager = false, credit = false }: { post: Post; label: string; eager?: boolean; credit?: boolean }) {
+  if (!post.photo) return <HeroArt kind={post.art} label={label} />;
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="sb-art sb-photo"
+      src={`${post.photo.src}?w=1200&h=880&fit=crop&q=70&auto=format`}
+      srcSet={`${post.photo.src}?w=600&h=440&fit=crop&q=70&auto=format 600w, ${post.photo.src}?w=1200&h=880&fit=crop&q=70&auto=format 1200w`}
+      sizes="(min-width: 900px) 560px, 100vw"
+      width={600}
+      height={440}
+      alt={label}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  );
+  if (!credit) return img;
+  return (
+    <figure className="sb-figure">
+      {img}
+      <figcaption>
+        Photo:{" "}
+        <a href={post.photo.creditUrl} target="_blank" rel="noopener">
+          {post.photo.credit} on Unsplash
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
 // Brand illustrations drawn in SVG so posts need no stock photos.
 export function HeroArt({ kind, label }: { kind: Post["art"]; label: string }) {
   return (

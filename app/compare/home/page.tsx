@@ -40,8 +40,8 @@ export default function CompareHomePage() {
       <main className={s.wrap}>
         <CompareHome callouts={callouts} beforeImg={beforeImg} afterHref="/empowered" />
         <p className={s.foot}>
-          Before: screenshot of empoweredtherapy.org taken December 5, 2026, with the admin toolbar removed. Phone numbers
-          on the live site rotate for call tracking. <Link href="/">See all examples</Link>
+          Before: screenshot of empoweredtherapy.org taken December 5, 2026, with the admin toolbar removed. The redesign
+          uses a placeholder 555 phone number. <Link href="/">See all examples</Link>
         </p>
       </main>
     </div>

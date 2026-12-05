@@ -4,15 +4,16 @@
 export const brand = {
   name: "Empowered Therapy",
   tagline: ["Heal", "Rebuild", "Change"] as const,
-  phone: "312-702-7809",
-  phoneHref: "tel:+13127027809",
-  fax: "312-312-7064",
+  phone: "312-555-0142",
+  phoneHref: "tel:+13125550142",
+  fax: "312-555-0143",
   email: "info@empoweredtherapy.org",
   billingEmail: "billing@empoweredtherapy.org",
   address: { street: "155 Michigan Ave, Suite 444", city: "Chicago, IL 60601" },
   neighborhood: "The Loop",
   founder: "Elizabeth Burke",
   liveSite: "https://empoweredtherapy.org/",
+  // Demo uses placeholder 555 numbers and no outbound links (Lauren, Dec 5).
 };
 
 export const nav = [

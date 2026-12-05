@@ -53,8 +53,9 @@ export type Post = {
   readMinutes: number;
   author: AuthorKey;
   reviewer: AuthorKey;
-  art: "orbit" | "cradle" | "ripple";
+  art: "orbit" | "cradle" | "ripple"; // drawn fallback if there is no photo
   heroAlt: string;
+  photo?: { src: string; credit: string; creditUrl: string }; // Unsplash image URL without size params
   summary: string; // one-sentence card blurb for the index
   intro: string[]; // paragraphs in the opening dark block
   takeaways: string[];

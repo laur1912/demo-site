@@ -17,7 +17,12 @@ export const exerciseMemory: Post = {
   author: "theo",
   reviewer: "imani",
   art: "ripple",
-  heroAlt: "Illustration of brain wave ripples spreading out from a bright center",
+  heroAlt: "A row of stationary exercise bikes in a gym",
+  photo: {
+    src: "https://images.unsplash.com/photo-1760031670160-4da44e9596d0",
+    credit: "Amari Shutters",
+    creditUrl: "https://unsplash.com/photos/9FBx4LwGpFc",
+  },
   summary:
     "Researchers watched memory-related brain waves pick up after one short bike ride. A therapist explains the findings, the limits, and why we talk about movement in session.",
   intro: [

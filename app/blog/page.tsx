@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { brand, people } from "./brand";
-import { HeroArt } from "./components/HeroArt";
+import { HeroImage } from "./components/HeroArt";
 import { TopicFilter } from "./components/Interactive";
 import { posts } from "./posts";
 
@@ -87,7 +87,7 @@ export default function BlogIndex() {
       </header>
 
       <Link href={`/blog/${featured.slug}`} className="sb-featured">
-        <HeroArt kind={featured.art} label="" />
+        <HeroImage post={featured} label="" eager />
         <div>
           <span className="sb-kicker">Latest · {featured.category}</span>
           <h2>{featured.title}</h2>
@@ -107,7 +107,7 @@ export default function BlogIndex() {
       <div className="sb-post-grid">
         {[featured, ...rest].map((p) => (
           <Link key={p.slug} href={`/blog/${p.slug}`} className="sb-post-card" data-topic={p.category}>
-            <HeroArt kind={p.art} label="" />
+            <HeroImage post={p} label="" />
             <span className="sb-kicker">{p.category}</span>
             <b>{p.title}</b>
             <span className="sb-card-sum">{p.summary}</span>
