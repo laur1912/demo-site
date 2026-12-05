@@ -7,7 +7,20 @@ export const brand = {
   phoneHref: "+13035550148",
   street: "2150 Foothill Ridge Rd, Suite 210",
   zip: "80304",
+  hours: "Mon to Thu, 9 am to 6 pm",
+  clinician: "Mara Ellison, MA, LPC",
+  reviewed: "2026-12-05",
+  reviewedLabel: "December 2026",
 };
+
+// Short facts block. Each line answers one common question on its own.
+export const facts = [
+  { k: "Session length", v: "50 minutes" },
+  { k: "Fee", v: "$225 per session, private pay" },
+  { k: "Insurance", v: "Out-of-network, monthly superbill" },
+  { k: "Where", v: "Boulder office or virtual anywhere in Colorado" },
+  { k: "First step", v: "Free 15-minute consult" },
+];
 
 export const links = {
   contact: "/contact",

@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Outfit } from "next/font/google";
 import { CairnMark, EyeGlyph, HikerGlyph, RidgeScene, SpiralGlyph, TrailMap } from "./Art";
-import { brand, faqs, links, toc } from "./content";
+import { brand, facts, faqs, links, toc } from "./content";
 import s from "./emdr.module.css";
+import { site } from "@/lib/site";
 
 // Sample brand scoped to this page: Cairnline Therapy (made up for the demo).
 const display = Outfit({ subsets: ["latin"], variable: "--cl-font-display", weight: ["500", "600", "700", "800"] });
 const sans = Geist({ subsets: ["latin"], variable: "--cl-font-sans" });
+
+const answerText =
+  "EMDR (Eye Movement Desensitization and Reprocessing) is an evidence-based therapy that helps your brain reprocess painful memories so they lose their emotional charge. I offer EMDR therapy at my Boulder office, a short drive from Denver, and virtually anywhere in Colorado, for trauma, PTSD, complex PTSD (C-PTSD) and anxiety.";
 
 export const metadata: Metadata = {
   title: { absolute: "EMDR Therapy in Boulder & Denver, CO | Cairnline Therapy" },
@@ -16,29 +20,80 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services/trauma-emdr" },
 };
 
+const pageUrl = `${site.url}/services/trauma-emdr`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
+      "@type": "MedicalWebPage",
+      "@id": `${pageUrl}#page`,
+      url: pageUrl,
+      name: "EMDR Therapy in Boulder & Denver for Trauma and PTSD",
+      description: answerText,
+      inLanguage: "en-US",
+      lastReviewed: brand.reviewed,
+      reviewedBy: { "@id": `${pageUrl}#clinician` },
+      about: { "@id": `${pageUrl}#therapy` },
+      mainEntity: { "@id": `${pageUrl}#faq` },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["#answer"] },
     },
     {
-      "@type": "MedicalBusiness",
+      "@type": "MedicalTherapy",
+      "@id": `${pageUrl}#therapy`,
+      name: "Eye Movement Desensitization and Reprocessing (EMDR)",
+      alternateName: "EMDR therapy",
+      relevantSpecialty: "Psychiatric",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+        { "@type": "ListItem", position: 3, name: "EMDR therapy", item: pageUrl },
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": `${pageUrl}#clinician`,
+      name: "Mara Ellison",
+      honorificSuffix: "MA, LPC",
+      jobTitle: "Licensed Professional Counselor",
+      knowsAbout: ["EMDR", "Trauma", "PTSD", "Complex PTSD", "Anxiety"],
+      worksFor: { "@id": `${pageUrl}#clinic` },
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": `${pageUrl}#clinic`,
       name: brand.name,
       telephone: brand.phone,
+      priceRange: "$225 per 50-minute session",
+      medicalSpecialty: "Psychiatric",
+      availableService: { "@id": `${pageUrl}#therapy` },
       address: {
         "@type": "PostalAddress",
         streetAddress: brand.street,
         addressLocality: "Boulder",
         addressRegion: "CO",
         postalCode: brand.zip,
+        addressCountry: "US",
       },
-      areaServed: ["Boulder", "Denver", "Colorado"],
+      areaServed: [
+        { "@type": "City", name: "Boulder" },
+        { "@type": "City", name: "Denver" },
+        { "@type": "State", name: "Colorado" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
   ],
 };
@@ -48,25 +103,34 @@ export default function EmdrPage() {
     <div className={`${s.page} ${display.variable} ${sans.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Sub-brand strip */}
-      <div className={s.brandbar}>
-        <div className={s.wrap}>
-          <span className={s.brandname}>
-            <CairnMark className={s.mark} />
+      {/* Cairnline site header (this page carries its own brand) */}
+      <header className={s.siteHeader}>
+        <div className={`${s.wrap} ${s.headerInner}`}>
+          <Link href="/services/trauma-emdr" className={s.brandname} aria-label={`${brand.name} home`}>
+            <CairnMark className={s.mark} title="" />
             <span>
               <b>{brand.name}</b>
               <small>{brand.tagline}</small>
             </span>
-          </span>
-          <span className={s.sample}>Sample brand for the demo</span>
+          </Link>
+          <nav className={s.headerNav} aria-label="Page">
+            <a href="#how-it-works">How EMDR works</a>
+            <a href="#virtual">Virtual</a>
+            <a href="#cost">Cost</a>
+            <a href="#faq">FAQ</a>
+            <a href="#office">Office</a>
+          </nav>
           <a className={s.brandphone} href={`tel:${brand.phoneHref}`}>
             {brand.phone}
           </a>
+          <Link className={s.btnLime} href={links.contact}>
+            Free consult
+          </Link>
         </div>
-      </div>
+      </header>
 
       {/* Hero bento */}
-      <header className={s.hero}>
+      <section className={s.hero} aria-label="Introduction">
         <div className={`${s.wrap} ${s.bento}`}>
           <div className={`${s.tile} ${s.tileTitle}`}>
             <nav className={s.crumbs} aria-label="Breadcrumb">
@@ -77,6 +141,9 @@ export default function EmdrPage() {
             <p className={s.lede}>
               For capable adults who look steady from the outside and still carry the weight of what happened. EMDR
               helps your nervous system settle so old experiences stop steering your days.
+            </p>
+            <p className={s.byline}>
+              Clinically reviewed by {brand.clinician}, EMDR-trained therapist. Last reviewed {brand.reviewedLabel}.
             </p>
             <div className={s.ctas}>
               <Link className={s.btnLime} href={links.contact}>
@@ -107,18 +174,13 @@ export default function EmdrPage() {
             </p>
           </div>
         </div>
-      </header>
+      </section>
 
       {/* Answer box beside TOC */}
       <section className={s.answerRow} aria-label="EMDR at a glance">
         <div className={`${s.wrap} ${s.answerGrid}`}>
-          <p className={s.answer}>
-            <b>
-              EMDR (Eye Movement Desensitization and Reprocessing) is an evidence-based therapy that helps your brain
-              reprocess painful memories so they lose their emotional charge. I offer EMDR therapy at my Boulder
-              office, a short drive from Denver, and virtually anywhere in Colorado, for trauma, PTSD, complex PTSD
-              (C-PTSD) and anxiety.
-            </b>
+          <p className={s.answer} id="answer">
+            <b>{answerText}</b>
           </p>
           <nav className={s.toc} aria-label="On this page">
             <p className={s.tocHead}>On this page</p>
@@ -131,6 +193,18 @@ export default function EmdrPage() {
             </ol>
           </nav>
         </div>
+      </section>
+
+      {/* Quick facts: short, extractable answers */}
+      <section className={s.wrap} aria-label="EMDR quick facts">
+        <dl className={s.facts}>
+          {facts.map((f) => (
+            <div key={f.k}>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Tailored therapy strip (styled text, not a heading) */}
@@ -486,6 +560,48 @@ export default function EmdrPage() {
           <RidgeScene className={s.closingArt} />
         </section>
       </main>
+
+      <footer className={s.siteFooter}>
+        <div className={`${s.wrap} ${s.footerGrid}`}>
+          <div>
+            <span className={s.brandname}>
+              <CairnMark className={s.mark} title="" />
+              <span>
+                <b>{brand.name}</b>
+                <small>{brand.tagline}</small>
+              </span>
+            </span>
+            <p className={s.footNote}>EMDR and trauma therapy in Boulder, CO and online across Colorado.</p>
+          </div>
+          <div>
+            <p className={s.footHead}>Visit</p>
+            <address className={s.footAddr}>
+              {brand.street}
+              <br />
+              Boulder, CO {brand.zip}
+              <br />
+              <a href={`tel:${brand.phoneHref}`}>{brand.phone}</a>
+              <br />
+              {brand.hours}
+            </address>
+          </div>
+          <div>
+            <p className={s.footHead}>On this page</p>
+            <ul className={s.footLinks}>
+              <li><a href="#how-it-works">How EMDR works</a></li>
+              <li><a href="#virtual">Virtual EMDR</a></li>
+              <li><a href="#cost">Cost and insurance</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className={`${s.wrap} ${s.footBottom}`}>
+          <p>
+            <b>In crisis?</b> Call or text 988 (Suicide &amp; Crisis Lifeline) any time. For an emergency, call 911.
+          </p>
+          <p>Sample site. {brand.name} and {brand.clinician} are made up for this demo.</p>
+        </div>
+      </footer>
     </div>
   );
 }
