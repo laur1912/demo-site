@@ -1,0 +1,9 @@
+/* Shared across Blissful Minds demo pages: hide the public gallery bar, show the version pill. */
+[data-gallery-bar] { display: none !important; }
+.bm-demo { position: fixed; left: 16px; bottom: 16px; z-index: 200; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(20, 28, 34, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 13px/1 system-ui, sans-serif; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
+.bm-demo span { color: rgba(255,255,255,.6); padding: 0 8px 0 10px; letter-spacing: .02em; }
+.bm-demo a { color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 999px; }
+.bm-demo a:hover { background: rgba(255,255,255,.12); }
+.bm-demo a[aria-current="page"] { background: #f4edea; color: #003e51; }
+@media print { .bm-demo { display: none; } }
+@media (max-width: 600px) { .bm-demo span { display: none; } .bm-demo { left: 50%; transform: translateX(-50%); bottom: 10px; } }
