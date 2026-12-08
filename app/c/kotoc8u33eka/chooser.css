@@ -8,7 +8,7 @@
 .ah-opt:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10, 18, 64, 0.12); }
 .ah-opt:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
 .ah-prev { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 18px; margin-bottom: 24px; display: flex; align-items: center; padding: 0 28px; }
-.ah-prev b { position: relative; z-index: 2; max-width: 60%; font-size: clamp(22px, 2.6vw, 32px); line-height: 1; letter-spacing: -0.03em; }
+.ah-prev b { position: relative; z-index: 2; max-width: 52%; font-size: clamp(22px, 2.6vw, 32px); line-height: 1; letter-spacing: -0.03em; }
 .ah-opt-1 .ah-prev { background: #0a1240; color: #fff; }
 .ah-opt-1 .ah-prev b { font-family: var(--ah-serif), Georgia, serif; }
 .ah-opt-1 .ah-prev i { color: #b8c2ff; }

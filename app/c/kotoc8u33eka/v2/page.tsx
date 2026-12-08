@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { anchor, services, ocdGroup, steps, faqs, photos, img, team } from "../_shared/content";
 import { anchorJsonLd } from "../_shared/schema";
 import { Lifebuoy } from "../_shared/Lifebuoy";
+import { VersionSwitch } from "../_shared/VersionSwitch";
 import { ahGrot } from "../_shared/fonts";
 import { WaterCheck, TeamStrip, InsuranceStickers } from "./Interactive";
 import "./v2.css";
@@ -60,6 +61,7 @@ export default function AnchorV2() {
   return (
     <div className={`v2 ${ahGrot.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <VersionSwitch current={2} />
       <a href="#main" className="v2-skip">Skip to content</a>
 
       <p className="v2-announce">

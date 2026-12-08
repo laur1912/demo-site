@@ -2,3 +2,13 @@
 [data-gallery-bar] {
   display: none !important;
 }
+
+/* Version switch pill shown on both demo pages. */
+.ah-vs { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 300; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(10, 18, 64, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55); font: 600 14px/1 system-ui, -apple-system, sans-serif; white-space: nowrap; }
+.ah-vs a, .ah-vs a:visited { color: #fff !important; text-decoration: none; padding: 10px 14px; border-radius: 999px; }
+.ah-vs a:hover { background: rgba(255, 255, 255, 0.14); }
+.ah-vs a[aria-current="page"] { background: #ffd23f; color: #0a1240 !important; }
+.ah-vs .ah-vs-all { color: rgba(255, 255, 255, 0.7) !important; font-weight: 500; }
+.ah-vs a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+@media (max-width: 700px) { .ah-vs { bottom: 10px; font-size: 12.5px; } .ah-vs .ah-vs-all { display: none; } .ah-vs a { padding: 9px 11px; } }
+@media print { .ah-vs { display: none; } }

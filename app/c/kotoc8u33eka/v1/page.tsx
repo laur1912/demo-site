@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { anchor, services, ocdGroup, steps, faqs, photos, img, team } from "../_shared/content";
 import { anchorJsonLd } from "../_shared/schema";
 import { Lifebuoy } from "../_shared/Lifebuoy";
+import { VersionSwitch } from "../_shared/VersionSwitch";
 import { ahSerif, ahSans } from "../_shared/fonts";
 import { ScrollRail, HeaderState, VennScroll, WhoPicker, InsuranceBubbles } from "./Interactive";
 import "./v1.css";
@@ -27,6 +28,7 @@ export default function AnchorV1() {
   return (
     <div className={`v1 ${ahSerif.variable} ${ahSans.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <VersionSwitch current={1} />
       <a href="#main" className="v1-skip">Skip to content</a>
       <HeaderState />
       <ScrollRail />
