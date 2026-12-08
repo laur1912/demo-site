@@ -340,3 +340,18 @@
 }
 @media (max-width: 380px) { .av-header-cta .av-btn { display: none; } }
 @media (min-width: 901px) { .av-hero-copy { max-width: min(900px, calc(100% - min(340px, 40%) - 60px)); } }
+
+/* Review controls: make the two versions obvious */
+.av-review { font-size: 14px; }
+.av-review-inner { padding-top: 10px; padding-bottom: 10px; }
+.av-review-label { opacity: 1; }
+.av-review-switch { padding: 4px; }
+.av-review-switch a { padding: 8px 16px; }
+.av-demo-pill { position: fixed; left: 16px; bottom: 16px; z-index: 75; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(20, 22, 26, 0.88); backdrop-filter: blur(10px); font: 500 13px/1 system-ui, sans-serif; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5); }
+.av-demo-pill span { color: rgba(255, 255, 255, 0.6); padding: 0 8px 0 10px; }
+.av-demo-pill a { color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 999px; }
+.av-demo-pill a:hover { background: rgba(255, 255, 255, 0.12); }
+.av-demo-pill a[aria-current="page"] { background: #f4efe8; color: #1d1a17; }
+@media (max-width: 600px) { .av-demo-pill span { display: none; } .av-demo-pill { left: 12px; bottom: 12px; } }
+@media print { .av-demo-pill, .av-review { display: none; } }
+@media (max-width: 600px) { .av-review-sub { display: none; } .av-review-label { font-size: 13px; } }

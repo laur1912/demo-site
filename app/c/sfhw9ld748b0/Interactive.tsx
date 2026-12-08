@@ -285,17 +285,18 @@ export function ReviewBar({ version }: { version: 1 | 2 }) {
   }, []);
   if (embedded) return null;
   return (
+    <>
     <div className="av-review" role="region" aria-label="Demo review controls">
       <div className="av-review-inner">
         <Link href={BASE} className="av-review-label">
-          Avena home page demo · see both
+          ← LMR preview: two home page versions for Avena
         </Link>
         <div className="av-review-switch" role="group" aria-label="Choose a version">
           <Link href={`${BASE}/v1`} aria-current={version === 1 ? "page" : undefined}>
-            1 · New palette
+            Version 1<span className="av-review-sub"> · New palette</span>
           </Link>
           <Link href={`${BASE}/v2`} aria-current={version === 2 ? "page" : undefined}>
-            2 · Current colors
+            Version 2<span className="av-review-sub"> · Current colors</span>
           </Link>
         </div>
         <button type="button" className="av-review-why" aria-expanded={why} aria-controls="av-review-pop" onClick={() => setWhy(!why)}>
@@ -315,5 +316,15 @@ export function ReviewBar({ version }: { version: 1 | 2 }) {
         </button>
       </div>
     </div>
+    <nav className="av-demo-pill" aria-label="Demo versions">
+      <span>LMR demo</span>
+      <Link href={`${BASE}/v1`} aria-current={version === 1 ? "page" : undefined}>
+        Version 1
+      </Link>
+      <Link href={`${BASE}/v2`} aria-current={version === 2 ? "page" : undefined}>
+        Version 2
+      </Link>
+    </nav>
+    </>
   );
 }
