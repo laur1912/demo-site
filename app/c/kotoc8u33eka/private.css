@@ -1,0 +1,4 @@
+/* Client previews show only the client's own brand, so the LMR gallery strip is hidden here. */
+[data-gallery-bar] {
+  display: none !important;
+}
