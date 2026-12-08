@@ -17,8 +17,8 @@
   font: 500 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #fff;
 }
-.title { display: flex; flex-direction: column; gap: 2px; color: #fff; text-decoration: none; }
-.title:hover span:last-child { text-decoration: underline; }
+.switch .title { display: flex; flex-direction: column; gap: 2px; color: #fff; text-decoration: none; }
+.switch .title:hover span:last-child { text-decoration: underline; }
 .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f2b544; }
 .opts { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.08); padding: 4px; border-radius: 999px; }
 .switch .item {
