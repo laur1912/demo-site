@@ -1,29 +1,49 @@
 .switch {
   position: fixed;
   left: 50%;
-  bottom: 18px;
+  bottom: 16px;
   transform: translateX(-50%);
   z-index: 90;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 8px 8px 18px;
   border-radius: 999px;
-  background: rgba(20, 24, 33, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  font: 500 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #141821;
+  border: 2px solid #f2b544;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  font: 500 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
 }
-.switch .label { color: rgba(255, 255, 255, 0.65); }
+.title { display: flex; flex-direction: column; gap: 2px; color: #fff; text-decoration: none; }
+.title:hover span:last-child { text-decoration: underline; }
+.eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f2b544; }
+.opts { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.08); padding: 4px; border-radius: 999px; }
 .switch .item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #fff;
   text-decoration: none;
-  padding: 9px 14px;
+  padding: 9px 14px 9px 9px;
   border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 600;
 }
+.num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); font-size: 12px; font-weight: 700; }
 .switch .item:hover { background: rgba(255, 255, 255, 0.12); }
 .switch .item[aria-current="page"] { background: #fff; color: #141821; }
-.switch .item:focus-visible { outline: 2px solid #f2b544; outline-offset: 2px; }
-@media (max-width: 560px) { .label { display: none; } }
+.switch .item[aria-current="page"] .num { background: #f2b544; }
+.switch .item:focus-visible, .title:focus-visible { outline: 2px solid #f2b544; outline-offset: 2px; }
+@media (max-width: 860px) {
+  .switch { flex-direction: column; align-items: stretch; gap: 6px; border-radius: 22px; padding: 10px; bottom: 10px; }
+  .title { align-items: center; text-align: center; }
+  .opts { justify-content: center; }
+  .long { display: none; }
+  .short { display: inline !important; }
+}
+
+.short { display: none; }
 @media print { .switch { display: none; } }

@@ -16,9 +16,9 @@ export default function AnchorChooser() {
     <main className={`ah-pick ${ahSerif.variable} ${ahSans.variable} ${ahGrot.variable}`}>
       <div className="ah-pick-in">
         <p className="ah-pick-kick">
-          <Lifebuoy size={28} /> Prepared by LMR Digital Marketing for Anchor Health Counseling
+          <Lifebuoy size={28} stroke="#0a1240" /> Prepared by LMR Digital Marketing for Anchor Health Counseling
         </p>
-        <h1>Two home page directions</h1>
+        <h1>Two home page ideas for Anchor Health</h1>
         <p className="ah-pick-lede">
           Both use your real team, insurance plans and FAQs, in two very different moods. Open each one on your laptop and your phone, scroll to the
           bottom and tap things. The insurance bubbles, therapist filter and FAQ all work.
