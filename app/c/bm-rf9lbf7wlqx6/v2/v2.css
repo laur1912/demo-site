@@ -83,7 +83,8 @@ html:has(.v2){scroll-behavior:smooth;scroll-padding-top:90px}
 .desk .call{grid-area:call;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35);justify-self:start}
 .desk-cta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:16px 20px;border-radius:18px;background:var(--sun);color:var(--ink);font-weight:600;transition:background .25s}
 .desk-cta:hover{background:#fff}
-@media(max-width:1000px){.hero-grid{grid-template-columns:1fr}.v2-hero .rise{right:-40vw;bottom:-30vw;width:120vw}}
+@media(max-width:1200px){.hero-grid{grid-template-columns:1fr}.desk{max-width:620px}}
+@media(max-width:1000px){.v2-hero .rise{right:-40vw;bottom:-30vw;width:120vw}}
 
 /* Ticker */
 .v2-ticker{overflow:hidden;padding:26px 0;border-bottom:1px solid rgba(0,62,81,.1)}
