@@ -7,7 +7,7 @@ import { base } from "./content";
 export function DemoSwitch({ current }: { current: 1 | 2 }) {
   return (
     <nav className={styles.switch} aria-label="Design versions">
-      <span className={styles.label}>Annapolis home page demo</span>
+      <Link className={`${styles.item} ${styles.label}`} href={base}>Annapolis demos</Link>
       <Link className={styles.item} href={`${base}/v1`} aria-current={current === 1 ? "page" : undefined}>
         Version 1
       </Link>
