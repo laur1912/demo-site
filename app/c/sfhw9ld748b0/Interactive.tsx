@@ -275,10 +275,21 @@ export function ConsultForm() {
 /* Review bar: switch versions and read the color rationale ------------- */
 export function ReviewBar({ version }: { version: 1 | 2 }) {
   const [why, setWhy] = useState(false);
+  const [embedded, setEmbedded] = useState(false);
+  useEffect(() => {
+    try {
+      setEmbedded(window.self !== window.top);
+    } catch {
+      setEmbedded(true);
+    }
+  }, []);
+  if (embedded) return null;
   return (
     <div className="av-review" role="region" aria-label="Demo review controls">
       <div className="av-review-inner">
-        <span className="av-review-label">Avena home page demo</span>
+        <Link href={BASE} className="av-review-label">
+          Avena home page demo · see both
+        </Link>
         <div className="av-review-switch" role="group" aria-label="Choose a version">
           <Link href={`${BASE}/v1`} aria-current={version === 1 ? "page" : undefined}>
             1 · New palette

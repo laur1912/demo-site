@@ -99,7 +99,7 @@
 /* ---------- Review bar ---------- */
 .av-review { background: #1d1a17; color: #f1ebe2; font-family: system-ui, sans-serif; font-size: 13px; position: relative; z-index: 60; }
 .av-review-inner { max-width: 1360px; margin: 0 auto; padding: 8px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-.av-review-label { font-weight: 700; letter-spacing: 0.04em; opacity: 0.8; }
+.av-review-label { color: #f1ebe2; text-decoration: none; font-weight: 700; letter-spacing: 0.04em; opacity: 0.8; }
 .av-review-switch { display: inline-flex; background: rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 3px; }
 .av-review-switch a { color: #f1ebe2; text-decoration: none; padding: 6px 14px; border-radius: 999px; font-weight: 600; }
 .av-review-switch a[aria-current="page"] { background: #f6f1e9; color: #1d1a17; }
