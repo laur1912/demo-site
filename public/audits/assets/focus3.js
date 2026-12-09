@@ -1,0 +1,179 @@
+/* Round 3 layer: adds the video slot, offer row, stat cards, 3-step how it works,
+   before/after, FAQ and the closing steps on top of the round 2 pages (focus.js). */
+(function(){
+const KEY=document.body.dataset.audit||'ai';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRICE={ai:150,seo:150,google:200}[KEY];
+const VID=KEY;
+const NAME={ai:'AI Visibility Audit',seo:'Core SEO Audit',google:'Google Ads Audit'}[KEY];
+
+/* ---------- hero visual: what the problem looks like ---------- */
+const HERO={
+ai:`<div class="mock chat"><div class="mhead"><span class="dotc"></span><span class="dotc"></span><span class="dotc"></span><b>AI assistant</b></div>
+  <div class="ask">Who’s a good anxiety therapist in Denver?</div>
+  <div class="say"><p>Here are a few well-reviewed options:</p><ol><li><b>Lakeview Wellness Center</b>, a large group practice with evening hours</li><li><b>Cedar Path Counseling</b>, highly rated for anxiety and trauma</li><li><b>Mile High Mind Studio</b>, flexible scheduling and online booking</li></ol></div>
+  <div class="flag">Your practice: not mentioned</div></div>`,
+seo:`<div class="mock serp"><div class="mhead"><b>Google</b><span class="q">emdr therapy denver</span></div>
+  <div class="res"><small>cedarpath.example › emdr</small><a>EMDR Therapy in Denver | Cedar Path Counseling</a><p>Certified EMDR clinicians in Denver. Evening and telehealth times. Book a free consult.</p></div>
+  <div class="res"><small>yourpractice.com › services › perinatal</small><a>Perinatal &amp; Postpartum Counseling Services in Denver, Colorado | Brightwat…</a><p>Title cut off at 60 characters.</p></div>
+  <div class="flag">Your EMDR page: hidden from Google</div></div>`,
+google:`<div class="mock receipt"><div class="mhead"><b>Searches you paid for</b><span class="q">last 30 days</span></div>
+  <div class="row"><span>free therapy near me</span><b>$64.20</b></div>
+  <div class="row"><span>therapist jobs denver</span><b>$58.75</b></div>
+  <div class="row"><span>how to become a counselor</span><b>$44.12</b></div>
+  <div class="row"><span>crisis hotline</span><b>$39.60</b></div>
+  <div class="row"><span>+ 11 more</span><b>$1,007.33</b></div>
+  <div class="row tot"><span>Leads from these searches</span><b>0</b></div>
+  <div class="flag">$1,214 with nothing to show for it</div></div>`
+}[KEY];
+
+const OFFERS={
+ai:['Free AI score in about 2 minutes','Every fix for $150','Add SEO or Google Ads anytime'],
+seo:['Free SEO score in about 2 minutes','Every fix for $150','Add AI Visibility or Google Ads anytime'],
+google:['Free Google Ads score in about 2 minutes','Every fix for $200','Add SEO or AI Visibility anytime']
+}[KEY];
+
+/* ---------- stats (sourced) ---------- */
+const STATS={
+ai:[['54%','of practices were never named','when people asked AI for a therapist.','LMR 2026 report, 72 practices'],
+    ['64%','more leads from AI assistants','after LMR clients made these fixes.','LMR clients, this quarter'],
+    ['33 of 48','AI answers named one practice','in our sample city. The sample practice got 8.','LMR sample audit']],
+seo:[['62','fixes on one practice website','including 2 service pages hidden from Google.','LMR sample audit'],
+     ['90%+','of clicks go to page one','The sample site had 5 keywords sitting on page two.','LMR sample audit'],
+     ['300%','more organic leads','at practices like the sample after making these fixes.','LMR client results']],
+google:[['59%','more per click','for therapy practices on Google Ads this year.','LMR 2026 report, 72 practices'],
+        ['$46 to $214','cost per lead','depending on specialty, across 18,442 leads.','LMR 2026 report'],
+        ['$1,214','spent in one month on searches','that never turned into a lead.','LMR sample audit']]
+}[KEY];
+
+/* ---------- how it works visuals ---------- */
+const STEP2=`<div class="mini fixmini"><p class="eyebrow" style="margin:0 0 8px">Your fix list</p>
+  <div class="fr"><span class="n">1</span><span><b>${KEY==='google'?'Remove the exclusions blocking leads':KEY==='seo'?'Let Google index 2 service pages':'Answer the question at the top of each service page'}</b><small>${KEY==='google'?'10 min · You':KEY==='seo'?'2 min per page · You':'2 to 3 hours · You'}</small></span><span class="pill p-high">Urgent</span></div>
+  <ol class="st"><li>${KEY==='google'?'Open Audiences, keywords and content':KEY==='seo'?'Open each page’s SEO settings':'Open each page with who it’s for and where'}</li><li>${KEY==='google'?'Re-include the income groups listed':KEY==='seo'?'Switch indexing back on':'Answer the exact question clients ask'}</li></ol>
+  <div class="fr"><span class="n">2</span><span><b>${KEY==='google'?'Add tap-to-call for phones':KEY==='seo'?'Fix 3 broken internal links':'Unhide the EMDR and teen pages'}</b><small>Steps in your audit</small></span><span class="pill p-high">Urgent</span></div>
+  <div class="fr"><span class="n">3</span><span><b>${KEY==='google'?'Block 15 searches that never convert':KEY==='seo'?'Link to 9 orphaned pages':'Fix the insurance page'}</b><small>Steps in your audit</small></span><span class="pill p-med">High</span></div></div>`;
+const STEP3=`<div class="mini own"><p class="eyebrow" style="margin:0 0 8px">Who does what</p>
+  <div class="ow"><span>${KEY==='google'?'Turn off Final URL expansion':KEY==='seo'?'Write 7 meta descriptions':'Name every insurance plan on your site'}</span><span class="tag you">You · ${KEY==='google'?'5 min':KEY==='seo'?'15 min':'20 min'}</span></div>
+  <div class="ow"><span>${KEY==='google'?'Move the form above the fold':KEY==='seo'?'Speed up 4 slow pages':'Add FAQ answers to your site'}</span><span class="tag web">Your web person</span></div>
+  <div class="ow"><span>${KEY==='google'?'Rebuild the ad groups':KEY==='seo'?'Rewrite thin service pages':'Rewrite service pages for AI'}</span><span class="tag lmr">Or hand it to LMR</span></div></div>`;
+const STEPS=[
+ ['Get your free score',KEY==='google'?'Answer 8 yes or no questions. You see your score and every problem right away, and a copy lands in your inbox.':'Enter your website. You see your score and every problem right away, and a copy lands in your inbox.','score'],
+ [`Get the full audit, $${PRICE}`,'A strategist reviews it, then you get every fix with steps, ranked by impact. Ready in 2 to 5 business days.',STEP2],
+ ['Make the fixes, or hand them off','Each fix says how long it takes and who usually does it. Most are quick. If you’d rather not, LMR can do them for you.',STEP3]
+];
+
+/* ---------- before / after ---------- */
+const DEMO='https://demos.marketinglmr.com';
+const BA_SITE=`<div class="viewer">
+  <div class="vtop">
+   <div class="vtabs" role="tablist" aria-label="Version">
+    <button role="tab" aria-selected="true" data-v="before"><span>01</span>Before</button>
+    <button role="tab" aria-selected="false" data-v="new-look"><span>02</span>New look</button>
+    <button role="tab" aria-selected="false" data-v="aeo"><span>03</span>New look + AEO</button>
+   </div>
+   <div class="vseg" role="group" aria-label="Screen size"><button aria-pressed="false" data-s="desk">Desktop</button><button aria-pressed="true" data-s="phone">Phone</button></div>
+  </div>
+  <p class="vline" data-line>A 2019 theme page. Keyword-stuffed headings, insurance buried in one FAQ line.</p>
+  <div class="vstage phone" data-stage>
+   <div class="vbrowser"><div class="vchrome"><span class="vdots"><i></i><i></i><i></i></span><span class="vurl">🔒 twolarkscounselinggroup.com/services/couples-therapy</span><a class="vopen" data-open href="${DEMO}/compare/service/before" target="_blank" rel="noopener">Open ↗</a></div>
+   <iframe data-frame src="${DEMO}/compare/service/before" title="Couples therapy page, before" loading="lazy"></iframe></div>
+  </div>
+ </div>
+ <div class="vscore"><table><thead><tr><th></th><th>Before</th><th>New look</th><th class="win">New look + AEO</th></tr></thead><tbody>
+  <tr><th>Pages chasing “couples counseling Columbus”</th><td>3</td><td>3</td><td class="win">1</td></tr>
+  <tr><th>Question headings with a direct answer</th><td>0</td><td>0</td><td class="win">9</td></tr>
+  <tr><th>FAQs with FAQ markup</th><td>0 of 3</td><td>0 of 4</td><td class="win">9 of 9</td></tr>
+  <tr><th>Insurance plans named as text</th><td>0</td><td>10 in a ticker</td><td class="win">24</td></tr>
+  <tr><th>Structured data types</th><td>0</td><td>0</td><td class="win">8</td></tr>
+ </tbody></table></div>
+ <div class="vquote"><div class="vq-ba"><div class="b"><span>Before</span><p>Every relationship goes through ups and downs. At Two Larks Counseling Group our couples counselors in Columbus Ohio are here to help you and your partner.</p></div><div class="a"><span>New look + AEO</span><p>Couples therapy, also called marriage counseling, helps two partners see the pattern behind the fights that keep repeating. Two Larks sees couples at our Columbus office and by secure video anywhere in Ohio. We’re in network with 24 insurance plans, including Medicaid and Medicare, and the first step is a free 15-minute call.</p></div></div>
+  <figure class="vai"><figcaption>How an AI answer can quote the new page</figcaption><p class="q">Is there a couples therapist in Columbus that takes Medicaid?</p><div class="ans"><p>Yes. Two Larks sees couples at its Columbus office and by secure video anywhere in Ohio. It’s in network with 24 insurance plans, including Medicaid and Medicare, and the first step is a free 15-minute call.</p><span class="cite">twolarks · Couples therapy</span></div></figure></div>
+ <p class="vmore">More examples: <a href="${DEMO}/compare/home" target="_blank" rel="noopener">Homepage before and after</a> · <a href="${DEMO}/compare/blog" target="_blank" rel="noopener">Blog before and after</a> · <a href="${DEMO}/" target="_blank" rel="noopener">All examples</a>. Two Larks is a sample practice.</p>`;
+const LINES={before:'A 2019 theme page. Keyword-stuffed headings, insurance buried in one FAQ line.','new-look':'The rebrand on its own. Looks current, says about as much as before.',aeo:'Same brand, built so Google and AI tools can find and quote each answer.'};
+function viewerWire(){
+  const v=document.querySelector('.viewer');if(!v)return;
+  const fr=v.querySelector('[data-frame]'),op=v.querySelector('[data-open]'),ln=v.querySelector('[data-line]'),st=v.querySelector('[data-stage]');
+  if(window.matchMedia('(min-width:900px)').matches){st.classList.remove('phone');v.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='desk'))}
+  v.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const k=b.dataset.v;v.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-selected',x===b));fr.src=`${DEMO}/compare/service/${k}`;op.href=fr.src;ln.textContent=LINES[k]});
+  v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{v.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.classList.toggle('phone',b.dataset.s==='phone')});
+}
+const BA_PHONE=`<div class="ba phones">
+  <div class="side before"><span class="pill p-high">Before</span><p class="kick">What a phone saw after tapping the ad</p>
+    <div class="phone"><div class="pbar">☰ Menu</div><div class="pimg"></div><div class="pline w90"></div><div class="pline w70"></div><div class="pline w80"></div><div class="pline w60"></div><div class="pline w90"></div><div class="pline w50"></div><div class="pnote">Intake form starts 2.5 screens down. No call button.</div></div>
+    <p class="res bad">$171 per lead on phones</p></div>
+  <div class="side after"><span class="pill p-ok">After</span><p class="kick">Same page with the audit’s fixes</p>
+    <div class="phone"><div class="pcall">📞 Call now · free 15-min consult</div><div class="ph">Anxiety therapy in Denver</div><div class="pline w80"></div><div class="pform"><span></span><span></span><span></span><b>Request a time</b></div><div class="pnote ok">Form above the fold. Calls tracked as leads.</div></div>
+    <p class="res good">Goal: closer to the $89 computers get</p></div>
+  </div>`;
+const BA={
+ai:{eyebrow:'Before and after',h:'One page, three ways',intro:'Two Larks is a sample Columbus practice that takes 24 insurance plans. Flip between the original page, a new look on its own, and the new look built so AI can quote it.',body:BA_SITE,link:['See the full interactive demo','https://demos.marketinglmr.com/compare/service']},
+seo:{eyebrow:'Before and after',h:'One page, three ways',intro:'Two Larks is a sample Columbus practice with three pages chasing the same search. Flip between the original, a new look on its own, and the version built so Google and AI can tell what it is about.',body:BA_SITE,link:['See the full interactive demo','https://demos.marketinglmr.com/compare/service']},
+google:{eyebrow:'Before and after',h:'Where your ad clicks land, before and after',intro:'In the sample account, 78% of the budget went to phones. This is what those visitors saw, and what the audit asked for.',body:BA_PHONE,link:null}
+}[KEY];
+
+/* ---------- FAQ ---------- */
+const COMMON=[
+ ['Is the free score free?','Yes. No card and no sales call. You see your score on the page, and we email you a copy.'],
+ ['How long does the full audit take?','2 to 5 business days. An LMR strategist reviews it before it reaches you.'],
+ ['Is this a subscription?',`No. The ${NAME} is a one-time $${PRICE}. You can add the other audits now or later.`],
+ ['Who makes the fixes?','You decide. Each fix lists how long it takes and who usually does it, so you can do it yourself, give it to your web person, or ask LMR to handle it.']
+];
+const FAQ={
+ai:[['Which AI assistants do you check?','ChatGPT, Gemini, Perplexity and Claude. We ask each one the questions a client in your area would ask, then count who gets named.'],...COMMON],
+seo:[['Will you change anything on my site?','No. We only read your public pages, the same way Google does. Nothing on your site changes.'],...COMMON],
+google:[['Do you need access to my Google Ads account?','Not for the free score. It’s 8 questions. For the full audit we ask for read-only access, so nothing in your account can change.'],...COMMON]
+}[KEY];
+
+/* ---------- render ---------- */
+function vidWire(){
+  const v=document.querySelector('.vbox video');if(!v)return;
+  if(window.matchMedia('(min-width:900px)').matches)v.poster=`/audits/videos/lmr-${VID}-audit-desktop-poster.jpg`;
+  const box=v.parentNode,srcs=v.querySelectorAll('source');
+  srcs[srcs.length-1].addEventListener('error',()=>{box.classList.remove('has-video');box.innerHTML='<button class="play" aria-label="Play">▶</button><span class="vlabel">Watch · 30 seconds</span><span class="vnote">Video coming soon</span>'});
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
+}
+function stats(){return `<section class="sec stats"><div class="w"><div class="scards">${STATS.map(([n,l,d,s])=>`<div class="scard"><div class="sn">${esc(n)}</div><b>${esc(l)}</b><p>${esc(d)}</p><small>${esc(s)}</small></div>`).join('')}</div></div></section>`}
+function video(){return `<section class="vid"><div class="w"><div class="vgrid">
+  <div class="vbox has-video"><video playsinline muted loop autoplay preload="metadata" poster="/audits/videos/lmr-${VID}-audit-vertical-poster.jpg" aria-label="30-second overview of the ${esc(NAME)}"><source media="(min-width:900px)" src="/audits/videos/lmr-${VID}-audit-desktop.mp4" type="video/mp4"><source src="/audits/videos/lmr-${VID}-audit-vertical.mp4" type="video/mp4"></video></div>
+  <div><p class="eyebrow">In 30 seconds</p><h2 style="margin:8px 0 10px">${KEY==='google'?'What we look for in a therapy Google Ads account':KEY==='seo'?'What we check on a therapy practice website':'How AI decides which therapist to name'}</h2><p class="intro" style="margin:0">${KEY==='google'?'The first thing we open, and the three settings that cost practices the most.':KEY==='seo'?'The settings that hide pages from Google, and the fixes that move a page onto page one.':'Where AI gets its answers, and what your pages need so it can quote you.'}</p></div>
+ </div></div></section>`}
+function how(){return `<section class="sec cream" id="how"><div class="w">
+  <p class="eyebrow">How it works</p><h2 style="margin-top:8px">Free to see the problems. $${PRICE} for every fix.</h2>
+  <div class="steps3">${STEPS.map(([h,p,v],i)=>`<div class="s3"><div class="vis" ${v==='score'?'data-score-slot':''}>${v==='score'?'':v}</div><div class="txt"><span class="num">${i+1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('')}</div>
+ </div></section>`}
+function ba(){return `<section class="sec sky" id="before-after"><div class="w">
+  <p class="eyebrow">${esc(BA.eyebrow)}</p><h2 style="margin-top:8px">${esc(BA.h)}</h2><p class="intro">${esc(BA.intro)}</p>
+  ${BA.body}
+  ${BA.link?`<p style="margin-top:18px"><a class="btn ghost" href="${BA.link[1]}" target="_blank" rel="noopener">${esc(BA.link[0])} ↗</a></p>`:''}
+ </div></section>`}
+function faq(){return `<section class="sec" id="faq"><div class="w narrow"><p class="eyebrow">Questions</p><h2 style="margin-top:8px">Before you start</h2>
+  <div class="faq" style="margin-top:14px">${FAQ.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`}
+function next(){return `<section class="sec close"><div class="w">
+  <h2 style="color:#fff;max-width:none;text-align:center">See your score tonight. Decide tomorrow.</h2>
+  <div class="next3">${[['1','Get your free score','About 2 minutes, on your phone.'],['2','Read it when you’re ready','A copy waits in your inbox.'],['3','Get the fixes if you want them',`$${PRICE}, one time.`]].map(([n,h,p])=>`<div><span class="num">${n}</span><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join('')}</div>
+  <div style="text-align:center;margin-top:26px"><button class="btn green" data-r3-score style="min-width:min(100%,360px)">Get my free score</button></div>
+ </div></section>`}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const hero=document.querySelector('.hero');if(!hero)return;
+  /* hero: problem visual replaces the score preview; preview moves to step 1 */
+  const preview=hero.querySelector('.preview');
+  const wrap=document.createElement('div');wrap.className='hvis';wrap.innerHTML=HERO;
+  preview.replaceWith(wrap);
+  const cta=hero.querySelector('.cta');
+  const offers=document.createElement('ul');offers.className='offers';offers.innerHTML=OFFERS.map(o=>`<li>${esc(o)}</li>`).join('');
+  cta.after(offers);
+  hero.insertAdjacentHTML('afterend',video()+stats());vidWire();
+  /* swap how it works */
+  const oldHow=document.getElementById('how');oldHow.insertAdjacentHTML('afterend',how());oldHow.remove();
+  const slot=document.querySelector('[data-score-slot]');preview.classList.add('inslot');preview.querySelector('.tag').remove();slot.appendChild(preview);
+  /* before/after after the sample, FAQ + close before the email box */
+  document.getElementById('sample').insertAdjacentHTML('afterend',ba());viewerWire();
+  document.getElementById('more').insertAdjacentHTML('afterend',faq()+next());
+  /* nav */
+  const nav=document.querySelector('.tb nav');if(nav)nav.innerHTML='<a href="#how">How it works</a><a href="#sample">Sample audit</a><a href="#before-after">Before and after</a><a href="#price">Price</a><a href="#faq">FAQ</a>';
+  /* new buttons reuse the existing free score drawer */
+  const opener=hero.querySelector('[data-open-score]');
+  document.querySelectorAll('[data-r3-score]').forEach(b=>b.onclick=e=>{e.preventDefault();opener.click()});
+});
+})();

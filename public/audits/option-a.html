@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Option A · Score first · LMR audits mockup</title>
+<meta name="robots" content="noindex">
+<!-- Live page: add the HubSpot tracking code here, plus the Meta pixel. Fire Lead on free score submit and Purchase on Stripe success (pixel + Conversions API). Left out of the mockups so test visits don't pollute HubSpot. -->
+<link rel="stylesheet" href="/audits/assets/lmr.css">
+<link rel="stylesheet" href="/audits/assets/extra.css">
+<script src="/audits/assets/lmr.js"></script>
+<script src="/audits/assets/sample.js"></script>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.heroform{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:22px;max-width:640px}
+@media(max-width:640px){.heroform{grid-template-columns:1fr}}
+.preview{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 50px #06182614}
+.stat b{display:block;font:400 clamp(34px,4vw,46px)/1 "DM Serif Display",serif;color:#fff}
+.stat span{font-size:14px;color:#aebbcc}
+</style>
+</head>
+<body data-option="A · Score first">
+
+<div class="top"><div class="logo">lmr<small>DIGITAL MARKETING</small></div><button class="btn" style="min-height:44px;padding:10px 16px;font-size:14px" data-open-score>Get my free score</button></div>
+
+<header class="band" style="padding-top:20px"><div class="wrap hero">
+  <div>
+    <p class="eyebrow">For therapy practice owners</p>
+    <div class="peer"><b data-general="54%" data-google="59%"></b><span data-general="of therapy practices in our 2026 data never got named when people asked AI for a therapist." data-google="more per click: what Google Ads cost the 72 therapy practices in our 2026 data this year."></span></div>
+    <h1 style="margin:10px 0 14px" data-general="What would your practice score out of 100?" data-google="What would your Google Ads account score out of 100?"></h1>
+    <p class="lede" data-general="See every problem costing you new clients, free. Fixes start at $150." data-google="8 quick questions, free. The fix list for your account is $200."></p>
+    <form class="heroform" onsubmit="event.preventDefault();LMR.openScore()">
+      <input aria-label="Your practice website" placeholder="yourpractice.com" inputmode="url">
+      <input aria-label="Email" type="email" placeholder="you@email.com" autocomplete="email">
+      <button class="btn green">Get my free score</button>
+    </form>
+    <div class="ticks"><span>Free, about 2 minutes</span><span>A copy goes to your inbox</span><span>500+ practices helped since 2018</span></div>
+  </div>
+  <div class="preview" aria-hidden="true">
+    <div style="display:flex;gap:16px;align-items:center">
+      <div class="dial" style="--v:58;--c:var(--amber);width:104px;height:104px"><div style="width:80px;height:80px"><span><b style="font-size:34px">58</b><small>of 100</small></span></div></div>
+      <div><p class="eyebrow" style="margin:0">Your free score</p><b data-general="Practice score" data-google="Google Ads score"></b><p class="tiny mute" style="margin:4px 0 0">9 problems found</p></div>
+    </div>
+    <ul class="issues" style="margin-top:14px">
+      <li class="issue"><div class="row"><b style="font-size:15px" data-general="AI assistants didn't name your practice" data-google="Job and hotline searches can click your ads"></b><span class="pill p-high">High</span></div><div class="lock">🔒 <span><b>How to fix:</b> <span class="blur">the exact steps for your account</span></span></div></li>
+      <li class="issue"><div class="row"><b style="font-size:15px" data-general="3 pages load slowly on phones" data-google="Phone visitors can't call in one tap"></b><span class="pill p-med">Medium</span></div><div class="lock">🔒 <span><b>How to fix:</b> <span class="blur">which settings to change first</span></span></div></li>
+    </ul>
+    <p class="tiny mute" style="margin:12px 0 0;text-align:center">See what's wrong for free. Unlock the fixes when you're ready.</p>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <div style="max-width:720px">
+    <p class="eyebrow">Free score, paid fixes</p>
+    <h2 style="margin:8px 0 10px">Find out what's wrong for free. Pay only when you want it fixed.</h2>
+    <p class="lede">The free score names every problem we find and how serious it is. The audit adds the step-by-step fix for each one, written for your practice and checked by a strategist.</p>
+  </div>
+  <div class="scroll" style="overflow-x:auto;margin-top:20px"><table class="compare">
+    <thead><tr><th></th><th style="text-align:center">Free score</th><th style="text-align:center" data-general="Audit · from $150" data-google="Google Ads Audit · $200"></th></tr></thead>
+    <tbody>
+      <tr><td>Your score out of 100</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td>Every problem we find, named and ranked</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td>What each problem is costing you</td><td class="c">Estimate</td><td class="c">Your numbers</td></tr>
+      <tr><td>Step-by-step fix for every problem</td><td class="c no">🔒</td><td class="c yes">✓</td></tr>
+      <tr><td>Time and owner for each fix (you, your web person, your front desk)</td><td class="c no">🔒</td><td class="c yes">✓</td></tr>
+      <tr><td>Reviewed by an LMR strategist</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td>Checklist your team can tick off together</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+    </tbody></table></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><button class="btn green" data-open-score>Get my free score</button><a class="btn ghost" href="#sample">See a sample audit</a></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <p class="eyebrow">Therapy practice owners</p>
+  <h2 style="margin:8px 0 14px;max-width:760px">We analyzed $1.48M in Google Ads spend across 72 mental health practices this year.</h2>
+  <p class="lede">The audit checks your practice against the same data, so every fix is ranked by what has moved cost per lead for practices like yours.</p>
+  <div class="grid3" style="margin-top:26px">
+    <div class="stat"><b>18,442</b><span>leads from the practices in our 2026 data</span></div>
+    <div class="stat"><b>8 to 53%</b><span>lower cost per lead at practices that made the Google Ads fixes</span></div>
+    <div class="stat"><b>2 to 5 days</b><span>from checkout to your finished audit</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="sample"><div class="wrap">
+  <div style="max-width:720px;margin-bottom:22px">
+    <p class="eyebrow">Sample audit</p>
+    <h2 style="margin:8px 0 10px">See what a finished audit looks like</h2>
+    <p class="lede">This sample is for a group practice in Denver. Your audit follows the same format with your own numbers, and every fix comes with its steps.</p>
+  </div>
+  <div class="card" data-sample="seo"></div>
+</div></section>
+
+<section class="band alt" id="pricing"><div class="wrap" style="text-align:center">
+  <p class="eyebrow">Pricing</p>
+  <h2 style="margin:8px 0 24px" data-general="One audit to start. Add more when you want them." data-google="One price for your Google Ads fix list"></h2>
+  <div data-pricing></div>
+</div></section>
+
+<section class="band" style="padding-bottom:0"><div class="wrap" style="max-width:560px">
+  <div class="later"><h3>Reading this late at night?</h3><p class="small" style="color:var(--slate);margin-top:6px">Send yourself this page and a link to your free score, so you can look at it during the day.</p>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;nudge&quot; style=&quot;margin:0&quot;>Sent. Check your inbox in the morning.</p>'" style="display:grid;gap:10px;margin-top:10px"><input type="email" placeholder="you@email.com" aria-label="Email" autocomplete="email"><button class="btn">Email it to me</button></form></div>
+</div></section>
+
+<section class="band"><div class="wrap faq" style="max-width:760px">
+  <h2 style="margin-bottom:10px">Questions</h2>
+  <details><summary>Is the free score really free?</summary><p>Yes. You get your score and the full list of problems at no cost, with no sales call. If you want the fixes, you can buy the audit later from the link in your email.</p></details>
+  <details><summary>Do I need to share my Google Ads login?</summary><p>Not for the free score. For the paid Google Ads Audit we ask for read-only access after checkout, so we can see your search terms and spend. We never change anything in your account.</p></details>
+  <details><summary>Who writes the audit?</summary><p>Our system runs the checks, and an LMR strategist reviews every finding and fix before it reaches you.</p></details>
+  <details><summary>What if I want you to make the fixes?</summary><p>Each fix shows the time it takes and who usually does it. If you'd like our team to handle them, reply to your audit email and we'll quote it.</p></details>
+</div></section>
+
+<footer class="site">LMR Digital Marketing · Since 2018 · Mockup for review, not the live page</footer>
+
+<div class="sticky"><button class="btn green" data-open-score>Get my free score</button><a class="btn ghost" href="#pricing" style="flex:0 0 auto;padding:12px 14px" data-general="From $150" data-google="$200"></a></div>
+</body>
+</html>

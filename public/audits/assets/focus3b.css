@@ -1,0 +1,54 @@
+/* live demo viewer */
+.viewer{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}
+.vtop{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.vtabs{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+.vtabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font:600 14px "DM Sans",sans-serif;color:var(--ink);cursor:pointer}
+.vtabs button span{color:var(--mute);margin-right:6px;font-size:12px}
+.vtabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vtabs button[aria-selected=true] span{color:var(--teal)}
+.vtabs button[data-v=aeo][aria-selected=true]{background:var(--green);border-color:var(--green)}
+.vseg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.vseg button{border:0;background:#fff;padding:7px 12px;font:600 13px "DM Sans",sans-serif;cursor:pointer;color:var(--slate)}
+.vseg button[aria-pressed=true]{background:var(--sky);color:var(--ink)}
+@media(max-width:899px){.vseg{display:none}}
+.vline{font-size:14px;color:var(--slate);margin:10px 2px}
+.vstage{display:flex;justify-content:center;background:var(--cream);border-radius:14px;padding:12px}
+.vbrowser{width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 30px #06182618}
+.vstage.phone .vbrowser{max-width:390px;border:8px solid var(--ink);border-radius:30px}
+.vchrome{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f3eee8;border-bottom:1px solid var(--line);font-size:12px}
+.vdots{display:flex;gap:4px}.vdots i{width:9px;height:9px;border-radius:50%;background:#d9cfc4}
+.vstage.phone .vdots{display:none}
+.vurl{flex:1;min-width:0;background:#fff;border-radius:7px;padding:4px 8px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vopen{font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
+.vbrowser iframe{display:block;width:100%;height:620px;border:0;background:#fff}
+.vstage.phone .vbrowser iframe{height:640px}
+@media(max-width:620px){.viewer{padding:10px}.vstage{padding:6px}.vbrowser iframe,.vstage.phone .vbrowser iframe{height:560px}}
+.vscore{margin-top:16px;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+.vscore table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.vscore th,.vscore td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.vscore tbody th{text-align:left;font-weight:500;color:var(--slate)}
+.vscore thead th{font-size:12.5px;color:var(--mute)}
+.vscore .win{background:var(--mintbg);color:var(--green);font-weight:700}
+.vquote{display:grid;gap:14px;margin-top:16px}
+@media(min-width:900px){.vquote{grid-template-columns:1.2fr 1fr}}
+.vq-ba{display:grid;gap:10px}
+.vq-ba>div{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.vq-ba span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vq-ba .b span{color:var(--red)}.vq-ba .a span{color:var(--green)}.vq-ba .a{border:2px solid var(--green)}
+.vq-ba p{margin:6px 0 0;font-size:14.5px;color:var(--slate)}
+.vq-ba .b p{text-decoration:line-through;text-decoration-color:#b3412f66}
+.vai{margin:0;background:var(--ink);color:#fff;border-radius:16px;padding:16px}
+.vai figcaption{font-size:12px;color:#9fb0c4;margin-bottom:10px}
+.vai .q{background:#ffffff1a;border-radius:12px 12px 4px 12px;padding:9px 12px;margin:0 0 10px auto;width:fit-content;max-width:90%;font-size:14.5px}
+.vai .ans{background:#fff;color:var(--ink);border-radius:12px 12px 12px 4px;padding:12px;font-size:14.5px}
+.vai .ans p{margin:0 0 8px}
+.vai .cite{display:inline-block;font-size:12px;background:var(--sky);color:var(--blue);border-radius:99px;padding:2px 9px;font-weight:700}
+.vmore{font-size:14px;color:var(--slate);margin:14px 2px 0}
+@media(max-width:620px){
+  .vstage.phone .vbrowser{border:1px solid var(--line);border-radius:12px;max-width:none}
+  .vscore table{min-width:0;font-size:12.5px}
+  .vscore th,.vscore td{padding:8px 6px}
+  .vtabs button{padding:8px 10px;font-size:13px}
+}
+
+.vbox.has-video{display:block;background:#061826}.vbox video{width:100%;height:100%;object-fit:cover;display:block}

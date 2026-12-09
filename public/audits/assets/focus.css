@@ -1,0 +1,132 @@
+/* Round 2: one landing page per audit. Phone first, laid out properly on desktop too.
+   Builds on lmr.css (fonts, colors, dial, drawer, pills). */
+body{background:#fff}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:70px}
+
+/* top bar */
+.tb{position:sticky;top:0;z-index:30;background:#061826f2;backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid #ffffff14}
+.tb .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.tb .logo{font:400 22px "DM Serif Display",serif;color:#fff;text-decoration:none;letter-spacing:.02em}
+.tb .logo small{font:500 11px "DM Sans",sans-serif;color:#9fb0c4;margin-left:8px;letter-spacing:.08em;text-transform:uppercase}
+.tb nav{display:none;gap:22px;font-size:14px}
+.tb nav a{color:#c9d5e3;text-decoration:none}.tb nav a:hover{color:#fff}
+.tb .btn{min-height:40px;padding:10px 16px;font-size:14px;display:none}
+@media(min-width:900px){.tb nav{display:flex}.tb .btn{display:inline-flex}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#061826 0%,#12345a 100%);color:#fff;padding:44px 0 56px;overflow:hidden}
+.hero .grid{display:grid;gap:36px;align-items:center}
+.hero .eyebrow{color:var(--teal)}
+.hero .big{font:400 clamp(84px,24vw,150px)/.88 "DM Serif Display",serif;color:var(--teal);margin:12px 0 6px;letter-spacing:-.02em}
+.hero h1{color:#fff;font-size:clamp(36px,9.4vw,54px);line-height:1.04;max-width:15ch}
+.hero .lede{color:#c9d5e3;margin-top:16px;font-size:clamp(17px,2vw,19px)}
+.hero .cta{margin-top:24px;display:grid;gap:10px;max-width:440px}
+.hero .fine{margin-top:12px;font-size:13px;color:#9fb0c4}
+.hero .src{font-size:12px;color:#7f93ab;margin-top:18px}
+.preview{background:#fff;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 30px 80px #0006;max-width:440px;width:100%;justify-self:center;position:relative}
+.preview .tag{position:absolute;top:-12px;left:18px}
+.preview .head{display:flex;gap:14px;align-items:center}
+.preview .dial{width:96px;height:96px}.preview .dial>div{width:74px;height:74px}.preview .dial b{font-size:32px}
+.preview .issue{margin-top:10px;padding:12px 14px}
+.preview .issue b{font-size:15px}
+@media(min-width:900px){
+  .hero{padding:70px 0 90px}
+  .hero .grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}
+  .preview{transform:rotate(1.2deg)}
+}
+
+/* generic sections */
+.sec{padding:clamp(48px,7vw,88px) 0}
+.sec.cream{background:var(--cream)}.sec.sky{background:var(--sky)}.sec.mint{background:var(--mintbg)}
+.sec h2{max-width:20ch}
+.sec .intro{color:var(--slate);max-width:60ch;margin-top:12px}
+.two{display:grid;gap:18px;margin-top:26px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:24px}}
+.stepcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.stepcard .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:10px}
+.stepcard.free .num{background:var(--green)}
+.stepcard h3{margin-bottom:8px}
+.stepcard ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.stepcard li{display:flex;gap:10px;font-size:15px;color:var(--slate)}
+.stepcard li::before{content:"✓";color:var(--green);font-weight:700}
+.stepcard.paid li::before{content:"→";color:var(--blue)}
+
+/* sample */
+.sample{display:grid;gap:22px;margin-top:26px}
+@media(min-width:980px){.sample{grid-template-columns:340px minmax(0,1fr);gap:30px;align-items:start}.sample .side{position:sticky;top:80px}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{font-size:20px;margin-bottom:4px}
+.panel+.panel{margin-top:16px}
+.side .kpis{grid-template-columns:1fr 1fr}
+.side .kpi b{font-size:24px}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.bar .t{height:10px;border-radius:99px;background:var(--sand);grid-column:1/-1;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--blue2);border-radius:99px}
+.bar.me .t i{background:var(--plum)}.bar.me span:first-child{font-weight:700;color:var(--plum)}
+.bar.good .t i{background:var(--green)}
+.bar.bad .t i{background:var(--red)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,26px);gap:6px 6px;align-items:center;font-size:13.5px;margin-top:12px}
+.qgrid .h{font-size:11px;color:var(--mute);text-align:center;font-weight:700}
+.qgrid .q{color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:18px;height:18px;border-radius:50%;justify-self:center;background:var(--sand)}
+.dot.y{background:var(--green)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}.legend .dot{width:12px;height:12px}
+.quote{border-left:4px solid var(--plum);background:var(--cream);padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px;color:var(--slate);margin-top:10px}
+.quote cite{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th{font-size:12px;color:var(--mute);text-align:left;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap}
+.tbl tr.hot td{background:#fbefd8}
+.tbl code{font:13px ui-monospace,Menlo,monospace;color:var(--blue);word-break:break-all}
+.scroll{overflow-x:auto}
+.fixes{display:grid;gap:8px;margin-top:12px}
+.fix .why{font-size:14px;color:var(--slate);margin:0 0 8px}
+.fix .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.fix .meta b{color:var(--green)}
+.fix.locked summary{cursor:default}
+.fix.locked .lockline{padding:0 16px 14px 62px;font-size:13.5px;color:var(--mute)}
+.result{background:var(--mintbg);color:#14583a;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:16px}
+
+/* price */
+.price{display:grid;gap:22px;align-items:start;margin-top:22px}
+@media(min-width:900px){.price{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}}
+.pcard{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px}
+.pcard .amt{font:400 76px/1 "DM Serif Display",serif;margin:6px 0}
+.pcard ul{padding-left:18px;color:var(--slate);margin:14px 0}
+.addons{display:grid;gap:10px}
+.addon{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.addon:hover{border-color:var(--ink)}
+.addon .d{font-size:14px;color:var(--slate);margin-top:2px}
+.addon .p{font-weight:700;white-space:nowrap}
+.addon.bundle{background:var(--ink);color:#fff;border-color:var(--ink)}.addon.bundle .d{color:#c9d5e3}
+
+/* other audits */
+.others{display:grid;gap:14px;margin-top:22px}
+@media(min-width:760px){.others{grid-template-columns:1fr 1fr}}
+.oa{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink)}
+.oa:hover{border-color:var(--ink)}
+.oa .stat{font:400 44px/1 "DM Serif Display",serif;color:var(--blue)}
+.oa p{color:var(--slate);font-size:15px;margin:6px 0 10px}
+.oa .go{font-weight:700;color:var(--blue)}
+
+.later{background:#fff;border-radius:18px;padding:22px;border:1px dashed var(--blue2);max-width:620px;margin:0 auto}
+.later form{display:grid;gap:10px;margin-top:12px}
+@media(min-width:620px){.later form{grid-template-columns:1fr auto}}
+.mockbar{position:relative}
+.drawer{box-shadow:none}.open .drawer{box-shadow:-10px 0 40px #0002}
+@media(min-width:900px){.hero h1{max-width:17ch}}
+@media(max-width:620px){
+  .w{padding:0 16px}
+  .panel{padding:14px}
+  .fix summary{grid-template-columns:26px minmax(0,1fr);padding:12px;gap:10px}
+  .fix summary .pill{grid-column:2;justify-self:start;font-size:12px;padding:2px 8px}
+  .fix .n{width:26px;height:26px;font-size:13px}
+  .fix .body{padding:0 12px 14px 12px}
+  .fix.locked .lockline{padding-left:12px}
+  .qgrid{grid-template-columns:minmax(0,1fr) repeat(4,22px);gap:6px 4px;font-size:13px}
+  .dot{width:16px;height:16px}
+}

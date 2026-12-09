@@ -1,0 +1,13 @@
+/* peer stat chip: opens each page with a peer comparison */
+.peer{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:10px 14px;margin:12px 0 4px;max-width:560px}
+.peer b{font:400 30px/1 "DM Serif Display",serif;color:var(--green);flex:none}
+.peer span{font-size:14px;color:var(--slate);line-height:1.35}
+.dark .peer,.s1 .peer{background:#ffffff12;border-color:#ffffff22;border-left-color:var(--teal)}
+.dark .peer span,.s1 .peer span{color:#c9d5e3}.s1 .peer b{color:var(--teal)}
+.later{background:#fff;border-radius:16px;padding:18px;border:1px dashed var(--blue2)}
+@media(max-width:640px){
+  h1{font-size:34px}
+  .band{padding:36px 0}
+  .desk{display:none}
+  .lede{font-size:17px}
+}

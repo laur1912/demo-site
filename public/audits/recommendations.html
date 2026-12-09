@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recommendations · LMR audit landing page</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/audits/assets/lmr.css">
+<style>
+.rec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rec .n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:20px "DM Serif Display",serif}
+.rec h3{font-size:22px;margin-bottom:6px}
+.rec p{color:var(--slate);max-width:70ch}
+.why{font-size:14px;background:var(--sky);color:#16395a;border-radius:10px;padding:8px 12px;display:inline-block;margin-bottom:8px}
+.where{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="mockbar"><b>LMR audit landing mockups</b><span><a href="/audits/index.html">All options</a> · <a href="/audits/option-a.html">A</a> · <a href="/audits/option-b.html">B</a> · <a href="/audits/option-c.html">C</a></span></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap" style="max-width:860px">
+  <p class="eyebrow">From the Meta campaign findings</p>
+  <h1 style="margin:10px 0 12px">More ways to improve the audit page</h1>
+  <p class="lede">Your three changes are in every mockup. These come from the campaign data: who clicked, when, on which app, and where the audit funnel lost people.</p>
+</div></header>
+
+<main class="wrap" style="max-width:860px;padding-bottom:60px">
+
+<div class="rec"><span class="n">1</span><div>
+<h3>Design for a phone at 9 PM</h3>
+<span class="why">17 of 19 leads from Dec 7 to 9 arrived between 7:30 PM and 8 AM Central. Instagram leads cost $6.80 to date against $13.23 on Facebook, and Reels and Stories did best.</span>
+<p>Most visitors open the page inside Instagram's built-in browser, on a phone, after their last session. Keep one column, large buttons, a sticky call to action at the bottom, two fields at most before the score, and Apple Pay and Google Pay at checkout. Test every change inside the Instagram app before launch.</p>
+<p class="where">In the mockups: all three are built phone first, with a sticky button at the bottom of the screen, stacked fields and short headlines. Option C goes furthest.</p></div></div>
+
+<div class="rec"><span class="n">2</span><div>
+<h3>Get an email from everyone who shows interest</h3>
+<span class="why">The audit page had 24 visits and no sales, and none of those people could be followed up.</span>
+<p>The free score collects an email first, so every visitor who tries it can be followed up. For late-night readers, offer "Email it to me" so they can come back during the day. Checkout should ask only for name, email and website before payment and save the rest for after.</p>
+<p class="where">In the mockups: all three. The free score asks for an email first, every page has "Email it to me," and checkout takes name, email and website before payment.</p></div></div>
+
+<div class="rec"><span class="n">3</span><div>
+<h3>Open the page the way the best ads opened</h3>
+<span class="why">Report ads that started with "Therapy practice owners:" and a peer number earned a 2.48% link click rate and 27 of the first 31 leads. Audit ads that opened with a question got 0.80%.</span>
+<p>Name the reader at the top and back it with a number about their peers (72 practices, $1.48M in ad spend, 18,442 leads). Carry the ad's own hook onto the page with a URL tag, so someone who clicked the "$1,214 wasted searches" ad lands on that number.</p>
+<p class="where">In the mockups: all three open with a peer number (54% of practices never named by AI, or 59% higher click costs for Google Ads visitors). The ?audit=google-ads tag switches the headline, score and price.</p></div></div>
+
+<div class="rec"><span class="n">4</span><div>
+<h3>Show the price the ad promised, and never preselect a bundle</h3>
+<span class="why">Every audit ad said $200. The checkout opened with all three audits ticked at $350.</span>
+<p>Start checkout at the single audit the visitor came for ($150, or $200 from a Google Ads ad) and let them add the others. The add-on math helps here: with two audits picked, the third costs $0 or $50 more, which is a better nudge than a preselected box.</p>
+<p class="where">In the mockups: the checkout drawer in all three.</p></div></div>
+
+<div class="rec"><span class="n">5</span><div>
+<h3>Put tracking in before the relaunch</h3>
+<span class="why">The audit site has the Meta pixel but no HubSpot tracking, and Meta optimized for purchases it never saw.</span>
+<p>Add the HubSpot tracking code to audits.marketinglmr.com. Fire Meta's Lead event when someone submits the free score and Purchase on Stripe success, both through the Conversions API. Pass the ad's UTM tags into HubSpot so every score and sale ties back to the creative.</p>
+<p class="where">This goes on the live site. The mockups mark where the code and events go, and leave them out so test visits don't show up in HubSpot.</p></div></div>
+
+<div class="rec"><span class="n">6</span><div>
+<h3>Follow up every score with a short sequence</h3>
+<span class="why">At last check, most report downloaders had received no email from LMR.</span>
+<p>Day 0: the score and its problem list. Day 3: the audit offer for their top problem. Day 7: "Want to go through it together?" with a booking link. Day 10: a last reminder. Send the report downloaders an invite to take the free score too, since they're the warmest audience you have.</p></div></div>
+
+<div class="rec"><span class="n">7</span><div>
+<h3>Show the people who bought from you</h3>
+<span class="why">13 of 15 tracked report leads were ages 45 to 64. None of the 12 ads used a testimonial or client result.</span>
+<p>Add one real client result or short quote near the price, from an established practice owner. Use photos or video of owners in their late 40s to early 60s. A 20 to 30 second talking-head video at the top of Option A would match the creative that brought most leads.</p></div></div>
+
+<div class="rec"><span class="n">8</span><div>
+<h3>Show real pages of the audit</h3>
+<span class="why">The "Overview 4 topics" static, which showed four real pages of the report, was the cheapest ad at $3.78 a lead from Dec 7 to 9.</span>
+<p>The sample audit you already have is the strongest asset on the page. Every mockup shows it, with the fix steps open, so visitors can see what they're paying for. Thumbnails of real audit pages would also work well above the price.</p></div></div>
+
+<div class="rec"><span class="n">9</span><div>
+<h3>Start the free score with the self-check, then add the website scan</h3>
+<p>The Google Ads score in the mockups is an 8-question self-check that works today with no backend. The website score (page speed, service pages, AI assistant mentions) needs a scoring service behind it before it can go live, so the mockup shows a placeholder result. A good first version: use the self-check approach for all three audits, then add the automated scan once it's built.</p></div></div>
+
+<div class="card" style="margin-top:30px;background:var(--cream2)">
+<h3>Two decisions for you</h3>
+<ul style="color:var(--slate);margin:10px 0 0;padding-left:20px">
+<li><b>Which $150 audit is the default?</b> The mockups let visitors pick Core SEO or AI Visibility, with Core SEO preselected. AI Visibility drew the highest click rate in the report ads (3.45%), so it's a strong case for making it the default.</li>
+<li><b>Credit the audit toward done-for-you work?</b> The campaign report suggested crediting the audit price if a practice hires LMR within 30 days. The mockups leave it out until you decide.</li>
+</ul></div>
+</main>
+<footer class="site">Sources: Meta Ads Manager and HubSpot, Nov 30 to Dec 9, 2026, from the Meta Ads Review report.</footer>
+</body>
+</html>
