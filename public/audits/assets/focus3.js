@@ -104,6 +104,67 @@ function viewerWire(){
   v.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const k=b.dataset.v;v.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-selected',x===b));fr.src=`${DEMO}/compare/service/${k}`;op.href=fr.src;ln.textContent=LINES[k]});
   v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{v.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.classList.toggle('phone',b.dataset.s==='phone')});
 }
+const BA_LP=`<div class="lp" data-lp data-state="before">
+ <div class="lp-side">
+  <div class="lp-toggle" role="tablist" aria-label="Landing page version"><button role="tab" aria-selected="true" data-st="before">Before</button><button role="tab" aria-selected="false" data-st="after">After the audit fixes</button><span class="lp-knob" aria-hidden="true"></span></div>
+  <div class="lp-ad"><p class="lp-sp">Sponsored</p><div class="lp-adh"><span class="lp-fav">B</span><span><b>Brightwater Counseling Group</b><small>brightwatercounseling.com</small></span></div><p class="lp-adt">Anxiety Therapy in Denver | Openings This Week</p><p class="lp-add">Licensed therapists for anxiety and panic. Evening and telehealth times. Book a free consult.</p><p class="lp-tap">Someone taps the ad on their phone ↓</p></div>
+  <ol class="lp-notes" data-notes></ol>
+  <div class="lp-res"><div><span>Cost per lead on phones</span><b data-res>$171</b></div><p data-resline>Phones got 78% of the budget in the sample account.</p></div>
+ </div>
+ <div class="lp-stage"><div class="lp-phone"><div class="lp-notch"></div><div class="lp-screen">
+  <div class="lp-page before" aria-hidden="false">
+   <span class="mk" style="top:62px;right:46px" data-n="2">2</span><div class="pb-top"><span class="pb-logo">Brightwater<br><small>Counseling Group</small></span><span class="pb-menu">☰</span></div>
+   <div class="pb-hero"><span>Welcome</span></div>
+   <span class="mk" style="top:252px" data-n="1">1</span>
+   <h3 class="pb-h">Welcome to Brightwater Counseling Group</h3>
+   <p class="pb-p">At Brightwater, we believe every person deserves a safe space to explore their thoughts and feelings. Our compassionate team of licensed clinicians is dedicated to walking alongside you on your journey toward healing and growth.</p>
+   <p class="pb-p">Founded in 2011, our practice offers a warm, welcoming environment where clients of all backgrounds can feel heard. We take an integrative, client-centered approach that honors your unique story.</p>
+   <h4 class="pb-h4">Our Services</h4>
+   <ul class="pb-ul"><li>Individual Therapy</li><li>Couples Counseling</li><li>Teen &amp; Adolescent Therapy</li><li>Perinatal Support</li><li>EMDR</li><li>Group Therapy</li></ul>
+   <h4 class="pb-h4">Our Philosophy</h4>
+   <p class="pb-p">We believe healing happens in relationship. Whether you are navigating a life transition, struggling with relationships, or simply feeling stuck, we are here for you.</p>
+   <span class="mk" style="top:860px" data-n="3">3</span>
+   <h4 class="pb-h4">Contact Us</h4>
+   <div class="pb-form"><i></i><i></i><i></i><i></i><i></i><i class="tall"></i><b>Submit</b></div>
+   <p class="pb-foot">Insurance questions? Please call our office.</p>
+   <span class="mk" style="top:1150px" data-n="4">4</span>
+  </div>
+  <div class="lp-page after" aria-hidden="true">
+   <div class="pa-call">📞 Call now · free 15-minute consult</div>
+   <span class="mk ok" style="top:50px" data-n="1">1</span>
+   <div class="pa-top"><span class="pa-logo">Brightwater</span><span class="pa-chip">Openings this week</span></div>
+   <h3 class="pa-h">Anxiety therapy in Denver</h3>
+   <span class="mk ok" style="top:150px" data-n="2">2</span>
+   <p class="pa-p">Evening and telehealth appointments. In network with Aetna, Cigna and Blue Cross Blue Shield.</p>
+   <span class="mk ok" style="top:210px" data-n="4">4</span>
+   <div class="pa-form"><p>Request a time</p><label>First name<i></i></label><label>Phone<i></i></label><label>Best time to call<i class="sel">Weekday evening ▾</i></label><b>Request a time</b><small>We reply within one business day.</small></div>
+   <span class="mk ok" style="top:284px" data-n="3">3</span>
+   <h4 class="pa-h4">Who you’ll see</h4>
+   <div class="pa-team"><div><span>MR</span><p><b>Maya R., LPC</b><small>Anxiety, panic, CBT</small></p></div><div><span>JT</span><p><b>Jordan T., LCSW</b><small>Anxiety, life transitions</small></p></div></div>
+   <h4 class="pa-h4">What the first call looks like</h4>
+   <p class="pa-p">A 15-minute call with our intake coordinator. We match you with a therapist and find a time, often the same week.</p>
+  </div>
+ </div></div><p class="lp-cap">Brightwater is a sample practice. Pages are recreated for illustration.</p></div>
+</div>`;
+const LP_NOTES={
+before:[['1','The page never says anxiety or Denver','The ad promised anxiety therapy in Denver. The page opens with a welcome message.'],['2','No way to call from the top','Phone visitors had to scroll to the footer to find a number.'],['3','The form is 2.5 screens down','Most phone visitors never scrolled that far.'],['4','Insurance is a dead end','The only mention says to call the office.']],
+after:[['1','Tap-to-call stays on screen','One tap starts a call, and calls are tracked as leads.'],['2','The headline matches the ad','Anxiety therapy in Denver, the same words the person searched.'],['3','A short form above the fold','Three fields, visible without scrolling.'],['4','Insurance in the first lines','The plans people ask about, named up front.']]};
+function lpWire(){
+  const r=document.querySelector('[data-lp]');if(!r)return;
+  const notes=r.querySelector('[data-notes]'),res=r.querySelector('[data-res]'),rl=r.querySelector('[data-resline]');
+  let auto=true,t;
+  const set=st=>{r.dataset.state=st;r.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===st));
+    r.querySelectorAll('.lp-page').forEach(p=>p.setAttribute('aria-hidden',!p.classList.contains(st)));
+    notes.innerHTML=LP_NOTES[st].map(([n,h,d])=>`<li class="${st}"><span class="n">${n}</span><div><b>${esc(h)}</b><p>${esc(d)}</p></div></li>`).join('');
+    res.textContent=st==='before'?'$171':'Goal: $89';rl.textContent=st==='before'?'Phones got 78% of the budget in the sample account.':'Computers already got leads for $89 in the same account. The fixes aim to close that gap.';
+    r.querySelector('.lp-screen').scrollTop=0;};
+  r.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{auto=false;clearInterval(t);set(b.dataset.st)});
+  r.querySelector('.lp-screen').addEventListener('pointerdown',()=>{auto=false;clearInterval(t)});
+  set('before');
+  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&auto&&!t){t=setInterval(()=>{if(auto)set(r.dataset.state==='before'?'after':'before')},6000)}},{threshold:.4});io.observe(r);}
+}
+
 const BA_PHONE=`<div class="ba phones">
   <div class="side before"><span class="pill p-high">Before</span><p class="kick">What a phone saw after tapping the ad</p>
     <div class="phone"><div class="pbar">☰ Menu</div><div class="pimg"></div><div class="pline w90"></div><div class="pline w70"></div><div class="pline w80"></div><div class="pline w60"></div><div class="pline w90"></div><div class="pline w50"></div><div class="pnote">Intake form starts 2.5 screens down. No call button.</div></div>
@@ -115,7 +176,7 @@ const BA_PHONE=`<div class="ba phones">
 const BA={
 ai:{eyebrow:'Before and after',h:'One page, three ways',intro:'Two Larks is a sample Columbus practice that takes 24 insurance plans. Flip between the original page, a new look on its own, and the new look built so AI can quote it.',body:BA_SITE,link:['See the full interactive demo','https://demos.marketinglmr.com/compare/service']},
 seo:{eyebrow:'Before and after',h:'One page, three ways',intro:'Two Larks is a sample Columbus practice with three pages chasing the same search. Flip between the original, a new look on its own, and the version built so Google and AI can tell what it is about.',body:BA_SITE,link:['See the full interactive demo','https://demos.marketinglmr.com/compare/service']},
-google:{eyebrow:'Before and after',h:'Where your ad clicks land, before and after',intro:'In the sample account, 78% of the budget went to phones. This is what those visitors saw, and what the audit asked for.',body:BA_PHONE,link:null}
+google:{eyebrow:'Before and after',h:'Same ad, two landing pages',intro:'Most of a therapy practice’s ad budget goes to phones. Here’s what a phone visitor saw after tapping the sample practice’s ad, and the page the audit asked for.',body:BA_LP,link:null}
 }[KEY];
 
 /* ---------- FAQ ---------- */
@@ -178,7 +239,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const oldHow=document.getElementById('how');oldHow.insertAdjacentHTML('afterend',how());oldHow.remove();
   
   /* before/after after the sample, FAQ + close before the email box */
-  document.getElementById('sample').insertAdjacentHTML('afterend',ba());viewerWire();
+  document.getElementById('sample').insertAdjacentHTML('afterend',ba());viewerWire();lpWire();
   document.getElementById('more').insertAdjacentHTML('afterend',faq()+next());
   /* nav */
   const nav=document.querySelector('.tb nav');if(nav)nav.innerHTML='<a href="#how">How it works</a><a href="#sample">Sample audit</a><a href="#before-after">Before and after</a><a href="#price">Price</a><a href="#faq">FAQ</a>';
