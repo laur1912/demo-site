@@ -41,9 +41,9 @@ ai:[['54%','of practices were never named','when people asked AI for a therapist
 seo:[['62','fixes on one practice website','including 2 service pages hidden from Google.','LMR sample audit'],
      ['68%','of Google searches end without a click','in the US in early 2026. Your page has to be the one Google and AI quote.','SparkToro, 2026'],
      ['300%','more organic leads','at practices like the sample after making these fixes.','LMR client results']],
-google:[['59%','more per click','for therapy practices on Google Ads this year.','LMR 2026 report, 72 practices'],
-        ['$46 to $214','cost per lead','depending on specialty, across 18,442 leads.','LMR 2026 report'],
-        ['$1,214','spent in one month on searches','that never turned into a lead.','LMR sample audit']]
+google:[['1.85%','of clicks on mental health ads become a lead','Across all of healthcare it’s 8.09%. That gap is where our audit starts.','LocaliQ, 3,542 US campaigns, 2025'],
+        ['$141','average cost per lead for mental health ads','More than twice the healthcare average of $66.','LocaliQ, 2025'],
+        ['59%','more per click','for therapy practices on Google Ads this year.','LMR 2026 report, 72 practices']]
 }[KEY];
 
 /* ---------- how it works visuals ---------- */
