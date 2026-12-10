@@ -71,9 +71,9 @@ google:{
   name:'Google Ads Audit',short:'Google Ads',price:200,file:'/audits/google-ads.html',
   pitch:'Where your ad budget goes, which searches waste it, and the settings to change first.',
   stat:'Up to 2x',statLine:'the leads from the same Google Ads budget, at practices that made the fixes.',
-  hero:{big:'Up to 2x',h1:'the leads from the same Google Ads budget.',
+  hero:{eyebrow:'Therapy practice owners saw',big:'Up to 2x',h1:'more leads after using this Google Ads audit.',
     lede:'Is your budget going to searches that turn into clients? Get your free Google Ads score in about 2 minutes.',
-    cta:'Get my free Google Ads score',src:'LMR clients cut cost per lead by 8 to 53% after these fixes. At the same spend, that’s 9% to 2x more leads.'},
+    cta:'Get my free Google Ads score',src:'LMR clients cut cost per lead 8 to 53% after making these fixes. At the same budget, that’s up to 2x the leads.'},
   preview:{score:52,label:'Account Health',sub:'5 problems found',issues:[['high','Job and hotline searches can click your ads','These clicks cost the same as a real client search.'],['high','Phone visitors have no fast way to call you','Most therapy searches happen on phones.']]},
   free:['Your account health score out of 100','Every setup problem we find','Which problems cost the most','Your answers emailed to you'],
   paid:['A strategist reviews your live account (read-only)','The searches you paid for that never became clients, with costs','Cost per lead by ad group, and where to move budget','Step-by-step fixes with time and owner'],
@@ -116,7 +116,7 @@ function hero(){
   const h=P.hero,pv=P.preview,[w,wc]=word(pv.score);
   return `<section class="hero"><div class="w grid">
    <div>
-    <p class="eyebrow">Therapy practice owners</p>
+    <p class="eyebrow">${esc(h.eyebrow||'Therapy practice owners')}</p>
     <div class="big">${esc(h.big)}</div>
     <h1>${esc(h.h1)}</h1>
     <p class="lede">${esc(h.lede)}</p>

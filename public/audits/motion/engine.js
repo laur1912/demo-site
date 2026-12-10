@@ -42,5 +42,6 @@ window.addEventListener('resize',layout);
 layout();
 const q=new URLSearchParams(location.search);
 seek(q.has('t')?+q.get('t'):0);
-if(q.has('play')){const st=performance.now();(function f(){seek(((performance.now()-st)/1000)%DUR);requestAnimationFrame(f)})()}
+if(q.has('play')&&matchMedia('(prefers-reduced-motion:reduce)').matches){seek(+(q.get('still')||8))}
+else if(q.has('play')){const st=performance.now();(function f(){seek(((performance.now()-st)/1000)%DUR);requestAnimationFrame(f)})()}
 window.seek=seek;

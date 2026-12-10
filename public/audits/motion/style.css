@@ -90,3 +90,11 @@ body.land .vis>.card{zoom:1.18}
 .kpi .money span{font-size:inherit;color:inherit}
 .kpi .arrow{font-size:1.6rem;align-self:center}
 body.land .money{font-size:2.6rem}.kpi:has(.money){flex-wrap:nowrap}
+.stat2{grid-template-columns:none!important;grid-template-rows:1fr 1fr!important;align-content:center!important;gap:1.4rem!important;text-align:center;justify-items:center}
+body.land .stat2{grid-template-rows:none!important;grid-template-columns:1fr 1fr!important;align-items:center}
+.stat2 .big{font-size:4.6rem}
+.stat2 .line{font:400 1.12rem/1.15 'DM Serif Display';max-width:15rem;margin:.3rem auto 0;text-wrap:balance}
+.stat2 .s{font-size:.6rem;color:var(--mute);margin-top:.5rem;font-weight:500}
+.stat2 .st+.st{border-top:1px solid var(--line);padding-top:1.4rem}
+body.land .stat2 .st+.st{border-top:0;border-left:1px solid var(--line);padding:0 0 0 2rem}
+.chead+.row{border-top:0}

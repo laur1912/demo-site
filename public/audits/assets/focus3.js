@@ -144,7 +144,7 @@ function vidWire(){
 }
 function stats(){return `<section class="sec stats"><div class="w"><div class="scards">${STATS.map(([n,l,d,s])=>`<div class="scard"><div class="sn">${esc(n)}</div><b>${esc(l)}</b><p>${esc(d)}</p><small>${esc(s)}</small></div>`).join('')}</div></div></section>`}
 function video(){return `<section class="vid"><div class="w"><div class="vgrid">
-  <div class="vbox has-video"><iframe class="motion" src="/audits/motion/${VID}.html?${window.matchMedia('(prefers-reduced-motion:reduce)').matches?'t=6':'play'}" title="30-second overview of the ${esc(NAME)}" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
+  <div class="vbox has-video"><iframe class="motion" src="/audits/motion/${VID}.html?v=3&${window.matchMedia('(prefers-reduced-motion:reduce)').matches?'t=6':'play'}" title="30-second overview of the ${esc(NAME)}" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
   <div><p class="eyebrow">In 30 seconds</p><h2 style="margin:8px 0 10px">${KEY==='google'?'What we look for in a therapy Google Ads account':KEY==='seo'?'What we check on a therapy practice website':'How AI decides which therapist to name'}</h2><p class="intro" style="margin:0">${KEY==='google'?'The first thing we open, and the three settings that cost practices the most.':KEY==='seo'?'The settings that hide pages from Google, and the fixes that move a page onto page one.':'Where AI gets its answers, and what your pages need so it can quote you.'}</p></div>
  </div></div></section>`}
 function how(){return `<section class="sec cream" id="how"><div class="w">
