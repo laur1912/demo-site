@@ -20,10 +20,15 @@ export const unsplash = (id: string, w = 1600, h?: number) =>
   `https://images.unsplash.com/${id}?w=${w}${h ? `&h=${h}&fit=crop` : ""}&q=70&auto=format`;
 
 export const photos = {
-  heroPoster: "photo-1639059285993-0b811a4afd39", // woman crossing a Manhattan street
-  couch: "photo-1524508762098-fd966ffb6ef9", // woman on the floor by the couch with a laptop
-  skyline: "photo-1518235506717-e1ed3306a89b", // NYC skyline from Hoboken at golden hour
-  sofa: "photo-1573496800440-5c9c48a8d0f0", // woman on a sofa with a laptop
+  heroPoster: "photo-1639059285993-0b811a4afd39", // woman crossing a Manhattan street (video poster)
+  videoCall: "photo-1758874384555-de68b8035c24", // woman on a video call in a bright room
+  laughingCall: "photo-1758598304200-f89a1d8ebedb", // woman laughing on a call
+  coupleWater: "photo-1773946031450-0553ea99d6da", // couple laughing by the water, city behind
+  window: "photo-1728931710024-c015ea8f4414", // woman reading by a window with a mug
+  friendsCity: "photo-1528916451049-e5d097b61db2", // two friends, arms up, Empire State Building
+  coupleKitchen: "photo-1758522485066-be71f3486e0b", // couple in the kitchen in the morning
+  journaling: "photo-1772588627400-3cfb94322e5e", // woman writing in a notebook
+  manLaptop: "photo-1758874573402-d0b928c95dd2", // man smiling at his laptop
 };
 
 export const nav = [
@@ -48,19 +53,21 @@ export type Icon =
   | "person" | "couple" | "group" | "cloud" | "wave" | "link" | "heart"
   | "globe" | "path" | "shield" | "leaf" | "drop";
 
-export const specialties: { name: string; blurb: string; cat: Category; icon: Icon }[] = [
-  { name: "Individual Therapy", blurb: "An hour that belongs to you, every week.", cat: "format", icon: "person" },
-  { name: "Couples Therapy", blurb: "For partners ready to fight less and talk more.", cat: "format", icon: "couple" },
-  { name: "Group Therapy", blurb: "Find out how many people get it.", cat: "format", icon: "group" },
-  { name: "Depression", blurb: "Support for the gray stretches and the heavy mornings.", cat: "concern", icon: "cloud" },
-  { name: "Anxiety & Stress", blurb: "For the 3 a.m. thoughts and the overbooked calendar.", cat: "concern", icon: "wave" },
-  { name: "Relationships", blurb: "Family, friends, dating and the people in between.", cat: "concern", icon: "link" },
-  { name: "LGBTQIA+ Therapy", blurb: "Affirming care from clinicians who get it.", cat: "identity", icon: "heart" },
-  { name: "Cultural Identity", blurb: "Room to sort out where you come from and who you are now.", cat: "identity", icon: "globe" },
-  { name: "Life Transitions", blurb: "New job, new city, new chapter, same you.", cat: "concern", icon: "path" },
-  { name: "First Responders", blurb: "Care for the people who show up for everyone else.", cat: "identity", icon: "shield" },
-  { name: "Trauma Therapy", blurb: "Steady, careful work at a pace you set.", cat: "concern", icon: "leaf" },
-  { name: "Substance Use", blurb: "Judgment-free help with your relationship to substances.", cat: "concern", icon: "drop" },
+export type PhotoKey = keyof typeof photos;
+
+export const specialties: { name: string; blurb: string; cat: Category; icon: Icon; photo: PhotoKey; detail: string }[] = [
+  { name: "Individual Therapy", blurb: "An hour that belongs to you.", cat: "format", icon: "person", photo: "laughingCall", detail: "One-on-one sessions with a psychologist or therapist matched to what you're working on and how you like to talk things through." },
+  { name: "Couples Therapy", blurb: "For partners ready to fight less and talk more.", cat: "format", icon: "couple", photo: "coupleKitchen", detail: "For partners who keep having the same argument, feel more like roommates or want to get ahead of problems before they grow." },
+  { name: "Group Therapy", blurb: "Find out how many people get it.", cat: "format", icon: "group", photo: "friendsCity", detail: "Small groups led by an Avena clinician. Ask us which groups are open right now." },
+  { name: "Depression", blurb: "Support for the gray stretches and the heavy mornings.", cat: "concern", icon: "cloud", photo: "window", detail: "Help with low mood, low energy and the days that feel heavier than they should, at a pace that feels doable." },
+  { name: "Anxiety & Stress", blurb: "For the 3 a.m. thoughts and the overbooked calendar.", cat: "concern", icon: "wave", photo: "journaling", detail: "Practical tools for racing thoughts, constant worry and a body that won't settle, plus room to understand where it comes from." },
+  { name: "Relationships", blurb: "Family, friends, dating and the people in between.", cat: "concern", icon: "link", photo: "coupleWater", detail: "Family, friends, dating and coworkers. Sort out the patterns that keep showing up with the people in your life." },
+  { name: "LGBTQIA+ Therapy", blurb: "Affirming care from clinicians who get it.", cat: "identity", icon: "heart", photo: "friendsCity", detail: "Affirming care for LGBTQIA+ adults, whether identity is the focus of therapy or one part of a bigger picture." },
+  { name: "Cultural Identity", blurb: "Room to sort out where you come from and who you are now.", cat: "identity", icon: "globe", photo: "videoCall", detail: "Space to sort through family expectations, belonging and what it means to live between more than one culture." },
+  { name: "Life Transitions", blurb: "New job, new city, new chapter, same you.", cat: "concern", icon: "path", photo: "coupleWater", detail: "New job, breakup, move, new baby or a big birthday. Support for change, including the changes you chose." },
+  { name: "First Responders", blurb: "Care for the people who show up for everyone else.", cat: "identity", icon: "shield", photo: "manLaptop", detail: "Care for police, firefighters, EMTs and others who carry hard days home, from clinicians who understand the work." },
+  { name: "Trauma Therapy", blurb: "Steady, careful work at a pace you set.", cat: "concern", icon: "leaf", photo: "window", detail: "Careful, steady trauma work. You set the pace, and we never push you to share before you're ready." },
+  { name: "Substance Use", blurb: "Judgment-free help with your relationship to substances.", cat: "concern", icon: "drop", photo: "manLaptop", detail: "Judgment-free help looking at your relationship with alcohol or other substances and what you want it to look like." },
 ];
 
 export const filters: { id: "all" | Category; label: string }[] = [

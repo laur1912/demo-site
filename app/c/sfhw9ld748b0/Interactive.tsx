@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { avena, specialties, filters, insurance, type Category } from "./content";
+import { avena, specialties, filters, insurance, photos, unsplash, type Category } from "./content";
 import { Svg } from "./Icons";
 
 const BASE = "/c/sfhw9ld748b0";
@@ -88,35 +88,69 @@ export function HeroVideo({ poster }: { poster: string }) {
   );
 }
 
-/* Specialties: simple icons, filterable --------------------------------- */
-export function SpecialtyFilter() {
+/* Specialties: icon list on the left, a feature card that answers on the right */
+export function SpecialtyExplorer() {
   const [cat, setCat] = useState<"all" | Category>("all");
   const shown = specialties.filter((s) => cat === "all" || s.cat === cat);
+  const [pick, setPick] = useState(specialties[0].name);
+  const active = shown.find((s) => s.name === pick) ?? shown[0];
+  const catLabel = { format: "Ways to meet", concern: "What you're facing", identity: "Who you are" }[active.cat];
   return (
-    <>
-      <div className="av-filters" role="group" aria-label="Filter specialties">
-        {filters.map((f) => (
-          <button key={f.id} type="button" className="av-chip" aria-pressed={cat === f.id} onClick={() => setCat(f.id)}>
-            {f.label}
-            <span className="av-chip-count">{f.id === "all" ? specialties.length : specialties.filter((s) => s.cat === f.id).length}</span>
-          </button>
-        ))}
+    <div className="av-svc">
+      <div className="av-svc-left">
+        <div className="av-filters" role="group" aria-label="Filter specialties">
+          {filters.map((f) => (
+            <button key={f.id} type="button" className="av-chip" aria-pressed={cat === f.id} onClick={() => setCat(f.id)}>
+              {f.label}
+              <span className="av-chip-count">{f.id === "all" ? specialties.length : specialties.filter((s) => s.cat === f.id).length}</span>
+            </button>
+          ))}
+        </div>
+        <ul className="av-svc-list" aria-label="Specialties">
+          {shown.map((s) => (
+            <li key={s.name}>
+              <button
+                type="button"
+                className="av-svc-item"
+                aria-pressed={active.name === s.name}
+                aria-controls="av-svc-card"
+                onClick={() => setPick(s.name)}
+                onMouseEnter={() => setPick(s.name)}
+              >
+                <span className="av-svc-icon">
+                  <Svg name={s.icon} size={22} />
+                </span>
+                <span className="av-svc-name">{s.name}</span>
+                <Svg name="arrow" size={18} className="av-svc-arrow" />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="av-spec-grid" aria-live="polite">
-        {shown.map((s) => (
-          <li key={s.name} className="av-spec">
-            <span className="av-spec-icon">
-              <Svg name={s.icon} size={26} />
-            </span>
-            <span className="av-spec-text">
-              <span className="av-spec-name">{s.name}</span>
-              <span className="av-spec-blurb">{s.blurb}</span>
-            </span>
-            <Svg name="arrow" size={18} className="av-spec-arrow" />
-          </li>
-        ))}
-      </ul>
-    </>
+      <article className="av-svc-card" id="av-svc-card" aria-live="polite">
+        <div className="av-svc-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={active.name} src={unsplash(photos[active.photo], 900, 640)} alt="" loading="lazy" />
+          <span className="av-svc-badge">
+            <Svg name={active.icon} size={26} />
+          </span>
+        </div>
+        <div className="av-svc-body">
+          <p className="av-script av-svc-cat">{catLabel}</p>
+          <h3 className="av-svc-title">{active.name}</h3>
+          <p className="av-svc-blurb">{active.blurb}</p>
+          <p className="av-svc-detail">{active.detail}</p>
+          <div className="av-svc-actions">
+            <a href="#contact" className="av-btn av-btn-light av-glow av-btn-sm">
+              Book a consult
+            </a>
+            <a href={avena.phoneHref} className="av-svc-call">
+              <Svg name="phone" size={16} /> {avena.phone}
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -293,23 +327,23 @@ export function ReviewBar({ version }: { version: 1 | 2 }) {
         </Link>
         <div className="av-review-switch" role="group" aria-label="Choose a version">
           <Link href={`${BASE}/v1`} aria-current={version === 1 ? "page" : undefined}>
-            Version 1<span className="av-review-sub"> · New palette</span>
+            Version 1<span className="av-review-sub"> · Refreshed palette</span>
           </Link>
           <Link href={`${BASE}/v2`} aria-current={version === 2 ? "page" : undefined}>
             Version 2<span className="av-review-sub"> · Current colors</span>
           </Link>
         </div>
         <button type="button" className="av-review-why" aria-expanded={why} aria-controls="av-review-pop" onClick={() => setWhy(!why)}>
-          Why we suggest the new palette
+          Why we suggest version 1
         </button>
       </div>
       <div id="av-review-pop" className="av-review-pop" hidden={!why}>
-        <p>Both versions share the same layout and content, so the colors are the only difference.</p>
+        <p>Both versions share the same layout and content, so the colors and fonts are the only difference.</p>
         <ul>
-          <li>Most of the five sites Jolie likes use warm neutrals and deep greens. Version 1 sits in that family.</li>
-          <li>Navy plus pink split the attention. With cream and green, the moving hero and photos carry the color.</li>
-          <li>The deep green passes contrast checks on buttons and small text, which the pink did not.</li>
-          <li>The glow on the buttons stays in both versions.</li>
+          <li>It keeps Avena&rsquo;s navy and sky blue, so the brand still feels like Avena.</li>
+          <li>Blue accents in place of pink give the page one clear color story, which reads cleaner and easier to scan.</li>
+          <li>The navy buttons pass contrast checks on small text. The pink glow on white did not.</li>
+          <li>Version 2 is the pick if Jolie wants more energy from the pink.</li>
         </ul>
         <button type="button" className="av-textlink" onClick={() => setWhy(false)}>
           Close

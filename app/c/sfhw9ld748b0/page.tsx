@@ -13,10 +13,10 @@ const options = [
   {
     href: "/c/sfhw9ld748b0/v1",
     n: "Version 1",
-    name: "New palette",
+    name: "Refreshed palette",
     tag: "Our pick",
-    swatches: ["#f6f1e9", "#2f5546", "#9fc7b4", "#241b15"],
-    body: "Cream, deep green and soft sage, closer to the five sites Jolie shared. Her moving hero, glowing buttons, contact info in several easy-to-find spots, icon specialties you can filter and insurance you can tap.",
+    swatches: ["#f7f3ec", "#313d5a", "#8fc3ea", "#e4eff9"],
+    body: "Avena's navy and sky blue on warm cream, with the Instrument Serif headings Jolie liked. Calmer and more streamlined, with script accents, the video hero, a services explorer and insurance you can tap.",
   },
   {
     href: "/c/sfhw9ld748b0/v2",
@@ -24,7 +24,7 @@ const options = [
     name: "Current colors",
     tag: null,
     swatches: ["#fefaf3", "#313d5a", "#b8ddf8", "#b8619b"],
-    body: "The same page in Avena's navy, sky blue and cream, with Prata headings. The pink stays on the button glow and the fuchsia highlight bars are gone.",
+    body: "The same page in Avena's current navy, sky blue, cream and pink, with Prata headings. The pink glow and script accents make this one a little more upbeat.",
   },
 ];
 
@@ -35,7 +35,7 @@ export default function Chooser() {
         <p className="avc-kick">Prepared by LMR Digital Marketing for Avena Psychological Services</p>
         <h1 className="avc-h1">Two home page versions</h1>
         <p className="avc-lede">
-          Both versions use the same layout and content, so you can compare the colors on their own. Open each one on
+          Both versions use the same layout and content, so you can compare the colors and fonts on their own. Open each one on
           your laptop and your phone. Everything you can click works, and both are built for answer engines with schema
           and plain Q&amp;A.
         </p>
@@ -60,12 +60,12 @@ export default function Chooser() {
           ))}
         </div>
         <div className="avc-why">
-          <h2>Why we suggest the new palette</h2>
+          <h2>Why we suggest version 1</h2>
           <ul>
-            <li>Most of the five sites Jolie likes use warm neutrals and deep greens. Version 1 sits in that family.</li>
-            <li>Navy plus pink split the attention. With cream and green, the moving hero and photos carry the color.</li>
-            <li>The deep green passes contrast checks on buttons and small text, which the pink did not.</li>
-            <li>The glow on the buttons stays in both versions.</li>
+            <li>It keeps Avena&rsquo;s navy and sky blue, so the brand still feels like Avena.</li>
+            <li>Blue accents in place of pink give the page one clear color story, which reads cleaner and easier to scan.</li>
+            <li>The navy buttons pass contrast checks on small text. The pink glow on white did not.</li>
+            <li>Version 2 is the pick if Jolie wants more energy from the pink.</li>
           </ul>
         </div>
         <p className="avc-fine">Private preview. Please don&rsquo;t share this link outside your team.</p>

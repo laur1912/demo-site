@@ -1,7 +1,7 @@
 import { avena, nav, ticker, steps, quickAnswers, faqs, photos, unsplash, insurance, specialties } from "./content";
 import { Svg } from "./Icons";
-import { PageEffects, HeroVideo, SpecialtyFilter, InsurancePicker, ContactDock, ConsultForm, ReviewBar } from "./Interactive";
-import { avV1Display, avV1Text, avV2Display, avV2Text } from "./fonts";
+import { PageEffects, HeroVideo, SpecialtyExplorer, InsurancePicker, ContactDock, ConsultForm, ReviewBar } from "./Interactive";
+import { avV1Display, avV1Text, avV2Display, avV2Text, avScript } from "./fonts";
 import "./avena.css";
 
 export const SLUG = "sfhw9ld748b0";
@@ -69,7 +69,8 @@ function Wordmark({ light = false }: { light?: boolean }) {
 
 export function AvenaHome({ version }: { version: 1 | 2 }) {
   const fonts =
-    version === 1 ? `${avV1Display.variable} ${avV1Text.variable}` : `${avV2Display.variable} ${avV2Text.variable}`;
+    (version === 1 ? `${avV1Display.variable} ${avV1Text.variable}` : `${avV2Display.variable} ${avV2Text.variable}`) +
+    ` ${avScript.variable}`;
   return (
     <div className={`av ${fonts}`} data-theme={`v${version}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(version)) }} />
@@ -78,6 +79,24 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
       <a className="av-skip" href="#main">
         Skip to content
       </a>
+
+      {/* Running banner, top of page */}
+      <div className="av-ticker" aria-label="At a glance">
+        <div className="av-ticker-track">
+          {[0, 1].map((k) => (
+            <ul key={k} aria-hidden={k === 1 ? true : undefined}>
+              {ticker.map((t) => (
+                <li key={t}>
+                  <span className="av-spark" aria-hidden="true">
+                    ✦
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       {/* Header: contact gets its own clear spot instead of a crammed corner */}
       <header className="av-header">
@@ -110,73 +129,78 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
       </header>
 
       <main id="main">
-        {/* Hero: her moving image, kept and framed */}
+        {/* Hero: split layout, her moving image in an arch with photo and seal */}
         <section id="top" className="av-hero">
-          <div className="av-hero-frame">
-            <HeroVideo poster={unsplash(photos.heroPoster, 1800)} />
-            <div className="av-hero-shade" />
-            <div className="av-hero-copy">
-              <p className="av-eyebrow av-eyebrow-light">Virtual therapy in New York City and New Jersey</p>
+          <div className="av-hero-blob" aria-hidden="true" />
+          <div className="av-wrap av-hero-grid">
+            <div className="av-hero-copy" data-reveal>
+              <p className="av-eyebrow">Virtual therapy in New York City and New Jersey</p>
               <h1 className="av-h1">
                 Mindful growth.
                 <br />
                 Holistic healing.
-                <br />
-                <em>A better you.</em>
+                <span className="av-script av-h1-script">a better you.</span>
               </h1>
               <p className="av-hero-lede">
                 Psychologists and therapists who meet you by video, wherever you are in the two states. Bring your whole
                 self. Sweatpants welcome.
               </p>
               <div className="av-hero-ctas">
-                <a href="#contact" className="av-btn av-btn-light av-glow">
+                <a href="#contact" className="av-btn av-btn-primary av-glow">
                   Schedule a consultation <Svg name="arrow" size={18} />
                 </a>
-                <a href="#insurance" className="av-btn av-btn-ghost">
+                <a href="#insurance" className="av-btn av-btn-outline">
                   Check my insurance
                 </a>
               </div>
-            </div>
-            <aside className="av-hero-card" aria-label="Contact Avena">
-              <p className="av-hero-card-status">
-                <span className="av-dot" aria-hidden="true" /> Openings this week
-              </p>
-              <a href={avena.phoneHref} className="av-hero-card-big">
-                {avena.phone}
-              </a>
-              <a href={avena.emailHref} className="av-hero-card-mail">
-                {avena.email}
-              </a>
-              <div className="av-hero-card-social">
-                <a href={avena.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                  <Svg name="ig" size={18} />
+              <div className="av-hero-contact" aria-label="Contact Avena">
+                <span className="av-hero-status">
+                  <span className="av-dot" aria-hidden="true" /> Openings this week
+                </span>
+                <a href={avena.phoneHref}>
+                  <Svg name="phone" size={16} /> {avena.phone}
                 </a>
-                <a href={avena.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                  <Svg name="fb" size={18} />
+                <a href={avena.emailHref}>
+                  <Svg name="mail" size={16} /> {avena.email}
                 </a>
-                <span>@avena_psych</span>
+                <span className="av-hero-social">
+                  <a href={avena.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <Svg name="ig" size={16} />
+                  </a>
+                  <a href={avena.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <Svg name="fb" size={16} />
+                  </a>
+                </span>
               </div>
-            </aside>
+            </div>
+            <div className="av-hero-media">
+              <div className="av-arch">
+                <HeroVideo poster={unsplash(photos.heroPoster, 1200)} />
+              </div>
+              <figure className="av-hero-pop">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={unsplash(photos.videoCall, 520, 520)} alt="A smiling woman on a video session from a bright room" />
+              </figure>
+              <div className="av-seal" aria-hidden="true">
+                <svg viewBox="0 0 200 200">
+                  <defs>
+                    <path id="av-seal-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+                  </defs>
+                  <text>
+                    <textPath href="#av-seal-path">In-network · Aetna · BCBS · UnitedHealthcare · Private pay ·</textPath>
+                  </text>
+                </svg>
+                <span className="av-seal-core">
+                  <Svg name="check" size={30} />
+                </span>
+              </div>
+              <div className="av-hero-chip">
+                <strong>Within a week</strong>
+                <span>typical wait for a first session</span>
+              </div>
+            </div>
           </div>
         </section>
-
-        {/* Ticker */}
-        <div className="av-ticker" aria-label="At a glance">
-          <div className="av-ticker-track">
-            {[0, 1].map((k) => (
-              <ul key={k} aria-hidden={k === 1 ? true : undefined}>
-                {ticker.map((t) => (
-                  <li key={t}>
-                    <span className="av-spark" aria-hidden="true">
-                      ✦
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
 
         {/* About: marker swipes replace the fuchsia highlight bars */}
         <section id="about" className="av-section av-about">
@@ -209,7 +233,7 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
           <div className="av-wrap av-about-photos" data-reveal>
             <figure className="av-photo av-photo-tall">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={unsplash(photos.couch, 900, 1100)} alt="A woman sits on the floor against her couch, on a video call from her laptop" loading="lazy" />
+              <img src={unsplash(photos.coupleWater, 900, 1100)} alt="A couple laughs together by the water with the city behind them" loading="lazy" />
             </figure>
             <blockquote className="av-quote">
               <p>&ldquo;The good life is a process, not a state of being. It is a direction, not a destination.&rdquo;</p>
@@ -217,7 +241,7 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
             </blockquote>
             <figure className="av-photo av-photo-wide">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={unsplash(photos.skyline, 1400, 900)} alt="The Manhattan skyline seen across the Hudson River from Hoboken at golden hour" loading="lazy" />
+              <img src={unsplash(photos.window, 1400, 900)} alt="A woman reads by a sunny window with a mug in her hand" loading="lazy" />
             </figure>
           </div>
         </section>
@@ -254,7 +278,7 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
                 Filter by how you&rsquo;d like to meet, what you&rsquo;re facing or who you are.
               </p>
             </div>
-            <SpecialtyFilter />
+            <SpecialtyExplorer />
           </div>
         </section>
 
@@ -302,7 +326,7 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
           <div className="av-wrap av-why-grid">
             <figure className="av-why-photo" data-reveal>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={unsplash(photos.sofa, 1000, 1100)} alt="A woman relaxes on her sofa with a laptop during an online session" loading="lazy" />
+              <img src={unsplash(photos.manLaptop, 1000, 1100)} alt="A man smiles at his laptop during an online session" loading="lazy" />
             </figure>
             <div className="av-why-copy" data-reveal>
               <p className="av-eyebrow av-eyebrow-light">Why choose Avena</p>
@@ -365,7 +389,9 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
           <div className="av-wrap av-contact-grid">
             <div data-reveal>
               <p className="av-eyebrow av-eyebrow-light">Schedule an appointment</p>
-              <h2 className="av-h2">You deserve a place where you can be yourself.</h2>
+              <h2 className="av-h2">
+                You deserve a place where you can <span className="av-script av-h2-script">be yourself.</span>
+              </h2>
               <p className="av-contact-lede">
                 Reach out however feels easiest. Someone from our team will get back to you to set up a consultation.
               </p>
