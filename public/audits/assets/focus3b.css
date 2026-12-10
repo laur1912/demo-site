@@ -52,3 +52,22 @@
 }
 
 .vbox.has-video{display:block;background:#061826}.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* step 1: helpful score card */
+.scorecard{background:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 30px #06182622;max-width:360px;width:100%;margin:0 auto;text-align:left}
+.sc-head{display:flex;gap:14px;align-items:center}
+.ring{flex:none;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p)*1%),#efe7de 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.ring b,.ring small{position:relative;grid-area:1/1;line-height:1}
+.ring b{font:700 30px "DM Serif Display",serif;color:var(--ink);transform:translateY(-6px)}
+.ring small{font-size:10.5px;color:var(--mute);transform:translateY(16px)}
+.sc-bars{flex:1;min-width:0}
+.sc-t{margin:0 0 6px;font-weight:700;font-size:15px;color:var(--ink)}
+.sc-b{margin-top:7px}
+.sc-l{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--slate)}
+.sc-l small{color:var(--mute);white-space:nowrap}
+.sc-track{height:6px;background:#efe7de;border-radius:99px;margin-top:3px;overflow:hidden}
+.sc-track i{display:block;height:100%;border-radius:99px}
+.sc-track i.r{background:var(--red)}.sc-track i.a{background:var(--amber)}.sc-track i.g{background:var(--green)}
+.sc-top{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.sc-top p{margin:6px 0 0;font-size:13.5px;color:var(--slate);line-height:1.45}

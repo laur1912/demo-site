@@ -36,10 +36,10 @@ google:['Free Google Ads score in about 2 minutes','Every fix for $200','Add SEO
 /* ---------- stats (sourced) ---------- */
 const STATS={
 ai:[['54%','of practices were never named','when people asked AI for a therapist.','LMR 2026 report, 72 practices'],
-    ['64%','more leads from AI assistants','after LMR clients made these fixes.','LMR clients, this quarter'],
-    ['33 of 48','AI answers named one practice','in our sample city. The sample practice got 8.','LMR sample audit']],
+    ['47%','of US adults used AI to find a local business','this spring, and 29% tried one because AI recommended it.','Yext, 2026'],
+    ['68%','of Google searches end without a click','in the US in early 2026. AI’s answer has to include your name.','SparkToro, 2026']],
 seo:[['62','fixes on one practice website','including 2 service pages hidden from Google.','LMR sample audit'],
-     ['90%+','of clicks go to page one','The sample site had 5 keywords sitting on page two.','LMR sample audit'],
+     ['68%','of Google searches end without a click','in the US in early 2026. Your page has to be the one Google and AI quote.','SparkToro, 2026'],
      ['300%','more organic leads','at practices like the sample after making these fixes.','LMR client results']],
 google:[['59%','more per click','for therapy practices on Google Ads this year.','LMR 2026 report, 72 practices'],
         ['$46 to $214','cost per lead','depending on specialty, across 18,442 leads.','LMR 2026 report'],
@@ -47,6 +47,13 @@ google:[['59%','more per click','for therapy practices on Google Ads this year.'
 }[KEY];
 
 /* ---------- how it works visuals ---------- */
+const SCORE={
+ai:{n:25,t:'Your AI visibility score',bars:[['Named by AI','3 of 12 questions',25,'r'],['Pages AI can quote','4 of 14 pages',30,'a'],['Insurance AI can read','Not found',8,'r']],top:'For “anxiety therapist near me,” all 4 assistants named someone else. Your anxiety page opens with a welcome message, so there was nothing to quote.'},
+seo:{n:58,t:'Your site health score',bars:[['Pages Google can find','116 of 118',92,'g'],['Titles that fit in results','31 of 118',26,'r'],['Pages linked from your site','109 of 118',70,'a']],top:'Your EMDR page is in your menu, but it’s set to be hidden from Google. Switching it back takes 2 minutes.'},
+google:{n:52,t:'Your Google Ads score',bars:[['Blocking wasted searches','2 of 8 checks',25,'r'],['Phone-ready landing page','Form 2.5 screens down',40,'a'],['Calls tracked as leads','Yes',90,'g']],top:'Job and hotline searches can click your ads. In accounts like yours that’s usually 15 to 30% of the budget.'}
+}[KEY];
+const STEP1=`<div class="mini scorecard"><div class="sc-head"><div class="ring" style="--p:${SCORE.n}"><b>${SCORE.n}</b><small>out of 100</small></div><div class="sc-bars"><p class="sc-t">${esc(SCORE.t)}</p>${SCORE.bars.map(([l,v,p,c])=>`<div class="sc-b"><div class="sc-l"><span>${esc(l)}</span><small>${esc(v)}</small></div><div class="sc-track"><i class="${c}" style="width:${p}%"></i></div></div>`).join('')}</div></div>
+  <div class="sc-top"><span class="pill p-high">Top problem</span><p>${esc(SCORE.top)}</p></div></div>`;
 const STEP2=`<div class="mini fixmini"><p class="eyebrow" style="margin:0 0 8px">Your fix list</p>
   <div class="fr"><span class="n">1</span><span><b>${KEY==='google'?'Remove the exclusions blocking leads':KEY==='seo'?'Let Google index 2 service pages':'Answer the question at the top of each service page'}</b><small>${KEY==='google'?'10 min · You':KEY==='seo'?'2 min per page · You':'2 to 3 hours · You'}</small></span><span class="pill p-high">Urgent</span></div>
   <ol class="st"><li>${KEY==='google'?'Open Audiences, keywords and content':KEY==='seo'?'Open each page’s SEO settings':'Open each page with who it’s for and where'}</li><li>${KEY==='google'?'Re-include the income groups listed':KEY==='seo'?'Switch indexing back on':'Answer the exact question clients ask'}</li></ol>
@@ -57,7 +64,7 @@ const STEP3=`<div class="mini own"><p class="eyebrow" style="margin:0 0 8px">Who
   <div class="ow"><span>${KEY==='google'?'Move the form above the fold':KEY==='seo'?'Speed up 4 slow pages':'Add FAQ answers to your site'}</span><span class="tag web">Your web person</span></div>
   <div class="ow"><span>${KEY==='google'?'Rebuild the ad groups':KEY==='seo'?'Rewrite thin service pages':'Rewrite service pages for AI'}</span><span class="tag lmr">Or hand it to LMR</span></div></div>`;
 const STEPS=[
- ['Get your free score',KEY==='google'?'Answer 8 yes or no questions. You see your score and every problem right away, and a copy lands in your inbox.':'Enter your website. You see your score and every problem right away, and a copy lands in your inbox.','score'],
+ ['Get your free score',KEY==='google'?'Answer 8 yes or no questions. You see your score, every problem and what it’s costing you, right away. A copy lands in your inbox.':'Enter your website. You see your score, every problem and what it means for you, right away. A copy lands in your inbox.',STEP1],
  [`Get the full audit, $${PRICE}`,'A strategist reviews it, then you get every fix with steps, ranked by impact. Ready in 2 to 5 business days.',STEP2],
  ['Make the fixes, or hand them off','Each fix says how long it takes and who usually does it. Most are quick. If you’d rather not, LMR can do them for you.',STEP3]
 ];
@@ -127,14 +134,17 @@ google:[['Do you need access to my Google Ads account?','Not for the free score.
 /* ---------- render ---------- */
 function vidWire(){
   const v=document.querySelector('.vbox video');if(!v)return;
-  if(window.matchMedia('(min-width:900px)').matches)v.poster=`/audits/videos/lmr-${VID}-audit-desktop-poster.jpg?v=2`;
-  const box=v.parentNode,srcs=v.querySelectorAll('source');
-  srcs[srcs.length-1].addEventListener('error',()=>{box.classList.remove('has-video');box.innerHTML='<button class="play" aria-label="Play">▶</button><span class="vlabel">Watch · 30 seconds</span><span class="vnote">Video coming soon</span>'});
-  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
+  const box=v.parentNode;
+  const pick=()=>{const k=window.matchMedia('(min-width:900px)').matches?'desktop':'vertical';if(v.dataset.k===k)return;v.dataset.k=k;
+    v.poster=`/audits/videos/lmr-${VID}-audit-${k}-poster.jpg?v=3`;v.src=`/audits/videos/lmr-${VID}-audit-${k}.mp4?v=3`;
+    if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{v.controls=true})};
+  v.addEventListener('error',()=>{box.classList.remove('has-video');box.innerHTML='<button class="play" aria-label="Play">▶</button><span class="vlabel">Watch · 30 seconds</span><span class="vnote">Video coming soon</span>'});
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.controls=true}
+  pick();window.matchMedia('(min-width:900px)').addEventListener('change',pick);
 }
 function stats(){return `<section class="sec stats"><div class="w"><div class="scards">${STATS.map(([n,l,d,s])=>`<div class="scard"><div class="sn">${esc(n)}</div><b>${esc(l)}</b><p>${esc(d)}</p><small>${esc(s)}</small></div>`).join('')}</div></div></section>`}
 function video(){return `<section class="vid"><div class="w"><div class="vgrid">
-  <div class="vbox has-video"><video playsinline muted loop autoplay preload="metadata" poster="/audits/videos/lmr-${VID}-audit-vertical-poster.jpg?v=2" aria-label="30-second overview of the ${esc(NAME)}"><source media="(min-width:900px)" src="/audits/videos/lmr-${VID}-audit-desktop.mp4?v=2" type="video/mp4"><source src="/audits/videos/lmr-${VID}-audit-vertical.mp4?v=2" type="video/mp4"></video></div>
+  <div class="vbox has-video"><video playsinline muted loop autoplay preload="metadata" aria-label="30-second overview of the ${esc(NAME)}"></video></div>
   <div><p class="eyebrow">In 30 seconds</p><h2 style="margin:8px 0 10px">${KEY==='google'?'What we look for in a therapy Google Ads account':KEY==='seo'?'What we check on a therapy practice website':'How AI decides which therapist to name'}</h2><p class="intro" style="margin:0">${KEY==='google'?'The first thing we open, and the three settings that cost practices the most.':KEY==='seo'?'The settings that hide pages from Google, and the fixes that move a page onto page one.':'Where AI gets its answers, and what your pages need so it can quote you.'}</p></div>
  </div></div></section>`}
 function how(){return `<section class="sec cream" id="how"><div class="w">
@@ -166,7 +176,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   hero.insertAdjacentHTML('afterend',video()+stats());vidWire();
   /* swap how it works */
   const oldHow=document.getElementById('how');oldHow.insertAdjacentHTML('afterend',how());oldHow.remove();
-  const slot=document.querySelector('[data-score-slot]');preview.classList.add('inslot');preview.querySelector('.tag').remove();slot.appendChild(preview);
+  
   /* before/after after the sample, FAQ + close before the email box */
   document.getElementById('sample').insertAdjacentHTML('afterend',ba());viewerWire();
   document.getElementById('more').insertAdjacentHTML('afterend',faq()+next());
