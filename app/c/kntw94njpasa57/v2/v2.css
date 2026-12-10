@@ -13,7 +13,7 @@
   --sand: #f7f0e3;
   --ink: #0a1735;
   --muted: #4a5670;
-  --display: var(--tide-display), Georgia, serif;
+  --display: var(--tide-sans), system-ui, sans-serif;
   --sans: var(--tide-sans), system-ui, sans-serif;
   background: var(--sand);
   color: var(--ink);
@@ -25,10 +25,10 @@
 .tide *, .tide *::before, .tide *::after { box-sizing: border-box; }
 .tide img, .tide video { display: block; max-width: 100%; }
 .tide h1, .tide h2, .tide h3 { margin: 0; font-weight: 400; line-height: 1.02; }
-.tide h1, .tide h2 { font-family: var(--display); letter-spacing: -0.015em; }
-.tide h2 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5.2rem); }
+.tide h1, .tide h2 { font-family: var(--display); font-weight: 750; letter-spacing: -0.035em; }
+.tide h2 { font-size: clamp(2.3rem, 1.5rem + 3.4vw, 4.4rem); }
 .tide h3 { font-family: var(--sans); font-weight: 650; font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.01em; }
-.tide em { font-style: italic; }
+.tide em { font-style: normal; }
 .tide p { margin: 0 0 1em; }
 .tide a { color: inherit; }
 .tide :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
@@ -75,7 +75,7 @@
 .tide .cycle { display: inline-block; min-width: 6.2ch; color: var(--sun); font-weight: 700; }
 .tide .cycle-word { display: inline-block; animation: tide-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .tide .sep { opacity: 0.4; }
-.tide .hero h1 { font-size: clamp(3.4rem, 1.5rem + 6.6vw, 8.2rem); line-height: 0.94; letter-spacing: -0.025em; }
+.tide .hero h1 { font-size: clamp(3rem, 1.4rem + 5.6vw, 7rem); line-height: 0.98; letter-spacing: -0.045em; }
 .tide .hero h1 em { color: var(--sun); }
 .tide .hero-lead { max-width: 38rem; font-size: 1.18rem; color: rgba(255, 255, 255, 0.8); margin-top: 2rem; }
 .tide .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.2rem; }
@@ -102,14 +102,14 @@
 .tide .ticker { background: var(--sun); overflow: hidden; border-block: 2px solid var(--ink); }
 .tide .ticker-track { list-style: none; margin: 0; padding: 1.05rem 0; display: flex; width: max-content; animation: tide-marquee 42s linear infinite; }
 .tide .ticker:hover .ticker-track { animation-play-state: paused; }
-.tide .ticker li { font: italic 400 clamp(1.4rem, 1rem + 1.2vw, 2.1rem)/1 var(--display); white-space: nowrap; padding-right: 1.6rem; display: flex; align-items: center; gap: 1.6rem; }
+.tide .ticker li { font: 700 clamp(1.4rem, 1rem + 1.2vw, 2.1rem)/1 var(--display); white-space: nowrap; padding-right: 1.6rem; display: flex; align-items: center; gap: 1.6rem; }
 .tide .star { font-style: normal; font-size: 0.8em; }
 
 /* Intro */
 .tide .intro { padding: clamp(5rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 5rem); }
 .tide .intro-in { display: grid; grid-template-columns: 1.6fr 0.8fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; }
-.tide .intro h2 { font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem); line-height: 1.02; }
-.tide .intro h2 span { color: var(--harbor); font-style: italic; }
+.tide .intro h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); line-height: 1.08; }
+.tide .intro h2 span { color: var(--harbor); }
 .tide .intro-side p { color: var(--muted); font-size: 1.1rem; }
 .tide .crisis-note { font-size: 0.95rem !important; background: #fff; border-radius: 16px; padding: 0.9rem 1.1rem; border-left: 4px solid var(--sun); }
 .tide .crisis-note a { font-weight: 700; }
@@ -134,12 +134,21 @@
 .tide .tide-control label { white-space: nowrap; font-size: 0.98rem; }
 .tide .tide-control input { flex: 1; accent-color: var(--sun); height: 32px; cursor: grab; }
 
+/* Sailboat on the waterline */
+.tide .tide-boat { position: absolute; top: -116px; left: calc(6% + var(--depth, 0) * 58%); width: 110px; height: 110px; transition: left 0.3s ease; animation: tide-rock 3.2s ease-in-out infinite; transform-origin: 50% 90%; z-index: 2; }
+.tide .tide-boat .sail-main { fill: #fff; }
+.tide .tide-boat .sail-jib { fill: var(--sun); }
+.tide .tide-boat .mast { stroke: var(--ink); stroke-width: 2.5; }
+.tide .tide-boat .hull { fill: var(--sun-2); }
+.tide .tide-boat .flag { fill: #ff6b5b; }
+@keyframes tide-rock { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-4px); } }
+
 /* Color blocks */
 .tide .blocks { padding: 0 0 clamp(5rem, 9vw, 8rem); }
 .tide .block-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .tide .block { border-radius: 30px; padding: 2rem 1.8rem; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s; }
 .tide .block:hover { transform: translateY(-6px) rotate(-0.6deg); }
-.tide .block h3 { font: 400 clamp(3rem, 2rem + 2.4vw, 4.6rem)/0.9 var(--display); letter-spacing: -0.02em; }
+.tide .block h3 { font: 700 clamp(3rem, 2rem + 2.4vw, 4.6rem)/0.9 var(--display); letter-spacing: -0.02em; }
 .tide .block p { margin: 0; font-size: 1.05rem; }
 .tide .b1 { background: var(--navy); color: #fff; }
 .tide .b1 p { color: rgba(255, 255, 255, 0.8); }
@@ -157,7 +166,7 @@
 .tide .who-card:hover { background: var(--navy); color: #fff; }
 .tide .who-card:hover p { color: rgba(255, 255, 255, 0.8); }
 .tide .who-icon { width: 76px; height: 76px; border-radius: 50%; background: #fff; color: var(--harbor); display: grid; place-items: center; margin-bottom: 1.6rem; }
-.tide .who-card h3 { font: 400 2.2rem/1 var(--display); margin-bottom: 0.7rem; }
+.tide .who-card h3 { font: 700 2.2rem/1 var(--display); margin-bottom: 0.7rem; }
 .tide .who-card p { color: var(--muted); }
 .tide .arrow-link { margin-top: auto; font-weight: 650; text-decoration: none; display: inline-flex; gap: 0.4rem; }
 .tide .arrow-link span { transition: transform 0.2s; }
@@ -189,16 +198,14 @@
 .tide .note { border-radius: 22px; background: var(--sand); padding: 1.4rem; }
 .tide .note.is-ready { background: var(--foam); animation: tide-up 0.4s ease both; }
 .tide .note-h { font: 600 0.78rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--harbor); }
-.tide .note-body { font: italic 400 1.5rem/1.3 var(--display); }
+.tide .note-body { font: 500 1.5rem/1.3 var(--display); }
 .tide .note-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .tide .note-wait { margin: 0; color: var(--muted); }
 
 /* Team */
 .tide .team { padding: clamp(5rem, 9vw, 8rem) 0; }
 .tide .team-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem 1.2rem; }
-.tide .member-photo { position: relative; aspect-ratio: 3 / 4; border-radius: 999px 999px 26px 26px; overflow: hidden; background: var(--foam); margin-bottom: 1rem; }
-.tide .member:nth-child(3n + 2) .member-photo { border-radius: 26px; }
-.tide .member:nth-child(3n) .member-photo { border-radius: 26px 26px 999px 999px; }
+.tide .member-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: var(--foam); margin-bottom: 1rem; }
 .tide .member-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
 .tide .member-line { position: absolute; inset: auto 0 0; margin: 0; padding: 2.6rem 1rem 1.1rem; background: linear-gradient(180deg, transparent, rgba(10, 23, 53, 0.92)); color: #fff; font-size: 0.92rem; line-height: 1.35; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; }
 .tide .member:hover .member-line, .tide .member:focus-within .member-line { opacity: 1; transform: none; }
@@ -219,7 +226,7 @@
 .tide .rotator { background: var(--deep); color: #fff; border-radius: 36px; padding: clamp(2rem, 4vw, 3rem); position: sticky; top: 110px; }
 .tide .rotator .eyebrow { color: var(--sun); }
 .tide .rotator figure { margin: 0; min-height: 280px; }
-.tide .rotator blockquote { margin: 0 0 1.4rem; font: 400 clamp(1.5rem, 1.1rem + 1vw, 2.1rem)/1.25 var(--display); animation: tide-up 0.45s ease both; }
+.tide .rotator blockquote { margin: 0 0 1.4rem; font: 500 clamp(1.5rem, 1.1rem + 1vw, 2.1rem)/1.25 var(--display); animation: tide-up 0.45s ease both; }
 .tide .rotator figcaption { color: rgba(255, 255, 255, 0.7); }
 .tide .rotator figcaption strong { color: #fff; }
 .tide .rotator-nav { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.6rem; }
@@ -230,7 +237,7 @@
 /* Pay */
 .tide .pay { padding: clamp(5rem, 9vw, 8rem) 0; }
 .tide .pay-in { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.tide .pay-lead { font: italic 400 1.9rem/1.25 var(--display); color: var(--harbor); margin: 1.4rem 0 !important; }
+.tide .pay-lead { font: 500 1.9rem/1.25 var(--display); color: var(--harbor); margin: 1.4rem 0 !important; }
 .tide .pay-in > div > p:last-child { color: var(--muted); font-size: 1.1rem; }
 .tide .receipt { background: #fff; padding: 2rem 2rem 1.4rem; border-radius: 8px; box-shadow: 0 30px 60px -30px rgba(10, 23, 53, 0.4); transform: rotate(1.5deg); position: relative; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.95rem; }
 .tide .receipt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: radial-gradient(circle at 10px -2px, transparent 10px, #fff 11px) 0 0 / 20px 12px repeat-x; }
@@ -244,7 +251,7 @@
 .tide .faq { background: #fff; padding: clamp(5rem, 9vw, 8rem) 0; border-radius: 48px; margin: 0 clamp(0.5rem, 1.5vw, 1.5rem); }
 .tide .qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0 0 2.6rem; }
 .tide .qa { border-radius: 26px; padding: 1.6rem; }
-.tide .qa dt { font: 400 1.6rem/1.1 var(--display); margin-bottom: 0.8rem; }
+.tide .qa dt { font: 650 1.6rem/1.1 var(--display); margin-bottom: 0.8rem; }
 .tide .qa dd { margin: 0; }
 .tide .c1 { background: var(--sun); }
 .tide .c2 { background: var(--foam); }
@@ -254,7 +261,7 @@
 .tide .faq-list details { border-bottom: 2px solid var(--ink); }
 .tide .faq-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; cursor: pointer; }
 .tide .faq-list summary::-webkit-details-marker { display: none; }
-.tide .faq-list summary h3 { font: 400 clamp(1.5rem, 1.2rem + 0.8vw, 2rem)/1.1 var(--display); }
+.tide .faq-list summary h3 { font: 600 clamp(1.5rem, 1.2rem + 0.8vw, 2rem)/1.1 var(--display); }
 .tide .chev { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--sun); position: relative; transition: transform 0.3s; }
 .tide .chev::before { content: ""; position: absolute; left: 50%; top: 45%; width: 10px; height: 10px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); }
 .tide details[open] .chev { transform: rotate(180deg); }
@@ -277,7 +284,7 @@
 /* Footer */
 .tide .foot { background: var(--deep); color: rgba(255, 255, 255, 0.75); padding: 3rem 0 2rem; }
 .tide .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; }
-.tide .foot-big { font: 400 clamp(2rem, 1.4rem + 1.8vw, 3rem)/1 var(--display); color: #fff; max-width: 10ch; }
+.tide .foot-big { font: 700 clamp(2rem, 1.4rem + 1.8vw, 3rem)/1 var(--display); color: #fff; max-width: 10ch; }
 .tide .foot h2 { font: 700 0.78rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sun); margin-bottom: 1rem; }
 .tide .foot address { font-style: normal; }
 .tide .foot a { color: #fff; }

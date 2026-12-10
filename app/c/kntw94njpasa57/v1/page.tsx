@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { practice, nav, pillars, concerns, promise, reviews, steps, privatePay, quickAnswers, faqs, jsonLd, base } from "../content";
+import { practice, nav, pillars, concerns, promise, steps, privatePay, quickAnswers, faqs, surface, jsonLd, base } from "../content";
 import { accSerif, accSans } from "../fonts";
 import { DemoSwitch } from "../DemoSwitch";
-import { PageEffects, CheckIn, Surface, AudienceTabs, TeamCarousel } from "./Interactive";
+import { PageEffects, CheckIn, AudienceTabs, TeamCarousel } from "./Interactive";
+import { Tide, ReviewRotator } from "../Shared";
 import "./v1.css";
 
 const title = "Annapolis Counseling Center | Therapy in Annapolis, MD and Online";
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: { title, description, type: "website" },
 };
+
+const tickerItems = [...surface, "Sleep that won't come", "Feeling stuck", "A big life change", "Too many what-ifs"];
 
 const Dot = () => <span className="dot" aria-hidden="true">.</span>;
 
@@ -33,6 +36,7 @@ export default function AnnapolisV1() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(`${base}/v1`, description)) }} />
       <PageEffects />
       <a className="skip" href="#main">Skip to content</a>
+      <div className="progress" aria-hidden="true"><span /></div>
 
       <div className="utility">
         <div className="wrap">
@@ -116,20 +120,19 @@ export default function AnnapolisV1() {
           <Waves />
         </section>
 
-        {/* QUICK ANSWERS */}
-        <section className="answers" aria-labelledby="answers-h">
-          <div className="wrap">
-            <h2 id="answers-h" className="kicker">Quick answers</h2>
-            <dl className="answer-grid">
-              {quickAnswers.map((a) => (
-                <div key={a.q} className="answer" data-reveal>
-                  <dt>{a.q}</dt>
-                  <dd data-speakable>{a.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        {/* TICKER */}
+        <div className="ticker" aria-label="Things people tell us when they first call">
+          <ul className="ticker-track">
+            {[0, 1].map((k) =>
+              tickerItems.map((t) => (
+                <li key={`${k}-${t}`} aria-hidden={k === 1 ? true : undefined}>
+                  {t}
+                  <span className="star" aria-hidden="true">✳</span>
+                </li>
+              )),
+            )}
+          </ul>
+        </div>
 
         {/* IT STINKS */}
         <section className="stinks" aria-labelledby="stinks-h">
@@ -150,25 +153,22 @@ export default function AnnapolisV1() {
           </div>
         </section>
 
-        {/* WAVES */}
+        {/* BELOW THE SURFACE */}
         <section className="deep" aria-labelledby="deep-h">
-          <div className="wrap split split-wide">
-            <div className="split-copy" data-reveal>
-              <h2 id="deep-h">
+          <div className="wrap">
+            <div className="deep-head">
+              <h2 id="deep-h" data-reveal>
                 We don&apos;t stop at the waves. We look at what&apos;s stirring them.
               </h2>
-              <p>
-                We&apos;ll help with what feels hard right now, and we&apos;ll stay curious about what&apos;s underneath it. That way therapy does more than get you
-                through the week. It helps you build change that lasts.
-              </p>
-              <p>
-                With a team that brings a wide range of specialties and approaches, we can connect you with someone who fits what you need, all under one roof.
-              </p>
-              <a className="btn btn-gold" href="#team">
-                Find your therapist
-              </a>
+              <div data-reveal>
+                <p>
+                  We&apos;ll help with what feels hard right now, and we&apos;ll stay curious about what&apos;s underneath it, so the change lasts longer than
+                  the week. With a wide range of specialties under one roof, we can connect you with someone who fits.
+                </p>
+                <a className="btn btn-navy" href="#team">Find your therapist</a>
+              </div>
             </div>
-            <Surface />
+            <Tide />
           </div>
         </section>
 
@@ -256,44 +256,22 @@ export default function AnnapolisV1() {
           <TeamCarousel startHref={practice.links.start} teamHref={practice.links.team} />
         </section>
 
-        {/* PROMISE */}
+        {/* PROMISE + REVIEWS */}
         <section className="promise" aria-labelledby="promise-h">
-          <div className="wrap">
-            <div className="section-head">
+          <div className="wrap promise-in">
+            <div>
               <h2 id="promise-h">You&apos;ll feel like we&apos;re all in for you.</h2>
-              <p>That&apos;s our promise, and it shapes everything from your first phone call to your last session.</p>
+              <p className="promise-lead">That&apos;s our promise, and it shapes everything from your first phone call to your last session.</p>
+              <ul className="promise-list">
+                {promise.map((p) => (
+                  <li key={p.title} data-reveal>
+                    <h3>{p.title}</h3>
+                    <p>{p.body}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="promise-row">
-              {promise.map((p, i) => (
-                <li key={p.title} data-reveal>
-                  <span className="num" aria-hidden="true">0{i + 1}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* REVIEWS */}
-        <section className="reviews" aria-labelledby="reviews-h">
-          <div className="wrap">
-            <div className="section-head row">
-              <h2 id="reviews-h">In their words</h2>
-              <div className="actions">
-                <a className="text-link" href={practice.links.reviews}>Read more reviews</a>
-              </div>
-            </div>
-            <div className="review-row">
-              {reviews.map((r) => (
-                <figure key={r.who} data-reveal>
-                  <blockquote>{r.quote}</blockquote>
-                  <figcaption>
-                    <strong>{r.who}</strong> {r.where}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <ReviewRotator reviewsHref={practice.links.reviews} />
           </div>
         </section>
 
@@ -332,39 +310,53 @@ export default function AnnapolisV1() {
 
         {/* FAQ */}
         <section className="faq" id="faq" aria-labelledby="faq-h">
-          <div className="wrap faq-grid">
-            <div className="section-head left">
-              <h2 id="faq-h">Common questions</h2>
+          <div className="wrap">
+            <div className="section-head row">
+              <h2 id="faq-h">Asked and answered</h2>
               <p>
-                Still wondering about something? Call <a href={`tel:${practice.tel}`}>{practice.phone}</a> and a real person will walk you through it.
+                Straight answers to the questions people ask us most. Still wondering? Call <a href={`tel:${practice.tel}`}>{practice.phone}</a>.
               </p>
             </div>
-            <div className="accordion">
-              {faqs.map((f, i) => (
-                <details key={f.q} open={i === 0}>
-                  <summary>
-                    <h3>{f.q}</h3>
-                    <span className="plus" aria-hidden="true" />
-                  </summary>
-                  <p data-speakable>{f.a}</p>
-                </details>
+            <dl className="qa-grid">
+              {quickAnswers.map((q, i) => (
+                <div key={q.q} className={`qa c${i + 1}`} data-reveal>
+                  <dt>{q.q}</dt>
+                  <dd data-speakable>{q.a}</dd>
+                </div>
               ))}
+            </dl>
+            <div className="accordion faq-list">
+              {faqs
+                .filter((f) => !quickAnswers.some((q) => q.q === f.q))
+                .map((f) => (
+                  <details key={f.q}>
+                    <summary>
+                      <h3>{f.q}</h3>
+                      <span className="plus" aria-hidden="true" />
+                    </summary>
+                    <p data-speakable>{f.a}</p>
+                  </details>
+                ))}
             </div>
           </div>
         </section>
 
         {/* CTA */}
-        <section className="cta" aria-labelledby="cta-h">
-          <div className="hero-sun cta-sun" aria-hidden="true" />
-          <div className="wrap cta-in" data-reveal>
-            <p className="kicker light">No pressure. Just information.</p>
+        <section className="sunset" aria-labelledby="cta-h">
+          <div className="sunset-sun" aria-hidden="true" />
+          <svg className="sunset-waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 80 C 240 30 480 130 720 80 C 960 30 1200 130 1440 80 L1440 200 L0 200 Z" />
+            <path d="M0 120 C 260 80 500 160 760 120 C 1020 80 1240 160 1440 120 L1440 200 L0 200 Z" />
+          </svg>
+          <div className="wrap sunset-in" data-reveal>
+            <p className="kicker">No pressure. Just information.</p>
             <h2 id="cta-h">Thinking about counseling?</h2>
             <p>Reach out with your questions, or let us match you with a therapist. Small steps can make a big difference.</p>
             <div className="actions center">
-              <a className="btn btn-gold" href={practice.links.start}>Get started</a>
-              <a className="btn btn-outline-light" href={`tel:${practice.tel}`}>Call {practice.phone}</a>
+              <a className="btn btn-navy" href={practice.links.start}>Get started</a>
+              <a className="btn btn-ghost" href={`tel:${practice.tel}`}>Call {practice.phone}</a>
             </div>
-            <p className="small light">
+            <p className="small">
               Prefer email? <a href={`mailto:${practice.email}`}>{practice.email}</a>
             </p>
           </div>

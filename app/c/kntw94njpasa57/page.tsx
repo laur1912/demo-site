@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { base, practice } from "./content";
-import { accSerif, accSans, tideDisplay, tideSans } from "./fonts";
+import { accSerif, accSans, tideSans } from "./fonts";
 import "./chooser.css";
 
 export const metadata: Metadata = {
@@ -13,22 +13,22 @@ const options = [
   {
     href: `${base}/v1`,
     n: "Version 1",
-    name: "Your draft, refined",
-    body: "The 2026 home page you've been working on, with the same colors, fonts, and copy. Sections run wider, the hero gets a sunrise and your video in an arch, and it adds quick answers for search and AI tools, a tappable stress check-in, and a team carousel.",
+    name: "Light and familiar",
+    body: "Your 2026 draft with its colors, serif type, and copy, opened up wider and lighter. Adds a scrolling line of what clients tell you, a sailboat slider that shows what sits under the surface, rotating reviews, color-coded quick answers, and a sunset to close.",
     cls: "p1",
   },
   {
     href: `${base}/v2`,
     n: "Version 2",
-    name: "Bolder: harbor and sunrise",
-    body: "A new direction built on your navy and gold. Deep harbor hero with big type and a rising sun, a slider that lowers the water to show what's underneath, a three-question tool that writes a note to your intake team, and a sunset closing section.",
+    name: "Bold and modern",
+    body: "The same story told louder. A deep navy hero with a rising sun and big bold type, color-block sections, the sailboat slider, a three-question tool that writes a note to your intake team, and the same sunset close.",
     cls: "p2",
   },
 ];
 
 export default function AnnapolisChooser() {
   return (
-    <main className={`acc-choose ${accSerif.variable} ${accSans.variable} ${tideDisplay.variable} ${tideSans.variable}`}>
+    <main className={`acc-choose ${accSerif.variable} ${accSans.variable} ${tideSans.variable}`}>
       <div className="in">
         <p className="kick">
           {/* eslint-disable-next-line @next/next/no-img-element */}

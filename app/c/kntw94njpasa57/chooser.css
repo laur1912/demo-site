@@ -20,7 +20,7 @@
 .acc-choose .p1 .t-wave { background: #e4f0fa; }
 .acc-choose .p2 { background: radial-gradient(circle at 80% 30%, #18346f, #0a1735 65%); }
 .acc-choose .p2 .t-sun { width: 26%; aspect-ratio: 1; right: 10%; top: 14%; background: radial-gradient(circle at 35% 35%, #ffe08a, #ffc23d 45%, #ff9f43); box-shadow: 40px 30px 0 10px rgba(125, 151, 242, 0.45); }
-.acc-choose .p2 .t-h { font: 400 clamp(1.4rem, 3vw, 2.3rem) var(--tide-display), serif; color: #fff; width: 52%; }
+.acc-choose .p2 .t-h { font: 750 clamp(1.3rem, 2.8vw, 2.1rem)/1 var(--tide-sans), sans-serif; letter-spacing: -0.03em; color: #fff; width: 52%; }
 .acc-choose .p2 .t-wave { background: #ffc23d; height: 18%; bottom: 0; left: 0; right: 0; border-radius: 0; }
 .acc-choose .n { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d9952b; padding: 0 0.6rem; }
 .acc-choose h2 { font: 500 1.9rem/1.15 var(--acc-serif), serif; color: #12305f; margin: 0.4rem 0 0.7rem; padding: 0 0.6rem; }
