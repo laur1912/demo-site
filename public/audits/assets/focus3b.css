@@ -174,3 +174,4 @@
 @media(prefers-reduced-motion:reduce){.lp-notes li,.mk{animation:none}.lp-page,.lp-knob{transition:none}}
 .mk{border:2px solid #fff}
 @media(max-width:899px){.lp-side{display:contents}.lp-toggle{order:1}.lp-ad{order:2}.lp-stage{order:3}.lp-notes{order:4}.lp-res{order:5}.lp{gap:14px}.lp-stage{margin:8px 0}}
+@media(max-width:760px){.sticky{transform:translateY(110%);transition:transform .3s}.sticky.show{transform:none}}

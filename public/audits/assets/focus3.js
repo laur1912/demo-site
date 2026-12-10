@@ -243,6 +243,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('more').insertAdjacentHTML('afterend',faq()+next());
   /* nav */
   const nav=document.querySelector('.tb nav');if(nav)nav.innerHTML='<a href="#how">How it works</a><a href="#sample">Sample audit</a><a href="#before-after">Before and after</a><a href="#price">Price</a><a href="#faq">FAQ</a>';
+  /* sticky bar only when no other score button is on screen */
+  const sticky=document.querySelector('.sticky');
+  if(sticky){const tg=[...document.querySelectorAll('.hero .cta, .sec.close, #price')];
+    const upd=()=>{const H=innerHeight;const any=tg.some(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<H-70});sticky.classList.toggle('show',!any&&scrollY>200)};
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
   /* new buttons reuse the existing free score drawer */
   const opener=hero.querySelector('[data-open-score]');
   document.querySelectorAll('[data-r3-score]').forEach(b=>b.onclick=e=>{e.preventDefault();opener.click()});
