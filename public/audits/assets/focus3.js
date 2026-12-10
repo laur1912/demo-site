@@ -127,14 +127,14 @@ google:[['Do you need access to my Google Ads account?','Not for the free score.
 /* ---------- render ---------- */
 function vidWire(){
   const v=document.querySelector('.vbox video');if(!v)return;
-  if(window.matchMedia('(min-width:900px)').matches)v.poster=`/audits/videos/lmr-${VID}-audit-desktop-poster.jpg`;
+  if(window.matchMedia('(min-width:900px)').matches)v.poster=`/audits/videos/lmr-${VID}-audit-desktop-poster.jpg?v=2`;
   const box=v.parentNode,srcs=v.querySelectorAll('source');
   srcs[srcs.length-1].addEventListener('error',()=>{box.classList.remove('has-video');box.innerHTML='<button class="play" aria-label="Play">▶</button><span class="vlabel">Watch · 30 seconds</span><span class="vnote">Video coming soon</span>'});
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
 }
 function stats(){return `<section class="sec stats"><div class="w"><div class="scards">${STATS.map(([n,l,d,s])=>`<div class="scard"><div class="sn">${esc(n)}</div><b>${esc(l)}</b><p>${esc(d)}</p><small>${esc(s)}</small></div>`).join('')}</div></div></section>`}
 function video(){return `<section class="vid"><div class="w"><div class="vgrid">
-  <div class="vbox has-video"><video playsinline muted loop autoplay preload="metadata" poster="/audits/videos/lmr-${VID}-audit-vertical-poster.jpg" aria-label="30-second overview of the ${esc(NAME)}"><source media="(min-width:900px)" src="/audits/videos/lmr-${VID}-audit-desktop.mp4" type="video/mp4"><source src="/audits/videos/lmr-${VID}-audit-vertical.mp4" type="video/mp4"></video></div>
+  <div class="vbox has-video"><video playsinline muted loop autoplay preload="metadata" poster="/audits/videos/lmr-${VID}-audit-vertical-poster.jpg?v=2" aria-label="30-second overview of the ${esc(NAME)}"><source media="(min-width:900px)" src="/audits/videos/lmr-${VID}-audit-desktop.mp4?v=2" type="video/mp4"><source src="/audits/videos/lmr-${VID}-audit-vertical.mp4?v=2" type="video/mp4"></video></div>
   <div><p class="eyebrow">In 30 seconds</p><h2 style="margin:8px 0 10px">${KEY==='google'?'What we look for in a therapy Google Ads account':KEY==='seo'?'What we check on a therapy practice website':'How AI decides which therapist to name'}</h2><p class="intro" style="margin:0">${KEY==='google'?'The first thing we open, and the three settings that cost practices the most.':KEY==='seo'?'The settings that hide pages from Google, and the fixes that move a page onto page one.':'Where AI gets its answers, and what your pages need so it can quote you.'}</p></div>
  </div></div></section>`}
 function how(){return `<section class="sec cream" id="how"><div class="w">
