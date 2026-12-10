@@ -72,3 +72,17 @@
 .sc-top{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .sc-top p{margin:6px 0 0;font-size:13.5px;color:var(--slate);line-height:1.45}
 .vbox iframe.motion{width:100%;height:100%;border:0;display:block;pointer-events:none}
+
+/* hero headline as one block */
+.hero h1.hl{max-width:none;font-family:"DM Serif Display",serif;font-weight:400;color:#fff;margin:14px 0 0;line-height:1.05}
+.hl .pre,.hl .rest{display:block;font-size:clamp(32px,7.6vw,50px);line-height:1.08;letter-spacing:-.01em}
+.hl .pre{margin-bottom:2px}
+.hl .num{display:block;font-size:clamp(84px,22vw,140px);line-height:.92;color:var(--teal);letter-spacing:-.025em;margin:2px 0 6px}
+.hl .rest{max-width:15ch}
+.hero .lede{margin-top:18px}
+@media(min-width:900px){.hl .rest{max-width:16ch}}
+.hl .num{line-height:.98;margin:4px 0 10px}
+@media(min-width:900px){.hl .pre,.hl .rest{font-size:clamp(38px,3.4vw,48px)}.hl .num{font-size:clamp(110px,9.5vw,136px);margin:0 0 12px}.hl .rest{max-width:19ch}}
+.hl .pre + .num{margin-top:-4px}
+@media(min-width:900px){.hl .pre + .num{margin-top:-16px}.hl .rest{max-width:22ch}}
+@media(max-width:899px){.hl .rest{max-width:none}}

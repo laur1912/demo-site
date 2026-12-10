@@ -41,9 +41,9 @@ seo:{
   name:'Core SEO Audit',short:'Core SEO',price:150,file:'/audits/seo.html',
   pitch:'A full crawl of your site. Every technical and on-page issue holding back your rankings, ranked by priority.',
   stat:'62',statLine:'fixes on one practice website, including 2 service pages hidden from Google.',
-  hero:{big:'62',h1:'fixes on one therapy practice website, including 2 service pages hidden from Google.',
-    lede:'How many are on yours? We crawl your site and score it against what ranks for therapy practices. Free, about 2 minutes.',
-    cta:'Get my free SEO score',src:'From the sample audit further down this page.'},
+  hero:{pre:'It takes',big:'2 minutes',h1:'to see what’s keeping your practice off page one.',
+    lede:'Enter your website. We check it against what ranks for therapy practices and show you every problem we find, free.',
+    cta:'Get my free SEO score',src:'We only read your public pages. Nothing on your site changes.'},
   preview:{score:58,label:'Site Health',sub:'14 problems found',issues:[['high','A service page is hidden from Google','It’s in your menu, but search engines are told to skip it.'],['med','6 pages share the same title','Google can’t tell them apart, so it may show the wrong one.']]},
   free:['Your site health score out of 100','Every broken page and hidden page we find','Which pages are slow on a phone','Every problem we find, ranked by impact'],
   paid:['A full crawl of every page, not a sample','Step-by-step fixes, with suggested titles and descriptions written for you','The keywords you’re closest to page one for','Time and owner for each fix'],
@@ -71,7 +71,7 @@ google:{
   name:'Google Ads Audit',short:'Google Ads',price:200,file:'/audits/google-ads.html',
   pitch:'Where your ad budget goes, which searches waste it, and the settings to change first.',
   stat:'Up to 2x',statLine:'the leads from the same Google Ads budget, at practices that made the fixes.',
-  hero:{eyebrow:'Therapy practice owners saw',big:'Up to 2x',h1:'more leads after using this Google Ads audit.',
+  hero:{pre:'Therapy practice owners saw',big:'up to 2x',h1:'more leads after using this audit.',
     lede:'Is your budget going to searches that turn into clients? Get your free Google Ads score in about 2 minutes.',
     cta:'Get my free Google Ads score',src:'LMR clients cut cost per lead 8 to 53% after making these fixes. At the same budget, that’s up to 2x the leads.'},
   preview:{score:52,label:'Account Health',sub:'5 problems found',issues:[['high','Job and hotline searches can click your ads','These clicks cost the same as a real client search.'],['high','Phone visitors have no fast way to call you','Most therapy searches happen on phones.']]},
@@ -116,9 +116,8 @@ function hero(){
   const h=P.hero,pv=P.preview,[w,wc]=word(pv.score);
   return `<section class="hero"><div class="w grid">
    <div>
-    <p class="eyebrow">${esc(h.eyebrow||'Therapy practice owners')}</p>
-    <div class="big">${esc(h.big)}</div>
-    <h1>${esc(h.h1)}</h1>
+    <p class="eyebrow">LMR ${esc(P.name)}</p>
+    <h1 class="hl">${h.pre?`<span class="pre">${esc(h.pre)}</span>`:''}<span class="num">${esc(h.big)}</span> <span class="rest">${esc(h.h1)}</span></h1>
     <p class="lede">${esc(h.lede)}</p>
     <div class="cta"><button class="btn green block" data-open-score>${esc(h.cta)}</button></div>
     <p class="fine">Free · a copy goes to your inbox · no sales call</p>
