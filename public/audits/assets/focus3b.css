@@ -71,3 +71,4 @@
 .sc-track i.r{background:var(--red)}.sc-track i.a{background:var(--amber)}.sc-track i.g{background:var(--green)}
 .sc-top{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .sc-top p{margin:6px 0 0;font-size:13.5px;color:var(--slate);line-height:1.45}
+.vbox iframe.motion{width:100%;height:100%;border:0;display:block;pointer-events:none}
