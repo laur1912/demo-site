@@ -175,3 +175,10 @@
 .mk{border:2px solid #fff}
 @media(max-width:899px){.lp-side{display:contents}.lp-toggle{order:1}.lp-ad{order:2}.lp-stage{order:3}.lp-notes{order:4}.lp-res{order:5}.lp{gap:14px}.lp-stage{margin:8px 0}}
 @media(max-width:760px){.sticky{transform:translateY(110%);transition:transform .3s}.sticky.show{transform:none}}
+/* buttons: LMR palette. Navy on light sections, mint on dark ones */
+:root{--cream:#FFF4ED}
+.btn.green{background:var(--ink);color:#fff}
+.btn.green:hover{background:#12283A}
+.hero .btn.green,.tb .btn.green,.sec.close .btn.green,.vid .btn.green,.lp-res .btn.green,.addon.bundle .btn.green{background:#BFE6D2;color:#061826}
+.hero .btn.green:hover,.tb .btn.green:hover,.sec.close .btn.green:hover,.vid .btn.green:hover{background:#a9dcc2}
+.btn:focus-visible{outline:3px solid #9ED3DC;outline-offset:2px}
