@@ -20,7 +20,8 @@ function seek(t){
     s.style.transform=`translateY(${(1-fin)*0.6-fout*0.4}rem)`;
   });
   document.querySelectorAll('[data-in]').forEach(el=>{
-    const p=ease((t-(+el.dataset.in))/0.55),fx=el.dataset.fx||'up';
+    let p=ease((t-(+el.dataset.in))/0.55);const fx=el.dataset.fx||'up';
+    if(el.dataset.out)p=Math.min(p,1-ease((t-(+el.dataset.out))/0.35));
     el.style.opacity=p;
     el.style.transform=fx==='pop'?`scale(${0.85+0.15*p})`:fx==='left'?`translateX(${(1-p)*1.2}rem)`:fx==='none'?'':`translateY(${(1-p)*0.8}rem)`;
   });

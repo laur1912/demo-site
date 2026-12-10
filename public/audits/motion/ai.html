@@ -1,59 +1,50 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css?v=7"></head><body>
 <div id="bg"><div class="blob b1"></div><div class="blob b2"></div></div>
 <div class="brand"><span class="mk">LMR</span><span class="dot"></span>AI Visibility Audit</div>
 
-<section class="scene" data-s="0" data-e="5.2">
- <div class="cap"><p class="kick" data-in="0.1">Someone asks AI for a therapist</p><h2 data-in="0.25">AI names a few practices. Is yours one of them?</h2></div>
- <div class="vis"><div class="card" data-in="0.4">
-  <div class="chead"><span class="dotc"></span><span class="dotc"></span><span class="dotc"></span><b style="margin-left:.3rem">AI assistant</b></div>
-  <div class="ask" data-type="Who’s a good anxiety therapist in Denver?" data-t0="0.7" data-d="1.2"></div>
-  <div class="say" data-in="2.1"><div>Here are a few well-reviewed options:</div><ol>
-   <li data-in="2.4"><b>Lakeview Wellness Center</b></li><li data-in="2.65"><b>Cedar Path Counseling</b></li><li data-in="2.9"><b>Mile High Mind Studio</b></li></ol></div>
-  <div class="flag" data-in="3.6" data-fx="pop">Your practice: not mentioned</div>
+<section class="scene" data-s="0" data-e="14.2">
+ <div class="cap capstack">
+  <div data-in="0.1" data-out="4.6"><p class="kick">Tonight, in your city</p><h2>Someone asks ChatGPT for a therapist</h2></div>
+  <div data-in="4.9" data-out="9.6"><p class="kick">ChatGPT answers</p><h2>It names three practices</h2></div>
+  <div data-in="9.9"><p class="kick">Your practice</p><h2>Not in the answer. They call someone else.</h2></div>
+ </div>
+ <div class="vis"><div class="chatwrap">
+  <div class="gpt" data-in="0.3">
+   <div class="top">ChatGPT<span>Illustration</span></div>
+   <div class="body">
+    <div class="me" data-in="3.4" data-fx="pop">Therapist for anxiety near me that takes insurance</div>
+    <div class="think" data-in="4" data-out="5">Thinking…</div>
+    <div class="bot" data-in="5.2">Here are a few well-reviewed options:
+     <ol><li data-in="5.7"><b>Lakeview Wellness Center</b> <span>· evening hours</span></li>
+     <li data-in="6.4"><b>Cedar Path Counseling</b> <span>· anxiety and trauma</span></li>
+     <li data-in="7.1"><b>Mile High Mind Studio</b> <span>· online booking</span></li></ol></div>
+   </div>
+   <div class="inp"><span data-type="Therapist for anxiety near me that takes insurance" data-t0="0.9" data-d="2.2" data-in="0.3" data-fx="none" data-out="3.2"></span><span class="send">↑</span></div>
+  </div>
+  <div class="stampwrap"><div class="stamp" data-in="10.3" data-fx="pop">Your practice didn’t show up<small>0 of 3 names</small></div></div>
  </div></div>
 </section>
 
-<section class="scene stat2" data-s="5.2" data-e="11.5">
- <div class="st" data-in="5.4"><div class="big" data-count="47" data-suf="%" data-t0="5.5" data-d="1.2">0</div><div class="line">of US adults used AI to find a local business this spring</div><div class="s">Yext, 2026</div></div>
- <div class="st" data-in="7.9"><div class="big" data-count="54" data-suf="%" data-t0="8" data-d="1.2">0</div><div class="line">of therapy practices were never named when people asked AI for a therapist</div><div class="s">LMR 2026 report, 72 practices</div></div>
+<section class="scene stat2" data-s="14.2" data-e="19.6">
+ <div class="st" data-in="14.4"><div class="big" data-count="47" data-suf="%" data-t0="14.5" data-d="1.1">0%</div><div class="line">of US adults used AI to find a local business this spring</div><div class="s">Yext, 2026</div></div>
+ <div class="st" data-in="15.9"><div class="big" data-count="29" data-suf="%" data-t0="16" data-d="1.1">0%</div><div class="line">tried a business because AI recommended it</div><div class="s">Yext, 2026</div></div>
 </section>
 
-<section class="scene" data-s="11.5" data-e="16.6">
- <div class="cap"><p class="kick" data-in="11.7">What we check: your website</p><h2 data-in="11.85">AI cited Brightwater’s site in 2 of 48 answers</h2></div>
- <div class="vis"><div class="card" data-in="12.2"><div class="chead"><b>What AI found on the site</b></div>
-  <div class="row" data-in="12.6"><span>Service pages open with a welcome message</span><span class="tag t-red">No answer</span></div>
-  <div class="row" data-in="13.0"><span>EMDR and teen pages</span><span class="tag t-red">Hidden</span></div>
-  <div class="row" data-in="13.4"><span>Insurance page</span><span class="tag t-red">Error</span></div>
- </div>
- <div class="card" data-in="14.5"><div class="quote">“I couldn’t confirm which plans Brightwater accepts. Their insurance page didn’t load.”<cite>Perplexity</cite></div></div></div>
- <div class="src" data-in="12.3">Sample audit: Brightwater Counseling Group, Denver</div>
-</section>
-
-<section class="scene" data-s="16.6" data-e="21.6">
- <div class="cap"><p class="kick" data-in="16.8">How a page gets quoted</p><h2 data-in="16.95">AI repeats what your page says plainly</h2></div>
- <div class="vis">
-  <div class="card" data-in="17.3"><div class="chead"><b>Before</b><span class="tag t-red">Nothing to quote</span></div>
-   <div class="quote" style="border-color:var(--red)">“Every relationship goes through ups and downs.”</div></div>
-  <div class="card" data-in="18.5"><div class="chead"><b>After</b><span class="tag t-grn">Ready to quote</span></div>
-   <div class="quote" style="border-color:var(--green);font-style:normal;color:var(--ink)">Couples therapy in Columbus, in person or by video anywhere in Ohio. In network with 24 insurance plans. The first step is a free 15-minute call.</div></div>
- </div>
- <div class="src" data-in="17.1">Couples therapy page from LMR’s before and after examples</div>
-</section>
-
-<section class="scene" data-s="21.6" data-e="25.9">
- <div class="cap"><p class="kick" data-in="21.8">What you get</p><h2 data-in="21.95">Every fix for your site, ranked by impact</h2></div>
- <div class="vis"><div class="card" data-in="22.2">
-  <div class="fix" data-in="22.5"><span class="n">1</span><span><b>Unhide the EMDR and teen pages and answer the question up top</b><small>1 hour · You</small></span><span class="tag t-amb">High</span></div>
-  <div class="fix" data-in="22.9"><span class="n">2</span><span><b>Fix the insurance page so AI can name your plans</b><small>30 min · Your web person</small></span><span class="tag t-amb">High</span></div>
-  <div class="fix" data-in="23.3"><span class="n">3</span><span><b>Add FAQ answers written the way people ask AI</b><small>1 to 2 hours · You</small></span><span class="tag t-blu">Medium</span></div>
+<section class="scene" data-s="19.6" data-e="25.6">
+ <div class="cap"><p class="kick" data-in="19.8">Your free AI score</p><h2 data-in="19.95">See how often AI names you, and what on your site to fix</h2></div>
+ <div class="vis"><div class="card" data-in="20.4">
+  <div class="chead"><b>AI Visibility</b><span class="tag t-blu">Example score</span></div>
+  <div class="score"><div class="dial"><b data-count="25" data-t0="20.7" data-d="1">0</b></div><div><b style="font-size:.8rem">Named in 3 of 12 questions</b><div style="font-size:.6rem;color:var(--mute);margin-top:.15rem">Asked in ChatGPT, Gemini, Perplexity and Claude</div></div></div>
+  <div class="row" data-in="21.6" style="margin-top:.5rem"><span>4 practices get named before yours</span><span class="tag t-red">High</span></div>
+  <div class="row" data-in="22"><span>Your insurance page gives AI no answer</span><span class="tag t-red">High</span></div>
  </div></div>
 </section>
 
-<section class="scene cta" data-s="25.9" data-e="30">
- <h2 data-in="26.1">Find out if AI names your practice</h2>
- <div class="btn" data-in="26.6" data-fx="pop">Get my free AI score</div>
- <div class="sub" data-in="27.0">About 2 minutes. Every fix for $150.</div>
- <div class="lmr" data-in="27.4">LMR</div>
+<section class="scene cta" data-s="25.6" data-e="30">
+ <h2 data-in="25.8">Find out if AI names your practice</h2>
+ <div class="btn" data-in="26.3" data-fx="pop">Get my free AI score</div>
+ <div class="sub" data-in="26.7">About 2 minutes. Every fix for $150.</div>
+ <div class="lmr" data-in="27.1">LMR</div>
 </section>
 <div id="prog"></div>
-<script src="engine.js"></script></body></html>
+<script src="engine.js?v=7"></script></body></html>
