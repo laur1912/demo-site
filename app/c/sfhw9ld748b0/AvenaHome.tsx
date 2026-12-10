@@ -184,10 +184,10 @@ export function AvenaHome({ version }: { version: 1 | 2 }) {
               <div className="av-seal" aria-hidden="true">
                 <svg viewBox="0 0 200 200">
                   <defs>
-                    <path id="av-seal-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+                    <path id="av-seal-path" d="M100,26 A74,74 0 0,1 174,100 A74,74 0 0,1 100,174 A74,74 0 0,1 26,100 A74,74 0 0,1 100,26" />
                   </defs>
                   <text>
-                    <textPath href="#av-seal-path">In-network · Aetna · BCBS · UnitedHealthcare · Private pay ·</textPath>
+                    <textPath href="#av-seal-path" textLength="458" lengthAdjust="spacing">In-network · Aetna · BCBS · UnitedHealthcare · Private pay ·</textPath>
                   </text>
                 </svg>
                 <span className="av-seal-core">

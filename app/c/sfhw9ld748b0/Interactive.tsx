@@ -306,9 +306,8 @@ export function ConsultForm() {
   );
 }
 
-/* Review bar: switch versions and read the color rationale ------------- */
+/* Review bar: switch versions ------------- */
 export function ReviewBar({ version }: { version: 1 | 2 }) {
-  const [why, setWhy] = useState(false);
   const [embedded, setEmbedded] = useState(false);
   useEffect(() => {
     try {
@@ -333,21 +332,6 @@ export function ReviewBar({ version }: { version: 1 | 2 }) {
             Version 2<span className="av-review-sub"> · Current colors</span>
           </Link>
         </div>
-        <button type="button" className="av-review-why" aria-expanded={why} aria-controls="av-review-pop" onClick={() => setWhy(!why)}>
-          Why we suggest version 1
-        </button>
-      </div>
-      <div id="av-review-pop" className="av-review-pop" hidden={!why}>
-        <p>Both versions share the same layout and content, so the colors and fonts are the only difference.</p>
-        <ul>
-          <li>It keeps Avena&rsquo;s navy and sky blue, so the brand still feels like Avena.</li>
-          <li>Blue accents in place of pink give the page one clear color story, which reads cleaner and easier to scan.</li>
-          <li>The navy buttons pass contrast checks on small text. The pink glow on white did not.</li>
-          <li>Version 2 is the pick if Jolie wants more energy from the pink.</li>
-        </ul>
-        <button type="button" className="av-textlink" onClick={() => setWhy(false)}>
-          Close
-        </button>
       </div>
     </div>
     <nav className="av-demo-pill" aria-label="Demo versions">

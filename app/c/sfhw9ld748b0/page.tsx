@@ -14,7 +14,7 @@ const options = [
     href: "/c/sfhw9ld748b0/v1",
     n: "Version 1",
     name: "Refreshed palette",
-    tag: "Our pick",
+    tag: null,
     swatches: ["#f7f3ec", "#313d5a", "#8fc3ea", "#e4eff9"],
     body: "Avena's navy and sky blue on warm cream, with the Instrument Serif headings Jolie liked. Calmer and more streamlined, with script accents, the video hero, a services explorer and insurance you can tap.",
   },
@@ -58,15 +58,6 @@ export default function Chooser() {
               <span className="avc-go">Open {o.n.toLowerCase()} →</span>
             </Link>
           ))}
-        </div>
-        <div className="avc-why">
-          <h2>Why we suggest version 1</h2>
-          <ul>
-            <li>It keeps Avena&rsquo;s navy and sky blue, so the brand still feels like Avena.</li>
-            <li>Blue accents in place of pink give the page one clear color story, which reads cleaner and easier to scan.</li>
-            <li>The navy buttons pass contrast checks on small text. The pink glow on white did not.</li>
-            <li>Version 2 is the pick if Jolie wants more energy from the pink.</li>
-          </ul>
         </div>
         <p className="avc-fine">Private preview. Please don&rsquo;t share this link outside your team.</p>
       </div>
