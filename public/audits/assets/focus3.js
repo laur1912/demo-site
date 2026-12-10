@@ -41,9 +41,9 @@ ai:[['54%','of practices were never named','when people asked AI for a therapist
 seo:[['62','fixes on one practice website','including 2 service pages hidden from Google.','LMR sample audit'],
      ['68%','of Google searches end without a click','in the US in early 2026. Your page has to be the one Google and AI quote.','SparkToro, 2026'],
      ['300%','more organic leads','at practices like the sample after making these fixes.','LMR client results']],
-google:[['1.85%','of clicks on mental health ads become a lead','Across all of healthcare it’s 8.09%. That gap is where our audit starts.','LocaliQ, 3,542 US campaigns, 2025'],
-        ['$141','average cost per lead for mental health ads','More than twice the healthcare average of $66.','LocaliQ, 2025'],
-        ['59%','more per click','for therapy practices on Google Ads this year.','LMR 2026 report, 72 practices']]
+google:[['85%','of US searches happen on Google','That’s where your ad shows up when someone looks for a therapist nearby.','StatCounter, Nov 2026'],
+        ['22%','of local searches on phones now show ads in the map results','Up from 1% a year earlier. Free listings keep getting pushed down.','Places Scout data, Jan 2026'],
+        ['68%','of Google searches end without a click to a website','People choose from what’s on the results page, and ads sit at the top of it.','SparkToro, 2026']]
 }[KEY];
 
 /* ---------- how it works visuals ---------- */
@@ -144,7 +144,7 @@ function vidWire(){
 }
 function stats(){return `<section class="sec stats"><div class="w"><div class="scards">${STATS.map(([n,l,d,s])=>`<div class="scard"><div class="sn">${esc(n)}</div><b>${esc(l)}</b><p>${esc(d)}</p><small>${esc(s)}</small></div>`).join('')}</div></div></section>`}
 function video(){return `<section class="vid"><div class="w"><div class="vgrid">
-  <div class="vbox has-video"><iframe class="motion" src="/audits/motion/${VID}.html?v=3&${window.matchMedia('(prefers-reduced-motion:reduce)').matches?'t=6':'play'}" title="30-second overview of the ${esc(NAME)}" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
+  <div class="vbox has-video"><iframe class="motion" src="/audits/motion/${VID}.html?v=4&${window.matchMedia('(prefers-reduced-motion:reduce)').matches?'t=6':'play'}" title="30-second overview of the ${esc(NAME)}" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
   <div><p class="eyebrow">In 30 seconds</p><h2 style="margin:8px 0 10px">${KEY==='google'?'What we look for in a therapy Google Ads account':KEY==='seo'?'What we check on a therapy practice website':'How AI decides which therapist to name'}</h2><p class="intro" style="margin:0">${KEY==='google'?'The first thing we open, and the three settings that cost practices the most.':KEY==='seo'?'The settings that hide pages from Google, and the fixes that move a page onto page one.':'Where AI gets its answers, and what your pages need so it can quote you.'}</p></div>
  </div></div></section>`}
 function how(){return `<section class="sec cream" id="how"><div class="w">
