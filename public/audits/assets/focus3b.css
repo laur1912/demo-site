@@ -86,3 +86,15 @@
 .hl .pre + .num{margin-top:-4px}
 @media(min-width:900px){.hl .pre + .num{margin-top:-16px}.hl .rest{max-width:22ch}}
 @media(max-width:899px){.hl .rest{max-width:none}}
+.addon .p{flex:none}.addon>div{flex:1 1 auto;min-width:0}
+/* spacing pass */
+.ow>span:first-child{flex:1 1 auto;min-width:0}
+.ow .tag,.tag{flex:none}
+.sc-l{flex-wrap:wrap;column-gap:8px;row-gap:0}
+.sc-l span{min-width:0}
+.sc-l small{flex:none}
+.qgrid .h{font-size:10.5px;letter-spacing:-.01em;overflow:visible}
+.qgrid .q{white-space:normal;overflow:visible;line-height:1.3}
+@media(max-width:620px){.vtabs{flex-wrap:wrap;overflow:visible}.vtabs button{flex:1 1 auto}}
+.vbrowser{flex:1 1 auto;min-width:0}@media(max-width:620px){.vstage.phone .vbrowser{width:100%;max-width:none;border:1px solid var(--line);border-radius:12px}}
+.vstage{width:100%;box-sizing:border-box}

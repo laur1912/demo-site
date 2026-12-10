@@ -98,3 +98,15 @@ body.land .stat2{grid-template-rows:none!important;grid-template-columns:1fr 1fr
 .stat2 .st+.st{border-top:1px solid var(--line);padding-top:1.4rem}
 body.land .stat2 .st+.st{border-top:0;border-left:1px solid var(--line);padding:0 0 0 2rem}
 .chead+.row{border-top:0}
+.stat3{grid-template-rows:repeat(3,auto)!important;gap:.9rem!important}
+.stat3 .big{font-size:3.4rem}.stat3 .line{font-size:.95rem;max-width:13rem}
+.stat3 .st+.st{padding-top:.9rem}
+body.land .stat3{grid-template-rows:none!important;grid-template-columns:repeat(3,1fr)!important;gap:1.4rem!important}
+body.land .stat3 .st+.st{padding:0 0 0 1.4rem}
+body.land .stat3 .big{font-size:3.8rem}
+body:not(.land) .stat3{padding-top:3rem;gap:.6rem!important;align-content:center!important}
+body:not(.land) .stat3 .big{font-size:2.7rem}
+body:not(.land) .stat3 .line{font-size:.88rem;margin-top:.15rem}
+body:not(.land) .stat3 .s{margin-top:.3rem}
+body:not(.land) .stat3 .st+.st{padding-top:.6rem}
+body.land .stat3{align-items:start!important}
