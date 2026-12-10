@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { checkIn, surface, underneath, audiences, team } from "../content";
+import { checkIn, audiences, team } from "../content";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function PageEffects() {
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".acc .header");
-    const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 30);
+    const root = document.querySelector<HTMLElement>(".acc");
+    const onScroll = () => {
+      header?.classList.toggle("is-scrolled", window.scrollY > 30);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      root?.style.setProperty("--scroll", String(max > 0 ? window.scrollY / max : 0));
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     const els = document.querySelectorAll<HTMLElement>(".acc [data-reveal]");
@@ -70,38 +75,6 @@ export function CheckIn({ startHref }: { startHref: string }) {
         )}
         <p className="crisis">If you&apos;re in crisis, call or text 988 any time.</p>
       </div>
-    </div>
-  );
-}
-
-export function Surface() {
-  const [below, setBelow] = useState(false);
-  return (
-    <div className={`surface ${below ? "is-below" : ""}`} data-reveal>
-      <div className="surface-top">
-        <p className="surface-label">What you notice</p>
-        <ul>
-          {surface.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-      </div>
-      <svg className="surface-line" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 20 C 75 0 150 40 225 20 C 300 0 375 40 450 20 C 525 0 600 40 600 20 L600 40 L0 40 Z" />
-      </svg>
-      <div className="surface-bottom" id="underneath" hidden={!below}>
-        <p className="surface-label">What&apos;s often underneath</p>
-        <ul>
-          {underneath.map((s, i) => (
-            <li key={s} style={{ transitionDelay: `${i * 70}ms` }}>
-              {s}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <button type="button" className="surface-btn" aria-expanded={below} aria-controls="underneath" onClick={() => setBelow((b) => !b)}>
-        {below ? "Back to the surface" : "Look below the surface"}
-      </button>
     </div>
   );
 }

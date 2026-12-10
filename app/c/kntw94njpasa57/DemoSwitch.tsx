@@ -14,12 +14,12 @@ export function DemoSwitch({ current }: { current: 1 | 2 }) {
       <div className={styles.opts}>
         <Link className={styles.item} href={`${base}/v1`} aria-current={current === 1 ? "page" : undefined}>
           <span className={styles.num}>1</span>
-          <span className={styles.long}>Your draft, refined</span>
+          <span className={styles.long}>Light and familiar</span>
           <span className={styles.short}>Version 1</span>
         </Link>
         <Link className={styles.item} href={`${base}/v2`} aria-current={current === 2 ? "page" : undefined}>
           <span className={styles.num}>2</span>
-          <span className={styles.long}>Bolder: harbor and sunrise</span>
+          <span className={styles.long}>Bold and modern</span>
           <span className={styles.short}>Version 2</span>
         </Link>
       </div>

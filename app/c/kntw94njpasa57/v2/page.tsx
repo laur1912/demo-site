@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { practice, nav, pillars, audiences, concerns, promise, steps, privatePay, quickAnswers, faqs, surface, team, jsonLd, base } from "../content";
-import { tideDisplay, tideSans } from "../fonts";
+import { tideSans } from "../fonts";
 import { DemoSwitch } from "../DemoSwitch";
 import { Effects, WordCycle, Tide, FitBuilder, ReviewRotator } from "./Interactive";
 import "./v2.css";
@@ -52,7 +52,7 @@ const tickerItems = [...surface, "Sleep that won't come", "Feeling stuck", "A bi
 
 export default function AnnapolisV2() {
   return (
-    <div className={`tide ${tideDisplay.variable} ${tideSans.variable}`}>
+    <div className={`tide ${tideSans.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(`${base}/v2`, description)) }} />
       <Effects />
       <a className="skip" href="#main">Skip to content</a>
