@@ -1,0 +1,13 @@
+.lmr-preview{position:relative;z-index:1000;background:#2a1f3d;color:#fff;font:500 13px/1.4 'Poppins',system-ui,sans-serif;text-align:center;padding:7px 14px}
+.lmr-preview a{color:#d9c9f5}
+.etd-demoform{display:grid;gap:14px;margin-top:18px;font-family:'Poppins',system-ui,sans-serif}
+.etd-demoform__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.etd-demoform label{display:grid;gap:6px;font-size:14px;font-weight:500;color:#1E4A4F}
+.etd-demoform input,.etd-demoform textarea{width:100%;font:inherit;font-weight:400;font-size:15px;padding:12px 14px;border:1px solid rgba(30,74,79,.3);border-radius:12px;background:#fff;color:#2A3D40}
+.etd-demoform input:focus,.etd-demoform textarea:focus{outline:3px solid #2F6E9E;outline-offset:1px}
+.etd-demoform__note{font-size:13px;color:#566B6E;background:#EAF2F1;border-radius:10px;padding:8px 12px}
+.etd-demoform__done{font-weight:600;color:#24685F}
+.lmr-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2000;background:#1E4A4F;color:#fff;font:500 14px/1.4 'Poppins',system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:min(560px,92vw);opacity:0;transition:opacity .2s;pointer-events:none}
+.lmr-toast.is-on{opacity:1}
+@media (max-width:560px){.etd-demoform__row{grid-template-columns:1fr}}
+html,body{margin:0;overflow-x:hidden}
