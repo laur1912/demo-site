@@ -12,7 +12,10 @@ const nextConfig: NextConfig = {
     ];
   },
   headers() {
-    return [{ source: "/c/liben-5d1139949d35/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    return [
+      { source: "/c/liben-5d1139949d35/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/c/ws4xlebsy9s4/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
   },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
