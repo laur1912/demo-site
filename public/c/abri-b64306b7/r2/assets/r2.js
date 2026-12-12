@@ -111,7 +111,7 @@
     var v = s ? s.value : '';
     $$('[data-insnote]').forEach(function(n){ n.innerHTML = v ? '<div class="carry" style="background:var(--cream);border-style:solid">' + insOut(v) + '</div>' : ''; });
     $$('[data-insout]').forEach(function(n){
-      n.innerHTML = v ? insOut(v) + '<p style="margin-top:14px"><a class="btn btn--sm" href="#start" data-go>Add this to my request</a></p><p class="note-sm" style="margin-top:8px">Added to "What we\'ll know before we call".</p>' : n.getAttribute('data-empty');
+      n.innerHTML = v ? insOut(v) + '<p style="margin-top:14px"><a class="btn btn--sm" href="#start" data-go>Continue my request</a></p><p class="note-sm" style="margin-top:8px">Added to "What we\'ll know before we call".</p>' : n.getAttribute('data-empty');
     });
     $$('.plan').forEach(function(l){ var i = $('input', l); l.classList.toggle('on', !!(i && i.checked)); });
   }
