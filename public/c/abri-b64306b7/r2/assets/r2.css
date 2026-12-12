@@ -411,3 +411,6 @@ h3{font-size:1.3rem}
  .refl .meter__bar{margin:14px 0 6px}
  .refl .meter__out{font-size:14px;margin-top:8px;max-height:7.5em;overflow:auto}
 }
+.matcher>*,.ins>*,.qz>*,.refl>*,.split>*{min-width:0}
+@media(max-width:900px){.ins__out{order:-1;min-height:0;padding:16px 18px}.ins__out h3{font-size:1.1rem}}
+@media(max-width:520px){.plans{grid-template-columns:1fr 1fr;gap:8px}.plan{padding:10px 12px;font-size:14.5px}.plan small{font-size:12px}}
