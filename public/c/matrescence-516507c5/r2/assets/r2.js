@@ -220,7 +220,7 @@
       var res = cover(st, ins);
       var insWrap = box.querySelector('[data-ins-wrap]'); if (insWrap) insWrap.hidden = st === 'other';
       out.innerHTML = '';
-      if (!res){ out.innerHTML = '<p class="carry__empty" style="margin:0">Pick your state and plan to see an honest answer.</p>'; return; }
+      if (!res){ out.innerHTML = '<p class="carry__empty" style="margin:0">' + (box.querySelector('[name=cstate][type=radio]') ? 'Pick your state and plan' : 'Pick your plan') + ' to see an honest answer.</p>'; return; }
       var d = document.createElement('div'); out.appendChild(d); showCover(d, res);
       if (res.cls !== 'no'){
         var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--plum btn--sm'; b.style.marginTop = '12px';
