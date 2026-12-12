@@ -30,6 +30,10 @@
 @media (max-width:440px){.opts{grid-template-columns:1fr}}
 .opt{all:unset;cursor:pointer;border:1.5px solid #cbbfa8;border-radius:12px;padding:12px 14px;font-weight:700;color:var(--deep);background:#fff;line-height:1.3}
 .opt[aria-pressed="true"]{border-color:var(--teal);background:#eef6f6;box-shadow:inset 0 0 0 1px var(--teal)}
+.step.on{animation:fadein .3s ease}
+.steps-form .bar i{transition:background .3s}
+.sprout{animation:sway 9s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
 .nav .back{all:unset;cursor:pointer;color:var(--mute);font-weight:700;font-size:15px}
@@ -143,6 +147,22 @@
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
+ <p class="eyebrow">For parents on the fence</p>
+ <h2>When is it time to call a teen therapist?</h2>
+ <p class="lead">Tick anything that's true right now. Nothing is saved or sent.</p>
+ <div class="checks" data-checks data-none="Tick anything that's true for your family." data-some="You ticked {n}. That's enough to make a free consultation worth it.">
+  <label class="check"><input type="checkbox"><span>It has lasted more than a couple of weeks</span></label>
+  <label class="check"><input type="checkbox"><span>It's showing up at school as well as at home</span></label>
+  <label class="check"><input type="checkbox"><span>They've dropped friends or activities they used to like</span></label>
+  <label class="check"><input type="checkbox"><span>The whole house is walking on eggshells</span></label>
+  <label class="check"><input type="checkbox"><span>What used to work as a parent has stopped working</span></label>
+  <label class="check"><input type="checkbox"><span>Your gut says something is off</span></label>
+  <p class="checks__out" role="status"><span></span><a class="btn btn--gold btn--sm" href="#checkin">Start the check-in</a></p>
+ </div>
+ <p class="small" style="margin-top:12px">If your teen talks about hurting themselves, call or text 988 right away.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
  <p class="eyebrow">How parents fit in</p>
  <h2>Your teen gets their own space. You don't get shut out.</h2>
  <p class="lead">At the start, we explain to both of you what stays between your teen and their counselor and what gets shared with you, including anything about safety.</p>
@@ -151,6 +171,31 @@
   <div class="card"><p class="who">Teen</p><h3>Their own sessions</h3><p>Your teen meets their counselor by video and builds trust at their own pace.</p></div>
   <div class="card"><p class="who">Parent</p><h3>Check-ins with you</h3><p>You hear how things are going and get ideas to try at home.</p></div>
   <div class="card"><p class="who">Family</p><h3>Family sessions</h3><p>When it helps, everyone talks together, with someone keeping it on track.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <p class="eyebrow">The conversation before the first session</p>
+ <h2>Talking to your teen about therapy</h2>
+ <p class="lead">Most parents worry about this part. Some sample wording, to put in your own words.</p>
+ <div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Talking to your teen about therapy">
+   <button type="button" role="tab" id="tt1" aria-controls="tp1" aria-selected="true">What to say</button>
+   <button type="button" role="tab" id="tt2" aria-controls="tp2" aria-selected="false" tabindex="-1">What to skip</button>
+   <button type="button" role="tab" id="tt3" aria-controls="tp3" aria-selected="false" tabindex="-1">If they say no</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" id="tp1" aria-labelledby="tt1"><div class="tabs__cols">
+   <div><h3>Short, calm and on their side</h3><p class="say">"I've noticed you seem stressed, and I want you to have someone who's in your corner. It's by video from your room. Try one session and tell me what you think."</p></div>
+   <div><h3>What helps</h3><ul><li>Pick a low-pressure moment, like a drive</li><li>Give them a choice in something, such as the day or time</li><li>Tell them what stays private between them and their counselor</li><li>Say that you'll be doing some of the work too</li></ul></div>
+  </div></div>
+  <div class="tabs__panel" role="tabpanel" id="tp2" aria-labelledby="tt2" hidden><div class="tabs__cols">
+   <div><h3>Things that tend to backfire</h3><ul><li>Presenting therapy as a punishment or a consequence</li><li>Bringing it up in the middle of an argument</li><li>Comparing them to a sibling or a friend</li><li>Promising you'll hear everything they say</li></ul></div>
+   <div><h3>Try this</h3><p>Describe what you've noticed and how it worries you, then stop and listen. A teen who feels heard is more likely to give it a try.</p></div>
+  </div></div>
+  <div class="tabs__panel" role="tabpanel" id="tp3" aria-labelledby="tt3" hidden><div class="tabs__cols">
+   <div><h3>A first no is common</h3><p>You can still do the free consultation yourself and leave with ideas to try at home. Many teens come around once the pressure is off.</p></div>
+   <div><h3>What helps</h3><ul><li>Ask what would make it easier, and take the answer seriously</li><li>Offer one session as a trial</li><li>Let them see the counselor's photo and background first</li><li>Come back to it in a week</li></ul></div>
+  </div></div>
  </div>
 </div></section>
 
@@ -178,7 +223,11 @@
  </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section class="quote-band"><div class="wrap">
+ <p>"I meet you right where you are, and walk with you until you become who you're meant to be."</p>
+ <p class="small">Malcolm Broadnax, LCPC, LCADC, Founder</p>
+</div></section>
+<section><div class="wrap">
  <p class="eyebrow">Who your family will meet</p>
  <h2>The Awake &amp; Rooted team</h2>
  <div class="team" style="margin-top:20px">

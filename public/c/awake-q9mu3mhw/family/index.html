@@ -26,7 +26,9 @@
 .hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
 @media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:24px}}
 .tree{width:100%;max-width:520px;height:auto;margin-top:18px}
-.tree .fig{fill:#cfdcdc;transition:fill .2s}
+.tree .fig{fill:#cfdcdc;transition:fill .25s,transform .25s;transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
+.tree .fig:hover{fill:#a9c3c6}
+.tree .fig.on{transform:scale(1.06)}
 .tree .fig.on{fill:var(--teal)}
 .tree .fig.on.g{fill:var(--gold)}
 .tree text{font:700 13px "Nunito Sans",sans-serif;fill:var(--mute)}
@@ -60,11 +62,11 @@
  <div>
   <p class="eyebrow">Online family counseling</p>
   <h1>Family Therapy and Family Counseling, Online</h1>
-  <p class="lede">Family therapy helps everyone at home get heard, not only the person who seems to be struggling. Awake &amp; Rooted offers family counseling by secure video with a licensed therapist, so parents, teens, kids and other caregivers can meet together from home, in the evening or on weekends.</p>
+  <p class="lede">Family therapy helps everyone at home get heard, including the person who seems to be struggling. Awake &amp; Rooted offers family counseling by secure video with a licensed therapist, so parents, teens, kids and other caregivers can meet together from home, in the evening or on weekends.</p>
   <ul class="facts facts--light">
    <li>Licensed therapist (LCPC)</li><li>Evening and weekend times</li><li>Medicaid and Cigna <span class="confirm">CONFIRM</span></li><li>Free consultation</li>
   </ul>
-  <svg class="tree" viewBox="0 0 520 250" role="img" aria-label="A family drawn as figures above a soil line, with roots underneath. Figures light up as you choose who would join.">
+  <svg class="tree" viewBox="0 0 520 250" role="img" aria-label="A family drawn as figures above a soil line, with roots underneath. Figures light up as you choose who would join. You can also tap a figure.">
    <path d="M0 170h520" stroke="#c4923a" stroke-width="2"/>
    <g fill="none" stroke="#8a6a48" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M260 170c0 30-60 40-150 60"/><path d="M260 170c0 40-20 60-50 80"/><path d="M260 170v80"/><path d="M260 170c0 40 20 60 50 80"/><path d="M260 170c0 30 60 40 150 60"/></g>
    <g id="figs">
@@ -125,7 +127,22 @@
  </div>
 </div></section>
 
-<section><div class="wrap">
+<section style="padding-top:0"><div class="wrap">
+ <p class="eyebrow">A quick check</p>
+ <h2>Does this sound like your house lately?</h2>
+ <p class="lead">Tick anything that feels familiar. Nothing is saved or sent.</p>
+ <div class="checks" data-checks data-none="Tick anything that sounds familiar." data-some="You ticked {n}. Any one of these is a good reason to talk with us. The consultation is free.">
+  <label class="check"><input type="checkbox"><span>We have the same argument most weeks</span></label>
+  <label class="check"><input type="checkbox"><span>One of the kids has gone quiet or stays in their room</span></label>
+  <label class="check"><input type="checkbox"><span>A big change happened and nobody has talked about it much</span></label>
+  <label class="check"><input type="checkbox"><span>Two homes with two sets of rules</span></label>
+  <label class="check"><input type="checkbox"><span>I'm worn out from being the referee</span></label>
+  <label class="check"><input type="checkbox"><span>We love each other and still can't get through dinner</span></label>
+  <p class="checks__out" role="status"><span></span><a class="btn btn--gold btn--sm" href="#family">Request a free consultation</a></p>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
  <p class="eyebrow">How online family sessions work</p>
  <h2>Everyone on one screen, or each on their own</h2>
  <div class="screens">
@@ -140,6 +157,35 @@
  </ol>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
+ <p class="eyebrow">Before the first session</p>
+ <h2>How to bring it up at home</h2>
+ <p class="lead">Asking the family to try therapy can feel like the hardest part. Some sample wording, to put in your own words.</p>
+ <div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Who you are talking to">
+   <button type="button" role="tab" id="ft1" aria-controls="fp1" aria-selected="true">With a teen</button>
+   <button type="button" role="tab" id="ft2" aria-controls="fp2" aria-selected="false" tabindex="-1">With a younger child</button>
+   <button type="button" role="tab" id="ft3" aria-controls="fp3" aria-selected="false" tabindex="-1">With a partner or co-parent</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" id="fp1" aria-labelledby="ft1"><div class="tabs__cols">
+   <div><h3>Keep it short and pick a calm moment</h3><p>A drive or a walk works better than the middle of an argument.</p><p class="say">"Things have been tense and I don't like it either. I found someone our family can talk to by video. I'd like you there, and you get a say in what we work on."</p></div>
+   <div><h3>What helps</h3><ul><li>Tell them it happens from home, with no waiting room</li><li>Let them choose whether they speak first or last</li><li>Leave out the word "fix"</li><li>Give them a day to think about it</li></ul></div>
+  </div></div>
+  <div class="tabs__panel" role="tabpanel" id="fp2" aria-labelledby="ft2" hidden><div class="tabs__cols">
+   <div><h3>Simple and concrete</h3><p>Younger kids want to know what will happen and how long it takes.</p><p class="say">"We're going to talk with a helper whose job is helping families get along. You can bring a toy or draw while we talk."</p></div>
+   <div><h3>What helps</h3><ul><li>Tell them the day before, so it isn't a surprise</li><li>Say clearly that nobody is in trouble</li><li>Set up the screen somewhere they feel comfortable</li><li>Plan something easy afterward, like a snack</li></ul></div>
+  </div></div>
+  <div class="tabs__panel" role="tabpanel" id="fp3" aria-labelledby="ft3" hidden><div class="tabs__cols">
+   <div><h3>Lead with what you want for the family</h3><p>Talk about how you want home to feel, and leave blame out of it.</p><p class="say">"I want home to feel better for all of us. Will you do one free call with me and see what you think?"</p></div>
+   <div><h3>What helps</h3><ul><li>Only one adult needs to be on the first call</li><li>Offer to share what you learn if they'd rather wait</li><li>Co-parents in two homes can join from separate devices <span class="confirm">CONFIRM</span></li><li>Agree on one thing you both want to change</li></ul></div>
+  </div></div>
+ </div>
+</div></section>
+
+<section class="quote-band"><div class="wrap">
+ <p>"I meet you right where you are, and walk with you until you become who you're meant to be."</p>
+ <p class="small">Malcolm Broadnax, LCPC, LCADC, Founder</p>
+</div></section>
+<section><div class="wrap">
  <p class="eyebrow">Who your family will meet</p>
  <h2>The Awake &amp; Rooted team</h2>
  <div class="team" style="margin-top:20px">
@@ -182,6 +228,7 @@
 <script>
 (function(){
  const g=document.getElementById('whoChips'),out=document.getElementById('whoOut');
+ document.querySelectorAll('#figs .fig').forEach(f=>f.addEventListener('click',()=>{const c=g.querySelector('.chip[data-k="'+f.dataset.k+'"]');if(c)c.click();}));
  g.addEventListener('chips',()=>{
   const on=[...g.querySelectorAll('.chip[aria-pressed="true"]')];
   const keys=on.map(b=>b.dataset.k);

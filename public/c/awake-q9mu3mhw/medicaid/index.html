@@ -34,7 +34,7 @@
 .plan[aria-pressed="true"]{border-color:var(--teal);background:#eef6f6;box-shadow:inset 0 0 0 1px var(--teal)}
 .plan:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .result{display:none;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
-.result.on{display:block}
+.result.on{display:block;animation:fadein .3s ease}
 .result.ok{background:#e6f2ea;border:1px solid #a9cdb5}
 .result.maybe{background:#fff6e0;border:1px solid #e8cf8c}
 .result b{display:block;font-family:Lora,serif;font-size:18px;color:var(--deep)}
@@ -46,6 +46,8 @@
 .cmp .card h3{font-size:19px}
 .cmp ul{margin:8px 0 0;padding-left:18px}.cmp li{margin-bottom:6px}
 .cmp .us{border:2px solid var(--teal)}
+.cover .card{border-top:5px solid var(--teal)}
+.cover .card:nth-child(2){border-top-color:var(--gold)}.cover .card:nth-child(3){border-top-color:var(--teal-d)}.cover .card:nth-child(4){border-top-color:var(--deep)}
 
 </style>
 </head>
@@ -120,6 +122,41 @@
  </ol>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
+ <p class="eyebrow">Insurance words, in plain English</p>
+ <h2>What the terms on your card mean</h2>
+ <p class="lead">Coverage language is confusing. Tap any term. We'll go over how each one applies to your plan on the call.</p>
+ <div class="grid g2 faq" style="margin-top:20px;gap:0 18px;align-items:start">
+  <div>
+   <details><summary>In-network</summary><p>The therapist has a contract with your plan, so your plan pays its share directly and you pay less than you would out of network.</p></details>
+   <details><summary>Copay</summary><p>A set amount some plans ask you to pay for each session. Many Medicaid plans have a small copay or none. We'll tell you yours before you start.</p></details>
+   <details><summary>Deductible</summary><p>An amount some commercial plans ask you to pay each year before the plan starts paying. We check where yours stands.</p></details>
+  </div>
+  <div>
+   <details><summary>Referral</summary><p>A note from your doctor that some plans want before you see a specialist. Some plans need one for counseling and some don't.</p></details>
+   <details><summary>Prior authorization</summary><p>Approval a plan sometimes requires before sessions begin. If your plan needs it, we'll tell you what the next step is.</p></details>
+   <details><summary>Telehealth</summary><p>Sessions by video. We confirm your plan covers video counseling when we verify your benefits.</p></details>
+  </div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <p class="eyebrow">Getting ready</p>
+ <h2>Have these nearby when we call</h2>
+ <p class="lead">Tick them off as you find them. Nothing is saved or sent.</p>
+ <div class="checks" data-checks data-none="0 of 4 ready. You can start with whatever you have." data-some="{n} of 4 ready. You can start with whatever you have.">
+  <label class="check"><input type="checkbox"><span>Your insurance card (Medicaid or Cigna member card)</span></label>
+  <label class="check"><input type="checkbox"><span>The name and date of birth of the person who would be seen</span></label>
+  <label class="check"><input type="checkbox"><span>A few days and times that work for sessions</span></label>
+  <label class="check"><input type="checkbox"><span>Any questions you want answered</span></label>
+  <p class="checks__out" role="status"><span></span><a class="btn btn--gold btn--sm" href="#check">Check my coverage</a></p>
+ </div>
+</div></section>
+
+<section class="quote-band"><div class="wrap">
+ <p>"I meet you right where you are, and walk with you until you become who you're meant to be."</p>
+ <p class="small">Malcolm Broadnax, LCPC, LCADC, Founder</p>
+</div></section>
+<section><div class="wrap">
  <p class="eyebrow">Who you'll meet</p>
  <h2>The Awake &amp; Rooted team</h2>
  <div class="team" style="margin-top:20px">
