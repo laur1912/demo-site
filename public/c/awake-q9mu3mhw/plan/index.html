@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awake &amp; Rooted: Google Ads ad group plan</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Awake & Rooted palette: logo navy #013763, logo orange #f79315, client teal #4e838d, cream neutrals; Lora + Nunito Sans */
+:root{color-scheme:light dark;
+--teal:#4e838d;--deep:light-dark(#013763,#011c35);--bg:light-dark(#f6f1e7,#11252a);--card:light-dark(#ffffff,#183238);--ink:light-dark(#1b2e31,#e8efec);
+--mute:light-dark(#566a6c,#a9bcbb);--line:light-dark(#dccfb8,#2b4a50);--sand:light-dark(#ece2cf,#1a3237);--gold:#f79315;--tealtx:light-dark(#3a6d76,#8fc3cb);--tint:light-dark(#e3efef,#1c3a40);--hold:light-dark(#8a6a48,#d9b98d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:.4em 0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band:nth-of-type(even){background:var(--sand)}
+.kicker{font-weight:700;color:var(--tealtx);font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.kicker svg{width:22px;height:22px}
+.lead{font-size:19px;color:var(--mute);max-width:64ch;margin-top:10px}
+.grid{display:grid;gap:16px;margin-top:24px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(20,50,55,.06),0 8px 24px -14px rgba(20,50,55,.25)}
+.card h3{margin-bottom:6px}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--tealtx);display:grid;place-items:center;margin-bottom:12px;flex:none}
+.ic svg{width:24px;height:24px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cf{display:inline-block;font:700 13px/1.3 "Nunito Sans",sans-serif;background:#fff3d6;color:#7a5410;border:1px dashed #d8a84a;border-radius:8px;padding:2px 7px;margin:2px 0;vertical-align:middle}
+ul.tidy{margin:8px 0 0;padding:0;list-style:none}
+ul.tidy li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
+ul.tidy li:first-child{border-top:0}
+ul.tidy li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.draft{background:#fff3d6;color:#5c3f0a;font-weight:700;font-size:14.5px;text-align:center;padding:9px 16px;border-bottom:1px dashed #d8a84a}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
+.bar a:hover,.bar a:focus-visible{background:var(--tint);outline:none}
+.bar a.on{background:var(--teal);color:#fff}
+@media(max-width:900px){.bar{position:static}}
+
+/* hero */
+.hero{background:var(--deep);color:#f6f1e7;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-family:Lora,serif;font-size:20px}
+.hero .brand svg{width:44px;height:44px}
+.hero p.sub{font-size:19px;opacity:.9;max-width:48ch;margin-top:16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.meta span{font-size:13.5px;font-weight:700;background:rgba(255,255,255,.1);padding:6px 11px;border-radius:999px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.big3 div{border-top:2px solid var(--gold);padding-top:8px}
+.big3 b{display:block;font-family:Lora,serif;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.big3 span{font-size:14px;opacity:.85}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* range chart */
+.chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
+.chart h3{font-size:18px;color:#f6f1e7}
+.chart .note{font-size:13.5px;opacity:.8;margin-top:4px}
+.rows{display:grid;gap:12px;margin-top:16px}
+.rw{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center}
+.rw .nm{font-weight:700;font-size:14.5px;line-height:1.25}
+.trk{position:relative;height:30px;border-radius:8px;background:rgba(255,255,255,.07)}
+.rng{position:absolute;top:4px;bottom:4px;border-radius:6px;background:#7fb3bb;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#10272b;white-space:nowrap}
+.band-lt .trk{background:var(--tint)}
+.band-lt .rng{background:var(--teal);color:#fff}
+.rng.p2{background:#7aa9b0}
+.rng.hd{background:var(--hold);color:#fff}
+.blend{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--gold);border-right:2px dashed var(--gold);background:rgba(247,147,21,.14);pointer-events:none}
+.axis{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;margin-top:6px;font-size:13px;opacity:.75}
+.axis div:last-child{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13.5px;opacity:.9}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:520px){.rw,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+
+/* now */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:24px}
+.facts div{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,50,55,.06)}
+.facts b{display:block;font-family:Lora,serif;font-size:24px;line-height:1.15;color:var(--tealtx)}
+.facts span{color:var(--mute);font-size:15px}
+
+/* ad group cards */
+.ag{display:flex;flex-direction:column;gap:12px}
+.ag .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ag .num{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.cpl{text-align:right;flex:none}
+.cpl b{display:block;font-family:Lora,serif;font-size:26px;line-height:1;color:var(--tealtx);white-space:nowrap}
+.cpl small{font-size:13px;color:var(--mute)}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:14px;font-weight:700;background:var(--tint);color:var(--tealtx);border-radius:999px;padding:4px 11px}
+.kw span::before{content:"[";opacity:.6}.kw span::after{content:"]";opacity:.6}
+.lbl{font-size:13px;font-weight:800;color:var(--mute)}
+.lp{font-weight:700}
+.lp a{color:var(--tealtx)}
+.data{border-left:3px solid var(--teal);padding-left:12px}
+.data ul{margin:4px 0 0;padding-left:18px}
+.data li{margin:3px 0}
+.skip{font-size:14.5px;background:var(--sand);border-radius:10px;padding:8px 12px}
+.skip b{color:var(--hold)}
+
+/* outcome */
+.out{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
+@media(max-width:760px){.out{grid-template-columns:minmax(0,1fr)}}
+.out .fig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.out .fig div{background:var(--deep);color:#f6f1e7;border-radius:18px;padding:20px}
+.out .fig b{display:block;font-family:Lora,serif;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.out .fig span{font-size:14.5px;opacity:.85}
+.split{display:flex;height:46px;border-radius:12px;overflow:hidden;margin-top:12px}
+.split div{display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;padding:0 6px}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15.5px;margin-top:22px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tint);color:var(--tealtx);font-size:14px}
+td b{color:var(--ink)}
+td.cplc{font-family:Lora,serif;font-weight:600;font-size:18px;color:var(--tealtx);white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800;color:var(--mute);font-family:"Nunito Sans",sans-serif;font-size:13px}.stack td:empty{display:none}}
+
+/* hold */
+.hold{border-top:4px solid var(--hold)}
+.hold .why{font-size:13px;font-weight:800;color:var(--hold)}
+.decided{display:inline-block;font-size:13px;font-weight:800;background:var(--hold);color:#fff;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+.hold.wide{grid-column:1/-1}
+
+/* fixes */
+.fix{display:flex;gap:14px;align-items:flex-start}
+.fix .ic{margin:0}
+.must{display:inline-block;font-size:12.5px;font-weight:800;background:#b3543c;color:#fff;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+
+/* forecast */
+.fc{border:2px dashed var(--line);border-radius:18px;padding:24px;margin-top:22px;background:transparent}
+.fc .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.fc .steps div{background:var(--card);border-radius:14px;padding:14px}
+.fc .steps b{display:block;color:var(--tealtx)}
+footer{background:var(--deep);color:#e9e2d3;padding:32px max(5vw,16px);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/><path d="M8 21h8"/></symbol>
+ <symbol id="roots" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M12 11c-3 2-5 5-5 9"/><path d="M12 11c3 2 5 5 5 9"/><path d="M12 11v10"/><path d="M4 8h16"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="page" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-6"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="brand"><svg class="i" style="stroke:var(--gold)"><use href="#sprout"/></svg>Awake &amp; Rooted Wellness &amp; Recovery</div>
+   <h1>Google Ads ad group plan</h1>
+   <p class="sub">Launch with four ad groups at about $60 to $85 a lead, roughly 15 to 20 leads a month at the modeled budget. Family and teen pages come first. Addiction stays off Google Ads for now.</p>
+   <div class="big3">
+    <div><b>4</b><span>launch ad groups</span></div>
+    <div><b>$60 to $85</b><span>expected cost a lead</span></div>
+    <div><b>15 to 20</b><span>leads a month</span></div>
+   </div>
+   <div class="meta"><span>Google Ads, Search</span><span>About $1,425 a month modeled</span><span>Data: LMR Google Ads, trailing 365 days, as of Dec 12, 2026</span><span>Prepared by LMR Digital Marketing</span></div>
+  </div>
+  <div class="chart" aria-label="Expected cost per lead for each launch ad group">
+   <h3>Expected cost a lead, launch ad groups</h3>
+   <p class="note">Range bars. Dashed orange band is the blended launch range, $60 to $85.</p>
+   <div class="rows" id="heroRows"></div>
+   <div class="axis"><div></div><div id="heroAxis"></div></div>
+  </div>
+ </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+ <div class="wrap" id="nav">
+  <a href="#now">Where you are now</a><a href="#launch">Launch ad groups</a><a href="#outcome">At launch</a><a href="#phase2">Phase 2</a><a href="#hold">Hold for now</a><a href="#fixes">Before launch</a><a href="#source">About the data</a><a href="/c/awake-q9mu3mhw/index.html">See the landing pages</a>
+ </div>
+</nav>
+
+<main>
+<section class="band" id="now"><div class="wrap">
+ <div class="kicker"><svg class="i"><use href="#roots"/></svg>Where you are now</div>
+ <h2>A virtual practice starting with two states and two payers</h2>
+ <p class="lead">Built from your practice profile, the Dec 10 SEO audit and the Dec 11 social content strategy, checked service by service against our 365-day Google Ads data.</p>
+ <div class="facts">
+  <div><b>Fully virtual</b><span>Licensed in five states</span></div>
+  <div><b>Maryland and Virginia</b><span>Where ads start</span></div>
+  <div><b>Medicaid and Cigna</b><span>The payer focus</span></div>
+  <div><b>Teens and families</b><span>Most of today's clients</span></div>
+  <div><b>About $1,425</b><span>Modeled ad spend a month</span></div>
+ </div>
+ <p style="margin-top:18px">The SEO audit puts men's, family, teen and addiction pages first. Ads follow a slightly different order because of cost per lead and Google's rules on addiction ads, covered below.</p>
+</div></section>
+
+<section class="band" id="launch"><div class="wrap">
+ <div class="kicker"><svg class="i"><use href="#target"/></svg>Launch ad groups</div>
+ <h2>Four ad groups that fit the budget</h2>
+ <p class="lead">Exact-match anchors shown in brackets. Each group sends traffic to its own page so the headline matches the search.</p>
+ <div class="grid g2" id="launchCards"></div>
+</div></section>
+
+<section class="band" id="outcome"><div class="wrap">
+ <div class="kicker"><svg class="i"><use href="#chart"/></svg>Expected outcome at launch</div>
+ <h2>About 15 to 20 leads a month</h2>
+ <div class="out">
+  <div>
+   <p class="lead" style="margin-top:0">Across the four groups, expect about $60 to $85 a lead, or roughly 15 to 20 leads a month at the modeled budget of about $1,425.</p>
+   <p>Four groups is about as many as $1,400 a month can feed. More would leave each one too little to learn from.</p>
+   <div class="split" aria-label="Four launch ad groups share one budget">
+    <div style="flex:1;background:#4e838d">Family</div><div style="flex:1;background:#2f6670">Teen</div><div style="flex:1;background:#7aa9b0">Medicaid</div><div style="flex:1;background:#013763">Depression &amp; anxiety</div>
+   </div>
+   <p style="font-size:14px;color:var(--mute);margin-top:6px">Equal shares shown for illustration. We'll set the budget split together before launch.</p>
+  </div>
+  <div class="fig">
+   <div><b>$60 to $85</b><span>expected cost a lead</span></div>
+   <div><b>15 to 20</b><span>leads a month</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="phase2"><div class="wrap">
+ <div class="kicker"><svg class="i"><use href="#layers"/></svg>Phase 2</div>
+ <h2>Add once each has a landing page and the launch groups are stable</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Ad group</th><th>Our data</th><th>Expect</th><th>Note</th></tr></thead>
+  <tbody id="p2"></tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="hold"><div class="wrap">
+ <div class="kicker"><svg class="i"><use href="#pause"/></svg>Hold for now</div>
+ <h2>Left out of Google Ads, and where each one goes instead</h2>
+ <div class="grid g3" id="holds"></div>
+</div></section>
+
+<section class="band" id="fixes"><div class="wrap">
+ <div class="kicker"><svg class="i"><use href="#shield"/></svg>Targeting and fixes before launch</div>
+ <h2>What has to be true before the first click</h2>
+ <div class="grid g2" id="fixList"></div>
+</div></section>
+
+<section class="band" id="source"><div class="wrap">
+ <div class="kicker"><svg class="i"><use href="#page"/></svg>About the data</div>
+ <h2>Where these numbers come from</h2>
+ <div class="grid g2">
+  <div class="card"><h3>Cost a lead and conversion rates</h3><p>LMR's own Google Ads results across the therapy practices we manage, trailing 365 days, as of Dec 12, 2026. Where a figure comes from one client, it says so. Awake &amp; Rooted has no Google Ads history of its own yet, so these are starting ranges that we'll replace with your own numbers after launch.</p></div>
+  <div class="card"><h3>Pages, keywords and voice</h3><p>Each launch group gets its own ad landing page, built by LMR. The SEO and AEO specialty pages are a separate project. Brand voice follows the Dec 11 social content strategy. Search volume for online addiction counseling (about 500 a month) is from the SEO audit's Ahrefs research.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span style="font-family:Lora,serif;font-style:italic;font-size:18px">Wellness starts where awareness begins.</span><span>Awake &amp; Rooted Wellness &amp; Recovery · Google Ads ad group plan · Prepared by LMR Digital Marketing</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=id=>`<svg class="i"><use href="#${id}"/></svg>`;
+const MAX=180;
+const pct=v=>(v/MAX*100).toFixed(2);
+
+const launch=[
+ {n:"Family therapy",lo:50,hi:70,kw:["family therapy","family counseling","licensed family therapist"],lp:"Family therapy ad landing page",href:"/c/awake-q9mu3mhw/family/index.html",
+  data:["Cheapest specialty we run: $62 a lead, with 7.3% of clicks becoming leads.","\"Licensed family therapist\" runs $35 across 4 clients."]},
+ {n:"Teen therapy (parents searching)",lo:60,hi:85,kw:["teen therapist","therapy for teens","teen counseling"],lp:"Teen therapy ad landing page",href:"/c/awake-q9mu3mhw/teen/index.html",
+  data:["$85 a lead on average, but the \"therapist\" wording wins: \"therapy for teens\" $58, \"teen therapist\" $63."],skip:["Adolescent therapy","$124 a lead, so skip it"]},
+ {n:"Medicaid / insurance",lo:40,hi:80,kw:["medicaid therapist","therapist that takes medicaid","cigna therapist"],lp:"Medicaid and insurance ad landing page",href:"/c/awake-q9mu3mhw/medicaid/index.html",
+  data:["\"Medicaid therapist providers\" runs $34 and \"medicaid therapist\" $54, both from one client.","Medicaid keywords overall average $72.","Fits your Medicaid focus best."]},
+ {n:"Depression & anxiety",lo:60,hi:100,kw:["therapist for depression and anxiety","therapy for depression","anxiety therapist"],lp:"Depression and anxiety ad landing page",href:"/c/awake-q9mu3mhw/mood/index.html",
+  data:["Both specialties average $104 to $106 a lead as a whole, but specific wordings are cheap.","\"Therapist for depression and anxiety\" $24 to $40, \"therapy for depression\" $42."],skip:["Anxiety therapy","$153 a lead, so avoid it"]}
+];
+
+/* hero chart */
+document.getElementById('heroRows').innerHTML=launch.map(g=>`<div class="rw"><div class="nm">${esc(g.n.replace(' (parents searching)',''))}</div><div class="trk"><span class="blend" style="left:${pct(60)}%;width:${pct(25)}%"></span><span class="rng" style="left:${pct(g.lo)}%;width:${pct(g.hi-g.lo)}%">$${g.lo} to $${g.hi}</span></div></div>`).join('');
+document.getElementById('heroAxis').innerHTML=[0,50,100,150].map(v=>`<span style="left:${pct(v)}%">$${v}</span>`).join('');
+
+/* launch cards */
+document.getElementById('launchCards').innerHTML=launch.map((g,i)=>`<article class="card ag">
+ <div class="top"><div style="display:flex;gap:12px;align-items:center"><span class="num">${i+1}</span><h3 style="margin:0">${esc(g.n)}</h3></div>
+ <div class="cpl"><b>$${g.lo} to $${g.hi}</b><small>expected a lead</small></div></div>
+ <div><div class="lbl">Exact-match anchors</div><div class="kw">${g.kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div>
+ <div><div class="lbl">Landing page (built by LMR)</div><div class="lp"><a href="${g.href}">${esc(g.lp)}</a></div></div>
+ <div class="data"><div class="lbl">What our data shows</div><ul>${g.data.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+ ${g.skip?`<div class="skip"><b>Leave out:</b> "${esc(g.skip[0])}", ${esc(g.skip[1])}.</div>`:''}
+</article>`).join('');
+
+/* phase 2 */
+const p2=[
+ ["Kids therapy (ages 6+)","Specialty average $102, but \"kids therapy\" runs $44 and \"child therapy sessions\" $59","$60 to $100","Leave out \"play therapy\" ($142) unless you offer it."],
+ ["Anger management","One client ran \"anger management [city]\" at $62","$60 to $90","Strong fit for your men's focus and court referrals. One client is a thin sample."],
+ ["Therapy for men","Expensive: $163 average, $8.57 clicks. \"Male therapist\" alone runs $272.","$110 to $160","This is your passion area, but SEO and Meta will reach men more cheaply. Run a small test with \"therapists for men\" and \"therapist for men\" only."],
+ ["ADHD counseling","\"Therapist for ADHD\" $60 (7 clients). \"ADHD therapy\" $104.","$60 to $100","Counseling only. Your notes say no diagnosis claims."],
+ ["Mental health evaluation","Assessment wording runs $27 to $52 a lead","$40 to $80","Only if you confirm you offer formal evaluations, which is an open SEO question."]
+];
+document.getElementById('p2').innerHTML=p2.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="cplc">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* holds */
+const holds=[
+ {h:"Addiction and substance use counseling",decided:true,w:"Decided: not on Google Ads for now",
+  t:"Google requires LegitScript certification for addiction treatment ads, and without it ads are disapproved or limited. Awake & Rooted is not certified, and we advise against getting certified for now because the cost isn't justified by the return for your practice. Our data backs that up: $274 a lead, with 1.1% of clicks converting.",
+  go:"Cover recovery through SEO, Meta and the dual-diagnosis page. If you ever become certified, addiction moves up to phase 1: online addiction counseling gets about 500 searches a month, the strongest volume on your list."},
+ {h:"Grief",w:"$145 a lead in our data",t:"Too expensive for this budget.",go:"Leave it to SEO."},
+ {h:"Court-ordered, probation and DUI counseling",w:"10 searches a month or fewer",t:"The SEO audit found too few searches to run ads on, and we still need to confirm what you're authorized to provide.",go:"Referral partners and SEO."},
+ {h:"Couples",w:"Our data is fine ($75)",t:"We need to confirm you offer it virtually, and it isn't your current focus.",go:"Revisit once confirmed."},
+ {h:"Generic \"online therapy\" keywords",w:"$120 a lead in our online and telehealth groups",t:"Broad terms cost more than the specialty terms.",go:"Use \"online\" and \"virtual\" as words inside the specialty keywords and ads instead."}
+];
+document.getElementById('holds').innerHTML=holds.map(x=>`<div class="card hold${x.decided?' wide':''}"><div class="why">${esc(x.w)}</div><h3 style="margin-top:4px">${esc(x.h)}${x.decided?'<span class="decided">Decision made</span>':''}</h3><p>${esc(x.t)}</p><p><b>Instead:</b> ${esc(x.go)}</p></div>`).join('');
+
+/* fixes */
+const fixes=[
+ ["map","States",false,"You are licensed in five states: Maryland, Virginia, Texas, Florida and Alaska. Start with Maryland and Virginia, where you want both Medicaid and Cigna clients. Our Maryland clients have paid $11.75 a click and $200 a lead, but both were self-pay practices. Medicaid and Cigna searches face less competition, so expect a lower cost than that. Virginia averages $107. Malcolm is now an active CareFirst BlueCross BlueShield provider in Maryland, so CareFirst can join the Maryland insurance keywords. Add Texas, Florida and Alaska next, with Cigna keywords only, once Cigna participation is confirmed in each."],
+ ["chart","Conversion tracking",true,"The Wix invite has been accepted, so tracking can be set up now: GA4, Search Console, and Google Ads conversions for form submits and calls. Don't launch until form and call tracking work. We also want to discuss HubSpot with you for forms and CRM, so every lead and ad conversion is tracked to a contact."],
+ ["page","Landing pages",false,"LMR is building a dedicated ad landing page for each launch group, with family and teen pages first. The SEO and AEO specialty pages are a separate project that we'll present separately, so the ads don't wait on them."],
+ ["phone","The 988 fix and cookie banner",true,"Fix both first. The home page labels a personal cell as the suicide hotline, and sending ad traffic there makes that worse."],
+ ["chat","Ad copy",false,"Keep the brand voice from the strategy: warm, plain-spoken and never clinical. \"Teens often show stress before they can say it\" works as a description line. Don't name insurance plans or states in ads until Malcolm confirms them, which matches the SEO rule."]
+];
+document.getElementById('fixList').innerHTML=fixes.map(([i,h,m,t])=>`<div class="card fix"><div class="ic">${ico(i)}</div><div><h3>${esc(h)}${m?'<span class="must">Before launch</span>':''}</h3><p>${esc(t)}</p></div></div>`).join('');
+
+/* active nav */
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
