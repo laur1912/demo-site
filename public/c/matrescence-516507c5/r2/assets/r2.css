@@ -433,3 +433,13 @@ html.night .ph{background:#fff3c4;color:#6b4e00}
 .flip__f small{display:block;margin-top:10px}
 .split>*,.cov>*,.hero__grid>*,.matcher>*,.founder>*,.thoughts>*,.tabs__panel>*{min-width:0}
 @media (max-width:640px){.flip__t{font-size:17px}.flip__b .flip__t{font-size:16px}}
+html.night a.btn--coral{color:#3a1d22}
+html.night a.btn--white,html.night .btn--white{color:#4a2a4b}
+html.night a.btn--plum{color:#fff}
+html.night h1 em,html.night h2 em{color:#e6a6e7}
+html.night .eyebrow{color:#e6a6e7}
+html.night .reply__q{color:#e6a6e7}
+.hd__logo img{height:48px}
+@media (min-width:981px){.hero__form{position:sticky;top:86px}}
+@media (max-width:640px){.hd__logo img{height:38px}}
+.hero{overflow:clip}
