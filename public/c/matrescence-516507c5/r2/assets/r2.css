@@ -443,3 +443,4 @@ html.night .reply__q{color:#e6a6e7}
 @media (min-width:981px){.hero__form{position:sticky;top:86px}}
 @media (max-width:640px){.hd__logo img{height:38px}}
 .hero{overflow:clip}
+@media (max-width:640px){.mmap__rail{padding:10px 6px 4px}}
