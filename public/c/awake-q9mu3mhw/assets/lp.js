@@ -61,3 +61,12 @@ document.querySelectorAll('[data-checks]').forEach(c => {
   };
   c.addEventListener('change', upd); upd();
 });
+// "Why people choose" accordion: one open at a time, photo follows the open item
+document.querySelectorAll('[data-why]').forEach(w => {
+  const items = [...w.querySelectorAll('details')], figs = [...w.querySelectorAll('figure')];
+  items.forEach(d => d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    items.forEach(o => { if (o !== d) o.open = false; });
+    figs.forEach(f => f.classList.toggle('on', f.dataset.ph === d.dataset.ph));
+  }));
+});
