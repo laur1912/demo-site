@@ -24,6 +24,7 @@
 
 .hero{background:linear-gradient(180deg,var(--paper) 0%,var(--cream) 100%);padding:44px 0 58px;border-bottom:1px solid var(--line)}
 .hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+.hero__grid>*{min-width:0}
 @media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:24px}}
 .days{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
 .day{all:unset;cursor:pointer;flex:none;min-width:62px;text-align:center;border:1.5px solid #cbbfa8;border-radius:12px;padding:8px 6px;background:#fff;color:var(--deep);font-weight:800;line-height:1.2}
