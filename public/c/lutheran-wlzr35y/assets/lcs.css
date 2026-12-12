@@ -133,3 +133,6 @@ p{margin:0}
 .mbar a{flex:1}
 @media(max-width:640px){.mbar{display:flex}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* QA Dec 12: the logo file is white on transparent, so it vanished on the white header. Put it on the brand teal. */
+.logo img{background:#405859;border-radius:8px;padding:5px 10px}
