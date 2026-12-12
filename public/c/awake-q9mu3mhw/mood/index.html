@@ -14,8 +14,8 @@
 .hero .lede{font-size:18.5px;max-width:58ch}
 .hero .call{font-size:16px;margin-top:14px}
 .hero .call a{font-weight:800;color:inherit}
-.band{background:var(--teal);color:#fff;text-align:center}
-.band h2{color:#fff}.band p{color:#e6f1f0}
+.band{background:var(--brand);color:#fff;text-align:center}
+.band h2{color:#fff}.band p{color:#e3ecf4}
 .steps3{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;padding:0;list-style:none}
 @media (max-width:820px){.steps3{grid-template-columns:1fr}}
 .steps3 li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px 20px 70px;position:relative}
@@ -27,26 +27,28 @@
 .hero__grid>*{min-width:0}
 @media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:24px}}
 .weigh{margin:0 0 14px}
-.weigh input[type=range]{width:100%;accent-color:var(--teal);height:28px;cursor:pointer;margin:0}
+.weigh input[type=range]{width:100%;accent-color:var(--brand);height:28px;cursor:pointer;margin:0}
 .weigh__ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute)}
 .weigh__say{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:14.5px;margin:8px 0 0;min-height:44px;transition:background .2s}
 .lbl{font-size:14px;font-weight:800;color:var(--deep);margin:0 0 8px}
 .ground{width:100%;max-width:520px;height:auto;margin-top:18px}
 .ground .root{fill:none;stroke:#cfc3ad;stroke-width:4;stroke-linecap:round;transition:stroke .3s,stroke-width .3s}
-.ground .root.on{stroke:var(--teal);stroke-width:6}
-.ground .leaf{fill:var(--teal);transform-origin:260px 96px;transition:transform .4s}
+.ground .root.on{stroke:var(--sky);stroke-width:6}
+.ground .leaf{fill:var(--leaf);transform-origin:260px 96px;transition:transform .4s}
 .ground text{font:700 13px "Nunito Sans",sans-serif;fill:var(--mute)}
 .ground .rl{opacity:0;transition:opacity .3s;fill:var(--deep)}
 .ground .rl.on{opacity:1}
 .cando{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 @media (max-width:700px){.cando{grid-template-columns:1fr}}
 .cando ul{margin:8px 0 0;padding-left:20px}.cando li{margin-bottom:6px}
-.cando .us{border:2px solid var(--teal)}
+.cando .us{border:2px solid var(--brand);border-left-width:8px;box-shadow:var(--shadow)}
+.abr{box-shadow:0 2px 0 rgba(1,28,53,.06)}
+.abr .b{border-left:8px solid var(--accent)}
 .ab{display:grid;gap:10px;margin-top:22px}
 .abr{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden}
 .abr div{padding:14px 18px}
 .abr .a{background:var(--tint);font-weight:800;color:var(--deep)}
-.abr .b{background:#5b4630;color:#f5ead8;font-family:Lora,serif;font-style:italic}
+.abr .b{background:#013763;color:#eaf4fb;font-family:Lora,serif;font-style:italic}
 .abr small{display:block;font:800 12px "Nunito Sans",sans-serif;opacity:.75;font-style:normal;margin-bottom:2px}
 @media (max-width:620px){.abr{grid-template-columns:1fr}}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
@@ -71,8 +73,8 @@
   </ul>
   <p class="call">Prefer to call? <a href="tel:+14435712279">443-571-2279</a></p>
   <svg class="ground" viewBox="0 0 520 230" role="img" aria-label="A small plant above a soil line with five roots underneath. A root lights up for each thing you pick in the check-in.">
-   <path d="M0 110h520" stroke="#c4923a" stroke-width="2"/>
-   <path d="M260 110V52" stroke="#1d3b40" stroke-width="4" stroke-linecap="round" fill="none"/>
+   <path d="M0 110h520" stroke="#f79315" stroke-width="2"/>
+   <path d="M260 110V52" stroke="#01294b" stroke-width="4" stroke-linecap="round" fill="none"/>
    <g class="leaf" id="leaf"><path d="M260 78c0-22 16-34 40-34 0 22-16 34-40 34z"/><path d="M260 96c0-18-14-28-34-28 0 18 14 28 34 28z"/></g>
    <path class="root" data-k="worry" d="M260 110c0 34-70 40-170 62"/>
    <path class="root" data-k="low" d="M260 110c0 44-30 62-80 92"/>
@@ -115,7 +117,7 @@
    <button type="button" class="chip" aria-pressed="false">Evening</button>
    <button type="button" class="chip" aria-pressed="false">Weekend</button>
   </div>
-  <button class="btn btn--gold" type="submit">Request my free consultation</button>
+  <button class="btn btn--accent" type="submit">Request my free consultation</button>
   <p class="fine">You can skip both questions and send only your name and number.</p>
   <div class="sent" tabindex="-1" role="status">Preview only: nothing was sent. On the live page your answers go to the Awake &amp; Rooted team with your request.</div>
  </form>
@@ -133,7 +135,7 @@
  </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section class="sec--paper"><div class="wrap">
  <p class="eyebrow">What sessions work on</p>
  <h2>Tools you can use between sessions</h2>
  <div class="tools">
@@ -148,9 +150,9 @@
  </ol>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section class="sec--teal"><div class="wrap">
  <p class="eyebrow">Depression, anxiety or both</p>
- <h2>They often show up together</h2>
+ <h2>Depression and anxiety often <em>show up together</em></h2>
  <p class="lead">You don't have to know which one you're dealing with before you call. Tap through and see what sounds familiar.</p>
  <div class="tabs" data-tabs>
   <div class="tabs__list" role="tablist" aria-label="Depression, anxiety or both">
@@ -173,7 +175,7 @@
  </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section class="sec--sand"><div class="wrap">
  <p class="eyebrow">The free call</p>
  <h2>What the first call is like</h2>
  <p class="lead">If phone calls with strangers make you nervous, you're in good company. It helps to know what to expect.</p>
@@ -184,9 +186,10 @@
  <p class="center" style="margin:26px 0 0"><a class="btn" href="#start">Start the two-question check-in</a></p>
 </div></section>
 
-<section class="quote-band"><div class="wrap">
- <p>"I meet you right where you are, and walk with you until you become who you're meant to be."</p>
- <p class="small">Malcolm Broadnax, LCPC, LCADC, Founder</p>
+<section class="quote-band"><div class="wrap qb">
+ <div class="qb__ph"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, founder of Awake &amp; Rooted" width="210" height="210" loading="lazy"></div>
+ <blockquote><p>"I meet you right where you are, and walk with you <mark>until you become who you're meant to be</mark>."</p>
+ <cite>Malcolm Broadnax, LCPC, LCADC<small>Founder and Clinical Director, Awake &amp; Rooted</small></cite></blockquote>
 </div></section>
 <section><div class="wrap">
  <p class="eyebrow">Who you'll meet</p>
@@ -218,10 +221,32 @@
  </div>
 </div></section>
 
-<section class="band"><div class="wrap">
- <h2>Change usually starts with noticing</h2>
- <p>You've noticed. A free call is a good next step.</p>
- <p style="margin:18px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn--gold" href="#start">Start the check-in</a><a class="btn btn--ghost" style="color:#fff" href="tel:+14435712279">Call 443-571-2279</a></p>
+<section class="close" id="closing"><div class="wrap close__grid">
+ <div>
+  <p class="eyebrow">Whenever you're ready</p>
+  <h2>You've noticed. <em>A free call</em> is a good next step.</h2>
+  <p class="lead">A short, free conversation about what's been going on. No diagnosis needed.</p>
+  <ul><li>Free, with no commitment</li><li>Daytime, evening and weekend times</li><li>Secure video from home</li></ul>
+  <p>Prefer to talk now? <a class="tel" href="tel:+14435712279">Call 443-571-2279</a></p>
+ </div>
+ <form class="form" data-preview aria-label="Request a free consultation">
+  <h3>Request a free consultation</h3>
+  <p class="sub">Leave your name and number and we'll call you back.</p>
+  <div class="row2">
+   <label class="field"><span>First name</span><input autocomplete="given-name" required></label>
+   <label class="field"><span>Phone</span><input type="tel" autocomplete="tel" required></label>
+  </div>
+  <p style="font-size:14px;font-weight:800;color:var(--deep);margin:0 0 8px">Best time to reach you</p>
+  <div class="chips" data-single style="margin-bottom:14px">
+   <button type="button" class="chip" aria-pressed="false">Morning</button>
+   <button type="button" class="chip" aria-pressed="false">Afternoon</button>
+   <button type="button" class="chip" aria-pressed="false">Evening</button>
+   <button type="button" class="chip" aria-pressed="false">Weekend</button>
+  </div>
+  <label class="field"><span>Anything you'd like us to know? (optional)</span><textarea></textarea></label>
+  <button class="btn btn--accent" type="submit">Request my free consultation</button>
+  <div class="sent" tabindex="-1" role="status">Preview only: nothing was sent. On the live page this goes to the Awake &amp; Rooted team.</div>
+ </form>
 </div></section>
 </main>
 <div class="crisis"><div class="wrap"><b>If you or someone you love is in crisis,</b> call or text <a href="tel:988"><b>988</b></a>, the Suicide &amp; Crisis Lifeline, any time. For a medical emergency, call 911.</div></div>
