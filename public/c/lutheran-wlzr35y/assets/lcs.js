@@ -34,7 +34,7 @@
   window.lcsChosen=function(g){return Array.prototype.map.call(document.querySelectorAll(g+' .chip[aria-pressed="true"]'),function(c){return c.dataset.v||c.textContent.trim()})};
 })();
 
-// Dec 12 rework: circle badge letters, one-open accordion, scroll reveal
+// Circle badge letters, one-open accordion, scroll reveal
 (function(){
   document.documentElement.classList.add('js');
   document.querySelectorAll('.ring[data-text]').forEach(function(r){
