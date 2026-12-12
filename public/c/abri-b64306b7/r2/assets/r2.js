@@ -275,7 +275,7 @@
     };
     function upd(){
       var n = Object.keys(touched).length;
-      var avg = rs.reduce(function(a, r){ return a + (+r.value); }, 0) / rs.length;
+      var tk = Object.keys(touched), pool = tk.length ? tk.map(function(i){ return rs[i]; }) : rs; var avg = pool.reduce(function(a, r){ return a + (+r.value); }, 0) / pool.length;
       pin.style.left = avg + '%';
       if (!n){ out.innerHTML = txt.none; return; }
       var band = avg >= 60 ? 'over' : avg <= 40 ? 'under' : 'mid';
