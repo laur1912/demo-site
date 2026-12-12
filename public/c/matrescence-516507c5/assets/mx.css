@@ -166,7 +166,7 @@ form.is-sent .f-done{display:block}
   .stages{grid-template-columns:repeat(3,1fr)}
   .founder__ph{width:160px;height:160px;margin:0 auto}
   .mbar{display:flex}
-  .allv{bottom:74px}
+  .allv{display:none}
   .topbar__cta{display:none}
 }
 @media (max-width:560px){
@@ -177,3 +177,6 @@ form.is-sent .f-done{display:block}
   .topbar__logo img{height:34px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* QA Dec 12: the logo file is white on transparent (made for their purple header), so give it the brand purple behind it */
+.topbar__logo{display:inline-flex;align-items:center;background:#904b91;border-radius:10px;padding:5px 12px}
