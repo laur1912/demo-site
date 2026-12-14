@@ -75,9 +75,9 @@ const BA_SITE=`<div class="viewer">
   <div class="vtop">
    <p class="vhint">Tap through all 3. Step 3 adds the AEO fixes this audit recommends.</p>
    <div class="vtabs" role="tablist" aria-label="Version">
-    <button role="tab" aria-selected="true" data-v="before"><span class="vn">1</span><b>Before</b><small>The old page</small></button>
-    <button role="tab" aria-selected="false" data-v="new-look"><span class="vn">2</span><b>Redesign only</b><small>New look, same words</small></button>
-    <button role="tab" aria-selected="false" data-v="aeo"><span class="vbadge">Audit fixes</span><span class="vn">3</span><b>Redesign + AEO fixes</b><small>What this audit recommends</small></button>
+    <button role="tab" aria-selected="true" data-v="before" class="seen"><span class="vn">1</span><b>Before</b><small>The old page</small></button>
+    <button role="tab" aria-selected="false" data-v="new-look"><span class="vn">2</span><b>Redesign only</b><small>New look, same words</small><em class="vtap">Tap to see</em></button>
+    <button role="tab" aria-selected="false" data-v="aeo"><span class="vbadge">Audit fixes</span><span class="vn">3</span><b>Redesign + AEO fixes</b><small>What this audit recommends</small><em class="vtap">Tap to see</em></button>
    </div>
    <div class="vseg" role="group" aria-label="Screen size"><button aria-pressed="false" data-s="desk">Desktop</button><button aria-pressed="true" data-s="phone">Phone</button></div>
   </div>
@@ -102,7 +102,7 @@ function viewerWire(){
   const v=document.querySelector('.viewer');if(!v)return;
   const fr=v.querySelector('[data-frame]'),op=v.querySelector('[data-open]'),ln=v.querySelector('[data-line]'),st=v.querySelector('[data-stage]');
   if(window.matchMedia('(min-width:900px)').matches){st.classList.remove('phone');v.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='desk'))}
-  v.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const k=b.dataset.v;v.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-selected',x===b));fr.src=`${DEMO}/compare/service/${k}`;op.href=fr.src;ln.textContent=LINES[k]});
+  v.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const k=b.dataset.v;b.classList.add('seen');v.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-selected',x===b));fr.src=`${DEMO}/compare/service/${k}`;op.href=fr.src;ln.textContent=LINES[k]});
   v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{v.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.classList.toggle('phone',b.dataset.s==='phone')});
 }
 const BA_LP=`<div class="lp" data-lp data-state="before">
