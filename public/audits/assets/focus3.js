@@ -73,10 +73,11 @@ const STEPS=[
 const DEMO='https://demos.marketinglmr.com';
 const BA_SITE=`<div class="viewer">
   <div class="vtop">
+   <p class="vhint">Tap through all 3. Step 3 adds the AEO fixes this audit recommends.</p>
    <div class="vtabs" role="tablist" aria-label="Version">
-    <button role="tab" aria-selected="true" data-v="before"><span>01</span>Before</button>
-    <button role="tab" aria-selected="false" data-v="new-look"><span>02</span>New look</button>
-    <button role="tab" aria-selected="false" data-v="aeo"><span>03</span>New look + AEO</button>
+    <button role="tab" aria-selected="true" data-v="before"><span class="vn">1</span><b>Before</b><small>The old page</small></button>
+    <button role="tab" aria-selected="false" data-v="new-look"><span class="vn">2</span><b>Redesign only</b><small>New look, same words</small></button>
+    <button role="tab" aria-selected="false" data-v="aeo"><span class="vbadge">Audit fixes</span><span class="vn">3</span><b>Redesign + AEO fixes</b><small>What this audit recommends</small></button>
    </div>
    <div class="vseg" role="group" aria-label="Screen size"><button aria-pressed="false" data-s="desk">Desktop</button><button aria-pressed="true" data-s="phone">Phone</button></div>
   </div>
@@ -86,14 +87,14 @@ const BA_SITE=`<div class="viewer">
    <iframe data-frame src="${DEMO}/compare/service/before" title="Couples therapy page, before" loading="lazy"></iframe></div>
   </div>
  </div>
- <div class="vscore"><table><thead><tr><th></th><th>Before</th><th>New look</th><th class="win">New look + AEO</th></tr></thead><tbody>
+ <div class="vscore"><table><thead><tr><th></th><th>Before</th><th>Redesign only</th><th class="win">+ AEO fixes</th></tr></thead><tbody>
   <tr><th>Pages chasing “couples counseling Columbus”</th><td>3</td><td>3</td><td class="win">1</td></tr>
   <tr><th>Question headings with a direct answer</th><td>0</td><td>0</td><td class="win">9</td></tr>
   <tr><th>FAQs with FAQ markup</th><td>0 of 3</td><td>0 of 4</td><td class="win">9 of 9</td></tr>
   <tr><th>Insurance plans named as text</th><td>0</td><td>10 in a ticker</td><td class="win">24</td></tr>
   <tr><th>Structured data types</th><td>0</td><td>0</td><td class="win">8</td></tr>
  </tbody></table></div>
- <div class="vquote"><div class="vq-ba"><div class="b"><span>Before</span><p>Every relationship goes through ups and downs. At Two Larks Counseling Group our couples counselors in Columbus Ohio are here to help you and your partner.</p></div><div class="a"><span>New look + AEO</span><p>Couples therapy, also called marriage counseling, helps two partners see the pattern behind the fights that keep repeating. Two Larks sees couples at our Columbus office and by secure video anywhere in Ohio. We’re in network with 24 insurance plans, including Medicaid and Medicare, and the first step is a free 15-minute call.</p></div></div>
+ <div class="vquote"><div class="vq-ba"><div class="b"><span>Before</span><p>Every relationship goes through ups and downs. At Two Larks Counseling Group our couples counselors in Columbus Ohio are here to help you and your partner.</p></div><div class="a"><span>Redesign + AEO fixes</span><p>Couples therapy, also called marriage counseling, helps two partners see the pattern behind the fights that keep repeating. Two Larks sees couples at our Columbus office and by secure video anywhere in Ohio. We’re in network with 24 insurance plans, including Medicaid and Medicare, and the first step is a free 15-minute call.</p></div></div>
   <figure class="vai"><figcaption>How an AI answer can quote the new page</figcaption><p class="q">Is there a couples therapist in Columbus that takes Medicaid?</p><div class="ans"><p>Yes. Two Larks sees couples at its Columbus office and by secure video anywhere in Ohio. It’s in network with 24 insurance plans, including Medicaid and Medicare, and the first step is a free 15-minute call.</p><span class="cite">twolarks · Couples therapy</span></div></figure></div>
  <p class="vmore">More examples: <a href="${DEMO}/compare/home" target="_blank" rel="noopener">Homepage before and after</a> · <a href="${DEMO}/compare/blog" target="_blank" rel="noopener">Blog before and after</a> · <a href="${DEMO}/" target="_blank" rel="noopener">All examples</a>. Two Larks is a sample practice.</p>`;
 const LINES={before:'A 2019 theme page. Keyword-stuffed headings, insurance buried in one FAQ line.','new-look':'The rebrand on its own. Looks current, says about as much as before.',aeo:'Same brand, built so Google and AI tools can find and quote each answer.'};
