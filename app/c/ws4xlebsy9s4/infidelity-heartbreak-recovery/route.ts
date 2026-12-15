@@ -84,36 +84,38 @@ type LayoutConfig = {
 };
 
 const LAYOUT_CSS = `<style id="lmr-layout">
-.lmr-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:stretch;margin:0 0 32px}
-.w-richtext .lmr-intro blockquote{margin:0;padding:40px 44px;font-size:24px;line-height:1.45;text-align:left;border-radius:20px;display:flex;align-items:center}
-.w-richtext .lmr-intro blockquote,.w-richtext .lmr-intro blockquote strong{color:#fff}
-.lmr-toc{background:#f7f2ef;border:1px solid #ede2da;border-radius:20px;padding:28px 32px}
-.w-richtext .lmr-toc p{margin:0 0 10px}
-.w-richtext .lmr-toc ol{margin:0;padding-left:1.3em}
-.w-richtext .lmr-toc li{margin:6px 0;font-size:18px;line-height:1.4}
-.w-richtext .lmr-toc a{color:#5b6d5e;text-decoration:underline;text-underline-offset:3px}
-.w-richtext .lmr-toc a:hover,.w-richtext .lmr-toc a:focus-visible{color:#181717}
-.lmr-band{border-radius:20px;padding:44px 48px;margin:0 0 24px}
-.lmr-band--a{background:#f7f2ef}
-.lmr-band--b{background:#fff;border:1px solid #ede2da}
-.w-richtext .lmr-band>h2:first-child{margin-top:0}
+.lmr-intro,.lmr-band{max-width:720px;margin-left:auto;margin-right:auto}
+.lmr-intro{margin-bottom:8px}
+.w-richtext .lmr-intro blockquote{background:#f7f2ef;color:#181717;text-align:left;font-size:20px;line-height:1.55;padding:28px 32px;margin:0 0 28px;border-left:3px solid #5b6d5e;border-radius:12px}
+.w-richtext .lmr-intro blockquote strong{color:#181717;font-weight:500}
+.lmr-toc{padding:0 0 32px;border-bottom:1px solid #ede2da}
+.w-richtext .lmr-toc p{margin:0 0 12px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5b6d5e}
+.w-richtext .lmr-toc ol{margin:0;padding-left:1.2em;columns:2;column-gap:40px}
+.w-richtext .lmr-toc li{margin:0 0 8px;font-size:16px;line-height:1.45;break-inside:avoid}
+.w-richtext .lmr-toc a{color:#181717;text-decoration:none;border-bottom:1px solid #b7aba1}
+.w-richtext .lmr-toc a:hover,.w-richtext .lmr-toc a:focus-visible{color:#5b6d5e;border-bottom-color:#5b6d5e}
+.lmr-band{padding:56px 0;border-top:1px solid #ede2da}
+.lmr-intro+.lmr-band{border-top:0}
+.w-richtext .lmr-band h2{font-size:32px;line-height:1.25;margin:0 0 20px}
+.w-richtext .lmr-band h3{font-size:21px;line-height:1.35;margin:32px 0 10px}
+.w-richtext .lmr-band p,.w-richtext .lmr-band li{font-size:18px;line-height:1.7}
+.w-richtext .lmr-band p{margin:0 0 18px}
 .w-richtext .lmr-band>:last-child{margin-bottom:0}
-.lmr-figure{margin:28px 0;border-radius:16px;overflow:hidden;background:#ede2da}
-.lmr-figure img{display:block;width:100%;height:360px;object-fit:cover;object-position:center}
-.lmr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0 0}
-.lmr-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lmr-card{background:#fff;border:1px solid #ede2da;border-top:4px solid #5b6d5e;border-radius:16px;padding:24px 24px 20px}
-.lmr-band--b .lmr-card{background:#f7f2ef}
-.w-richtext .lmr-card h3{margin-top:0}
-.w-richtext .lmr-card p:last-child{margin-bottom:0}
-.w-richtext ul.lmr-hl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 24px}
-.w-richtext ul.lmr-hl li{background:#fff;border-left:4px solid #5b6d5e;border-radius:12px;padding:16px 18px;margin:0}
-.lmr-band--b ul.lmr-hl li{background:#f7f2ef}
-.w-richtext ul.lmr-hl li>strong:first-child{display:block;margin-bottom:4px}
-.w-richtext blockquote.lmr-pull{background:none;color:#5b6d5e;font-style:italic;text-align:left;font-size:28px;line-height:1.4;padding:8px 0 8px 28px;border-left:4px solid #5b6d5e;border-radius:0;margin:32px 0}
+.w-richtext .lmr-band ul,.w-richtext .lmr-band ol{margin:0 0 22px}
+.w-richtext .lmr-band li{margin:0 0 10px}
+.w-richtext ul.lmr-hl{list-style:none;padding:0}
+.w-richtext ul.lmr-hl li{position:relative;padding-left:22px}
+.w-richtext ul.lmr-hl li::before{content:"";position:absolute;left:2px;top:.68em;width:7px;height:7px;border-radius:50%;background:#5b6d5e}
+.lmr-figure{margin:32px 0;border-radius:12px;overflow:hidden;background:#ede2da}
+.lmr-figure img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;object-position:center}
+.lmr-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0}
+.lmr-cards--2,.lmr-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lmr-card{background:#f7f2ef;border-radius:12px;padding:22px 22px 20px}
+.w-richtext .lmr-card h3{font-size:19px;margin:0 0 8px}
+.w-richtext .lmr-card p{font-size:16px;line-height:1.6;margin:0}
+.w-richtext blockquote.lmr-pull{background:none;color:#5b6d5e;font-style:italic;text-align:left;font-size:22px;line-height:1.5;padding:4px 0 4px 20px;border-left:2px solid #5b6d5e;border-radius:0;margin:32px 0}
 .w-richtext blockquote.lmr-pull em{font-style:italic}
-@media (max-width:991px){.lmr-intro{grid-template-columns:1fr}}
-@media (max-width:767px){.lmr-band{padding:28px 20px;border-radius:16px}.w-richtext ul.lmr-hl{grid-template-columns:1fr}.lmr-cards,.lmr-cards--4{grid-template-columns:1fr}.lmr-figure img{height:230px}.w-richtext .lmr-intro blockquote{padding:28px 24px;font-size:20px}.lmr-toc{padding:22px 22px}.w-richtext blockquote.lmr-pull{font-size:22px}}
+@media (max-width:767px){.lmr-band{padding:40px 0}.w-richtext .lmr-band h2{font-size:26px}.w-richtext .lmr-band p,.w-richtext .lmr-band li{font-size:17px}.w-richtext .lmr-toc ol{columns:1}.lmr-cards,.lmr-cards--2,.lmr-cards--4{grid-template-columns:1fr}.w-richtext .lmr-intro blockquote{font-size:18px;padding:22px 22px}.w-richtext blockquote.lmr-pull{font-size:20px}}
 </style>`;
 
 // Clickable TOC: switch to the target's tab first (Rates, FAQ), then scroll.
@@ -273,10 +275,6 @@ const LAYOUT: LayoutConfig = {
     "Can a Marriage Survive Infidelity?": {
       src: "https://cdn.prod.website-files.com/696fd49bb2a6f9e132fc699f/6a345d48caa0f83b35f2cf4b_pexels-rdne-9065261.avif",
       alt: "Partner resting a supportive hand on the shoulder of a distressed partner.",
-    },
-    "The Transformation: What Life Looks Like After the Work": {
-      src: "https://cdn.prod.website-files.com/696fd49ab2a6f9e132fc6931/69822302742a34495cb00c7d_stock%2022.avif",
-      alt: "A willow tree with long hanging branches reflected in a calm lake with mist and distant hills in the background.",
     },
   },
   pullQuotes: ["The goal is not self-condemnation. The goal is change that is credible and lasting."],
