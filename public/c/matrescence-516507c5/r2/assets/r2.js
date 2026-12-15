@@ -1,11 +1,11 @@
-/* Matrescence round 2 landing pages (LMR design preview).
+/* Matrescence landing page previews.
    Nothing here sends data anywhere: no fetch, no tracking, forms show a preview message.
    Therapist names, credentials, focus tags, plans and states are copied from matrescence-therapy.com/find-a-therapist/ (Dec 12, 2026). */
 (function(){
   'use strict';
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CDN = 'https://i0.wp.com/matrescence-therapy.com/wp-content/uploads/';
-  function pic(p, w){ return CDN + p + '?w=' + (w || 160) + '&ssl=1'; }
+  function slug(n){ return n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,''); }
+  function pic(t){ return '/c/matrescence-516507c5/r2/assets/img/team/' + slug(t.n || t) + '.webp'; }
   function $(s, r){ return (r || document).querySelector(s); }
   function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -72,7 +72,8 @@
     'bcbs-hmo':{label:'BCBS HMO', tag:null},
     'medicaid':{label:'Medicaid or Medicare', tag:null},
     'other':{label:'Another plan', tag:null},
-    'none':{label:'No insurance', tag:null}
+    'none':{label:'No insurance', tag:null},
+    'skip':{label:'Not sure yet', tag:null}
   };
 
   var ctx = { focus:[], stage:'', therapist:'', state:'', ins:'', cover:'', extra:[] };
@@ -193,12 +194,13 @@
   function cover(state, ins){
     if (!state) return null;
     if (state === 'other') return {cls:'no', title:'We can only see people who live in Illinois or Texas', body:'Therapists can only meet with clients in the states where they are licensed. <a href="https://www.postpartum.net/get-help/provider-directory/" target="_blank" rel="noopener">Postpartum Support International\'s directory</a> lists perinatal specialists in every state.', short:'Lives outside IL/TX'};
-    if (!ins) return null;
+    if (!ins || ins === 'skip' || !PLAN[ins]) return null;
     var p = PLAN[ins];
     if (state === 'IL'){
       if (p.tag) return {cls:'ok', title:'Good news: we are in network with ' + p.label + ' in Illinois', body:countPlan('IL', p.tag) + ' of our Illinois therapists list ' + p.tag + ' on their profiles. Your copay or deductible depends on your plan, so we suggest a quick call to your insurer about therapy benefits. <span class="ph">[CONFIRM: does intake check benefits for the client?]</span>', short:'In network: ' + p.label + ' (IL)'};
     } else {
-      if (p.tag) return {cls:'maybe', title:p.label + ' in Texas: very likely, we will confirm on the call', body:'Our Texas therapists list ' + p.tag + ' on their profiles. <span class="ph">[CONFIRM: Texas plans in network. Meeting notes (Oct 26, Nov 9) name BCBS of Texas and UnitedHealthcare]</span>', short:p.label + ' (TX, to confirm)'};
+      if (p.tag === B) return {cls:'ok', title:'Good news: we are in network with Blue Cross Blue Shield of Texas', body:'Your copay or deductible depends on your plan, so we suggest a quick call to your insurer about therapy benefits. <span class="ph">[CONFIRM: does intake check benefits for the client?]</span>', short:'In network: BCBS of Texas'};
+      if (p.tag) return {cls:'maybe', title:p.label + ' in Texas: we will confirm on the call', body:'Both of our Texas therapists list ' + p.tag + ' on their profiles. <span class="ph">[CONFIRM: Texas plans in network besides BCBS]</span>', short:p.label + ' (TX, to confirm)'};
     }
     if (ins === 'none') return {cls:'maybe', title:'No insurance? Ask about our sliding scale', body:'Our team includes an advanced-level intern whose profile lists sliding scale spots for clients without insurance, and we offer self-pay options. <span class="ph">[CONFIRM: self-pay fee and sliding scale range]</span>', short:'No insurance: sliding scale / self-pay'};
     if (ins === 'medicaid') return {cls:'maybe', title:'Medicaid and Medicare are not on our published list', body:'Call us and we will give you a straight answer, or point you to someone who takes your plan. <span class="ph">[CONFIRM: Medicaid / Medicare accepted?]</span>', short:'Medicaid/Medicare (ask)'};
@@ -302,7 +304,7 @@
       var fw = p.querySelector('[data-faces]'); if (!fw) return;
       var tags = fw.getAttribute('data-faces').split('|'), list = facesFor(tags, state);
       if (!list.length){ fw.innerHTML = '<span>Ask our intake coordinator who fits this phase best.</span>'; return; }
-      fw.innerHTML = '<span class="faces">' + list.slice(0, 5).map(function(t){ return '<img src="' + pic(t.p, 80) + '" alt="" width="38" height="38" loading="lazy">'; }).join('') + '</span><span>' + list.length + ' of our therapists list this focus, including ' + list.slice(0, 2).map(function(t){ return esc(t.n); }).join(' and ') + '</span>';
+      fw.innerHTML = '<span class="faces">' + list.slice(0, 5).map(function(t){ return '<img src="' + pic(t) + '" alt="" width="38" height="38" loading="lazy">'; }).join('') + '</span><span>' + list.length + ' of our therapists list this focus, including ' + list.slice(0, 2).map(function(t){ return esc(t.n); }).join(' and ') + '</span>';
     });
     function sel(n, scroll){
       cur = n;
@@ -361,7 +363,7 @@
       meta.textContent = n ? (ps.length ? n + (n === 1 ? ' therapist lists ' : ' therapists list ') + 'what you picked' : 'Showing ' + Math.min(6, n) + ' of ' + n + ' therapists. Pick a focus to narrow it down.') : '';
       out.innerHTML = n ? shown.map(function(x){
         var t = x.t, tg = t.t.slice().sort(function(a, b){ return (x.hits.indexOf(b) > -1) - (x.hits.indexOf(a) > -1); }).slice(0, 5);
-        return '<article class="tcard' + (ctx.therapist === t.n ? ' is-picked' : '') + '" data-name="' + esc(t.n) + '"><div class="tcard__hd"><img src="' + pic(t.p, 160) + '" alt="' + esc(t.n) + '" width="68" height="68" loading="lazy"><div><h3>' + esc(t.n) + '</h3><div class="cred">' + esc(t.c) + '</div></div></div>' +
+        return '<article class="tcard' + (ctx.therapist === t.n ? ' is-picked' : '') + '" data-name="' + esc(t.n) + '"><div class="tcard__hd"><img src="' + pic(t) + '" alt="' + esc(t.n) + '" width="68" height="68" loading="lazy"><div><h3>' + esc(t.n) + '</h3><div class="cred">' + esc(t.c) + '</div></div></div>' +
           '<div class="tags">' + tg.map(function(g){ return '<span' + (x.hits.indexOf(g) > -1 ? ' class="hit"' : '') + '>' + esc(g) + '</span>'; }).join('') + '</div>' +
           '<div class="cred">' + (t.s.length > 1 ? 'Illinois and Texas' : t.s[0] === 'TX' ? 'Texas' : 'Illinois') + (t.i.length ? ' · ' + t.i.join(', ') : t.sliding ? ' · Sliding scale (no insurance)' : '') + '</div>' +
           '<button type="button" class="btn btn--ghost btn--sm" data-ask="' + esc(t.n) + '">Ask for ' + esc(t.n.split(' ')[0]) + '</button></article>';
@@ -385,7 +387,7 @@
       var t = T.filter(function(x){ return x.n === nm; })[0]; if (!t) return '';
       var focus = (box.getAttribute('data-hl') || '').split('|');
       var tg = t.t.slice().sort(function(a, b){ return (focus.indexOf(b) > -1) - (focus.indexOf(a) > -1); }).slice(0, 5);
-      return '<article class="tcard" data-name="' + esc(t.n) + '"><div class="tcard__hd"><img src="' + pic(t.p, 160) + '" alt="' + esc(t.n) + '" width="68" height="68" loading="lazy"><div><h3>' + esc(t.n) + '</h3><div class="cred">' + esc(t.c) + '</div></div></div><div class="tags">' + tg.map(function(g){ return '<span' + (focus.indexOf(g) > -1 ? ' class="hit"' : '') + '>' + esc(g) + '</span>'; }).join('') + '</div><button type="button" class="btn btn--ghost btn--sm" data-ask2="' + esc(t.n) + '">Ask for ' + esc(t.n.split(' ')[0]) + '</button></article>';
+      return '<article class="tcard" data-name="' + esc(t.n) + '"><div class="tcard__hd"><img src="' + pic(t) + '" alt="' + esc(t.n) + '" width="68" height="68" loading="lazy"><div><h3>' + esc(t.n) + '</h3><div class="cred">' + esc(t.c) + '</div></div></div><div class="tags">' + tg.map(function(g){ return '<span' + (focus.indexOf(g) > -1 ? ' class="hit"' : '') + '>' + esc(g) + '</span>'; }).join('') + '</div><button type="button" class="btn btn--ghost btn--sm" data-ask2="' + esc(t.n) + '">Ask for ' + esc(t.n.split(' ')[0]) + '</button></article>';
     }).join('');
     box.addEventListener('click', function(e){ var b = e.target.closest('[data-ask2]'); if (b) MX.pickTherapist(b.getAttribute('data-ask2')); });
   });
@@ -421,7 +423,7 @@
       var who = facesFor(FOCUS[d.focus] || [], w.getAttribute('data-state') || '');
       out.innerHTML = '<div class="reply"><p class="reply__q">' + esc(b.textContent) + '</p><h3>' + esc(d.title) + '</h3><p>' + d.body + '</p>' +
         '<p class="reply__help"><b>How therapy helps:</b> ' + d.help + '</p>' +
-        (who.length ? '<div class="mmap__who"><span class="faces">' + who.slice(0, 4).map(function(t){ return '<img src="' + pic(t.p, 80) + '" alt="" width="38" height="38" loading="lazy">'; }).join('') + '</span><span>' + who.length + ' of our therapists list ' + esc(d.focus.toLowerCase()) + ', including ' + who.slice(0, 2).map(function(t){ return esc(t.n); }).join(' and ') + '</span></div>' : '') +
+        (who.length ? '<div class="mmap__who"><span class="faces">' + who.slice(0, 4).map(function(t){ return '<img src="' + pic(t) + '" alt="" width="38" height="38" loading="lazy">'; }).join('') + '</span><span>' + who.length + ' of our therapists list ' + esc(d.focus.toLowerCase()) + ', including ' + who.slice(0, 2).map(function(t){ return esc(t.n); }).join(' and ') + '</span></div>' : '') +
         (d.crisis ? '<div class="helpline" style="margin-bottom:12px">' + d.crisis + '</div>' : '') +
         '<button type="button" class="btn btn--coral" data-addfocus2="' + esc(d.focus) + '">Bring this to my first call</button></div>';
       out.classList.add('on');
