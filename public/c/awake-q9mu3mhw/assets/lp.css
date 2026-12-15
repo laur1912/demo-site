@@ -319,7 +319,7 @@ main > section.sec--navy{background:var(--brand);color:#e3ecf4;position:relative
 .cta-row .tel{font-size:17px}
 .center.cta-row,.cta-row.center{justify-content:center}
 /* tagline (client's own) */
-.qb__tag{font:800 12.5px/1.2 "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 14px}
+.qb blockquote p.qb__tag{font:800 12.5px/1.2 "Nunito Sans",sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 14px}
 footer .tagline{display:block;font-family:Lora,serif;font-style:italic;font-size:17px;color:#fff;margin-bottom:8px}
 /* what a visitor ticked, carried into the form */
 .carry{background:var(--tint);border-radius:10px;padding:9px 12px;font-size:14.5px;margin:0 0 12px;color:var(--ink)}
@@ -334,3 +334,5 @@ html:not(.js) .steps-form .nav,html:not(.js) .steps-form .bar{display:none}
 html:not(.js) .why__photo figure{position:static;opacity:1}
 html:not(.js) .why__photo{aspect-ratio:auto}
 .js [data-tabs]:not(.ready) .tabs__panel ~ .tabs__panel{display:none}
+/* the hidden attribute always wins (the teen form kept showing Next on its last step because .btn sets display) */
+[hidden]{display:none!important}
