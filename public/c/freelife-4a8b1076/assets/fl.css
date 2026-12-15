@@ -168,6 +168,8 @@ html:not(.js) [role=tabpanel]{display:block !important;margin-bottom:16px}
 .clin{display:flex;flex-direction:column;gap:10px}
 .clin .who{display:flex;gap:14px;align-items:center}
 .avatar{width:64px;height:64px;flex:none;border-radius:var(--leaf);display:grid;place-items:center;font:500 1.2rem/1 var(--head);color:var(--ink);background:linear-gradient(140deg,var(--mist),var(--sage));transition:border-radius .5s ease,transform .5s ease}
+.avatar.has-photo{width:84px;height:84px;overflow:hidden;background:var(--mist)}
+.avatar.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .card:hover .avatar{border-radius:6% 58% 6% 58%;transform:rotate(-6deg)}
 .clin h3{margin:0;font-size:1.1rem}.clin .role{font-size:.88rem;color:#4A5568;margin:2px 0 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
@@ -175,6 +177,7 @@ html:not(.js) [role=tabpanel]{display:block !important;margin-bottom:16px}
 .clin blockquote{margin:0;font-style:italic;font-size:.95rem;border-left:3px solid var(--sage);padding-left:10px}
 .clin.dim{opacity:.38}.clin.hit{border-color:var(--deep);box-shadow:var(--shadow)}
 .clin.hit .avatar{background:linear-gradient(140deg,var(--orange),#F9C29E)}
+.clin.hit .avatar.has-photo{box-shadow:0 0 0 3px var(--orange)}
 
 /* steps */
 .steps{counter-reset:s;display:grid;gap:14px}
