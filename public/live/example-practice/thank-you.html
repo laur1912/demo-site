@@ -17,6 +17,10 @@
   window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
   var s = document.createElement("script"); s.async = true;
   s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID; document.head.appendChild(s);
+  // The HubSpot form redirects here after a successful submit. This event is what the
+  // Google Ads conversion tag and the GA4 event fire on in the client's container
+  // (a page view of /thank-you on this hostname works as the trigger too).
+  window.dataLayer.push({ event: "lp_form_submit", page_path: location.pathname });
 })();
 </script>
 </head>
@@ -24,9 +28,20 @@
 <header><a class="brand" href="./">Example Practice</a><nav><a href="anxiety">Anxiety therapy</a></nav></header>
 <main>
 <h1>Thank you</h1>
-<p>A thank-you page on the same hostname keeps the visitor, the cookies and the ad click id together.</p>
+<p>The HubSpot form sends the visitor here after a successful submit. A thank-you page on the same hostname keeps the visitor, the cookies and the ad click id together.</p>
 <p><a href="./">Back to the main page</a></p>
 </main>
+<script>
+(function () {
+  var LIVE_HOST = "start.example-practice.test";
+  var HS_TRACKING_SRC = "PASTE-SRC-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  var HS_SCRIPT_ID = "PASTE-ID-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  if (location.hostname !== LIVE_HOST || /^PASTE-/.test(HS_TRACKING_SRC)) return;
+  var s = document.createElement("script"); s.async = true; s.defer = true; s.type = "text/javascript";
+  if (!/^PASTE-/.test(HS_SCRIPT_ID)) s.id = HS_SCRIPT_ID;
+  s.src = HS_TRACKING_SRC; document.body.appendChild(s);
+})();
+</script>
 <footer>Sample page for the client subdomain setup. Example Practice is made up.</footer>
 </body>
 </html>

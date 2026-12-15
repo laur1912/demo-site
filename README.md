@@ -45,8 +45,8 @@ public/live/<slug>/
 
 1. Branch `live-<slug>-<date>` from `main`.
 2. Copy the approved pages into `public/live/<slug>/` in the layout above.
-3. Swap preview parts for live parts: remove any preview bar, paste `clients/snippets/tracking-head.html` into each `<head>`, replace the preview form with `clients/snippets/hubspot-form.html`, set `LIVE_HOST` in both.
-4. Add the entry to `clients/sites.json`.
+3. Swap preview parts for live parts: remove any preview bar, paste `clients/snippets/tracking-head.html` into each `<head>`, replace the preview form with `clients/snippets/hubspot-form.html`, paste `clients/snippets/hubspot-tracking.html` before `</body>` on every page, add `thank-you.html`, and set `LIVE_HOST` in all of them.
+4. Add the entry to `clients/sites.json`, including `hubspotPortalId` (the id of that client's own HubSpot account).
 5. Run `node scripts/check-client-sites.mjs`, then open a pull request. Check the preview at `<preview-url>/live/<slug>/index.html`.
 6. Lauren or the account director merges. Only then add the domain in Vercel and send the client the DNS record (below).
 
@@ -61,13 +61,16 @@ public/live/<slug>/
 
 - Use the client's existing Google Tag Manager container (the one on their main site). Google's tags set their cookies on the top-level domain, so `start.clientdomain.com` and `www.clientdomain.com` share the ad click id and the GA4 visitor with no cross-domain setup. Cross-domain linking is only needed when the landing page and the conversion page are on different domains, which is why live pages never stay on a `vercel.app` or `marketinglmr.com` address.
 - The Conversion Linker has to fire on the landing page itself. Check that no tag or trigger in the container is limited to the main site's hostname.
-- The form's thank-you step stays on the same subdomain (`thank-you.html`) or on the client's main domain. Never on another domain.
+- Every client subdomain has its own `thank-you.html`. The HubSpot form redirects to it after a successful submit (`redirectUrl` in the embed), and that page is where the conversion is counted: it pushes `lp_form_submit` to the dataLayer, and a page view of `/thank-you` on the subdomain works as a trigger too. The thank-you page is never on another domain.
+- Each client has their own HubSpot account. The form ids and the HubSpot tracking code on a client's pages come from that client's HubSpot and go on that client's pages only. `hubspotPortalId` in `clients/sites.json` records the account, and the build check stops if a page in the folder uses a different one.
+- On WordPress sites the HubSpot plugin adds the tracking code. These pages are not WordPress, so the client's tracking code is added with `clients/snippets/hubspot-tracking.html`. Copy the `src` and `id` from the client's HubSpot (Settings > Tracking & Analytics > Tracking code > Embed code).
+- Google Ads setup, done by a person in the client's HubSpot: connect the client's Google Ads account under HubSpot's ads settings, as for any other client. Nothing in this repository does that step.
 - HubSpot: add the client's root domain under Settings > Tracking & Analytics > Tracking Code > Advanced Tracking > Additional site domains, and leave "Limit cookies to subdomains" off.
 - The snippets load tracking only when `location.hostname` equals `LIVE_HOST`, so previews never record visits or conversions.
 
 ## The build check
 
-`npm run build` first runs `scripts/check-client-sites.mjs`. It stops the build when `clients/sites.json` is wrong, a live folder is missing, a link or asset in a live page does not exist, a link starts with `/`, the canonical tag or `LIVE_HOST` points at the wrong host, or an indexable site still has a noindex tag. A stopped build changes nothing that is live.
+`npm run build` first runs `scripts/check-client-sites.mjs`. It stops the build when `clients/sites.json` is wrong, a live folder is missing, a link or asset in a live page does not exist, a link starts with `/`, the canonical tag or `LIVE_HOST` points at the wrong host, a page uses a HubSpot account other than the client's own, a page with a HubSpot form has no `thank-you.html`, or an indexable site still has a noindex tag. A stopped build changes nothing that is live.
 
 ## Testing host routing
 

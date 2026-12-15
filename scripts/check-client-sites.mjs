@@ -25,6 +25,7 @@ try {
 const LMR = /(^|\.)marketinglmr\.com$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/;
 const seenSlug = new Set();
 const seenHost = new Set();
+const seenHs = new Map();
 
 function walk(dir, base = "") {
   const out = [];
@@ -47,6 +48,10 @@ for (const site of sites) {
   seenSlug.add(site.slug);
   seenHost.add(site.host);
   if (!site.client) err(`${tag}: add "client" (the client's name).`);
+  const hsId = String(site.hubspotPortalId ?? "").trim();
+  if (hsId && !/^\d+$/.test(hsId)) err(`${tag}: hubspotPortalId must be digits only (the client's HubSpot account id).`);
+  if (hsId && seenHs.has(hsId)) warn(`${tag}: HubSpot account ${hsId} is also used by "${seenHs.get(hsId)}". Each client has their own HubSpot account, so check this is right.`);
+  if (hsId) seenHs.set(hsId, site.slug);
 
   const dir = join(liveDir, site.slug ?? "");
   if (!existsSync(join(dir, "index.html"))) {
@@ -73,6 +78,20 @@ for (const site of sites) {
     if (!/LIVE_HOST\s*=/.test(html)) warn(`${where}: no tracking snippet found (clients/snippets/tracking-head.html). Fine only if this client has no tracking.`);
     if (/GTM-X{4,}/.test(html)) warn(`${where}: Google Tag Manager id is still the placeholder, so tracking is off.`);
     if (/portalId:\s*["']0{6,}["']/.test(html)) warn(`${where}: HubSpot form ids are still placeholders.`);
+    // Each client has their own HubSpot account. A page may only use this client's account.
+    const formIds = [...html.matchAll(/portalId:\s*["'](\d+)["']/g)].map((m) => m[1]).filter((id) => !/^0+$/.test(id));
+    const trackSrcs = [...html.matchAll(/HS_TRACKING_SRC\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]).filter((v) => !/^PASTE-/.test(v));
+    if ((formIds.length || trackSrcs.length) && !hsId) err(`${where}: uses a HubSpot account but sites.json has no "hubspotPortalId" for "${site.slug}". Add the client's HubSpot account id there.`);
+    for (const id of formIds) if (hsId && id !== hsId) err(`${where}: the form uses HubSpot account ${id} but sites.json says this client's account is ${hsId}. Leads would go to the wrong HubSpot.`);
+    for (const src of trackSrcs) {
+      if (!/^(https:)?\/\//.test(src)) err(`${where}: HS_TRACKING_SRC must be the src copied from the client's HubSpot embed code (it starts with // or https://).`);
+      if (hsId && !(src.match(/\d+/g) ?? []).includes(hsId)) err(`${where}: the HubSpot tracking code is not for account ${hsId}. Use the tracking code from this client's own HubSpot.`);
+    }
+    if (/HS_TRACKING_SRC\s*=\s*["']PASTE-/.test(html)) warn(`${where}: HubSpot tracking code is still the placeholder, so HubSpot tracking is off.`);
+    if (/hbspt\.forms\.create/.test(html)) {
+      if (!/redirectUrl\s*:/.test(html)) warn(`${where}: the HubSpot form has no redirectUrl. LMR forms redirect to the thank-you page on the same subdomain.`);
+      if (!fileSet.has("thank-you.html")) err(`${where}: has a HubSpot form but public/live/${site.slug}/thank-you.html is missing.`);
+    }
     if (/Design preview by LMR|Final preview|Not the live site/i.test(html)) warn(`${where}: still contains preview wording ("Design preview", "Final preview" or "Not the live site").`);
 
     for (const m of html.matchAll(/\s(?:href|src|poster|action)=["']([^"']*)["']/gi)) {
