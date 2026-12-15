@@ -9,18 +9,38 @@
 <link rel="stylesheet" href="assets/site.css">
 <script>
 (function () {
-  var LIVE_HOST = "start.example-practice.test";
-  var GTM_ID = "GTM-XXXXXXX";
+  var LIVE_HOST = "start.example-practice.test"; // must equal "host" in clients/sites.json
+  var GOOGLE_TAG_ID = "AW-XXXXXXXXXX";      // the client's Google Ads tag id (LMR's standard)
+  var GTM_ID = "";                          // only if this client uses Tag Manager instead: "GTM-XXXXXXX"
   window.dataLayer = window.dataLayer || [];
-  if (location.hostname !== LIVE_HOST || /X{4}/.test(GTM_ID)) { window.lmrTracking = "off: this is not the live hostname"; return; }
+  window.gtag = function () { dataLayer.push(arguments); };
+  var hasTag = /^(AW|G|GT)-/.test(GOOGLE_TAG_ID) && !/X{4}/.test(GOOGLE_TAG_ID);
+  var hasGtm = /^GTM-/.test(GTM_ID) && !/X{4}/.test(GTM_ID);
+  if (location.hostname !== LIVE_HOST || (!hasTag && !hasGtm)) {
+    window.lmrTracking = "off: this is not the live hostname, or no tag id is filled in";
+    return;
+  }
   window.lmrTracking = "on";
-  window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-  var s = document.createElement("script"); s.async = true;
-  s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID; document.head.appendChild(s);
-  // The HubSpot form redirects here after a successful submit. This event is what the
-  // Google Ads conversion tag and the GA4 event fire on in the client's container
-  // (a page view of /thank-you on this hostname works as the trigger too).
+  function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  if (hasTag) {
+    load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_TAG_ID);
+    gtag("js", new Date());
+    gtag("config", GOOGLE_TAG_ID);
+  }
+  if (hasGtm) {
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    load("https://www.googletagmanager.com/gtm.js?id=" + GTM_ID);
+  }
+})();
+</script>
+<script>
+(function () {
+  var CONVERSION_SEND_TO = "AW-XXXXXXXXXX/XXXXXXXXXXXX"; // from the event snippet in the client's Google Ads
+  window.dataLayer = window.dataLayer || [];
+  // For clients on Tag Manager: their conversion tag can fire on this event.
   window.dataLayer.push({ event: "lp_form_submit", page_path: location.pathname });
+  if (window.lmrTracking !== "on" || /X{4}/.test(CONVERSION_SEND_TO)) return;
+  gtag("event", "conversion", { send_to: CONVERSION_SEND_TO });
 })();
 </script>
 </head>

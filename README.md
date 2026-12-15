@@ -45,8 +45,8 @@ public/live/<slug>/
 
 1. Branch `live-<slug>-<date>` from `main`.
 2. Copy the approved pages into `public/live/<slug>/` in the layout above.
-3. Swap preview parts for live parts: remove any preview bar, paste `clients/snippets/tracking-head.html` into each `<head>`, replace the preview form with `clients/snippets/hubspot-form.html`, paste `clients/snippets/hubspot-tracking.html` before `</body>` on every page, add `thank-you.html`, and set `LIVE_HOST` in all of them.
-4. Add the entry to `clients/sites.json`, including `hubspotPortalId` (the id of that client's own HubSpot account).
+3. Swap preview parts for live parts: remove any preview bar, paste `clients/snippets/tracking-head.html` into each `<head>`, replace the preview form with `clients/snippets/hubspot-form.html`, paste `clients/snippets/hubspot-tracking.html` before `</body>` on every page, add `thank-you.html` with `clients/snippets/thank-you-conversion.html` after its tracking head, and set `LIVE_HOST` in all of them.
+4. Add the entry to `clients/sites.json`, including `googleTagId` (that client's Google Ads tag id) and `hubspotPortalId` (the id of that client's own HubSpot account).
 5. Run `node scripts/check-client-sites.mjs`, then open a pull request. Check the preview at `<preview-url>/live/<slug>/index.html`.
 6. Lauren or the account director merges. Only then add the domain in Vercel and send the client the DNS record (below).
 
@@ -59,9 +59,10 @@ public/live/<slug>/
 
 ## Tracking on a subdomain
 
-- Use the client's existing Google Tag Manager container (the one on their main site). Google's tags set their cookies on the top-level domain, so `start.clientdomain.com` and `www.clientdomain.com` share the ad click id and the GA4 visitor with no cross-domain setup. Cross-domain linking is only needed when the landing page and the conversion page are on different domains, which is why live pages never stay on a `vercel.app` or `marketinglmr.com` address.
-- The Conversion Linker has to fire on the landing page itself. Check that no tag or trigger in the container is limited to the main site's hostname.
-- Every client subdomain has its own `thank-you.html`. The HubSpot form redirects to it after a successful submit (`redirectUrl` in the embed), and that page is where the conversion is counted: it pushes `lp_form_submit` to the dataLayer, and a page view of `/thank-you` on the subdomain works as a trigger too. The thank-you page is never on another domain.
+- LMR's standard is two pieces from the client's Google Ads account: the site-wide Google tag on every page (`clients/snippets/tracking-head.html`, `GOOGLE_TAG_ID`, starts with `AW-`) and the conversion event snippet on the thank-you page (`clients/snippets/thank-you-conversion.html`, `CONVERSION_SEND_TO`). `googleTagId` in `clients/sites.json` records the client's tag, and the build check stops if a page in the folder uses a different one or if the event snippet is on any page other than `thank-you.html`.
+- Tag Manager is the exception, for a client who already runs their tags through it: fill in `GTM_ID` instead of `GOOGLE_TAG_ID` and have the conversion tag fire on the `lp_form_submit` event or a page view of `/thank-you`. Never fill in both.
+- Either way, Google's tags set their cookies on the top-level domain, so `start.clientdomain.com` and `www.clientdomain.com` share the ad click id with no cross-domain setup. Cross-domain linking is only needed when the landing page and the conversion page are on different domains, which is why live pages never stay on a `vercel.app` or `marketinglmr.com` address.
+- Every client subdomain has its own `thank-you.html`. The HubSpot form redirects to it after a successful submit (`redirectUrl` in the embed), and that page is where the conversion is counted: the event snippet fires there. The thank-you page is never on another domain.
 - Each client has their own HubSpot account. The form ids and the HubSpot tracking code on a client's pages come from that client's HubSpot and go on that client's pages only. `hubspotPortalId` in `clients/sites.json` records the account, and the build check stops if a page in the folder uses a different one.
 - On WordPress sites the HubSpot plugin adds the tracking code. These pages are not WordPress, so the client's tracking code is added with `clients/snippets/hubspot-tracking.html`. Copy the `src` and `id` from the client's HubSpot (Settings > Tracking & Analytics > Tracking code > Embed code).
 - Google Ads setup, done by a person in the client's HubSpot: connect the client's Google Ads account under HubSpot's ads settings, as for any other client. Nothing in this repository does that step.

@@ -48,6 +48,8 @@ for (const site of sites) {
   seenSlug.add(site.slug);
   seenHost.add(site.host);
   if (!site.client) err(`${tag}: add "client" (the client's name).`);
+  const gTag = String(site.googleTagId ?? "").trim();
+  if (gTag && !/^(AW|G|GT)-[A-Za-z0-9]+$/.test(gTag)) err(`${tag}: googleTagId "${gTag}" does not look like a Google tag id (for Google Ads it starts with AW-).`);
   const hsId = String(site.hubspotPortalId ?? "").trim();
   if (hsId && !/^\d+$/.test(hsId)) err(`${tag}: hubspotPortalId must be digits only (the client's HubSpot account id).`);
   if (hsId && seenHs.has(hsId)) warn(`${tag}: HubSpot account ${hsId} is also used by "${seenHs.get(hsId)}". Each client has their own HubSpot account, so check this is right.`);
@@ -76,7 +78,23 @@ for (const site of sites) {
       if (m[1] !== site.host) err(`${where}: LIVE_HOST is "${m[1]}" but sites.json says "${site.host}". Tracking and the form would stay switched off on the live page.`);
     }
     if (!/LIVE_HOST\s*=/.test(html)) warn(`${where}: no tracking snippet found (clients/snippets/tracking-head.html). Fine only if this client has no tracking.`);
-    if (/GTM-X{4,}/.test(html)) warn(`${where}: Google Tag Manager id is still the placeholder, so tracking is off.`);
+    // Google tracking: the client's Google Ads tag (LMR's standard) or their Tag Manager container.
+    const tagIds = [...html.matchAll(/GOOGLE_TAG_ID\s*=\s*["']([^"']*)["']/g)].map((m) => m[1]).filter((v) => v && !/X{4}/.test(v));
+    const gtmIds = [...html.matchAll(/GTM_ID\s*=\s*["']([^"']*)["']/g)].map((m) => m[1]).filter((v) => v && !/X{4}/.test(v));
+    const sendTos = [...html.matchAll(/CONVERSION_SEND_TO\s*=\s*["']([^"']*)["']/g)].map((m) => m[1]).filter((v) => v && !/X{4}/.test(v));
+    if (/LIVE_HOST\s*=/.test(html) && !tagIds.length && !gtmIds.length) warn(`${where}: no Google Ads tag id (or Tag Manager id) is filled in, so tracking is off.`);
+    if (tagIds.length && gtmIds.length) warn(`${where}: both a Google Ads tag id and a Tag Manager id are filled in. Use one, or conversions can count twice.`);
+    for (const id of tagIds) {
+      if (!/^(AW|G|GT)-[A-Za-z0-9]+$/.test(id)) err(`${where}: GOOGLE_TAG_ID "${id}" does not look like a Google tag id (for Google Ads it starts with AW-).`);
+      if (gTag && id !== gTag) err(`${where}: the Google tag is ${id} but sites.json says this client's tag is ${gTag}. Conversions would go to the wrong Google Ads account.`);
+      if (!gTag) err(`${where}: uses Google tag ${id} but sites.json has no "googleTagId" for "${site.slug}". Add the client's tag id there.`);
+    }
+    for (const st of sendTos) {
+      if (file !== "thank-you.html") err(`${where}: the conversion event snippet belongs on thank-you.html only.`);
+      if (!/^AW-[A-Za-z0-9]+\/[A-Za-z0-9_-]+$/.test(st)) err(`${where}: CONVERSION_SEND_TO "${st}" should look like AW-123456789/AbCdEfGhIjKl (copy 'send_to' from the event snippet in Google Ads).`);
+      else if (gTag && st.split("/")[0] !== gTag) err(`${where}: the conversion snippet is for ${st.split("/")[0]} but this client's Google tag is ${gTag}.`);
+    }
+    if (file === "thank-you.html" && tagIds.length && !sendTos.length) warn(`${where}: the Google tag is filled in but the conversion event snippet is still the placeholder, so form leads will not count as conversions.`);
     if (/portalId:\s*["']0{6,}["']/.test(html)) warn(`${where}: HubSpot form ids are still placeholders.`);
     // Each client has their own HubSpot account. A page may only use this client's account.
     const formIds = [...html.matchAll(/portalId:\s*["'](\d+)["']/g)].map((m) => m[1]).filter((id) => !/^0+$/.test(id));

@@ -1,10 +1,11 @@
 {
-  "_readme": "One entry per client subdomain. The host serves ONLY public/live/<slug>/. Change this file only in a pull request that Lauren or the account director approves. See README.md. \"hubspotPortalId\" is the id of THAT client's own HubSpot account. The build check stops if a page in the folder uses a different HubSpot account.",
+  "_readme": "One entry per client subdomain. The host serves ONLY public/live/<slug>/. Change this file only in a pull request that Lauren or the account director approves. See README.md. \"hubspotPortalId\" is the id of THAT client's own HubSpot account. The build check stops if a page in the folder uses a different HubSpot account. \"googleTagId\" is that client's Google Ads tag id (AW-...). The build check stops if a page in the folder uses a different one.",
   "sites": [
     {
       "slug": "example-practice",
       "host": "start.example-practice.test",
       "client": "Example Practice (made-up sample, never a real domain)",
+      "googleTagId": "",
       "hubspotPortalId": "",
       "index": false,
       "approvedBy": "sample",
