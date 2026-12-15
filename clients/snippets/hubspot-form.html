@@ -1,0 +1,36 @@
+<!--
+  LIVE HUBSPOT FORM (replaces the preview-only form when a page goes live).
+  Fill in portalId, formId and region from the client's HubSpot form embed code.
+  This is the CLIENT'S OWN HubSpot account. portalId must equal "hubspotPortalId"
+  for this client in clients/sites.json, and the build check stops if it does not.
+  After a successful submit HubSpot sends the visitor to thank-you.html on the
+  same subdomain (the redirectUrl option of the embed). The thank-you page is
+  where the conversion is counted. Outside the live hostname the form shows but
+  cannot send.
+-->
+<div id="lp-form"></div>
+<script>
+(function () {
+  var LIVE_HOST = "start.clientdomain.com"; // same value as in tracking-head.html
+  var FORM = { portalId: "00000000", formId: "00000000-0000-0000-0000-000000000000", region: "na1" };
+  var THANK_YOU = "https://" + LIVE_HOST + "/thank-you"; // thank-you.html in this client's folder
+  var isLive = location.hostname === LIVE_HOST;
+  function build() {
+    hbspt.forms.create({
+      portalId: FORM.portalId, formId: FORM.formId, region: FORM.region, target: "#lp-form",
+      redirectUrl: THANK_YOU,
+      onFormReady: function () {
+        if (isLive) return;
+        var el = document.getElementById("lp-form"), f = el.querySelector("form");
+        if (f) f.addEventListener("submit", function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+        el.querySelectorAll("input[type=submit],button[type=submit]").forEach(function (b) {
+          b.disabled = true; b.value = "Preview: sending is switched off";
+        });
+      }
+    });
+  }
+  var s = document.createElement("script");
+  s.src = "https://js.hsforms.net/forms/embed/v2.js"; s.charset = "utf-8"; s.onload = build;
+  document.head.appendChild(s);
+})();
+</script>

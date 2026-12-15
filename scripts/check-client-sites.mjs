@@ -1,0 +1,128 @@
+// Runs before every build (see package.json). It stops a deploy that would
+// break a live client subdomain: a bad entry in clients/sites.json, a missing
+// folder, a broken link or asset, or tracking pointed at the wrong hostname.
+// A failed build never replaces what is live, so the old pages stay up.
+//
+// Run it yourself:  node scripts/check-client-sites.mjs
+
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, posix } from "node:path";
+
+const root = process.cwd();
+const liveDir = join(root, "public", "live");
+const errors = [];
+const warnings = [];
+const err = (m) => errors.push(m);
+const warn = (m) => warnings.push(m);
+
+let sites = [];
+try {
+  sites = JSON.parse(readFileSync(join(root, "clients", "sites.json"), "utf8")).sites ?? [];
+} catch (e) {
+  err(`clients/sites.json could not be read as JSON: ${e.message}`);
+}
+
+const LMR = /(^|\.)marketinglmr\.com$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/;
+const seenSlug = new Set();
+const seenHost = new Set();
+const seenHs = new Map();
+
+function walk(dir, base = "") {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    const rel = base ? `${base}/${name}` : name;
+    if (statSync(full).isDirectory()) out.push(...walk(full, rel));
+    else out.push(rel);
+  }
+  return out;
+}
+
+for (const site of sites) {
+  const tag = `sites.json entry "${site.slug ?? "?"}"`;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(site.slug ?? "")) err(`${tag}: slug must be lowercase letters, numbers and hyphens.`);
+  if (!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(site.host ?? "")) err(`${tag}: host "${site.host}" must be a bare lowercase hostname such as start.clientdomain.com (no https://, no slash).`);
+  if (LMR.test(site.host ?? "")) err(`${tag}: host "${site.host}" is an LMR or Vercel hostname. Use the client's own subdomain.`);
+  if (seenSlug.has(site.slug)) err(`${tag}: slug is used twice.`);
+  if (seenHost.has(site.host)) err(`${tag}: host "${site.host}" is used twice.`);
+  seenSlug.add(site.slug);
+  seenHost.add(site.host);
+  if (!site.client) err(`${tag}: add "client" (the client's name).`);
+  const hsId = String(site.hubspotPortalId ?? "").trim();
+  if (hsId && !/^\d+$/.test(hsId)) err(`${tag}: hubspotPortalId must be digits only (the client's HubSpot account id).`);
+  if (hsId && seenHs.has(hsId)) warn(`${tag}: HubSpot account ${hsId} is also used by "${seenHs.get(hsId)}". Each client has their own HubSpot account, so check this is right.`);
+  if (hsId) seenHs.set(hsId, site.slug);
+
+  const dir = join(liveDir, site.slug ?? "");
+  if (!existsSync(join(dir, "index.html"))) {
+    err(`${tag}: public/live/${site.slug}/index.html is missing. The hostname would show a not-found page.`);
+    continue;
+  }
+
+  const files = walk(dir);
+  const fileSet = new Set(files);
+  for (const file of files.filter((f) => f.endsWith(".html"))) {
+    const where = `public/live/${site.slug}/${file}`;
+    if (file.includes("/")) err(`${where}: page files must sit directly in public/live/${site.slug}/ (anxiety.html, not anxiety/index.html), so links work on the hostname and on previews.`);
+    const html = readFileSync(join(dir, file), "utf8");
+
+    const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i)?.[0] ?? "";
+    if (!canonical.includes(`https://${site.host}/`) && !canonical.includes(`https://${site.host}"`)) err(`${where}: needs <link rel="canonical" href="https://${site.host}/..."> pointing at the live hostname.`);
+
+    const noindex = /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html);
+    if (site.index === true && noindex) err(`${where}: sites.json says "index": true but the page still has a noindex robots tag.`);
+
+    for (const m of html.matchAll(/LIVE_HOST\s*=\s*["']([^"']+)["']/g)) {
+      if (m[1] !== site.host) err(`${where}: LIVE_HOST is "${m[1]}" but sites.json says "${site.host}". Tracking and the form would stay switched off on the live page.`);
+    }
+    if (!/LIVE_HOST\s*=/.test(html)) warn(`${where}: no tracking snippet found (clients/snippets/tracking-head.html). Fine only if this client has no tracking.`);
+    if (/GTM-X{4,}/.test(html)) warn(`${where}: Google Tag Manager id is still the placeholder, so tracking is off.`);
+    if (/portalId:\s*["']0{6,}["']/.test(html)) warn(`${where}: HubSpot form ids are still placeholders.`);
+    // Each client has their own HubSpot account. A page may only use this client's account.
+    const formIds = [...html.matchAll(/portalId:\s*["'](\d+)["']/g)].map((m) => m[1]).filter((id) => !/^0+$/.test(id));
+    const trackSrcs = [...html.matchAll(/HS_TRACKING_SRC\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]).filter((v) => !/^PASTE-/.test(v));
+    if ((formIds.length || trackSrcs.length) && !hsId) err(`${where}: uses a HubSpot account but sites.json has no "hubspotPortalId" for "${site.slug}". Add the client's HubSpot account id there.`);
+    for (const id of formIds) if (hsId && id !== hsId) err(`${where}: the form uses HubSpot account ${id} but sites.json says this client's account is ${hsId}. Leads would go to the wrong HubSpot.`);
+    for (const src of trackSrcs) {
+      if (!/^(https:)?\/\//.test(src)) err(`${where}: HS_TRACKING_SRC must be the src copied from the client's HubSpot embed code (it starts with // or https://).`);
+      if (hsId && !(src.match(/\d+/g) ?? []).includes(hsId)) err(`${where}: the HubSpot tracking code is not for account ${hsId}. Use the tracking code from this client's own HubSpot.`);
+    }
+    if (/HS_TRACKING_SRC\s*=\s*["']PASTE-/.test(html)) warn(`${where}: HubSpot tracking code is still the placeholder, so HubSpot tracking is off.`);
+    if (/hbspt\.forms\.create/.test(html)) {
+      if (!/redirectUrl\s*:/.test(html)) warn(`${where}: the HubSpot form has no redirectUrl. LMR forms redirect to the thank-you page on the same subdomain.`);
+      if (!fileSet.has("thank-you.html")) err(`${where}: has a HubSpot form but public/live/${site.slug}/thank-you.html is missing.`);
+    }
+    if (/Design preview by LMR|Final preview|Not the live site/i.test(html)) warn(`${where}: still contains preview wording ("Design preview", "Final preview" or "Not the live site").`);
+
+    for (const m of html.matchAll(/\s(?:href|src|poster|action)=["']([^"']*)["']/gi)) {
+      const ref = m[1].trim();
+      if (!ref || /^(#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(ref)) continue; // anchors, https:, mailto:, tel:, data:, //cdn
+      if (ref.startsWith("/")) {
+        err(`${where}: "${ref}" starts with a slash. Use a link without the leading slash ("anxiety", "assets/logo.webp", "./" for the main page) so it works on the hostname and on previews.`);
+        continue;
+      }
+      const clean = posix.normalize(ref.split("#")[0].split("?")[0]);
+      if (clean === "." || clean === "./" || clean === "") continue;
+      if (clean.startsWith("..")) { err(`${where}: "${ref}" points outside the client's folder.`); continue; }
+      const target = clean.replace(/\/$/, "");
+      if (!fileSet.has(target) && !fileSet.has(`${target}.html`)) err(`${where}: "${ref}" does not exist in public/live/${site.slug}/.`);
+    }
+  }
+}
+
+if (existsSync(liveDir)) {
+  for (const name of readdirSync(liveDir)) {
+    if (name.startsWith("_") || !statSync(join(liveDir, name)).isDirectory()) continue;
+    if (!seenSlug.has(name)) err(`public/live/${name}/ has no entry in clients/sites.json. Add one or remove the folder.`);
+  }
+  for (const f of ["_shared/404.html", "_shared/unassigned.html"]) if (!existsSync(join(liveDir, f))) err(`public/live/${f} is missing.`);
+}
+
+for (const w of warnings) console.warn(`[client sites] note: ${w}`);
+if (errors.length) {
+  console.error(`\n[client sites] ${errors.length} problem(s). The build is stopped so nothing live changes:\n`);
+  for (const e of errors) console.error(`  - ${e}`);
+  console.error("");
+  process.exit(1);
+}
+console.log(`[client sites] ${sites.length} client hostname(s) checked, all good.`);

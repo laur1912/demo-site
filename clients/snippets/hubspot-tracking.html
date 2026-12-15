@@ -1,0 +1,28 @@
+<!--
+  LIVE HUBSPOT TRACKING CODE (paste just before </body> on every page in
+  public/live/<slug>/, including thank-you.html).
+
+  Each client has their own HubSpot account. This is THAT client's tracking
+  code and it goes on that client's pages only. Get it from the client's
+  HubSpot: Settings > Tracking & Analytics > Tracking code > Embed code > Copy.
+  From the code HubSpot gives you, copy the value of src into HS_TRACKING_SRC
+  and the value of id into HS_SCRIPT_ID. Do not type either from memory.
+
+  The src contains the client's HubSpot account id. It must match
+  "hubspotPortalId" for this client in clients/sites.json, and the build check
+  stops if it does not. The code loads ONLY on the live hostname, so previews
+  never record visits.
+-->
+<script>
+(function () {
+  var LIVE_HOST = "start.clientdomain.com"; // same value as in tracking-head.html
+  var HS_TRACKING_SRC = "PASTE-SRC-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  var HS_SCRIPT_ID = "PASTE-ID-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  if (location.hostname !== LIVE_HOST || /^PASTE-/.test(HS_TRACKING_SRC)) return;
+  var s = document.createElement("script");
+  s.async = true; s.defer = true; s.type = "text/javascript";
+  if (!/^PASTE-/.test(HS_SCRIPT_ID)) s.id = HS_SCRIPT_ID;
+  s.src = HS_TRACKING_SRC;
+  document.body.appendChild(s);
+})();
+</script>
