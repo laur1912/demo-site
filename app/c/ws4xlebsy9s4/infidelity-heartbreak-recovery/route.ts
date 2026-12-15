@@ -85,12 +85,12 @@ type LayoutConfig = {
 
 const LAYOUT_CSS = `<style id="lmr-layout">
 .lmr-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:stretch;margin:0 0 32px}
-.w-richtext .lmr-intro blockquote{margin:0;padding:36px 40px;font-size:21px;line-height:1.5;text-align:left;border-radius:20px;display:flex;align-items:center}
+.w-richtext .lmr-intro blockquote{margin:0;padding:40px 44px;font-size:24px;line-height:1.45;text-align:left;border-radius:20px;display:flex;align-items:center}
 .w-richtext .lmr-intro blockquote,.w-richtext .lmr-intro blockquote strong{color:#fff}
 .lmr-toc{background:#f7f2ef;border:1px solid #ede2da;border-radius:20px;padding:28px 32px}
 .w-richtext .lmr-toc p{margin:0 0 10px}
 .w-richtext .lmr-toc ol{margin:0;padding-left:1.3em}
-.w-richtext .lmr-toc li{margin:6px 0;font-size:16px;line-height:1.4}
+.w-richtext .lmr-toc li{margin:6px 0;font-size:18px;line-height:1.4}
 .w-richtext .lmr-toc a{color:#5b6d5e;text-decoration:underline;text-underline-offset:3px}
 .w-richtext .lmr-toc a:hover,.w-richtext .lmr-toc a:focus-visible{color:#181717}
 .lmr-band{border-radius:20px;padding:44px 48px;margin:0 0 24px}
@@ -110,14 +110,10 @@ const LAYOUT_CSS = `<style id="lmr-layout">
 .w-richtext ul.lmr-hl li{background:#fff;border-left:4px solid #5b6d5e;border-radius:12px;padding:16px 18px;margin:0}
 .lmr-band--b ul.lmr-hl li{background:#f7f2ef}
 .w-richtext ul.lmr-hl li>strong:first-child{display:block;margin-bottom:4px}
-.w-richtext blockquote.lmr-pull{background:none;color:#5b6d5e;font-style:italic;text-align:left;font-size:23px;line-height:1.45;padding:8px 0 8px 24px;border-left:4px solid #5b6d5e;border-radius:0;margin:32px 0}
+.w-richtext blockquote.lmr-pull{background:none;color:#5b6d5e;font-style:italic;text-align:left;font-size:28px;line-height:1.4;padding:8px 0 8px 28px;border-left:4px solid #5b6d5e;border-radius:0;margin:32px 0}
 .w-richtext blockquote.lmr-pull em{font-style:italic}
-.w-richtext .lmr-band h2{font-size:34px;line-height:1.2}
-.w-richtext .lmr-band h3{font-size:22px;line-height:1.3}
-.w-richtext .lmr-band p,.w-richtext .lmr-band li{font-size:18px;line-height:1.65}
-.w-richtext .lmr-card p,.w-richtext ul.lmr-hl li{font-size:17px;line-height:1.6}
 @media (max-width:991px){.lmr-intro{grid-template-columns:1fr}}
-@media (max-width:767px){.lmr-band{padding:28px 20px;border-radius:16px}.w-richtext ul.lmr-hl{grid-template-columns:1fr}.lmr-cards,.lmr-cards--4{grid-template-columns:1fr}.lmr-figure img{height:230px}.w-richtext .lmr-intro blockquote{padding:28px 24px;font-size:20px}.lmr-toc{padding:22px 22px}.w-richtext blockquote.lmr-pull{font-size:20px}.w-richtext .lmr-band h2{font-size:28px}.w-richtext .lmr-band p,.w-richtext .lmr-band li{font-size:17px}}
+@media (max-width:767px){.lmr-band{padding:28px 20px;border-radius:16px}.w-richtext ul.lmr-hl{grid-template-columns:1fr}.lmr-cards,.lmr-cards--4{grid-template-columns:1fr}.lmr-figure img{height:230px}.w-richtext .lmr-intro blockquote{padding:28px 24px;font-size:20px}.lmr-toc{padding:22px 22px}.w-richtext blockquote.lmr-pull{font-size:22px}}
 </style>`;
 
 // Clickable TOC: switch to the target's tab first (Rates, FAQ), then scroll.
