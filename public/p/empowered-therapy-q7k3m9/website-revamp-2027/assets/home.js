@@ -165,13 +165,28 @@
     });
   })();
 
-  /* Specialty cards: dance bars follow the pointer */
+  /* Specialty cards: bars follow the pointer (both rows on the couples card) */
   (function danceBars() {
-    var el = root.querySelector(".et-dance");
-    if (!el) return;
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty("--x", ((e.clientX - r.left) / r.width).toFixed(3));
+    var first = root.querySelector(".et-dance");
+    if (!first) return;
+    var play = first.parentNode;
+    var rows = Array.prototype.slice.call(play.querySelectorAll(".et-dance"));
+    play.addEventListener("pointermove", function (e) {
+      var r = play.getBoundingClientRect();
+      var x = ((e.clientX - r.left) / r.width).toFixed(3);
+      rows.forEach(function (el) {
+        el.style.setProperty("--x", x);
+      });
+    });
+  })();
+
+  /* Specialty cards: parts pop out from Self on hover; tap toggles them on touch screens */
+  (function ifsParts() {
+    var card = root.querySelector(".et-spec-ifs");
+    if (!card) return;
+    var play = card.querySelector(".et-spec-play");
+    play.addEventListener("click", function () {
+      card.classList.toggle("is-open");
     });
   })();
 

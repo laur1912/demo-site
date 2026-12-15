@@ -516,18 +516,41 @@
   background: #fff;
   color: var(--et-ink);
   box-shadow: 0 4px 10px -4px rgb(30 74 79 / 0.4);
-  transform: rotate(calc(var(--i) * 72deg)) translateY(-8px) rotate(calc(var(--i) * -72deg)) scale(0.6);
-  opacity: 0.2;
-  transition: transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.4s;
-  transition-delay: calc(var(--i) * 40ms);
+  white-space: nowrap;
+  transform: translate(0, 0) scale(0.3);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.35s;
+  transition-delay: calc(var(--i) * 60ms);
 }
-.et-spec-ifs.is-in .et-part,
-.et-spec-ifs:hover .et-part {
-  transform: rotate(calc(var(--i) * 72deg)) translateY(-44px) rotate(calc(var(--i) * -72deg)) scale(1);
+/* Parts stay tucked behind Self until the card is hovered, focused or tapped. */
+.et-part:nth-child(1) { --px: 0px; --py: -50px; }
+.et-part:nth-child(2) { --px: 74px; --py: -16px; }
+.et-part:nth-child(3) { --px: 50px; --py: 42px; }
+.et-part:nth-child(4) { --px: -50px; --py: 42px; }
+.et-part:nth-child(5) { --px: -74px; --py: -16px; }
+.et-spec-ifs:hover .et-part,
+.et-spec-ifs.is-open .et-part {
+  transform: translate(var(--px), var(--py)) scale(1);
   opacity: 1;
 }
-.et-spec-ifs:hover .et-part {
-  transform: rotate(calc(var(--i) * 72deg + 18deg)) translateY(-42px) rotate(calc(var(--i) * -72deg - 18deg));
+.et-spec-ifs .et-self {
+  cursor: pointer;
+  transition: transform 0.4s, box-shadow 0.4s;
+  animation: et-self-pulse 2.2s ease-in-out infinite;
+}
+.et-spec-ifs:hover .et-self,
+.et-spec-ifs.is-open .et-self {
+  animation: none;
+  transform: scale(0.92);
+}
+@keyframes et-self-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(46 130 118 / 0.45); }
+  60% { box-shadow: 0 0 0 16px rgb(46 130 118 / 0); }
+}
+.et-hint-tap { display: none; }
+@media (hover: none) {
+  .et-hint-hover { display: none; }
+  .et-hint-tap { display: inline; }
 }
 .et-dance {
   --x: 0.5;
@@ -546,6 +569,25 @@
   background: linear-gradient(to top, var(--et-teal), var(--et-tan));
   height: calc(18% + (1 - min(var(--dist) * 2.4, 1)) * 72%);
   transition: height 0.35s ease-out;
+}
+/* Couples card: two partners. The front row follows the pointer, the back row answers a beat later. */
+.et-spec-couples .et-dance-a span {
+  height: calc(12% + (1 - min(var(--dist) * 2.4, 1)) * 50%);
+  background: var(--et-teal);
+  opacity: 0.92;
+}
+.et-spec-couples .et-dance-b {
+  gap: 5px;
+  padding: 0 14px;
+  transform: translateX(6px);
+}
+.et-spec-couples .et-dance-b span {
+  height: calc(22% + (1 - min(var(--dist) * 2.4, 1)) * 68%);
+  background: var(--et-tan);
+  transition: height 0.7s ease-out 0.28s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-spec-ifs .et-self { animation: none; }
 }
 @media (max-width: 1040px) {
   .et-spec-grid {
@@ -918,3 +960,8 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
+
+.et-spec-ifs .et-spec-hint { transition: opacity 0.25s ease; }
+.et-spec-ifs:hover .et-spec-hint,
+.et-spec-ifs.is-open .et-spec-hint { opacity: 0; }
+.et-spec-couples .et-spec-play { touch-action: pan-y; }
