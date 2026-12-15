@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://static.wixstatic.com">
+<script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="/c/awake-q9mu3mhw/assets/lp.css">
 <style>
 .hero h1{font-size:clamp(32px,4.3vw,50px);margin-bottom:14px}
@@ -28,6 +29,7 @@
 @media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:24px}}
 .hero .confirm{background:#fff3c4}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.plans .plan.plan--wide{grid-column:1/-1}
 @media (max-width:420px){.plans{grid-template-columns:1fr}}
 .plan{all:unset;cursor:pointer;border:1.5px solid #cbbfa8;border-radius:12px;padding:12px 14px;background:#fff;color:var(--deep);font-weight:800;line-height:1.25;min-height:44px}
 .plan small{display:block;font-weight:600;color:var(--mute);font-size:13px;margin-top:3px}
@@ -62,7 +64,7 @@
  <div>
   <p class="eyebrow">Insurance-friendly online counseling</p>
   <h1>A Therapist That Takes Medicaid, Online</h1>
-  <p class="lede">Looking for a Medicaid therapist, or a Cigna therapist? Awake &amp; Rooted is a licensed online counseling practice that works with Medicaid and Cigna <span class="confirm">CONFIRM plans</span>. We check your coverage before your first session, so you know where you stand before you start.</p>
+  <p class="lede">Looking for a Medicaid therapist, or a Cigna therapist? Awake &amp; Rooted is a licensed online counseling practice that works with Medicaid, Cigna and other major insurance plans. Our team helps you verify your benefits before your first session, so you know where you stand before you start.</p>
   <ul class="facts">
    <li>Coverage checked first</li><li>Secure video from home</li><li>Daytime, evening and weekend times</li><li>Free consultation</li>
   </ul>
@@ -73,16 +75,19 @@
   <p class="sub">Two taps, then we confirm it for you before anything is scheduled.</p>
   <p class="lbl">Which plan do you have?</p>
   <div class="plans" id="plans">
-   <button type="button" class="plan" aria-pressed="false" data-r="ok" data-p="Maryland Medicaid">Maryland Medicaid<small>HealthChoice plans <span class="confirm">CONFIRM</span></small></button>
-   <button type="button" class="plan" aria-pressed="false" data-r="ok" data-p="Virginia Medicaid">Virginia Medicaid<small><span class="confirm">CONFIRM</span></small></button>
-   <button type="button" class="plan" aria-pressed="false" data-r="ok" data-p="Cigna / Evernorth">Cigna / Evernorth<small>Including Evernorth behavioral</small></button>
-   <button type="button" class="plan" aria-pressed="false" data-r="maybe" data-p="another plan">Another plan or not sure<small>We'll look it up</small></button>
+   <button type="button" class="plan" aria-pressed="false" data-st="Maryland" data-p="Maryland Medicaid">Maryland Medicaid<small>All HealthChoice plans</small></button>
+   <button type="button" class="plan" aria-pressed="false" data-st="Virginia" data-p="Virginia Medicaid">Virginia Medicaid<small>All Medicaid health plans</small></button>
+   <button type="button" class="plan" aria-pressed="false" data-st="Maryland,Virginia" data-p="Cigna">Cigna<small>Maryland and Virginia</small></button>
+   <button type="button" class="plan" aria-pressed="false" data-st="Maryland" data-p="Aetna">Aetna<small>Maryland</small></button>
+   <button type="button" class="plan" aria-pressed="false" data-st="Maryland" data-p="CareFirst">CareFirst<small>Maryland</small></button>
+   <button type="button" class="plan" aria-pressed="false" data-st="Maryland" data-p="UnitedHealthcare / Optum Behavioral Health">UnitedHealthcare / Optum<small>Optum Behavioral Health, Maryland</small></button>
+   <button type="button" class="plan plan--wide" aria-pressed="false" data-st="" data-p="another plan">Another plan or not sure<small>We'll look it up. Self-pay options are available too.</small></button>
   </div>
   <p class="lbl">Where do you live?</p>
   <div class="chips" data-single id="states" style="margin-bottom:12px">
    <button type="button" class="chip" aria-pressed="false">Maryland</button>
    <button type="button" class="chip" aria-pressed="false">Virginia</button>
-   <button type="button" class="chip" aria-pressed="false">Somewhere else</button>
+   <button type="button" class="chip" aria-pressed="false">Another state</button>
   </div>
   <div class="result" id="res" role="status"></div>
   <div class="row2">
@@ -112,7 +117,7 @@
  <h2>A local practice that knows Medicaid, by video</h2>
  <div class="cmp">
   <div class="card"><h3>Where the search for a Medicaid therapist often stalls</h3><ul><li>Provider lists where nobody calls back</li><li>Long drives to an office during work hours</li><li>Not knowing what will be covered until a bill shows up</li></ul></div>
-  <div class="card us"><h3>How it works here</h3><ul><li>A real person calls you back <span class="confirm">CONFIRM: response time</span></li><li>Sessions from home, including evenings and weekends</li><li>Coverage checked before your first session</li><li>Help with community resources for housing, work and benefits</li></ul></div>
+  <div class="card us"><h3>How it works here</h3><ul><li>A real person gets back to you. Our goal is within one business day, if not the same day</li><li>Sessions from home, including evenings and weekends</li><li>Help verifying your benefits before you begin treatment</li><li>Help finding publicly available resources for housing, employment, Medicaid and SNAP, and food assistance</li></ul></div>
  </div>
  <ol class="steps3" style="margin-top:28px">
   <li><h3>Tell us your plan</h3><p>Use the coverage check above, or call.</p></li>
@@ -125,17 +130,20 @@
  <h2>Why people choose <em>Awake &amp; Rooted</em></h2>
  <div class="why" data-why>
   <div class="why__list">
-   <details name="why" data-ph="j" open><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span>Affordable care through Medicaid and Cigna</span></summary><div class="why__body"><div class="ins"><span>Maryland Medicaid</span><span>Virginia Medicaid <span class="confirm">CONFIRM</span></span><span>Cigna / Evernorth</span></div><p>Good counseling should be within reach. We check your coverage before your first session, so you know where you stand before you start. <span class="confirm">CONFIRM plans</span></p><p>Plan not listed? Ask us anyway. Self-pay options are available too. <span class="confirm">CONFIRM</span></p></div></details>
-   <details name="why" data-ph="j"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><span>Help that reaches past the session</span></summary><div class="why__body"><p>Stress about housing, work or benefits follows you into every session. Juanita, our care coordinator, helps you find community resources for the parts of life that are getting in the way. <span class="confirm">CONFIRM: which supports are offered today</span></p><p>If something outside of counseling is making things harder, tell us. We'll help where we can.</p></div></details>
+   <details name="why" data-ph="j" open><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span>Affordable care through Medicaid and major insurance plans</span></summary><div class="why__body"><div class="ins"><span>Maryland Medicaid<small>All HealthChoice plans</small></span><span>Virginia Medicaid<small>All Medicaid health plans</small></span><span>Cigna<small>Maryland and Virginia</small></span><span>Aetna<small>Maryland</small></span><span>CareFirst<small>Maryland</small></span><span>UnitedHealthcare / Optum Behavioral Health<small>Maryland</small></span></div><p>Good counseling should be within reach. Our team can help you verify your insurance benefits before you begin treatment. Copays, deductibles, referral requirements and out-of-pocket expenses vary by plan.</p><p>Plan not listed? Ask us anyway. Self-pay options are available in every state we serve.</p></div></details>
+   <details name="why" data-ph="j"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><span>Help that reaches past the session</span></summary><div class="why__body"><p>Stress about housing, work or benefits follows you into every session. Juanita, our Client Support &amp; Care Coordination Specialist, helps clients find publicly available resources for affordable housing, employment, Medicaid and SNAP, food assistance, identification documents and technology access, and connects them with community organizations.</p><p>If something outside of counseling is making things harder, tell us. Juanita's support is nonclinical, and resource availability varies by location and individual eligibility.</p></div></details>
    <details name="why" data-ph="m"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M12 11c-3 2-5 5-5 9M12 11c3 2 5 5 5 9M12 11v10M4 8h16"/></svg></span><span>We look at your whole situation</span></summary><div class="why__body"><p>We ask about your sleep, your family, your work and what has changed lately before we talk about symptoms. Money, culture and circumstance are part of the story, and your plan is built around the life you have.</p><p>We start with your life. The diagnosis is one part of it.</p></div></details>
    <details name="why" data-ph="m"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span>No judgment, wherever you're starting</span></summary><div class="why__body"><p>Anger, family chaos, a court date, a rough year. We've heard it, and we don't flinch. You'll be treated as a whole person with a life and a story.</p><p>We're warm and we're direct. You'll leave sessions with something you can use that week.</p></div></details>
-   <details name="why" data-ph="m"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>An experienced, dual-licensed founder</span></summary><div class="why__body"><p>Malcolm Broadnax, LCPC, LCADC, has more than a decade of experience in community mental health, crisis work and youth therapy. Holding both licenses means that when stress, mood and coping habits are tangled together, one counselor can work on all of it.</p></div></details>
+   <details name="why" data-ph="m"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>An experienced founder, licensed in five states</span></summary><div class="why__body"><p>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC, has more than a decade of experience in community mental health, crisis work and youth therapy. He is licensed in Maryland (LCPC, LCADC), Virginia (LPC), Alaska (LPC), Florida (LMHC) and Texas (LPC).</p><p>Holding two Maryland licenses means that when stress, mood and coping habits are tangled together, one counselor can work on all of it.</p></div></details>
+   <details name="why" data-ph="n"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c3 0 4.5 2 4.5 5"/></svg></span><span>A team with more than one background</span></summary><div class="why__body"><p>Malcolm sees clients in all five states. In Maryland, Najla Abdullah, BSW, ADT, also works with clients. She brings more than six years of group work, women's wellness and work with substance use clients, so Maryland clients can ask for the person whose background fits them best. <span class="confirm">CONFIRM: which services Najla sees clients for from this page</span></p></div></details>
   </div>
   <div class="why__photo">
-   <figure data-ph="j" class="on"><img src="/c/awake-q9mu3mhw/assets/juanita.webp" alt="Juanita Broadnax, Client Support and Care Coordination" width="500" height="400" loading="lazy"><figcaption>Juanita Broadnax<small>Client Support and Care Coordination</small></figcaption></figure>
-   <figure data-ph="m"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, LCPC, LCADC" width="500" height="400" loading="lazy"><figcaption>Malcolm Broadnax, LCPC, LCADC<small>Founder and Clinical Director</small></figcaption></figure>
+   <figure data-ph="j" class="on"><img src="/c/awake-q9mu3mhw/assets/juanita.webp" alt="Juanita Broadnax, Client Support &amp; Care Coordination Specialist" width="500" height="400" loading="lazy"><figcaption>Juanita Broadnax<small>Client Support &amp; Care Coordination Specialist</small></figcaption></figure>
+   <figure data-ph="m"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC" width="500" height="400" loading="lazy"><figcaption>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC<small>Founder and Clinical Director</small></figcaption></figure>
+   <figure data-ph="n"><img src="https://static.wixstatic.com/media/f83e2b_4d838d3193884402b89a5fe706e9a8f9~mv2.jpg/v1/crop/x_0,y_240,w_2400,h_1920/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d4ab2e38-7bd8-4da6-9a19-85d6e4de46e3_edited.jpg" alt="Najla Abdullah, BSW, ADT" width="500" height="400" loading="lazy"><figcaption>Najla Abdullah, BSW, ADT<small>Chief Operating Officer. Sees clients in Maryland.</small></figcaption></figure>
   </div>
  </div>
+ <p class="cta-row"><a class="btn btn--accent" href="#check">Check my coverage</a><a class="tel" href="tel:+14435712279">or call 443-571-2279</a></p>
 </div></section>
 
 <section class="sec--teal"><div class="wrap">
@@ -145,12 +153,12 @@
  <div class="grid g2 faq" style="margin-top:20px;gap:0 18px;align-items:start">
   <div>
    <details><summary>In-network</summary><p>The therapist has a contract with your plan, so your plan pays its share directly and you pay less than you would out of network.</p></details>
-   <details><summary>Copay</summary><p>A set amount some plans ask you to pay for each session. Many Medicaid plans have a small copay or none. We'll tell you yours before you start.</p></details>
+   <details><summary>Copay</summary><p>A set amount some plans ask you to pay for each session. Copays vary by plan, and our team helps you verify yours before you begin treatment.</p></details>
    <details><summary>Deductible</summary><p>An amount some commercial plans ask you to pay each year before the plan starts paying. We check where yours stands.</p></details>
   </div>
   <div>
-   <details><summary>Referral</summary><p>A note from your doctor that some plans want before you see a specialist. Some plans need one for counseling and some don't.</p></details>
-   <details><summary>Prior authorization</summary><p>Approval a plan sometimes requires before sessions begin. If your plan needs it, we'll tell you what the next step is.</p></details>
+   <details><summary>Referral</summary><p>A note from your doctor that some plans want before you see a specialist. Referral requirements vary by plan, and we can help determine whether you need one.</p></details>
+   <details><summary>Prior authorization</summary><p>Approval a plan sometimes requires before sessions begin. We can help determine whether your plan requires prior authorization.</p></details>
    <details><summary>Telehealth</summary><p>Sessions by video. We confirm your plan covers video counseling when we verify your benefits.</p></details>
   </div>
  </div>
@@ -161,7 +169,7 @@
  <h2>Have these nearby when we call</h2>
  <p class="lead">Tick them off as you find them. Nothing is saved or sent.</p>
  <div class="checks" data-checks data-none="0 of 4 ready. You can start with whatever you have." data-some="{n} of 4 ready. You can start with whatever you have.">
-  <label class="check"><input type="checkbox"><span>Your insurance card (Medicaid or Cigna member card)</span></label>
+  <label class="check"><input type="checkbox"><span>Your insurance member card</span></label>
   <label class="check"><input type="checkbox"><span>The name and date of birth of the person who would be seen</span></label>
   <label class="check"><input type="checkbox"><span>A few days and times that work for sessions</span></label>
   <label class="check"><input type="checkbox"><span>Any questions you want answered</span></label>
@@ -171,17 +179,18 @@
 
 <section class="quote-band"><div class="wrap qb">
  <div class="qb__ph"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, founder of Awake &amp; Rooted" width="210" height="210" loading="lazy"></div>
- <blockquote><p>"I meet you right where you are, and walk with you <mark>until you become who you're meant to be</mark>."</p>
- <cite>Malcolm Broadnax, LCPC, LCADC<small>Founder and Clinical Director, Awake &amp; Rooted</small></cite></blockquote>
+ <blockquote><p class="qb__tag">Wellness starts where awareness begins</p><p>"I meet you right where you are, and walk with you <mark>until you become who you're meant to be</mark>."</p>
+ <cite>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC<small>Founder and Clinical Director, Awake &amp; Rooted</small></cite></blockquote>
 </div></section>
 <section><div class="wrap">
  <p class="eyebrow">Who you'll meet</p>
  <h2>The Awake &amp; Rooted team</h2>
  <div class="team" style="margin-top:20px">
-  <article class="person"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, LCPC, LCADC" width="500" height="400" loading="lazy"><div class="person__b"><h3>Malcolm Broadnax, LCPC, LCADC</h3><p class="role">Founder and Clinical Director</p><p>More than a decade of experience across community mental health, crisis work and youth therapy.</p><div class="tags"><span>Teens and families</span><span>Anger</span><span>Trauma</span></div></div></article>
-  <article class="person"><img src="https://static.wixstatic.com/media/f83e2b_4d838d3193884402b89a5fe706e9a8f9~mv2.jpg/v1/crop/x_0,y_240,w_2400,h_1920/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d4ab2e38-7bd8-4da6-9a19-85d6e4de46e3_edited.jpg" alt="Najla Abdullah, BSW, ADT" width="500" height="400" loading="lazy"><div class="person__b"><h3>Najla Abdullah, BSW, ADT</h3><p class="role">Chief Operating Officer</p><p>Group work and women's emotional wellness, with more than six years of experience.</p><div class="tags"><span>Women's wellness</span><span>Group work</span></div></div></article>
-  <article class="person"><img src="/c/awake-q9mu3mhw/assets/juanita.webp" alt="Juanita Broadnax" width="500" height="400" loading="lazy"><div class="person__b"><h3>Juanita Broadnax</h3><p class="role">Client Support and Care Coordination</p><p>Handles insurance questions, scheduling and help finding community resources.</p><div class="tags"><span>Scheduling</span><span>Community resources</span></div></div></article>
+  <article class="person"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC" width="500" height="400" loading="lazy"><div class="person__b"><h3>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC</h3><p class="role">Founder and Clinical Director</p><p>More than a decade of experience across community mental health, crisis work and youth therapy.</p><div class="tags"><span>Teens and families</span><span>Anger</span><span>Trauma</span></div></div></article>
+  <article class="person"><img src="https://static.wixstatic.com/media/f83e2b_4d838d3193884402b89a5fe706e9a8f9~mv2.jpg/v1/crop/x_0,y_240,w_2400,h_1920/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d4ab2e38-7bd8-4da6-9a19-85d6e4de46e3_edited.jpg" alt="Najla Abdullah, BSW, ADT" width="500" height="400" loading="lazy"><div class="person__b"><h3>Najla Abdullah, BSW, ADT</h3><p class="role">Chief Operating Officer</p><p>Works with substance use clients, leads groups and supports women's wellness, with more than six years of experience. Sees clients in Maryland.</p><div class="tags"><span>Women's wellness</span><span>Groups</span><span>Maryland</span></div></div></article>
+  <article class="person"><img src="/c/awake-q9mu3mhw/assets/juanita.webp" alt="Juanita Broadnax" width="500" height="400" loading="lazy"><div class="person__b"><h3>Juanita Broadnax</h3><p class="role">Client Support &amp; Care Coordination Specialist</p><p>Handles insurance questions, scheduling and help finding community resources.</p><div class="tags"><span>Scheduling</span><span>Community resources</span></div></div></article>
  </div>
+ <p class="cta-row"><a class="btn btn--accent" href="#check">Check my coverage</a><a class="tel" href="tel:+14435712279">or call 443-571-2279</a></p>
 </div></section>
 
 <section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
@@ -189,16 +198,16 @@
   <div>
    <p class="eyebrow">Insurance</p>
    <h2>Plans we work with</h2>
-   <div class="ins"><span>Maryland Medicaid</span><span>Virginia Medicaid <span class="confirm">CONFIRM</span></span><span>Cigna / Evernorth</span></div>
-   <p class="small" style="margin-top:10px">Also listed on the current website: Blue Cross Blue Shield, Medicare, UnitedHealthcare. <span class="confirm">CONFIRM: final plan list with Malcolm</span></p>
-   <p class="small">We verify your plan before your first session and tell you what to expect. Self-pay options are available too. <span class="confirm">CONFIRM</span></p>
+   <div class="ins"><span>Maryland Medicaid<small>All HealthChoice plans</small></span><span>Virginia Medicaid<small>All Medicaid health plans</small></span><span>Cigna<small>Maryland and Virginia</small></span><span>Aetna<small>Maryland</small></span><span>CareFirst<small>Maryland</small></span><span>UnitedHealthcare / Optum Behavioral Health<small>Maryland</small></span></div>
+   <p class="small" style="margin-top:12px">Our team can help you verify your insurance benefits before you begin treatment. Copays, deductibles, referral requirements and out-of-pocket expenses vary by plan. Self-pay options are available too.</p>
   </div>
   <div class="faq">
    <p class="eyebrow">Coverage questions</p>
-   <details><summary>Will I owe anything with Medicaid?</summary><p>We'll tell you what your plan covers before you start. <span class="confirm">CONFIRM: typical Medicaid and Cigna cost-share wording</span></p></details>
-   <details><summary>Do I need a referral?</summary><p>Some plans ask for one and some don't. We'll check yours. <span class="confirm">CONFIRM</span></p></details>
+   <details><summary>Will I owe anything with Medicaid?</summary><p>Copays, deductibles and out-of-pocket expenses vary depending on your insurance plan. Our team helps you verify your insurance benefits before you begin treatment.</p></details>
+   <details><summary>Do I need a referral?</summary><p>Referral requirements vary by plan. Contact us and we can help determine whether a referral or prior authorization is required.</p></details>
    <details><summary>Does Medicaid cover online therapy?</summary><p>We'll confirm your plan covers video sessions when we verify your benefits.</p></details>
    <details><summary>Can my whole family use the same practice?</summary><p>Yes. We see school-age children, teens, adults and families.</p></details>
+   <details><summary>Who calls me back, and how soon?</summary><p>Consultation requests are handled by our administrative and care coordination team, with clinical questions directed to the appropriate clinician when necessary. Our goal is to respond to all consultation requests within one business day, if not the same day.</p></details>
    <details><summary>What if my plan isn't listed?</summary><p>Choose "Another plan or not sure" and we'll look it up. Self-pay options are available too.</p></details>
   </div>
  </div>
@@ -208,7 +217,7 @@
  <div>
   <p class="eyebrow">No surprises</p>
   <h2>Know your coverage <em>before you start</em></h2>
-  <p class="lead">Tell us your plan and we do the checking. You hear back before anything is scheduled.</p>
+  <p class="lead">Tell us your plan and our team helps verify your benefits. Our goal is to respond within one business day, if not the same day.</p>
   <ul><li>Coverage checked first</li><li>Sessions by secure video from home</li><li>A free consultation to start</li></ul>
   <p>Prefer to talk now? <a class="tel" href="tel:+14435712279">Call 443-571-2279</a></p>
  </div>
@@ -233,7 +242,7 @@
 </div></section>
 </main>
 <div class="crisis"><div class="wrap"><b>If you or someone you love is in crisis,</b> call or text <a href="tel:988"><b>988</b></a>, the Suicide &amp; Crisis Lifeline, any time. For a medical emergency, call 911.</div></div>
-<footer><div class="wrap">Awake &amp; Rooted Wellness &amp; Recovery, LLC. Virtual counseling by secure video. Serving Maryland and Virginia <span class="confirm" style="background:#fff3c4">CONFIRM states</span>. <a href="mailto:info@awakeandrootedwellness.com">info@awakeandrootedwellness.com</a></div></footer>
+<footer><div class="wrap"><span class="tagline">Wellness starts where awareness begins.</span>Awake &amp; Rooted Wellness &amp; Recovery, LLC. Virtual counseling by secure video. Licensed in Maryland, Virginia, Alaska, Texas and Florida. <a href="mailto:info@awakeandrootedwellness.com">info@awakeandrootedwellness.com</a></div></footer>
 <div class="stick"><a class="btn btn--ghost btn--sm" href="tel:+14435712279">Call</a><a class="btn btn--sm" href="#check">Check coverage</a></div>
 <script src="/c/awake-q9mu3mhw/assets/lp.js"></script>
 <script>
@@ -242,9 +251,12 @@
  let plan=null,state=null;
  function show(){
   if(!plan){res.className='result';return;}
-  const elsewhere=state==='Somewhere else';
-  if(plan.dataset.r==='ok'&&!elsewhere){res.className='result on ok';res.innerHTML='<b>Good news: we work with '+plan.dataset.p+'.</b>We\'ll verify your benefits and call you before anything is scheduled.';}
-  else{res.className='result on maybe';res.innerHTML='<b>Let us check this one for you.</b>'+(elsewhere?'Tell us your state and we\'ll see if our licenses cover it.':'Leave your number and we\'ll look up your plan.');}
+  const where=plan.dataset.st?plan.dataset.st.split(','):[],name=plan.dataset.p;
+  if(!where.length){res.className='result on maybe';res.innerHTML='<b>Let us check this one for you.</b>Leave your number and our team will look up your plan and verify your benefits.';}
+  else if(!state){res.className='result on ok';res.innerHTML='<b>We work with '+name+' in '+where.join(' and ')+'.</b>Pick your state and we\'ll confirm it applies to you.';}
+  else if(where.includes(state)){res.className='result on ok';res.innerHTML='<b>Good news: we work with '+name+' in '+state+'.</b>Our team will verify your benefits and call you before anything is scheduled.';}
+  else if(state==='Another state'){res.className='result on maybe';res.innerHTML='<b>Let us check this one for you.</b>We are also licensed in Alaska, Texas and Florida. Tell us your state on the call and we\'ll check your plan there.';}
+  else{res.className='result on maybe';res.innerHTML='<b>Let us check this one for you.</b>We work with '+name+' in '+where.join(' and ')+'. Leave your number and we\'ll go over your options in '+state+', including self-pay options.';}
  }
  plans.addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;plans.querySelectorAll('.plan').forEach(p=>p.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');plan=b;show();});
  states.addEventListener('chips',()=>{const s=states.querySelector('.chip[aria-pressed="true"]');state=s?s.textContent:null;show();});

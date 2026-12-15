@@ -1,3 +1,4 @@
+document.documentElement.classList.add('js');
 // Preview behaviour only. Forms never send anything.
 document.querySelectorAll('form[data-preview]').forEach(f => {
   f.addEventListener('submit', e => {
@@ -18,7 +19,6 @@ document.querySelectorAll('.chips').forEach(g => {
 });
 
 // ---- Dec 12 polish pass ----
-document.documentElement.classList.add('js');
 // Shadow under the top bar once the page scrolls
 (function(){
   const bar = document.querySelector('.topbar'); if (!bar) return;
@@ -43,6 +43,7 @@ document.querySelectorAll('[data-tabs]').forEach(t => {
     x.tabIndex = on ? 0 : -1;
     const p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on;
   });
+  pick(tabs.find(x => x.getAttribute('aria-selected') === 'true') || tabs[0]); t.classList.add('ready');
   tabs.forEach((b, i) => {
     b.addEventListener('click', () => pick(b));
     b.addEventListener('keydown', e => {
@@ -59,7 +60,21 @@ document.querySelectorAll('[data-checks]').forEach(c => {
     const n = c.querySelectorAll('input:checked').length;
     out.textContent = n ? c.dataset.some.replace('{n}', n) : c.dataset.none;
   };
-  c.addEventListener('change', upd); upd();
+  // Carry what was ticked into the page's forms, so the team sees it with the request.
+  const forms = c.hasAttribute('data-carry') ? [...document.querySelectorAll('form[data-preview]')] : [];
+  const carry = () => {
+    const picked = [...c.querySelectorAll('input:checked')].map(i => i.parentElement.textContent.trim());
+    forms.forEach(f => {
+      let h = f.querySelector('input[name="quick_check"]'), line = f.querySelector('.carry');
+      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'quick_check'; f.appendChild(h); }
+      if (!line) { line = document.createElement('p'); line.className = 'carry'; line.setAttribute('role', 'status');
+        const btn = f.querySelector('[type="submit"]'); btn.parentNode.insertBefore(line, btn); }
+      h.value = picked.join(' | ');
+      line.hidden = !picked.length;
+      line.textContent = picked.length ? 'From your quick check: ' + picked.length + ' ticked. We\'ll have that in front of us when we call.' : '';
+    });
+  };
+  c.addEventListener('change', () => { upd(); carry(); }); upd();
 });
 // "Why people choose" accordion: one open at a time, photo follows the open item
 document.querySelectorAll('[data-why]').forEach(w => {

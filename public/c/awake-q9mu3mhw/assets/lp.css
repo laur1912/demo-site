@@ -294,3 +294,43 @@ main > section.sec--navy{background:var(--brand);color:#e3ecf4;position:relative
 .why__photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 20px;background:linear-gradient(180deg,rgba(1,28,53,0),rgba(1,28,53,.82));color:#fff;font-weight:800}
 .why__photo figcaption small{display:block;font-weight:600;color:#e3ecf4;font-size:14px}
 .ins span .confirm{border:0;padding:0 4px;background:#fff3c4;border-radius:4px;font-size:.8em}
+
+/* ---- Dec 14: contrast fixes after the client demo, client answers, no-script fallbacks ---- */
+/* Root cause of the white-on-white FAQ text: light cards placed inside a dark section (teal, navy) kept the
+   section's near-white text color. Every light surface now sets its own dark text color, wherever it sits. */
+.faq details,.card,.tabs__panel,.form,.person,.steps3 li,.pair,.ins span,.check,.who-out,.weigh__say,.summary,.result,.sent{color:var(--ink)}
+.faq details p,.faq details li{color:var(--ink)}
+.faq summary,.check{color:var(--deep)}
+.sec--teal .faq details,.sec--navy .faq details{border-color:transparent}
+.sec--teal .faq details[open],.sec--navy .faq details[open]{border-color:var(--accent)}
+.sec--teal .faq details:hover,.sec--navy .faq details:hover{border-color:var(--sun)}
+.sec--teal .card .lead,.sec--teal .card .small,.sec--navy .card .lead,.sec--navy .card .small,.form .small,.form .lead{color:var(--mute)}
+/* photo captions stay readable even if a photo is slow or fails to load */
+.why__photo{background:var(--deep)}
+.why__photo figcaption{background:linear-gradient(180deg,rgba(1,28,53,0) 0,rgba(1,28,53,.8) 46%,rgba(1,28,53,.92) 100%)}
+.why__photo img{transition:transform .6s}
+@media (hover:hover){.why__photo:hover img{transform:scale(1.04)}.qb__ph:hover img{transform:scale(1.05)}}
+.qb__ph img{transition:transform .5s}
+/* plan chips with a short note under the plan name */
+.ins span small{display:block;font-weight:600;font-size:12.5px;line-height:1.3;color:var(--mute);margin-top:1px}
+.why__body .ins span small{font-size:12px}
+/* call to action row repeated after major sections */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:28px 0 0}
+.cta-row .tel{font-size:17px}
+.center.cta-row,.cta-row.center{justify-content:center}
+/* tagline (client's own) */
+.qb__tag{font:800 12.5px/1.2 "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 14px}
+footer .tagline{display:block;font-family:Lora,serif;font-style:italic;font-size:17px;color:#fff;margin-bottom:8px}
+/* what a visitor ticked, carried into the form */
+.carry{background:var(--tint);border-radius:10px;padding:9px 12px;font-size:14.5px;margin:0 0 12px;color:var(--ink)}
+.carry[hidden]{display:none}
+/* keyboard focus on tick rows */
+.check:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+/* everything readable with scripts off */
+html:not(.js) .tabs__list{display:none}
+html:not(.js) .tabs__panel{margin-bottom:12px}
+html:not(.js) .steps-form .step{display:block;margin-bottom:16px}
+html:not(.js) .steps-form .nav,html:not(.js) .steps-form .bar{display:none}
+html:not(.js) .why__photo figure{position:static;opacity:1}
+html:not(.js) .why__photo{aspect-ratio:auto}
+.js [data-tabs]:not(.ready) .tabs__panel ~ .tabs__panel{display:none}

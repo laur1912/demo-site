@@ -12,7 +12,7 @@
 /* Awake & Rooted palette: logo navy #013763, logo orange #f79315, client teal #4e838d, cream neutrals; Lora + Nunito Sans */
 :root{color-scheme:light dark;
 --teal:#4e838d;--deep:light-dark(#013763,#011c35);--bg:light-dark(#f6f1e7,#11252a);--card:light-dark(#ffffff,#183238);--ink:light-dark(#1b2e31,#e8efec);
---mute:light-dark(#566a6c,#a9bcbb);--line:light-dark(#dccfb8,#2b4a50);--sand:light-dark(#ece2cf,#1a3237);--gold:#f79315;--tealtx:light-dark(#3a6d76,#8fc3cb);--tint:light-dark(#e3efef,#1c3a40);--hold:light-dark(#8a6a48,#d9b98d)}
+--mute:light-dark(#4d6062,#a9bcbb);--line:light-dark(#dccfb8,#2b4a50);--sand:light-dark(#ece2cf,#1a3237);--gold:#f79315;--tealtx:light-dark(#3a6d76,#8fc3cb);--tint:light-dark(#e3efef,#1c3a40);--hold:light-dark(#73552f,#d9b98d);--onhold:light-dark(#fff,#2a1c08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -47,7 +47,7 @@ ul.tidy li::before{content:"";position:absolute;left:4px;top:15px;width:9px;heig
 .bar .wrap{display:flex;align-items:center;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
 .bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
 .bar a:hover,.bar a:focus-visible{background:var(--tint);outline:none}
-.bar a.on{background:var(--teal);color:#fff}
+.bar a.on{background:#3a6d76;color:#fff}
 @media(max-width:900px){.bar{position:static}}
 
 /* hero */
@@ -74,9 +74,9 @@ ul.tidy li::before{content:"";position:absolute;left:4px;top:15px;width:9px;heig
 .trk{position:relative;height:30px;border-radius:8px;background:rgba(255,255,255,.07)}
 .rng{position:absolute;top:4px;bottom:4px;border-radius:6px;background:#7fb3bb;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#10272b;white-space:nowrap}
 .band-lt .trk{background:var(--tint)}
-.band-lt .rng{background:var(--teal);color:#fff}
+.band-lt .rng{background:#3a6d76;color:#fff}
 .rng.p2{background:#7aa9b0}
-.rng.hd{background:var(--hold);color:#fff}
+.rng.hd{background:var(--hold);color:var(--onhold)}
 .blend{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--gold);border-right:2px dashed var(--gold);background:rgba(247,147,21,.14);pointer-events:none}
 .axis{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;margin-top:6px;font-size:13px;opacity:.75}
 .axis div:last-child{position:relative;height:18px}
@@ -94,7 +94,7 @@ ul.tidy li::before{content:"";position:absolute;left:4px;top:15px;width:9px;heig
 /* ad group cards */
 .ag{display:flex;flex-direction:column;gap:12px}
 .ag .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.ag .num{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.ag .num{width:38px;height:38px;border-radius:50%;background:#3a6d76;color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
 .cpl{text-align:right;flex:none}
 .cpl b{display:block;font-family:Lora,serif;font-size:26px;line-height:1;color:var(--tealtx);white-space:nowrap}
 .cpl small{font-size:13px;color:var(--mute)}
@@ -132,7 +132,7 @@ td.cplc{font-family:Lora,serif;font-weight:600;font-size:18px;color:var(--tealtx
 /* hold */
 .hold{border-top:4px solid var(--hold)}
 .hold .why{font-size:13px;font-weight:800;color:var(--hold)}
-.decided{display:inline-block;font-size:13px;font-weight:800;background:var(--hold);color:#fff;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+.decided{display:inline-block;font-size:13px;font-weight:800;background:var(--hold);color:var(--onhold);border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle}
 .hold.wide{grid-column:1/-1}
 
 /* fixes */
@@ -171,13 +171,13 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div>
    <div class="brand"><svg class="i" style="stroke:var(--gold)"><use href="#sprout"/></svg>Awake &amp; Rooted Wellness &amp; Recovery</div>
    <h1>Google Ads ad group plan</h1>
-   <p class="sub">Launch with four ad groups at about $60 to $85 a lead, roughly 15 to 20 leads a month at the modeled budget. Family and teen pages come first. Addiction stays off Google Ads for now.</p>
+   <p class="sub">Launch with four ad groups at about $60 to $85 a lead, roughly 15 to 20 leads a month at your approved budget of $1,400 a month. Family and teen pages come first. Addiction stays off Google Ads for now.</p>
    <div class="big3">
     <div><b>4</b><span>launch ad groups</span></div>
     <div><b>$60 to $85</b><span>expected cost a lead</span></div>
     <div><b>15 to 20</b><span>leads a month</span></div>
    </div>
-   <div class="meta"><span>Google Ads, Search</span><span>About $1,425 a month modeled</span><span>Data: LMR Google Ads, trailing 365 days, as of Dec 12, 2026</span><span>Prepared by LMR Digital Marketing</span></div>
+   <div class="meta"><span>Google Ads, Search</span><span>$1,400 a month, approved Dec 14</span><span>Data: LMR Google Ads, trailing 365 days, as of Dec 12, 2026</span><span>Prepared by LMR Digital Marketing</span></div>
   </div>
   <div class="chart" aria-label="Expected cost per lead for each launch ad group">
    <h3>Expected cost a lead, launch ad groups</h3>
@@ -202,9 +202,9 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  <div class="facts">
   <div><b>Fully virtual</b><span>Licensed in five states</span></div>
   <div><b>Maryland and Virginia</b><span>Where ads start</span></div>
-  <div><b>Medicaid and Cigna</b><span>The payer focus</span></div>
+  <div><b>Medicaid and Cigna</b><span>The payer focus, in both launch states</span></div>
   <div><b>Teens and families</b><span>Most of today's clients</span></div>
-  <div><b>About $1,425</b><span>Modeled ad spend a month</span></div>
+  <div><b>$1,400</b><span>Approved ad budget a month</span></div>
  </div>
  <p style="margin-top:18px">The SEO audit puts men's, family, teen and addiction pages first. Ads follow a slightly different order because of cost per lead and Google's rules on addiction ads, covered below.</p>
 </div></section>
@@ -221,10 +221,10 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  <h2>About 15 to 20 leads a month</h2>
  <div class="out">
   <div>
-   <p class="lead" style="margin-top:0">Across the four groups, expect about $60 to $85 a lead, or roughly 15 to 20 leads a month at the modeled budget of about $1,425.</p>
+   <p class="lead" style="margin-top:0">Across the four groups, expect about $60 to $85 a lead, or roughly 15 to 20 leads a month at your approved budget of $1,400.</p>
    <p>Four groups is about as many as $1,400 a month can feed. More would leave each one too little to learn from.</p>
    <div class="split" aria-label="Four launch ad groups share one budget">
-    <div style="flex:1;background:#4e838d">Family</div><div style="flex:1;background:#2f6670">Teen</div><div style="flex:1;background:#7aa9b0">Medicaid</div><div style="flex:1;background:#013763">Depression &amp; anxiety</div>
+    <div style="flex:1;background:#3a6d76">Family</div><div style="flex:1;background:#2f6670">Teen</div><div style="flex:1;background:#7aa9b0;color:#10272b">Medicaid</div><div style="flex:1;background:#013763">Depression &amp; anxiety</div>
    </div>
    <p style="font-size:14px;color:var(--mute);margin-top:6px">Equal shares shown for illustration. We'll set the budget split together before launch.</p>
   </div>
@@ -324,11 +324,11 @@ document.getElementById('holds').innerHTML=holds.map(x=>`<div class="card hold${
 
 /* fixes */
 const fixes=[
- ["map","States",false,"You are licensed in five states: Maryland, Virginia, Texas, Florida and Alaska. Start with Maryland and Virginia, where you want both Medicaid and Cigna clients. Our Maryland clients have paid $11.75 a click and $200 a lead, but both were self-pay practices. Medicaid and Cigna searches face less competition, so expect a lower cost than that. Virginia averages $107. Malcolm is now an active CareFirst BlueCross BlueShield provider in Maryland, so CareFirst can join the Maryland insurance keywords. Add Texas, Florida and Alaska next, with Cigna keywords only, once Cigna participation is confirmed in each."],
- ["chart","Conversion tracking",true,"The Wix invite has been accepted, so tracking can be set up now: GA4, Search Console, and Google Ads conversions for form submits and calls. Don't launch until form and call tracking work. We also want to discuss HubSpot with you for forms and CRM, so every lead and ad conversion is tracked to a contact."],
+ ["map","States and plans",false,"You are licensed in five states: Maryland, Virginia, Alaska, Texas and Florida. Start with Maryland and Virginia, where you take both Medicaid and Cigna. Our Maryland clients have paid $11.75 a click and $200 a lead, but both were self-pay practices. Medicaid and Cigna searches face less competition, so expect a lower cost than that. Virginia averages $107. Confirmed Dec 14: in Maryland you also take Aetna, CareFirst and UnitedHealthcare / Optum Behavioral Health, so those can join the Maryland insurance keywords. Alaska (Medicaid and Cigna) comes next, then Texas and Florida with Cigna keywords only while Medicaid and CareFirst approval is pending there. Self-pay options are available in every state."],
+ ["chart","Conversion tracking",true,"The Wix invite has been accepted, so tracking can be set up now: GA4, Search Console, and Google Ads conversions for form submits and calls. Don't launch until form and call tracking work. You've said yes to HubSpot for forms and CRM, so every lead and ad conversion can be tracked to a contact."],
  ["page","Landing pages",false,"LMR is building a dedicated ad landing page for each launch group, with family and teen pages first. The SEO and AEO specialty pages are a separate project that we'll present separately, so the ads don't wait on them."],
  ["phone","The 988 fix and cookie banner",true,"Fix both first. The home page labels a personal cell as the suicide hotline, and sending ad traffic there makes that worse."],
- ["chat","Ad copy",false,"Keep the brand voice from the strategy: warm, plain-spoken and never clinical. \"Teens often show stress before they can say it\" works as a description line. Don't name insurance plans or states in ads until Malcolm confirms them, which matches the SEO rule."]
+ ["chat","Ad copy",false,"Keep the brand voice from the strategy: warm, plain-spoken and never clinical. \"Teens often show stress before they can say it\" works as a description line. Plans and states were confirmed on Dec 14, so ads can name them: Medicaid and Cigna in Maryland and Virginia, plus Aetna, CareFirst and UnitedHealthcare / Optum Behavioral Health in Maryland. Medicare stays out of the ads."]
 ];
 document.getElementById('fixList').innerHTML=fixes.map(([i,h,m,t])=>`<div class="card fix"><div class="ic">${ico(i)}</div><div><h3>${esc(h)}${m?'<span class="must">Before launch</span>':''}</h3><p>${esc(t)}</p></div></div>`).join('');
 
