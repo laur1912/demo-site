@@ -255,3 +255,173 @@ export const couples: Draft = {
     },
   ],
 };
+
+// Infidelity & Heartbreak Recovery: LMR's proposed copy (brief "04 Infidelity", Dec 15, 2026).
+// Unlike EMDR and Couples, this copy starts here and is pasted into the unpublished Webflow
+// duplicate field by field. Eyebrow, TOC and FAQs 6-8 are handled in ../infidelity-heartbreak-recovery/route.ts.
+export const infidelityEyebrow = "Healing After Heartbreak";
+
+export const infidelity: Draft = {
+  livePath: "/specialties/infidelity-heartbreak-recovery",
+  seoTitle: "Infidelity Counseling & Affair Recovery in Plano, TX",
+  metaDescription:
+    "Infidelity counseling and affair recovery for couples and individuals. Heal betrayal trauma with Gergana Markov, LPC in Plano or virtually across Texas.",
+  h1: "Infidelity Counseling & Betrayal Trauma Therapy",
+  heroDescription:
+    "Betrayal leaves a profound loneliness, making everything feel uncertain. Healing is complex and demanding, but you don't have to do it alone. At Willow and Stone Counseling, I offer a supportive space to address immediate wounds and thoughtfully plan your future, helping you reclaim your worth and clarity.",
+  excerpt: "Reclaim Your Ground After Betrayal.",
+  heroAlt: "Couple on a couch working through infidelity counseling at Willow & Stone in Plano, TX.",
+  overviewHtml: `
+<blockquote><strong>Infidelity counseling helps couples, and individual partners, make sense of an affair, steady the betrayal trauma that follows and decide what comes next, whether that’s rebuilding or separating with clarity. I offer affair recovery counseling in Plano, near Dallas, and virtually across Texas for the partner who was betrayed, the partner who broke trust, or both together.</strong></blockquote>
+<p><strong>On this page</strong></p>
+<ol>
+<li>What Is Infidelity Counseling?</li>
+<li>Is This the Right Space for You?</li>
+<li>What Are the Signs of Betrayal Trauma?</li>
+<li>What Type of Therapy Is Best After Infidelity?</li>
+<li>What to Expect in Infidelity Counseling</li>
+<li>What Are the Stages of Affair Recovery?</li>
+<li>Why Do Affairs Happen?</li>
+<li>Can a Marriage Survive Infidelity?</li>
+<li>What Life Looks Like After the Work</li>
+<li>How Much Does Affair Recovery Counseling Cost?</li>
+<li>Infidelity Counseling FAQ</li>
+</ol>
+<h2>What Is Infidelity Counseling?</h2>
+<p>Infidelity counseling is therapy that helps individuals and couples steady themselves after an affair or another broken agreement and work out, with support, what comes next.</p>
+<p>I work with individuals and couples in DFW who are navigating the devastating impact of infidelity, secrecy, emotional affairs, and broken agreements. Whether you are reeling from a recent discovery or trying to make sense of a long-held secret, a rupture of trust fundamentally changes your relationship’s sense of safety. My goal is to help you soften the immediate impact of this crisis so you can decide what comes next with integrity—whether that path leads toward rebuilding or a respectful separation.</p>
+<h2>Is This the Right Space for You?</h2>
+<p>This service is designed for those experiencing the profound disorientation that follows a breach of trust. You may find yourself in this space if you are dealing with:</p>
+<ul>
+<li><strong>A Recent Discovery:</strong> Feeling the initial shock, rage, or numbness of learning about an affair or hidden behavior.</li>
+<li><strong>Ongoing Uncertainty:</strong> Navigating a world where nothing feels certain and your confidence in yourself and your partner has been shaken.</li>
+<li><strong>The "Ambivalence Loop":</strong> Feeling caught between a desperate need for answers and a simultaneous need for distance.</li>
+<li><strong>Repetitive Relationship Injury:</strong> For couples, this often looks like a painful cycle of interrogation, defensiveness, and escalation that leaves both partners exhausted.</li>
+</ul>
+<h2>What Are the Signs of Betrayal Trauma?</h2>
+<p>Betrayal splits your reality in two, and the resulting emotional toll is often intense and demanding. Many of the clients I see at Willow &amp; Stone Counseling struggle with:</p>
+<ul>
+<li><strong>Intrusive Thoughts:</strong> A racing mind that won't stop searching for answers or replaying details.</li>
+<li><strong>Hypervigilance:</strong> A body that cannot fully settle because the ground beneath you has shifted.</li>
+<li><strong>Profound Grief and Loss:</strong> Mourning the relationship you thought you had and the version of the partner you thought you knew.</li>
+<li><strong>Loss of Self-Trust:</strong> Questioning your own intuition and wondering, "How did I miss this?"</li>
+</ul>
+<h2>What Type of Therapy Is Best After Infidelity?</h2>
+<p>The most helpful therapy after infidelity usually pairs structured couples work with individual support for the partner carrying betrayal trauma. I draw on Emotionally Focused Therapy (EFT) and Relational Life Therapy (RLT) in <a href="/services/couples-therapy">couples therapy in Plano</a>, and <a href="/services/emdr-therapy">EMDR therapy</a> can help when intrusive images of the affair keep replaying.</p>
+<p>My work with individuals and couples in DFW is not about returning to the relationship you had; unfortunately, that version of the relationship has ended. Instead, I work with you to build a more resilient future founded on transparency, trust, and respect. Whether your path leads toward rebuilding or a separation with integrity, I offer a steady, emotionally mature space to help you reclaim your clarity and worth.</p>
+<h3>For Couples: Building a New Foundation</h3>
+<p>I guide couples through a structured recovery process designed to move you out of the "painful loop" of interrogation and defensiveness. I focus on creating a path toward repair or respectful closure through three intentional stages:</p>
+<ol>
+<li><strong>Atonement and Safety:</strong> I focus on managing the initial crisis to stop further harm. By slowing down escalation and creating structure for difficult conversations, I help restore the basic emotional safety the wounded partner needs to feel secure again.</li>
+<li><strong>Attunement:</strong> In this stage, I investigate the “why” behind the breach of trust without ever justifying the “what”. My goal is accountability without humiliation and truth-telling without cruelty or coercion.</li>
+<li><strong>Attachment:</strong> Finally, I work to re-establish intimacy and create a shared vision for your future. Throughout this process, I support discernment—helping you decide if the work is rebuilding together or parting ways with mutual respect.</li>
+</ol>
+<h3>For the Partner Who Was Betrayed: Stabilizing and Reclaiming</h3>
+<p>Uncovering betrayal can split your reality in two, leaving you with a racing mind and a body that cannot fully settle. I specialize in helping you navigate this heartbreak and move forward with confidence by focusing on four key areas:</p>
+<ul>
+<li><strong>Nervous System Stabilization:</strong> I work with the intense waves of intrusive thoughts, hypervigilance, and panic to help you recover a sense of calm. The goal is not to rush forgiveness, but to help you regain your footing so you can think and choose from a steadier place.</li>
+<li><strong>Structuring the Truth:</strong> It is normal to need answers, but interrogation cycles often leave you more depleted. Together, I create a way to seek the truth that reduces re-injury and protects your dignity.</li>
+<li><strong>Reclaiming Self-Trust:</strong> I gently untangle the shame and self-blame that often follow infidelity. By rebuilding your inner authority, I ensure your worth is no longer tethered to someone else’s choices.</li>
+<li><strong>Clarifying the Path Forward:</strong> Whether you choose repair or separation, I help you set boundaries and make decisions that align with your needs rather than what fear demands.</li>
+</ul>
+<p>This is a place to be held in the reality of what happened while you rebuild the confidence to decide what happens next.</p>
+<h3>For the Partner Who Broke Trust: Making Sense of the "Why"</h3>
+<p>Choosing to enter therapy after a betrayal is a difficult but necessary step toward integrity. You may arrive in this space carrying a complex mix of guilt, fear, defensiveness, or even a quiet sense of relief that the secret is no longer yours to hold alone. In my work, I will hold two truths at the same time: radical accountability and compassionate inquiry.</p>
+<ul>
+<li><strong>Ownership Without Shame:</strong> I take the impact of the betrayal seriously. Accountability here is not a performance or a punishment; it is the essential foundation for any future repair. Owning your role is how trust becomes possible again and how you begin to show up as a stabilizing presence in the healing process.</li>
+<li><strong>The Purpose Beneath the Behavior:</strong> Every behavior serves a function, even when it causes profound harm. Together, I will explore what the breach was attempting to solve or escape—whether that was a search for aliveness, validation, relief from pressure, or an avoidance of vulnerability. This is not to excuse the choice, but to understand the pattern beneath it.</li>
+<li><strong>Discovery, Not Justification:</strong> Understanding the "why" is never about defending the choice; it is about making sure it does not repeat. When you understand your underlying drivers, you can replace secrecy and rupture with healthier, sustainable ways of being honest, seen, and known.</li>
+</ul>
+<p>The goal is not self-condemnation. The goal is change that is credible and lasting.</p>
+<h2>What to Expect in Infidelity Counseling</h2>
+<p>Your first session is a chance to tell me what happened and where things stand today. If you come as a couple, we usually begin together, and we talk early on about whether some individual time with each partner would help. If you come on your own, we start with what you need to feel steadier, and your partner can join later if that becomes the right step.</p>
+<p>The early weeks focus on safety. For many couples that includes a transparency agreement: a clear, respectful plan for what gets shared and how, so honesty can grow without becoming surveillance. You don’t need to know yet whether you want to stay together in order to begin.</p>
+<h2>What Are the Stages of Affair Recovery?</h2>
+<p>Affair recovery tends to move through three phases. I use the same names for them whether I am working with a couple or with one partner, and few people move through them in a straight line.</p>
+<h3>Atonement and Safety</h3>
+<p>The first phase is about getting through the crisis and stopping further harm. The partner who broke trust takes responsibility for what happened, and we put enough structure around hard conversations that each one doesn’t reopen the wound.</p>
+<h3>Attunement</h3>
+<p>Once things feel steadier, we look at how the affair came about and what was happening in the relationship, and in each of you, beforehand. The aim is understanding that never excuses the choice, and the partner who was hurt gets room to be heard in full.</p>
+<h3>Attachment</h3>
+<p>The last phase is about deciding what comes next and acting on it. For couples who stay together, that means rebuilding intimacy and a shared picture of the future. For couples who part, it means ending with clarity and mutual respect.</p>
+<h2>Why Do Affairs Happen?</h2>
+<p>Affairs rarely come out of nowhere, even when the discovery feels sudden. Seen through an attachment lens, an affair is often a misguided attempt to meet a need that went unspoken or unmet, such as closeness, attention, relief from pressure, or simply feeling alive again.</p>
+<p>Looking at those needs doesn’t move blame onto the partner who was betrayed. The choice to step outside the relationship belongs to the person who made it. Understanding what sat underneath helps the partner who broke trust change the pattern, and it helps both of you see what the relationship was missing, whether or not you decide to rebuild it.</p>
+<h2>Can a Marriage Survive Infidelity?</h2>
+<p>Yes, many do. Marriages that recover tend to share a few things: honesty about what happened, a partner who strayed and takes full responsibility without minimizing it, enough time for trust to return through consistent actions, and structured support so hard conversations lead somewhere.</p>
+<p>Without that support, many couples get stuck. The affair goes unspoken until it erupts in the same argument again and again, or both partners avoid the subject while the distance between them grows. <a href="https://www.gottman.com/blog/can-a-relationship-survive-an-affair/" target="_blank">Affair recovery research</a> shared by The Gottman Institute also finds that couples can recover when the partner who had the affair owns it and both rebuild trust over time. For some couples, a healthy outcome is a stronger relationship. For others, it is a separation handled with care.</p>
+<h2>The Transformation: What Life Looks Like After the Work</h2>
+<p>As the initial shock of betrayal settles and my work takes hold, the focus shifts from survival to sustainable growth. At Willow &amp; Stone Counseling, I help you move toward changes that feel practical, stabilizing, and deeply personal. By prioritizing your nervous system regulation and relational health, you will begin to notice a new baseline of clarity and safety in your daily life.</p>
+<h3>Reclaiming Your Internal Stability</h3>
+<ul>
+<li><strong>Nervous System Regulation:</strong> Experience a significant reduction in panic, spiraling thoughts, and the exhausting "emotional whiplash" of betrayal trauma.</li>
+<li><strong>Cognitive Clarity:</strong> Regain the ability to think clearly and trust your own choices, especially when the emotional stakes are high.</li>
+<li><strong>Present-Moment Awareness:</strong> Develop a greater capacity to stay present in your day-to-day life rather than obsessively ruminating on the details of the past.</li>
+<li><strong>Solid Personal Boundaries:</strong> Establish a clearer sense of what you will and will not accept, rooted in a renewed sense of self-respect.</li>
+</ul>
+<h3>Rebuilding Relational Integrity</h3>
+<ul>
+<li><strong>Productive Communication:</strong> Move away from destructive cycles of escalation, shutdown, or defensiveness toward conversations that actually resolve conflict.</li>
+<li><strong>Credible Repair:</strong> Watch as trust is rebuilt through consistent actions, radical accountability, and reliable follow-through rather than just empty promises.</li>
+<li><strong>Authentic Connection:</strong> If repair is the chosen path, experience a renewed sense of intimacy and connection rooted in genuine safety rather than external pressure.</li>
+<li><strong>A Clear Path Forward:</strong> Navigate your future with a sense of direction that feels both clear and safe, whether you are rebuilding together or moving forward apart.</li>
+</ul>
+<h2>Begin Your Healing Journey: From Crisis to Clarity</h2>
+<p>The weight of betrayal can feel impossible to carry alone, and the first step toward reclaiming your peace is often the most difficult one to take. At Willow &amp; Stone Counseling in DFW, I offer a steady, supportive space where your experience is honored and your healing is the priority. Whether you are looking to rebuild your relationship or find a respectful path forward on your own, you deserve a process rooted in self-respect and emotional safety.</p>
+<p>If you are tired of the "painful loop" of uncertainty and are ready to find a steadier place to land, I invite you to reach out. A brief, low-pressure conversation can help you ask questions, address your concerns, and see if my approach is the right fit for your needs.</p>
+<p><strong>Related specialties:</strong> You may also be interested in <a href="/specialties/therapy-for-men">therapy for men</a>.</p>
+`,
+  ratesHtml: `
+<h2>How Much Does Affair Recovery Counseling Cost?</h2>
+<p>Affair recovery counseling costs $225 per 50-minute individual session and $245 per 50-minute couples session, private pay. I believe that the business side of therapy should be as clear and direct as the work we do in session. My goal is to provide a premium, confidential experience in <strong>DFW</strong> that prioritizes your healing and privacy over insurance constraints and paperwork.</p>
+<h3>Investment and Private Pay</h3>
+<p>Many of the individuals and couples I work with choose <strong>private pay therapy</strong> to ensure the highest level of confidentiality and autonomy. This model allows us to focus entirely on your specific goals and timeline without being restricted by insurance company mandates or required diagnoses.</p>
+<ul>
+<li><strong>Individual Therapy:</strong> $225 per 50-minute session.</li>
+<li><strong>Couples Counseling:</strong> $245 per 50-minute session.</li>
+<li><strong>Payment Options:</strong> I accept all major credit cards, as well as <strong>HSA (Health Savings Account)</strong> and <strong>FSA (Flexible Spending Account)</strong> cards.</li>
+</ul>
+<h3>Insurance and Superbills</h3>
+<p>I am an <strong>out-of-network provider</strong> and do not accept insurance directly as a form of payment. However, if you have out-of-network benefits, I can provide you with a <strong>Superbill</strong> upon request. You can submit this document to your insurance provider for potential reimbursement based on your specific plan’s coverage.</p>
+<h3>Where to Find Us: DFW &amp; Virtual</h3>
+<p>Whether you need the neutral, physical ground of an office or the privacy of your own home, I offer flexible ways to connect:</p>
+<ul>
+<li><strong>In-Person Therapy:</strong> Our office is located in <strong>Plano</strong>, serving Dallas and the surrounding <strong>Dallas-Fort Worth (DFW)</strong> communities, providing a calm and professional environment to navigate these difficult conversations.</li>
+<li><strong>Virtual Therapy in Texas:</strong> For those with busy schedules or those residing anywhere in <strong>Texas</strong>, I offer HIPAA-compliant <strong>telehealth sessions</strong> that provide the same depth of care from the convenience of your own space.</li>
+</ul>
+`,
+  faqs: [
+    {
+      q: "Do we need to attend individual sessions as well as couples therapy?",
+      a: "Whether you should attend individual sessions alongside couples therapy depends on your unique needs and your current capacity to navigate the intense challenges of relationship work. Sometimes, the most effective clinical plan is to engage in both simultaneously. At Willow & Stone Counseling, we can talk through your specific situation to choose a plan that fits—whether that is couples-only sessions, individual work for a period, or a thoughtful blend of both. I also provide specialized referrals and recommendations to ensure you have the comprehensive support required for this journey.",
+    },
+    {
+      q: "How do we rebuild intimacy when closeness feels unsafe right now?",
+      a: "Rebuilding intimacy after betrayal occurs in gradual stages, beginning with the re-establishment of physical and emotional safety. Because every relationship is different, we will move at a pace that you can both handle without feeling rushed or forced. I will never push you to make a decision or engage in closeness that doesn’t make sense to you or your nervous system. If intimacy does not feel possible or desired at this stage, I will help you find the best way forward with integrity and self-respect.",
+    },
+    {
+      q: 'What does "transparency" actually look like without turning into policing?',
+      a: "In the context of infidelity recovery, transparency is focused on rebuilding safety, not creating a system of surveillance or policing. Early in the process, we set clear, respectful parameters regarding what information and behaviors are helpful for repair. We then gradually shift the focus toward rebuilding trust through consistent honesty and follow-through rather than monitoring. This distinction is vital for moving from a state of hypervigilance to a state of restored connection.",
+    },
+    {
+      q: "Do you work with LGBTQIA+ couples and those in polyamorous or open relationships?",
+      a: "Yes, I am an inclusive therapist in DFW providing affirming care for all individuals regardless of gender, race, sexual orientation, or relationship structure. I work with LGBTQIA+ couples, as well as those navigating polyamory or open relationships. My goal is to help you build a healthier, more secure connection with your partner or partners, honoring the unique dynamics of your specific relationship agreements.",
+    },
+    {
+      q: "Do you provide sex therapy?",
+      a: "Yes, I provide therapy focused on intimacy and sexual wellness; while I am not a certified sex therapist (CST), I have specialized training in addressing issues around sex and sexuality. I utilize my expertise in intimacy to help you resolve complex sexual struggles and build a healthier, more satisfying sex life. This work is often a critical component of healing after betrayal, helping you navigate the shift from trauma to renewed physical connection.",
+    },
+    {
+      q: "Can I come to infidelity counseling on my own?",
+      a: "Yes. Many people start alone, whether their partner isn't ready or they're still deciding what they want. Individual sessions focus on stabilizing betrayal trauma and getting clear on your next step.",
+    },
+    {
+      q: "How long does betrayal trauma last?",
+      a: "There's no set timeline. For many people the intensity eases over months rather than weeks, and support helps you move through it instead of reliving it on a loop.",
+    },
+    {
+      q: "What are the stages of affair recovery?",
+      a: "Most affair recovery moves through three broad phases: Atonement and Safety, which means getting through the crisis; Attunement, which means understanding how the affair happened; and Attachment, which means rebuilding or separating with intention. Couples rarely move through them in a straight line.",
+    },
+  ],
+};
