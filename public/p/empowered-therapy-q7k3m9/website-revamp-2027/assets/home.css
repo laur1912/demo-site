@@ -434,15 +434,15 @@
   overflow: hidden;
   background: var(--et-mist);
 }
-.et-spec-art .et-spec-play {
-  background: #fbf6f0;
-  cursor: crosshair;
+.et-spec-cbt .et-spec-play {
+  background: var(--et-peach);
 }
 .et-spec-emdr .et-spec-play {
   background: var(--et-ink);
 }
-.et-spec-dance .et-spec-play {
-  background: var(--et-peach);
+.et-spec-couples .et-spec-play {
+  background: #fbf6f0; /* neutral we added: a lighter tint of the brand peach */
+  cursor: pointer;
 }
 .et-spec-hint {
   position: absolute;
@@ -455,11 +455,70 @@
   border-radius: 999px;
   pointer-events: none;
 }
-.et-art {
+/* CBT card: a looping thought on the front, a balanced read of it on the back. */
+.et-cbt {
+  position: absolute;
+  inset: 0 0 34px;
+  width: 100%;
+  padding: 14px 16px 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 700px;
+  font: inherit;
+  text-align: left;
+}
+.et-cbt-card {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  touch-action: none;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.et-cbt-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 8px 18px -10px rgb(30 74 79 / 0.45);
+}
+.et-cbt-face small {
+  font: 600 10.5px var(--et-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.et-cbt-face b {
+  font: 500 16px/1.3 var(--et-display);
+}
+.et-cbt-front {
+  background: #fff;
+  color: var(--et-ink);
+  transform: rotate(-2deg);
+}
+.et-cbt-back {
+  background: var(--et-teal);
+  color: #fff;
+  transform: rotateY(180deg);
+}
+.et-spec-cbt.is-open .et-cbt-card {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .et-spec-cbt .et-spec-play:hover .et-cbt-card {
+    transform: rotateY(180deg);
+  }
+}
+.et-cbt:focus-visible .et-cbt-face {
+  outline: 2px solid var(--et-blue);
+  outline-offset: 2px;
 }
 .et-emdr {
   position: absolute;
@@ -528,17 +587,28 @@
 .et-part:nth-child(3) { --px: 50px; --py: 42px; }
 .et-part:nth-child(4) { --px: -50px; --py: 42px; }
 .et-part:nth-child(5) { --px: -74px; --py: -16px; }
-.et-spec-ifs:hover .et-part,
 .et-spec-ifs.is-open .et-part {
   transform: translate(var(--px), var(--py)) scale(1);
   opacity: 1;
+}
+@media (hover: hover) {
+  .et-spec-ifs .et-spec-play:hover .et-part {
+    transform: translate(var(--px), var(--py)) scale(1);
+    opacity: 1;
+  }
+  .et-spec-ifs .et-spec-play:hover .et-self {
+    animation: none;
+    transform: scale(0.92);
+  }
+  .et-spec-ifs .et-spec-play:hover .et-spec-hint {
+    opacity: 0;
+  }
 }
 .et-spec-ifs .et-self {
   cursor: pointer;
   transition: transform 0.4s, box-shadow 0.4s;
   animation: et-self-pulse 2.2s ease-in-out infinite;
 }
-.et-spec-ifs:hover .et-self,
 .et-spec-ifs.is-open .et-self {
   animation: none;
   transform: scale(0.92);
@@ -552,42 +622,56 @@
   .et-hint-hover { display: none; }
   .et-hint-tap { display: inline; }
 }
-.et-dance {
-  --x: 0.5;
+/* Couples card: two circles that move together as the pointer nears the middle; "Us" shows where they overlap. */
+.et-pair {
+  --c: 0;
   position: absolute;
-  inset: 0 0 32px;
+  inset: 0 0 30px;
+  display: grid;
+  place-items: center;
+}
+.et-spec-couples.is-open .et-pair {
+  --c: 1;
+}
+.et-pair-c {
+  grid-area: 1 / 1;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 5px;
-  padding: 0 14px;
+  align-items: center;
+  font: 600 12px var(--et-ui);
+  mix-blend-mode: multiply;
+  transition: transform 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
 }
-.et-dance span {
-  --dist: max(var(--x) - var(--i), var(--i) - var(--x));
-  flex: 1;
-  border-radius: 999px 999px 3px 3px;
-  background: linear-gradient(to top, var(--et-teal), var(--et-tan));
-  height: calc(18% + (1 - min(var(--dist) * 2.4, 1)) * 72%);
-  transition: height 0.35s ease-out;
+.et-pair-c i {
+  font-style: normal;
 }
-/* Couples card: two partners. The front row follows the pointer, the back row answers a beat later. */
-.et-spec-couples .et-dance-a span {
-  height: calc(12% + (1 - min(var(--dist) * 2.4, 1)) * 50%);
-  background: var(--et-teal);
-  opacity: 0.92;
+.et-pair-a {
+  background: var(--et-mint);
+  color: var(--et-ink);
+  padding-left: 14px;
+  transform: translateX(calc(-66px + var(--c) * 40px));
 }
-.et-spec-couples .et-dance-b {
-  gap: 5px;
-  padding: 0 14px;
-  transform: translateX(6px);
-}
-.et-spec-couples .et-dance-b span {
-  height: calc(22% + (1 - min(var(--dist) * 2.4, 1)) * 68%);
+.et-pair-b {
   background: var(--et-tan);
-  transition: height 0.7s ease-out 0.28s;
+  color: var(--et-ink);
+  justify-content: flex-end;
+  padding-right: 15px;
+  transform: translateX(calc(66px - var(--c) * 40px));
+}
+.et-pair-us {
+  grid-area: 1 / 1;
+  z-index: 2;
+  font: 600 13px var(--et-ui);
+  color: #fff;
+  opacity: clamp(0, calc((var(--c) - 0.75) * 4), 1);
+  transform: scale(calc(0.6 + var(--c) * 0.4));
+  transition: opacity 0.3s, transform 0.45s;
 }
 @media (prefers-reduced-motion: reduce) {
   .et-spec-ifs .et-self { animation: none; }
+  .et-cbt-card, .et-pair-c { transition: none; }
 }
 @media (max-width: 1040px) {
   .et-spec-grid {
@@ -962,6 +1046,5 @@
 }
 
 .et-spec-ifs .et-spec-hint { transition: opacity 0.25s ease; }
-.et-spec-ifs:hover .et-spec-hint,
 .et-spec-ifs.is-open .et-spec-hint { opacity: 0; }
 .et-spec-couples .et-spec-play { touch-action: pan-y; }

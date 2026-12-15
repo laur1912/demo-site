@@ -113,70 +113,77 @@
     });
   })();
 
-  /* Specialty cards: art canvas you can draw on */
-  (function artCanvas() {
-    var c = root.querySelector("canvas.et-art");
-    if (!c || !c.getContext) return;
-    var names = ["--et-teal", "--et-tan", "--et-blue"];
-    var last = null;
-    var n = 0;
+  /* Specialty cards open on hover with a mouse and on tap with a finger or pen */
+  var lastPointer = "mouse";
+  root.addEventListener(
+    "pointerdown",
+    function (e) {
+      lastPointer = e.pointerType || "mouse";
+    },
+    true
+  );
 
-    var fit = function () {
-      var r = c.getBoundingClientRect();
-      var dpr = window.devicePixelRatio || 1;
-      c.width = r.width * dpr;
-      c.height = r.height * dpr;
-      var ctx = c.getContext("2d");
-      ctx.scale(dpr, dpr);
-      var css = getComputedStyle(c);
-      names.forEach(function (v, k) {
-        ctx.strokeStyle = css.getPropertyValue(v).trim();
-        ctx.lineWidth = 7;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        var y = r.height * (0.32 + k * 0.16);
-        ctx.moveTo(r.width * 0.16, y);
-        ctx.bezierCurveTo(r.width * 0.36, y - 24, r.width * 0.56, y + 24, r.width * (0.72 + k * 0.04), y - 4);
-        ctx.stroke();
-      });
+  /* Specialty cards: CBT thought card flips to a balanced read; each visit shows the next thought */
+  (function cbtThoughts() {
+    var card = root.querySelector(".et-spec-cbt");
+    if (!card) return;
+    var play = card.querySelector(".et-spec-play");
+    var front = card.querySelector(".et-cbt-front b");
+    var back = card.querySelector(".et-cbt-back b");
+    if (!play || !front || !back) return;
+    var thoughts = [
+      [front.textContent, back.textContent],
+      ["They haven't texted back. They must be upset with me.", "They're probably busy. I can check in later."],
+      ["If it isn't perfect, I've failed.", "Good enough still counts, and I can keep improving."]
+    ];
+    var at = 0;
+    var timer = null;
+    var next = function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        at = (at + 1) % thoughts.length;
+        front.textContent = thoughts[at][0];
+        back.textContent = thoughts[at][1];
+      }, 320);
     };
-    fit();
-    window.addEventListener("resize", fit);
-
-    c.addEventListener("pointermove", function (e) {
-      var r = c.getBoundingClientRect();
-      var x = e.clientX - r.left;
-      var y = e.clientY - r.top;
-      var ctx = c.getContext("2d");
-      ctx.strokeStyle =
-        getComputedStyle(c).getPropertyValue(names[Math.floor(n / 40) % 3]).trim() || "#2e8276";
-      ctx.lineWidth = 7;
-      ctx.lineCap = "round";
-      var from = last || { x: x, y: y };
-      ctx.beginPath();
-      ctx.moveTo(from.x, from.y);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-      last = { x: x, y: y };
-      n += 1;
+    play.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse") clearTimeout(timer);
     });
-    c.addEventListener("pointerleave", function () {
-      last = null;
+    play.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse" && !card.classList.contains("is-open")) next();
+    });
+    play.addEventListener("click", function () {
+      if (lastPointer === "mouse") return;
+      var open = card.classList.toggle("is-open");
+      if (!open) next();
+    });
+    play.querySelector(".et-cbt").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      var open = card.classList.toggle("is-open");
+      if (!open) next();
     });
   })();
 
-  /* Specialty cards: bars follow the pointer (both rows on the couples card) */
-  (function danceBars() {
-    var first = root.querySelector(".et-dance");
-    if (!first) return;
-    var play = first.parentNode;
-    var rows = Array.prototype.slice.call(play.querySelectorAll(".et-dance"));
+  /* Specialty cards: couples circles move together as the pointer nears the middle; tap toggles on touch screens */
+  (function couplesPair() {
+    var card = root.querySelector(".et-spec-couples");
+    if (!card) return;
+    var play = card.querySelector(".et-spec-play");
+    var pair = card.querySelector(".et-pair");
+    if (!play || !pair) return;
     play.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
       var r = play.getBoundingClientRect();
-      var x = ((e.clientX - r.left) / r.width).toFixed(3);
-      rows.forEach(function (el) {
-        el.style.setProperty("--x", x);
-      });
+      var x = (e.clientX - r.left) / r.width;
+      var c = Math.max(0, Math.min(1, 1.15 - Math.abs(x - 0.5) * 2.6));
+      pair.style.setProperty("--c", c.toFixed(3));
+    });
+    play.addEventListener("pointerleave", function () {
+      pair.style.removeProperty("--c");
+    });
+    play.addEventListener("click", function () {
+      if (lastPointer !== "mouse") card.classList.toggle("is-open");
     });
   })();
 
@@ -186,7 +193,7 @@
     if (!card) return;
     var play = card.querySelector(".et-spec-play");
     play.addEventListener("click", function () {
-      card.classList.toggle("is-open");
+      if (lastPointer !== "mouse") card.classList.toggle("is-open");
     });
   })();
 
