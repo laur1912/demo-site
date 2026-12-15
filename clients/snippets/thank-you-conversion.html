@@ -1,0 +1,23 @@
+<!--
+  CONVERSION ON THE THANK-YOU PAGE (paste inside <head> of thank-you.html only,
+  directly AFTER the tracking-head snippet).
+
+  The HubSpot form redirects here after a successful submit, so loading this
+  page is the conversion. Copy CONVERSION_SEND_TO from the event snippet that
+  the client's Google Ads account shows for the lead form conversion action:
+  the value of 'send_to', which looks like AW-123456789/AbCdEfGhIjKlMn. The
+  part before the slash must equal GOOGLE_TAG_ID.
+
+  It fires only when tracking is on, which means only on the live hostname.
+  Never put this on any page other than the thank-you page.
+-->
+<script>
+(function () {
+  var CONVERSION_SEND_TO = "AW-XXXXXXXXXX/XXXXXXXXXXXX"; // from the event snippet in the client's Google Ads
+  window.dataLayer = window.dataLayer || [];
+  // For clients on Tag Manager: their conversion tag can fire on this event.
+  window.dataLayer.push({ event: "lp_form_submit", page_path: location.pathname });
+  if (window.lmrTracking !== "on" || /X{4}/.test(CONVERSION_SEND_TO)) return;
+  gtag("event", "conversion", { send_to: CONVERSION_SEND_TO });
+})();
+</script>

@@ -1,26 +1,44 @@
 <!--
-  LIVE TRACKING (paste inside <head> of every page in public/live/<slug>/).
-  Fill in the two values. Use the client's EXISTING Google Tag Manager container
-  (the one on their main website) so the Conversion Linker, GA4 and Google Ads
-  tags are the same ones, and the cookies are shared with the main site.
+  LIVE TRACKING (paste inside <head> of every page in public/live/<slug>/,
+  thank-you.html included).
 
-  The guard below loads tracking ONLY on the live hostname. Previews,
+  LMR's standard: the client's Google Ads site-wide tag (the "Google tag") on
+  every page, and the conversion event snippet on the thank-you page (see
+  clients/snippets/thank-you-conversion.html). Copy GOOGLE_TAG_ID from the
+  Google tag that the client's Google Ads account shows for the conversion
+  action (it starts with AW-). It must equal "googleTagId" for this client in
+  clients/sites.json.
+
+  Only if a client already runs their tags through Google Tag Manager: leave
+  GOOGLE_TAG_ID as the placeholder and fill in GTM_ID instead. Do not fill in
+  both, or conversions can count twice.
+
+  The guard loads tracking ONLY on the live hostname. Previews,
   demos.marketinglmr.com and local copies never send hits or conversions.
 -->
 <script>
 (function () {
   var LIVE_HOST = "start.clientdomain.com"; // must equal "host" in clients/sites.json
-  var GTM_ID = "GTM-XXXXXXX";               // the client's existing container id
+  var GOOGLE_TAG_ID = "AW-XXXXXXXXXX";      // the client's Google Ads tag id (LMR's standard)
+  var GTM_ID = "";                          // only if this client uses Tag Manager instead: "GTM-XXXXXXX"
   window.dataLayer = window.dataLayer || [];
-  if (location.hostname !== LIVE_HOST || /X{4}/.test(GTM_ID)) {
-    window.lmrTracking = "off: this is not the live hostname";
+  window.gtag = function () { dataLayer.push(arguments); };
+  var hasTag = /^(AW|G|GT)-/.test(GOOGLE_TAG_ID) && !/X{4}/.test(GOOGLE_TAG_ID);
+  var hasGtm = /^GTM-/.test(GTM_ID) && !/X{4}/.test(GTM_ID);
+  if (location.hostname !== LIVE_HOST || (!hasTag && !hasGtm)) {
+    window.lmrTracking = "off: this is not the live hostname, or no tag id is filled in";
     return;
   }
   window.lmrTracking = "on";
-  window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
-  document.head.appendChild(s);
+  function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  if (hasTag) {
+    load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_TAG_ID);
+    gtag("js", new Date());
+    gtag("config", GOOGLE_TAG_ID);
+  }
+  if (hasGtm) {
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    load("https://www.googletagmanager.com/gtm.js?id=" + GTM_ID);
+  }
 })();
 </script>
