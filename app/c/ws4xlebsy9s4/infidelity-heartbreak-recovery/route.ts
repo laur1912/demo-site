@@ -76,7 +76,7 @@ function prepare(live: string, faqCount: number) {
 // ---- Layout pass (round 2): visual sections, cards, highlighted lists, pull quotes, images, clickable TOC.
 // Runs after applyDraft. Changes markup and styling only; every word of the approved copy stays as is.
 
-type Img = { src: string; alt: string };
+type Img = { src: string; alt: string; position?: string };
 type LayoutConfig = {
   images: Record<string, Img>; // H2 text -> image placed after the section's first paragraph
   pullQuotes: string[]; // exact paragraph inner HTML to show as a pull quote
@@ -86,6 +86,7 @@ type LayoutConfig = {
 const LAYOUT_CSS = `<style id="lmr-layout">
 .lmr-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:stretch;margin:0 0 32px}
 .w-richtext .lmr-intro blockquote{margin:0;padding:40px 44px;font-size:24px;line-height:1.45;text-align:left;border-radius:20px;display:flex;align-items:center}
+.w-richtext .lmr-intro blockquote,.w-richtext .lmr-intro blockquote strong{color:#fff}
 .lmr-toc{background:#f7f2ef;border:1px solid #ede2da;border-radius:20px;padding:28px 32px}
 .w-richtext .lmr-toc p{margin:0 0 10px}
 .w-richtext .lmr-toc ol{margin:0;padding-left:1.3em}
@@ -100,6 +101,7 @@ const LAYOUT_CSS = `<style id="lmr-layout">
 .lmr-figure{margin:28px 0;border-radius:16px;overflow:hidden;background:#ede2da}
 .lmr-figure img{display:block;width:100%;height:360px;object-fit:cover;object-position:center}
 .lmr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0 0}
+.lmr-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lmr-card{background:#fff;border:1px solid #ede2da;border-top:4px solid #5b6d5e;border-radius:16px;padding:24px 24px 20px}
 .lmr-band--b .lmr-card{background:#f7f2ef}
 .w-richtext .lmr-card h3{margin-top:0}
@@ -111,7 +113,7 @@ const LAYOUT_CSS = `<style id="lmr-layout">
 .w-richtext blockquote.lmr-pull{background:none;color:#5b6d5e;font-style:italic;text-align:left;font-size:28px;line-height:1.4;padding:8px 0 8px 28px;border-left:4px solid #5b6d5e;border-radius:0;margin:32px 0}
 .w-richtext blockquote.lmr-pull em{font-style:italic}
 @media (max-width:991px){.lmr-intro{grid-template-columns:1fr}}
-@media (max-width:767px){.lmr-band{padding:28px 20px;border-radius:16px}.w-richtext ul.lmr-hl{grid-template-columns:1fr}.lmr-figure img{height:230px}.w-richtext .lmr-intro blockquote{padding:28px 24px;font-size:20px}.lmr-toc{padding:22px 22px}.w-richtext blockquote.lmr-pull{font-size:22px}}
+@media (max-width:767px){.lmr-band{padding:28px 20px;border-radius:16px}.w-richtext ul.lmr-hl{grid-template-columns:1fr}.lmr-cards,.lmr-cards--4{grid-template-columns:1fr}.lmr-figure img{height:230px}.w-richtext .lmr-intro blockquote{padding:28px 24px;font-size:20px}.lmr-toc{padding:22px 22px}.w-richtext blockquote.lmr-pull{font-size:22px}}
 </style>`;
 
 // Clickable TOC: switch to the target's tab first (Rates, FAQ), then scroll.
@@ -126,7 +128,7 @@ const TOC_SCRIPT = `<script>
     var tries=0;
     (function wait(){
       var ready=!pane||(pane.classList.contains('w--tab-active')&&getComputedStyle(pane).opacity==='1');
-      if(ready||tries++>40){h.style.scrollMarginTop='100px';h.scrollIntoView({behavior:'smooth',block:'start'});if(push)history.replaceState(null,'','#'+h.id);}
+      if(ready||tries++>40){h.style.scrollMarginTop='100px';h.scrollIntoView({behavior:'smooth',block:'start'});if(push)history.replaceState(null,'','#'+h.id);[700,1400].forEach(function(t){setTimeout(function(){if(Math.abs(h.getBoundingClientRect().top-100)>24)h.scrollIntoView({block:'start'});},t);});}
       else setTimeout(wait,50);
     })();
   }
@@ -166,7 +168,7 @@ function cardify(section: string) {
   const oneP = /^<h3\b[^>]*>[\s\S]*?<\/h3>\s*<p>[\s\S]*?<\/p>\s*$/i;
   if (subs.length < 2 || !subs.every((s) => oneP.test(s.trim()))) return { html: section, n: 0 };
   return {
-    html: `${head}<div class="lmr-cards">${subs.map((s) => `<div class="lmr-card">${s.trim()}</div>`).join("")}</div>`,
+    html: `${head}<div class="lmr-cards lmr-cards--${subs.length}">${subs.map((s) => `<div class="lmr-card">${s.trim()}</div>`).join("")}</div>`,
     n: subs.length,
   };
 }
@@ -212,10 +214,10 @@ function layout(html: string, cfg: LayoutConfig) {
     cards += c.n;
     const img = cfg.images[title];
     if (img) {
-      const fig = `<div class="lmr-figure"><img src="${img.src}" alt="${img.alt.replace(/"/g, "&quot;")}" loading="lazy"></div>`;
+      const fig = `<div class="lmr-figure"><img src="${img.src}" alt="${img.alt.replace(/"/g, "&quot;")}" loading="lazy"${img.position ? ` style="object-position:${img.position}"` : ""}></div>`;
       const pEnd = s.indexOf("</p>");
       const hEnd = s.indexOf("</h2>");
-      const at = pEnd >= 0 && (s.search(/<div class="lmr-cards">/) < 0 || pEnd < s.search(/<div class="lmr-cards">/)) ? pEnd + 4 : hEnd + 5;
+      const at = pEnd >= 0 && (s.search(/<div class="lmr-cards/) < 0 || pEnd < s.search(/<div class="lmr-cards/)) ? pEnd + 4 : hEnd + 5;
       s = s.slice(0, at) + fig + s.slice(at);
       imgs++;
     }
