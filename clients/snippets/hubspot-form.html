@@ -1,0 +1,35 @@
+<!--
+  LIVE HUBSPOT FORM (replaces the preview-only form when a page goes live).
+  Fill in portalId, formId and region from the client's HubSpot form embed code.
+  On a successful submit it pushes "lp_form_submit" to the dataLayer. In the
+  client's GTM container, the Google Ads conversion tag and the GA4 event fire
+  on that custom event. Outside the live hostname the form shows but cannot send.
+-->
+<div id="lp-form"></div>
+<script>
+(function () {
+  var LIVE_HOST = "start.clientdomain.com"; // same value as in tracking-head.html
+  var FORM = { portalId: "00000000", formId: "00000000-0000-0000-0000-000000000000", region: "na1" };
+  var isLive = location.hostname === LIVE_HOST;
+  function build() {
+    hbspt.forms.create({
+      portalId: FORM.portalId, formId: FORM.formId, region: FORM.region, target: "#lp-form",
+      onFormReady: function () {
+        if (isLive) return;
+        var el = document.getElementById("lp-form"), f = el.querySelector("form");
+        if (f) f.addEventListener("submit", function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+        el.querySelectorAll("input[type=submit],button[type=submit]").forEach(function (b) {
+          b.disabled = true; b.value = "Preview: sending is switched off";
+        });
+      },
+      onFormSubmitted: function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "lp_form_submit", form_id: FORM.formId, page_path: location.pathname });
+      }
+    });
+  }
+  var s = document.createElement("script");
+  s.src = "https://js.hsforms.net/forms/embed/v2.js"; s.charset = "utf-8"; s.onload = build;
+  document.head.appendChild(s);
+})();
+</script>

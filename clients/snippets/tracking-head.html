@@ -1,0 +1,26 @@
+<!--
+  LIVE TRACKING (paste inside <head> of every page in public/live/<slug>/).
+  Fill in the two values. Use the client's EXISTING Google Tag Manager container
+  (the one on their main website) so the Conversion Linker, GA4 and Google Ads
+  tags are the same ones, and the cookies are shared with the main site.
+
+  The guard below loads tracking ONLY on the live hostname. Previews,
+  demos.marketinglmr.com and local copies never send hits or conversions.
+-->
+<script>
+(function () {
+  var LIVE_HOST = "start.clientdomain.com"; // must equal "host" in clients/sites.json
+  var GTM_ID = "GTM-XXXXXXX";               // the client's existing container id
+  window.dataLayer = window.dataLayer || [];
+  if (location.hostname !== LIVE_HOST || /X{4}/.test(GTM_ID)) {
+    window.lmrTracking = "off: this is not the live hostname";
+    return;
+  }
+  window.lmrTracking = "on";
+  window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+  document.head.appendChild(s);
+})();
+</script>

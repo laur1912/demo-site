@@ -1,0 +1,92 @@
+# demo-site
+
+LMR's demo site, plus live client landing pages on client subdomains. One GitHub repo, one Vercel project (`demo-site`), many hostnames.
+
+| What | Where it lives | Who sees it |
+| --- | --- | --- |
+| Demo gallery and sample pages | `app/`, `lib/gallery.ts` | demos.marketinglmr.com |
+| Client demos and draft rounds | `public/c/<client>-<random>/` and `public/p/<client>-<random>/` | demos.marketinglmr.com or a branch preview link |
+| **Live client pages** | `public/live/<slug>/` | the client's own subdomain, for example `start.clientdomain.com` |
+| The hostname map | `clients/sites.json` | nobody (config) |
+
+## How a client subdomain works
+
+1. `clients/sites.json` has one entry per client: a `host` (the subdomain) and a `slug` (the folder under `public/live/`).
+2. A visitor on that host can only see that folder. `/` serves `index.html`, `/anxiety` serves `anxiety.html`, `/assets/logo.webp` serves `assets/logo.webp`.
+3. Nothing else in the repo is reachable from a client host: the gallery, other clients and all drafts return the neutral not-found page.
+4. A host that points at this project but is not in the map yet shows a neutral "being set up" page.
+5. Every response is `noindex` unless the request is on a client host whose entry has `"index": true`.
+
+The routing is built in `clients/routing.ts` and used by `next.config.ts`. It uses Next.js `rewrites`, `redirects` and `headers` with host conditions. No middleware and no server code runs per request.
+
+## Rules
+
+- **Production changes need approval.** Anything under `public/live/`, `clients/` or `next.config.ts` changes only through a pull request that Lauren or the account director approves and merges. Never commit those paths straight to `main`.
+- **Drafts never go in `public/live/`.** Build them under `public/c/<client>-<random>/` on a branch (see `/mnt/project-files/prompts/landing-page-prompt.md`). They are invisible on the client's subdomain by design.
+- **Never send anything to a client automatically.** Claude drafts, a person sends.
+- Merging to `main` deploys every client at once. The build check below is what keeps one client's mistake from breaking another's page.
+
+## Layout of a live folder
+
+```
+public/live/<slug>/
+  index.html        -> https://<host>/
+  anxiety.html      -> https://<host>/anxiety
+  thank-you.html    -> https://<host>/thank-you
+  assets/           -> css, js, images (webp)
+```
+
+- Page files sit directly in the folder (flat). No `anxiety/index.html`.
+- Links and assets have **no leading slash**: `href="anxiety"`, `src="assets/logo.webp"`, `href="./"` for the main page. That makes the same files work on the client host and on a preview link.
+- Every page has `<link rel="canonical" href="https://<host>/...">`.
+- `public/live/example-practice/` is a made-up sample that shows all of this. Its host ends in `.test`, which can never be a real domain.
+
+## Going live with a new client
+
+1. Branch `live-<slug>-<date>` from `main`.
+2. Copy the approved pages into `public/live/<slug>/` in the layout above.
+3. Swap preview parts for live parts: remove any preview bar, paste `clients/snippets/tracking-head.html` into each `<head>`, replace the preview form with `clients/snippets/hubspot-form.html`, set `LIVE_HOST` in both.
+4. Add the entry to `clients/sites.json`.
+5. Run `node scripts/check-client-sites.mjs`, then open a pull request. Check the preview at `<preview-url>/live/<slug>/index.html`.
+6. Lauren or the account director merges. Only then add the domain in Vercel and send the client the DNS record (below).
+
+## New versions for a client that is already live
+
+1. Build the new versions as drafts under `public/c/<client>-<random>/<round>/` on a branch. Share the branch preview link. The live subdomain does not change.
+2. After written approval, open a pull request `live-<slug>-<date>` that replaces the files in `public/live/<slug>/`. Keep the same file names so ad final URLs keep working.
+3. Merge = swap. Roll back by pressing **Revert** on the merged pull request in GitHub and merging the revert. That touches only this client.
+4. Emergency only: Vercel > project `demo-site` > **Instant Rollback** on the Production Deployment tile. It rolls back every client and pauses automatic deploys until someone promotes a deployment again (the **Manage** button on the same tile).
+
+## Tracking on a subdomain
+
+- Use the client's existing Google Tag Manager container (the one on their main site). Google's tags set their cookies on the top-level domain, so `start.clientdomain.com` and `www.clientdomain.com` share the ad click id and the GA4 visitor with no cross-domain setup. Cross-domain linking is only needed when the landing page and the conversion page are on different domains, which is why live pages never stay on a `vercel.app` or `marketinglmr.com` address.
+- The Conversion Linker has to fire on the landing page itself. Check that no tag or trigger in the container is limited to the main site's hostname.
+- The form's thank-you step stays on the same subdomain (`thank-you.html`) or on the client's main domain. Never on another domain.
+- HubSpot: add the client's root domain under Settings > Tracking & Analytics > Tracking Code > Advanced Tracking > Additional site domains, and leave "Limit cookies to subdomains" off.
+- The snippets load tracking only when `location.hostname` equals `LIVE_HOST`, so previews never record visits or conversions.
+
+## The build check
+
+`npm run build` first runs `scripts/check-client-sites.mjs`. It stops the build when `clients/sites.json` is wrong, a live folder is missing, a link or asset in a live page does not exist, a link starts with `/`, the canonical tag or `LIVE_HOST` points at the wrong host, or an indexable site still has a noindex tag. A stopped build changes nothing that is live.
+
+## Testing host routing
+
+Locally:
+
+```
+npm run build && npx next start -p 4312
+curl -s -H "Host: start.example-practice.test" http://127.0.0.1:4312/anxiety | grep "<title>"
+```
+
+On a branch preview (not production), send the header instead of changing DNS:
+
+```
+curl -s -H "x-lmr-test-host: start.example-practice.test" https://<preview-url>/anxiety | grep "<title>"
+```
+
+## Vercel and DNS (people steps)
+
+- Add the domain: Vercel > project `demo-site` > Settings > Domains > **Add Existing** > type `start.clientdomain.com`. Owners and Members can do this.
+- Vercel shows a **CNAME** record. Each project has its own CNAME value, so copy the one shown. The client adds: type CNAME, name `start`, value as shown.
+- If the domain is in use on another Vercel account, Vercel also shows a **TXT** record at `_vercel` on the root domain. The client adds that too.
+- SSL is issued automatically after DNS resolves. If the domain shows Invalid Configuration, look for another A, AAAA or CNAME record on the same name at the client's DNS host. If the certificate does not issue, a CAA record on the client's domain may not allow Let's Encrypt.
