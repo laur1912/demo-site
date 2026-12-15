@@ -8,6 +8,7 @@ const PREVIEW_PATHS: Record<string, string> = {
   "/services/emdr-therapy": `${BASE}/emdr-therapy`,
   "/services/couples-therapy": `${BASE}/couples-therapy`,
   "/specialties/infidelity-heartbreak-recovery": `${BASE}/infidelity-heartbreak-recovery`,
+  "/specialties/anxiety-therapy": `${BASE}/anxiety-therapy`,
 };
 
 const BANNER_CSS = `<style>

@@ -5,6 +5,7 @@ const pages = [
   { href: `${BASE}/emdr-therapy`, title: "EMDR Therapy", note: "Draft copy, not live yet." },
   { href: `${BASE}/couples-therapy`, title: "Couples Therapy", note: "Draft copy, not live yet." },
   { href: `${BASE}/infidelity-heartbreak-recovery`, title: "Infidelity & Heartbreak Recovery", note: "Draft copy, not live yet." },
+  { href: `${BASE}/anxiety-therapy`, title: "Anxiety Therapy", note: "Draft copy, not live yet." },
 ];
 
 const html = `<!doctype html>

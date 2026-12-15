@@ -425,3 +425,136 @@ export const infidelity: Draft = {
     },
   ],
 };
+
+// Anxiety Therapy: LMR's proposed copy (brief "06 Anxiety", Dec 15, 2026), pasted into the
+// unpublished Webflow duplicate field by field. Template fixes and FAQs 6-10 are handled in
+// ../anxiety-therapy/route.ts.
+export const anxiety: Draft = {
+  livePath: "/specialties/anxiety-therapy",
+  seoTitle: "Anxiety Therapist in Plano & Dallas, TX | Willow & Stone",
+  metaDescription:
+    "Anxiety therapist in Plano, near Dallas, for high-functioning anxiety, perfectionism and burnout. In person or virtual across Texas. Free 15-min consult.",
+  h1: "Anxiety Therapy for High Achievers in Plano & Dallas",
+  heroDescription:
+    "Anxiety is not a flaw. It is a natural stress response, our body’s internal alarm designed to anticipate risk, protect what matters, and keep us sharp under pressure. In high-responsibility lives, it can even look like a strength: discipline, focus, and relentless follow-through. But when anxiety becomes persistent and intense, it stops helping and begins to take a toll—on sleep, recovery, clear thinking, and our ability to feel present and at ease.",
+  excerpt: "Quiet the noise. Regain your control.",
+  heroAlt: "Professional at a laptop feeling anxious, anxiety therapy at Willow & Stone in Plano, TX.",
+  overviewHtml: `
+<blockquote><strong>Anxiety therapy helps you understand what’s driving constant worry, overthinking and tension, and gives you practical tools to calm your nervous system without losing your drive. I’m an anxiety therapist in Plano, near Dallas, who specializes in high-functioning anxiety in professionals and high achievers, in person or virtually across Texas.</strong></blockquote>
+<p><strong>On this page</strong></p>
+<ol>
+<li>Do You Recognize These Signs of High-Functioning Anxiety?</li>
+<li>Does Therapy Help With Anxiety?</li>
+<li>Types of Anxiety I Treat</li>
+<li>What Causes Anxiety?</li>
+<li>What Type of Therapy Is Best for Anxiety?</li>
+<li>What Changes When Anxiety Quiets Down?</li>
+<li>How Much Does Anxiety Therapy Cost?</li>
+<li>Anxiety Therapy FAQ</li>
+</ol>
+<h2>Do You Recognize These Signs of High-Functioning Anxiety?</h2>
+<p>High-functioning anxiety is ongoing worry and tension in someone who keeps performing well, so the strain is easy for others, and often for you, to miss.</p>
+<p>&#x200d;You may be in the right place if you are a capable, successful individual who feels trapped in patterns of overthinking and self-judgment. Many of my clients are "functioning" perfectly on the outside while feeling exhausted on the inside.</p>
+<h3>Common Symptoms I Treat:</h3>
+<ul>
+<li><strong>Racing Thoughts &amp; Rumination:</strong> Difficulty "turning your mind off" at night or after work.</li>
+<li><strong>Perfectionism &amp; Impostor Syndrome:</strong> A persistent fear of mistakes or feeling like "it’s never enough."</li>
+<li><strong>Physical Tension:</strong> Chronic tightness, restlessness, jaw clenching, or an inability to sit still.</li>
+<li><strong>Emotional Disconnect:</strong> Feeling irritable, shut down, or distant from your partner.</li>
+<li><strong>Burnout &amp; Fatigue:</strong> Difficulty recovering energy even after sleep or time off.</li>
+<li><strong>Control &amp; Avoidance:</strong> Over-preparing for meetings or needing total control to feel safe.</li>
+</ul>
+<p>Some anxiety is useful. It helps you prepare for a big presentation or catch an error before it reaches a client. It becomes a problem when the alarm keeps ringing after the deadline has passed, when rest starts to feel unsafe, or when you believe the worry is what keeps you good at your job. That belief is worth a closer look, because the drive usually belongs to you and the fear only borrows it.</p>
+<p>Therapy becomes especially important when anxiety begins to override your values; when it informs decisions, takes away choices, or quietly erodes your wellbeing. Many people seek support not because they’re falling apart, but because they’re tired of holding it together at such a high cost. If you’re functioning, yet not truly living with ease, you do not have to wait until you’ve reached the breaking point.</p>
+<h2>Does Therapy Help With Anxiety?</h2>
+<p>Yes. Anxiety is one of the most treatable concerns people bring to therapy, and change often shows up first in small, practical ways.</p>
+<p>For high achievers, improvement tends to look concrete. You fall asleep without replaying the day, catch a spiral earlier and climb out of it faster, and stop overworking to settle the feeling that you are behind. Your standards can stay high while the cost of meeting them drops. The <a href="https://www.nimh.nih.gov/health/topics/anxiety-disorders" target="_blank">National Institute of Mental Health</a> has more on anxiety disorders and the research behind their treatment.</p>
+<h2>Types of Anxiety I Treat</h2>
+<p>Anxiety shows up differently from person to person. These are some of the forms it takes in the people I work with.</p>
+<h3>Panic Attacks</h3>
+<p>A panic attack can arrive with little warning: a pounding heart, shortness of breath, dizziness and a sudden certainty that something is badly wrong. We work on calming your body in the moment and on understanding what sets the attacks off, so the fear of the next one loosens its grip.</p>
+<h3>Overthinking and Racing Thoughts</h3>
+<p>This is the mind that won’t switch off, replaying conversations, rehearsing worst cases and checking for what you might have missed. Therapy helps you notice the loop sooner and step out of it, instead of trying to think your way to certainty.</p>
+<h3>Social and Performance Anxiety</h3>
+<p>Fear of judgment can show up before a presentation, in a meeting with leadership or at an event where you feel on display. In high achievers it often looks like over-preparing, people-pleasing and replaying what you said long after the moment has passed.</p>
+<h3>Physical Symptoms</h3>
+<p>Anxiety lives in the body as much as the mind. Trouble sleeping, muscle tension, a tight jaw or chest, headaches and an unsettled stomach are all common. I use nervous system regulation and somatic-informed techniques to help your body come down from high alert.</p>
+<h2>What Causes Anxiety?</h2>
+<p>Anxiety usually grows from several factors working together. Genetics and temperament can make some people more sensitive to threat from early on. Ongoing pressure at work or at home keeps the stress response switched on, and past experiences, including trauma, can teach your nervous system to stay on guard long after the danger has passed. When anxiety is tied to earlier experiences, <a href="/services/emdr-therapy">EMDR therapy</a> can help.</p>
+<h2>What Type of Therapy Is Best for Anxiety?</h2>
+<p>The most helpful therapy for anxiety usually combines skills you can use right away with work on what keeps the anxiety going. CBT-informed tools and Acceptance and Commitment Therapy (ACT) are well supported for building those skills, and <a href="/services/emdr-therapy">EMDR for anxiety</a> can help when the worry is tied to past experiences.</p>
+<p>In therapy, we will explore how anxiety operates in your life. We will identify your triggers, thought loops, and body responses, and explore the subtle ways avoidance or over-control may have become a survival strategy.</p>
+<p>I believe in equipping you with more than just insight; I want you to have tools that work in real-time. You will learn practical skills to reduce your anxiety and soothe your nervous system, including:</p>
+<ul>
+<li><strong>Grounding Techniques:</strong> Simple, physical practices that pull you out of "what if" spirals and anchor you back in the present moment, signaling to your body that you are safe right now.</li>
+<li><strong>Cognitive Defusion:</strong> Learning to observe your racing thoughts as just "data" rather than absolute truths. This creates distance between you and the worry, so you stop getting hooked by every worst-case scenario.</li>
+<li><strong>Nervous System Regulation:</strong> Moving beyond "calm down" to actually understanding your body’s stress response.&#x200d;</li>
+<li><strong>Intentional Boundary-Setting:</strong> Shifting from people-pleasing to conscious decision-making. We protect your energy by clarifying what is yours to carry and what belongs to others, reducing the resentment that fuels anxiety.</li>
+</ul>
+<p>When anxiety is tied to earlier experiences or attachment patterns, I help you connect those dots with care, understanding, and compassion. In our work, we are not simply managing symptoms; we are breaking the unhelpful patterns that keep the engine running.</p>
+<blockquote><em>My goal is not to eliminate anxiety altogether, but to help you relate to it differently—with more ease and confidence—so you can live the life you deserve.</em></blockquote>
+<h2>What Changes When Anxiety Quiets Down?</h2>
+<ul>
+<li><strong>Mental Clarity:</strong> Less mental noise and fewer spirals of overthinking.</li>
+<li><strong>Restorative Sleep:</strong> The ability to actually "come down" and recharge after a high-stakes day.</li>
+<li><strong>Sustainable Performance:</strong> Greater steadiness under pressure—less urgency, more focus.</li>
+<li><strong>Authentic Confidence:</strong> Navigating uncertainty without needing total control.</li>
+<li><strong>Healthier Boundaries:</strong> Moving away from people-pleasing and toward intentional choices.</li>
+</ul>
+<h2>Success Doesn’t Have to Feel Like Survival</h2>
+<p>Your next level isn't about doing <em>more</em>—it's about removing the internal friction that slows you down. Stop white-knuckling through your success and start enjoying it.</p>
+<p><strong>Related specialties:</strong> You may also be interested in <a href="/specialties/therapy-for-men">therapy for men</a> and <a href="/specialties/infidelity-heartbreak-recovery">infidelity and heartbreak recovery</a>.</p>
+`,
+  ratesHtml: `
+<h2>How Much Does Anxiety Therapy Cost?</h2>
+<p>Anxiety therapy costs $225 per 50-minute session, private pay, and a superbill is available if you want to seek out-of-network reimbursement.</p>
+<h3>Location &amp; Accessibility</h3>
+<p>For those in the Dallas-Fort Worth area, I offer in-person sessions at my office in <strong>Plano</strong>, a dedicated space to disconnect from the outside world. If you reside elsewhere in Texas or simply prefer the comfort of your own home, I also offer secure, HIPAA-compliant virtual therapy to ensure you can access support wherever you are.</p>
+<h3>Session Fees</h3>
+<p>My standard rate is <strong>$225 for individual therapy</strong> and <strong>$245 for couples therapy</strong>, with each session lasting 50 minutes.</p>
+<h3>Insurance &amp; Reimbursement</h3>
+<p>I operate as an <strong>out-of-network provider</strong>, a choice that allows us to keep your care strictly confidential and fully personalized without the session limits often imposed by insurance companies. While I do not bill insurance directly, I am happy to provide a monthly Superbill that you can submit to your provider for potential out-of-network reimbursement. I recommend calling your insurance company to verify your "outpatient mental health" benefits so you can move forward with financial clarity.</p>
+`,
+  faqs: [
+    {
+      q: "How do I know if my anxiety is “bad enough” for therapy?",
+      a: 'You know your anxiety is "bad enough" for therapy when it begins to extract a cost from your daily life, whether that is lost sleep, strained relationships, or a constant inability to mentally disconnect from work. You do not need to wait for a crisis to warrant support; in fact, many high-functioning professionals seek my support simply because they are tired of the exhaustion that comes from appearing calm on the outside while feeling chaotic on the inside.',
+    },
+    {
+      q: "Do you offer practical tools, or is it mostly just insight?",
+      a: "I offer a blend of both practical tools and deep insight. While understanding the root cause is vital for long-term change, I believe you need concrete skills to manage your physiology right now. My approach integrates immediate coping strategies—such as grounding techniques, cognitive reframing, and nervous system regulation—to help you lower your baseline stress immediately while we simultaneously address the underlying patterns so the anxiety does not return.",
+    },
+    {
+      q: "What is the difference between anxiety, stress, and burnout?",
+      a: "The difference between anxiety, stress, and burnout lies in their source and how they impact your nervous system. Stress is typically a response to external pressure, like a deadline, and usually subsides once the situation resolves. Anxiety, however, is an internal state of anticipation or threat that persists even when life is outwardly calm. If left untreated, chronic stress and anxiety often evolve into burnout, which is characterized by emotional exhaustion, cynicism, and a feeling of emptiness rather than just worry.",
+    },
+    {
+      q: "Will therapy make me less driven or competitive?",
+      a: 'No, therapy will not make you less driven or competitive; rather, it makes your ambition more sustainable. This is a common fear for high-achievers, but the reality is that anxiety creates an "inner friction" that wastes valuable mental energy on worst-case scenarios. By resolving this, we do not dull your edge; we sharpen it by helping you access clearer thinking and better decision-making, allowing you to perform from a place of purpose rather than panic.',
+    },
+    {
+      q: "Can therapy help with physical symptoms like chest tightness or insomnia?",
+      a: 'Yes, therapy is highly effective for treating physical symptoms of anxiety like chest tightness, insomnia, and restlessness. Because anxiety is a physiological survival response, it often manifests somatically in the body long before you consciously feel "worried." By using somatic-informed techniques and nervous system regulation, I help you complete the stress cycle and signal safety to your body, which often leads to significant improvements in sleep quality and a reduction in chronic physical tension.',
+    },
+    {
+      q: "What is high-functioning anxiety?",
+      a: "High-functioning anxiety isn't a formal diagnosis. It describes people who look calm and successful on the outside while running on worry, overthinking and pressure underneath.",
+    },
+    {
+      q: "What is the 3-3-3 rule for anxiety?",
+      a: "It's a quick grounding technique: name three things you see, three sounds you hear, and move three parts of your body. It can take the edge off a spike; therapy addresses what keeps causing it.",
+    },
+    {
+      q: "Can a therapist prescribe anxiety medication?",
+      a: "No. As a Licensed Professional Counselor I don't prescribe medication. If medication might help, I can coordinate with your doctor or a psychiatrist.",
+    },
+    {
+      q: "Won't talking about it make me more anxious?",
+      a: "It can feel that way at first, and that's normal. I pace our conversations to what your nervous system can handle, and we build grounding skills early so you always have a way back to calm. If a session leaves you more stirred up than steadier, we slow down and adjust.",
+    },
+    {
+      q: "Anxiety runs in my family. Is this just how I am?",
+      a: "Family history can make you more prone to anxiety, but it doesn't decide how your life goes. Your temperament sets a starting point, and many of the habits that keep anxiety going can be changed. Therapy helps you work with your wiring instead of against it.",
+    },
+  ],
+};
