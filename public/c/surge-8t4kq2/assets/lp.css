@@ -498,3 +498,14 @@ body{margin:0}
 .su .pol.p1{left:27%}
 .su .pols .flag{bottom:-38px}
 .su .arch-badge::before{right:14px;top:-9px}
+/* Dec 16: real center photos */
+.su .pols{aspect-ratio:1/1.08}
+.su .pol{width:45%}
+.su .pol.p0{left:0;top:0;transform:rotate(-5deg);z-index:1}
+.su .pol.p1{left:auto;right:1%;top:5%;transform:rotate(4deg);z-index:2}
+.su .pol.p2{left:5%;right:auto;top:50%;transform:rotate(3deg);z-index:2}
+.su .pol.p3{right:0;top:54%;transform:rotate(-4deg);z-index:1}
+.su .pol.p3::before{background:rgba(130,91,192,.35)}
+.su .pol:hover{transform:rotate(0) scale(1.07);z-index:5}
+@media(max-width:560px){.su .pols::before{padding-top:112%}}
+.su .visit-photo{display:block;width:100%;height:auto;border-radius:calc(var(--r) - 8px);margin-bottom:20px}
