@@ -1,0 +1,539 @@
+<!-- Freelife landing page: trans-c (Trans-Affirming Therapists in Chicago | Freelife Behavioral Health). Paste this whole file into ONE Squarespace Code Block set to HTML. -->
+<style>
+#fl-lp{
+--cream:#EFEDE9;--stone:#D6D9DB;--navy:#7D8CA5;--sage:#A8BBA7;--mist:#A9D3DF;--orange:#F48847;
+--ink:#282E30;--deep:#282E30;--tan:#E9CEB0;--sage-deep:#4C6450;--white:#FFFFFF;--line:#C9CDD1;--soft:#F8F0E6;--warn:#FFE89A;
+--head:"kepler-std","Source Serif 4","Iowan Old Style",Georgia,serif;--body:"kepler-std","Source Serif 4","Iowan Old Style",Georgia,serif;
+--r:18px;--leaf:58% 6% 58% 6%;--shadow:0 10px 30px rgba(39,48,63,.10);
+}
+#fl-lp,#fl-lp *{box-sizing:border-box}
+html:has(#fl-lp){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+#fl-lp{margin:0;background:var(--cream);color:var(--ink);font:400 18.5px/1.6 var(--body);overflow-x:clip}
+#fl-lp img,#fl-lp svg{max-width:100%}
+#fl-lp h1,#fl-lp h2,#fl-lp h3,#fl-lp h4{font-family:var(--head);line-height:1.12;margin:0 0 .5em;letter-spacing:0;color:#000;text-wrap:balance}
+#fl-lp h1{font-size:clamp(2.2rem,4.8vw,3.6rem);font-weight:350}
+#fl-lp h2{font-size:clamp(1.7rem,3.3vw,2.5rem);font-weight:350}
+#fl-lp h3{font-size:1.3rem;font-weight:500}
+#fl-lp p{margin:0 0 1em}
+#fl-lp a{color:#B4521A;text-underline-offset:3px}
+#fl-lp a:hover{color:var(--ink);background:linear-gradient(transparent 62%,var(--tan) 62%)}
+#fl-lp .fl-wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+#fl-lp .fl-narrow{width:min(780px,100% - 40px);margin-inline:auto}
+#fl-lp section{padding:clamp(48px,7vw,88px) 0;position:relative}
+#fl-lp .fl-eyebrow{font:600 .8rem/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--sage-deep);margin:0 0 .9em;display:flex;align-items:center;gap:.6em}
+#fl-lp .fl-eyebrow:before{content:"";width:16px;height:16px;background:var(--sage);border-radius:var(--leaf);flex:none}
+#fl-lp .fl-lede{font-size:1.14rem;max-width:62ch}
+#fl-lp .fl-bg-white{background:var(--white)}#fl-lp .fl-bg-soft{background:var(--soft)}#fl-lp .fl-bg-mist{background:#DDEDF2}#fl-lp .fl-bg-sage{background:#DCE5DB}#fl-lp .fl-bg-stone{background:var(--stone)}
+#fl-lp .fl-bg-deep{background:var(--deep);color:var(--cream)}
+#fl-lp .fl-bg-deep h2,#fl-lp .fl-bg-deep h3,#fl-lp .fl-bg-deep .fl-eyebrow{color:var(--cream)}#fl-lp .fl-bg-deep a{color:var(--mist)}#fl-lp .fl-bg-deep a:hover{background:none;color:#fff}
+#fl-lp .fl-bg-deep .fl-eyebrow:before{background:var(--mist)}
+#fl-lp .fl-rainbow{height:5px;background:linear-gradient(90deg,#E40303 0 16.6%,#FF8C00 0 33.3%,#FFED00 0 50%,#008026 0 66.6%,#24408E 0 83.3%,#732982 0)}
+#fl-lp .fl-transbar{height:5px;background:linear-gradient(90deg,#5BCEFA 0 20%,#F5A9B8 0 40%,#fff 0 60%,#F5A9B8 0 80%,#5BCEFA 0)}
+#fl-lp .fl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#fl-lp :focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:6px}
+#fl-lp .fl-bg-deep :focus-visible{outline-color:var(--mist)}
+#fl-lp .fl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.5em;border-radius:999px;border:2px solid var(--ink);
+font:650 1rem/1.1 var(--body);color:var(--ink);background:linear-gradient(90deg,var(--ink) 50%,var(--orange) 50%) right/205% 100% no-repeat;text-decoration:none;cursor:pointer;
+transition:background-position .35s ease,color .25s ease,transform .2s ease}
+#fl-lp .fl-btn:hover,#fl-lp .fl-btn:focus-visible{background:linear-gradient(90deg,var(--ink) 50%,var(--orange) 50%) left/205% 100% no-repeat;color:#fff;transform:translateY(-1px)}
+#fl-lp .fl-btn.fl-ghost{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) right/205% 100% no-repeat}
+#fl-lp .fl-btn.fl-ghost:hover,#fl-lp .fl-btn.fl-ghost:focus-visible{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) left/205% 100% no-repeat;color:#fff}
+#fl-lp .fl-bg-deep .fl-btn{border-color:var(--cream)}
+#fl-lp .fl-bg-deep a.fl-btn:not(.fl-ghost){color:var(--ink)}
+#fl-lp .fl-bg-deep a.fl-btn:not(.fl-ghost):hover,#fl-lp .fl-bg-deep a.fl-btn:not(.fl-ghost):focus-visible{background:linear-gradient(90deg,var(--cream) 50%,var(--orange) 50%) left/205% 100% no-repeat;color:var(--ink)}
+#fl-lp .fl-bg-deep a.fl-btn.fl-ghost{color:var(--cream)}
+#fl-lp .fl-bg-deep a.fl-btn.fl-ghost:hover,#fl-lp .fl-bg-deep a.fl-btn.fl-ghost:focus-visible{background:linear-gradient(90deg,var(--cream) 50%,transparent 50%) left/205% 100% no-repeat;color:var(--ink)}
+#fl-lp .fl-bg-deep .fl-btn.fl-ghost{color:var(--cream)}
+#fl-lp .fl-bg-deep .fl-btn.fl-ghost:hover{background:linear-gradient(90deg,var(--cream) 50%,transparent 50%) left/205% 100% no-repeat;color:var(--ink)}
+#fl-lp .fl-btn.fl-sm{padding:.6em 1.1em;font-size:.92rem}
+#fl-lp .fl-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:1.2em}
+#fl-lp .fl-tel{font-weight:650;white-space:nowrap}
+#fl-lp .fl-top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#fl-lp .fl-top .fl-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+#fl-lp .fl-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 1.18rem/1 var(--head)}
+#fl-lp .fl-brand:hover{background:none}
+#fl-lp .fl-top-actions{display:flex;align-items:center;gap:14px}
+#fl-lp .fl-top .fl-tel{color:var(--ink);text-decoration:none}
+@media(max-width:640px){#fl-lp .fl-top .fl-tel span{display:none}#fl-lp .fl-top .fl-btn{padding:.6em 1em;font-size:.9rem;white-space:nowrap}}
+#fl-lp .fl-hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,72px);background:radial-gradient(900px 420px at 88% -10%,#DDEDF2 0,transparent 70%),radial-gradient(700px 380px at -5% 110%,#DCE5DB 0,transparent 70%),var(--cream)}
+#fl-lp .fl-hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){#fl-lp .fl-hero-grid{grid-template-columns:1fr}}
+#fl-lp .fl-hero .fl-lede{margin-bottom:.6em}
+#fl-lp .fl-ticks{list-style:none;padding:0;margin:1em 0 0;display:flex;flex-wrap:wrap;gap:8px 10px}
+#fl-lp .fl-ticks li{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.34em .85em;font-size:.9rem;font-weight:550}
+#fl-lp .fl-ticks li:before{content:"";display:inline-block;width:9px;height:9px;border-radius:var(--leaf);background:var(--sage-deep);margin-right:.5em}
+#fl-lp .fl-panel{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,28px);box-shadow:var(--shadow)}
+#fl-lp .fl-panel h2,#fl-lp .fl-panel h3{font-size:1.3rem}
+#fl-lp .fl-hint{font-size:.9rem;color:#4A5568;margin:.4em 0 0}
+#fl-lp .fl-chips{display:flex;flex-wrap:wrap;gap:9px;margin:.7em 0 0;padding:0;list-style:none}
+#fl-lp .fl-chip{appearance:none;border:1.5px solid var(--navy);background:var(--white);color:var(--ink);border-radius:999px;padding:.5em 1em;font:550 .95rem/1.2 var(--body);cursor:pointer;
+transition:transform .18s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;text-align:left}
+#fl-lp .fl-chip:hover{transform:translateY(-2px);background:#EEF5F7;border-color:var(--deep);box-shadow:0 6px 14px rgba(39,48,63,.10)}
+#fl-lp .fl-chip[aria-pressed="true"],#fl-lp .fl-chip[aria-selected="true"],#fl-lp .fl-chip.fl-on{background:var(--deep);border-color:var(--deep);color:#fff}
+#fl-lp .fl-chip[aria-pressed="true"]:before{content:"\2713\00a0"}
+#fl-lp .fl-chip.fl-plan{cursor:default;border-color:var(--sage-deep);background:#EEF3ED;font-weight:650}
+#fl-lp .fl-chip.fl-plan:hover{transform:none;box-shadow:none;background:#E2EBE0}
+#fl-lp .fl-chip.fl-plan small{display:block;font-weight:450;font-size:.8rem;margin-top:2px}
+#fl-lp [data-checkin] fieldset{border:0;padding:0;margin:0 0 .4em}
+#fl-lp [data-checkin] legend{font:500 1.08rem/1.3 var(--head);padding:0;margin-bottom:.2em}
+#fl-lp.fl-js [data-checkin] fieldset:not(.fl-on){display:none}
+#fl-lp .fl-result{margin-top:1em;padding:14px 16px;border-radius:16px;background:#EEF3ED;border:1px solid var(--sage)}
+#fl-lp.fl-js .fl-result[hidden]{display:none}
+#fl-lp .fl-steps-dots{display:flex;gap:6px;margin:0 0 12px}
+#fl-lp .fl-steps-dots i{height:5px;flex:1;border-radius:9px;background:var(--stone);transition:background .3s}
+#fl-lp .fl-steps-dots i.fl-on{background:var(--deep)}
+#fl-lp .fl-chat .fl-bubble{max-width:92%;padding:.7em 1em;border-radius:18px 18px 18px 4px;background:#EEF5F7;margin:0 0 8px;font-weight:500}
+#fl-lp .fl-chat .fl-me{margin-left:auto;background:var(--deep);color:#fff;border-radius:18px 18px 4px 18px;width:fit-content}
+#fl-lp .fl-chat legend{font:500 1rem/1.45 var(--body) !important;background:#EEF5F7;border-radius:18px 18px 18px 4px;padding:.7em 1em !important;display:block;max-width:92%}
+#fl-lp .fl-grid{display:grid;gap:18px}
+#fl-lp .fl-g2{grid-template-columns:repeat(2,1fr)}#fl-lp .fl-g3{grid-template-columns:repeat(3,1fr)}#fl-lp .fl-g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){#fl-lp .fl-g3,#fl-lp .fl-g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#fl-lp .fl-g2,#fl-lp .fl-g3,#fl-lp .fl-g4{grid-template-columns:1fr}}
+#fl-lp .fl-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;position:relative;overflow:hidden}
+#fl-lp .fl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--navy)}
+#fl-lp .fl-card:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);transition:width .35s ease}
+#fl-lp .fl-card:hover:after{width:100%}
+#fl-lp .fl-card h3{margin-bottom:.35em}#fl-lp .fl-card p:last-child{margin-bottom:0}
+#fl-lp .fl-card .fl-num{font:500 .85rem/1 var(--head);color:var(--sage-deep);letter-spacing:.1em;display:block;margin-bottom:.8em}
+#fl-lp .fl-bg-deep .fl-card{background:#46546D;border-color:#5C6B85;color:var(--cream)}#fl-lp .fl-bg-deep .fl-card h3{color:#fff}
+#fl-lp .fl-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+#fl-lp .fl-split.fl-wide-left{grid-template-columns:1.2fr .8fr}
+@media(max-width:900px){#fl-lp .fl-split,#fl-lp .fl-split.fl-wide-left{grid-template-columns:1fr}}
+#fl-lp .fl-leafpic{aspect-ratio:4/4.4;border-radius:var(--leaf);background:linear-gradient(150deg,var(--mist),var(--sage));position:relative;overflow:hidden;transition:border-radius .6s ease,transform .6s ease}
+#fl-lp .fl-leafpic:hover{border-radius:50% 10% 50% 10%;transform:scale(1.015)}
+#fl-lp .fl-leafpic:before,#fl-lp .fl-leafpic:after{content:"";position:absolute;border-radius:var(--leaf);background:rgba(255,255,255,.35)}
+#fl-lp .fl-leafpic:before{width:46%;height:46%;left:12%;top:14%}#fl-lp .fl-leafpic:after{width:30%;height:30%;right:12%;bottom:12%;background:rgba(61,74,97,.18)}
+#fl-lp .fl-leafpic figcaption{position:absolute;left:7%;right:36%;bottom:7%;background:rgba(255,255,255,.92);border-radius:14px;padding:12px 14px;font-size:.95rem;font-weight:550;z-index:2}
+#fl-lp details.fl-acc{border:1px solid var(--line);border-radius:16px;background:var(--white);margin:0 0 10px;transition:border-color .2s,box-shadow .2s}
+#fl-lp details.fl-acc:hover{border-color:var(--navy);box-shadow:0 6px 16px rgba(39,48,63,.08)}
+#fl-lp details.fl-acc summary{list-style:none;cursor:pointer;padding:16px 52px 16px 18px;font:500 1.05rem/1.3 var(--head);position:relative;color:var(--ink)}
+#fl-lp details.fl-acc summary::-webkit-details-marker{display:none}
+#fl-lp details.fl-acc summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font:600 1.2rem/1 var(--body);transition:transform .25s,background .25s}
+#fl-lp details.fl-acc[open] summary:after{content:"\2212";background:var(--orange)}
+#fl-lp details.fl-acc summary:hover:after{transform:translateY(-50%) rotate(90deg)}
+#fl-lp details.fl-acc .fl-acc-body{padding:0 18px 18px;color:var(--ink)}
+#fl-lp details.fl-acc .fl-acc-body p:last-child{margin-bottom:0}
+#fl-lp .fl-tablist{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#fl-lp.fl-js [role=tabpanel][hidden]{display:none}
+#fl-lp:not(.fl-js) [role=tabpanel]{display:block !important;margin-bottom:16px}
+#fl-lp .fl-tabpanel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+#fl-lp .fl-bg-white .fl-tabpanel,#fl-lp .fl-bg-white .fl-panel{background:var(--soft)}
+#fl-lp .fl-stones{display:flex;flex-wrap:wrap;gap:12px;margin-top:1em}
+#fl-lp .fl-stone{appearance:none;border:0;cursor:pointer;background:var(--stone);color:var(--ink);font:600 1rem/1.2 var(--body);padding:.9em 1.25em;border-radius:46% 54% 52% 48%/58% 50% 50% 42%;
+transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,opacity .3s;box-shadow:inset 0 -5px 0 rgba(39,48,63,.12)}
+#fl-lp .fl-stone:nth-child(3n){border-radius:54% 46% 44% 56%/48% 58% 42% 52%}#fl-lp .fl-stone:nth-child(4n){background:#C8CED6}
+#fl-lp .fl-stone:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:inset 0 -5px 0 rgba(39,48,63,.12),0 10px 18px rgba(39,48,63,.15)}
+#fl-lp .fl-stone[aria-pressed="true"]{background:var(--sage);transform:translateY(-10px);box-shadow:0 14px 18px -8px rgba(39,48,63,.25)}
+#fl-lp .fl-stone[aria-pressed="true"]:before{content:"\2713\00a0"}
+#fl-lp .fl-tray{margin-top:22px;padding:18px;border:2px dashed var(--navy);border-radius:22px;background:rgba(255,255,255,.6);min-height:86px}
+#fl-lp .fl-notelist{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.5em 0 0}
+#fl-lp .fl-notelist li{background:var(--deep);color:#fff;border-radius:999px;padding:.3em .5em .3em .9em;font-size:.9rem;display:flex;align-items:center;gap:.4em}
+#fl-lp .fl-notelist button{appearance:none;border:0;background:rgba(255,255,255,.2);color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:.85rem;line-height:1}
+#fl-lp .fl-notelist button:hover{background:var(--orange);color:var(--ink)}
+#fl-lp .fl-empty{color:#4A5568;font-size:.95rem;margin:0}
+#fl-lp .fl-map{background:var(--deep);border-radius:24px;padding:10px;aspect-ratio:5/3.4}
+#fl-lp .fl-map svg{width:100%;height:100%;display:block}
+#fl-lp .fl-map circle{fill:var(--mist);transition:all .5s ease}#fl-lp .fl-map circle.fl-you{fill:var(--orange)}
+#fl-lp .fl-map line{stroke:var(--cream);stroke-width:2.5;transition:all .5s ease}#fl-lp .fl-map line.fl-dash{stroke-dasharray:6 7;opacity:.75}
+#fl-lp .fl-map text{fill:var(--cream);font:600 12px var(--body)}
+#fl-lp .fl-clin{display:flex;flex-direction:column;gap:10px}
+#fl-lp .fl-clin .fl-who{display:flex;gap:14px;align-items:center}
+#fl-lp .fl-avatar{width:64px;height:64px;flex:none;border-radius:var(--leaf);display:grid;place-items:center;font:500 1.2rem/1 var(--head);color:var(--ink);background:linear-gradient(140deg,var(--mist),var(--sage));transition:border-radius .5s ease,transform .5s ease}
+#fl-lp .fl-avatar.fl-has-photo{width:84px;height:84px;overflow:hidden;background:var(--mist)}
+#fl-lp .fl-avatar.fl-has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#fl-lp .fl-card:hover .fl-avatar{border-radius:6% 58% 6% 58%;transform:rotate(-6deg)}
+#fl-lp .fl-clin h3{margin:0;font-size:1.1rem}#fl-lp .fl-clin .fl-role{font-size:.88rem;color:#4A5568;margin:2px 0 0}
+#fl-lp .fl-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+#fl-lp .fl-tags li{font-size:.8rem;font-weight:600;background:var(--cream);border-radius:999px;padding:.25em .7em}
+#fl-lp .fl-clin blockquote{margin:0;font-style:italic;font-size:.95rem;border-left:3px solid var(--sage);padding-left:10px}
+#fl-lp .fl-clin.fl-dim{opacity:.38}#fl-lp .fl-clin.fl-hit{border-color:var(--deep);box-shadow:var(--shadow)}
+#fl-lp .fl-clin.fl-hit .fl-avatar{background:linear-gradient(140deg,var(--orange),#F9C29E)}
+#fl-lp .fl-clin.fl-hit .fl-avatar.fl-has-photo{box-shadow:0 0 0 3px var(--orange)}
+#fl-lp .fl-steps{counter-reset:s;display:grid;gap:14px}
+#fl-lp .fl-step{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
+#fl-lp .fl-step:before{counter-increment:s;content:counter(s);width:54px;height:54px;border-radius:var(--leaf);background:var(--mist);display:grid;place-items:center;font:500 1.2rem/1 var(--head);transition:background .3s,border-radius .5s}
+#fl-lp .fl-step:hover:before{background:var(--orange);border-radius:6% 58% 6% 58%}
+#fl-lp .fl-step h3{margin:.15em 0 .2em}#fl-lp .fl-step p{margin:0}
+#fl-lp .fl-quote{font:500 clamp(1.3rem,2.6vw,1.9rem)/1.35 var(--head);max-width:26ch}
+#fl-lp .fl-quote-by{font-size:.95rem;margin-top:.6em}
+#fl-lp .fl-formwrap{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px);box-shadow:var(--shadow)}
+#fl-lp .fl-progress{height:8px;border-radius:9px;background:var(--stone);overflow:hidden;margin:6px 0 18px}
+#fl-lp .fl-progress i{display:block;height:100%;width:50%;background:var(--deep);border-radius:9px;transition:width .4s ease}
+#fl-lp form .fl-fstep{border:0;padding:0;margin:0}
+#fl-lp.fl-js form .fl-fstep:not(.fl-on){display:none}
+#fl-lp label{display:block;font-weight:650;font-size:.95rem;margin:0 0 5px}
+#fl-lp .fl-opt{font-weight:450;color:#4A5568}
+#fl-lp input[type=text],#fl-lp input[type=email],#fl-lp input[type=tel],#fl-lp textarea,#fl-lp select{width:100%;padding:.75em .9em;border:1.5px solid var(--navy);border-radius:12px;font:inherit;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+#fl-lp input:hover,#fl-lp textarea:hover,#fl-lp select:hover{border-color:var(--deep)}
+#fl-lp input:focus,#fl-lp textarea:focus,#fl-lp select:focus{outline:0;border-color:var(--deep);box-shadow:0 0 0 4px rgba(169,211,223,.7)}
+#fl-lp .fl-field{margin:0 0 14px}#fl-lp .fl-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){#fl-lp .fl-row2{grid-template-columns:1fr}}
+#fl-lp .fl-radios{display:flex;flex-wrap:wrap;gap:8px}
+#fl-lp .fl-radios label{margin:0;font-weight:550;border:1.5px solid var(--navy);border-radius:999px;padding:.5em 1em;cursor:pointer;transition:background .2s,transform .2s}
+#fl-lp .fl-radios label:hover{background:#EEF5F7;transform:translateY(-1px)}
+#fl-lp .fl-radios input{position:absolute;opacity:0}
+#fl-lp .fl-radios label:has(input:checked){background:var(--deep);color:#fff;border-color:var(--deep)}
+#fl-lp .fl-radios label:has(input:focus-visible){outline:3px solid var(--deep);outline-offset:3px}
+#fl-lp .fl-fine{font-size:.85rem;color:#4A5568}
+#fl-lp .fl-sent{padding:22px;border-radius:18px;background:#EEF3ED;border:1px solid var(--sage)}
+#fl-lp .fl-err{color:#9B1C1C;font-weight:600;font-size:.9rem;margin-top:4px}
+#fl-lp .fl-band-cta{text-align:center}#fl-lp .fl-band-cta .fl-cta-row{justify-content:center}
+#fl-lp .fl-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}#fl-lp .fl-kv dt{font-weight:700}#fl-lp .fl-kv dd{margin:0}
+#fl-lp .fl-pricebox{display:flex;gap:12px;flex-wrap:wrap;margin:.8em 0}
+#fl-lp .fl-pricebox div{flex:1 1 130px;background:var(--cream);border-radius:14px;padding:12px 14px}
+#fl-lp .fl-pricebox b{font:500 1.5rem/1 var(--head);display:block}
+#fl-lp .fl-pricebox span{font-size:.86rem}
+#fl-lp .fl-crisis{font-size:.92rem;border-left:4px solid var(--orange);padding:.2em 0 .2em 14px}
+#fl-lp footer{background:var(--ink);color:#D8DCE3;padding:38px 0 96px;font-size:.92rem}
+#fl-lp footer a{color:var(--mist)}#fl-lp footer a:hover{background:none;color:#fff}
+#fl-lp footer .fl-cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+@media(max-width:760px){#fl-lp footer .fl-cols{grid-template-columns:1fr}}
+#fl-lp footer h4{color:#fff;font-size:1rem;margin-bottom:.5em}
+#fl-lp .fl-mbar{display:none}
+@media(max-width:760px){
+#fl-lp .fl-mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(239,237,233,.97);border-top:1px solid var(--line)}
+#fl-lp .fl-mbar .fl-btn{padding:.8em .6em;font-size:.95rem}
+}
+#fl-lp.fl-js .fl-rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+#fl-lp.fl-js .fl-rv.fl-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#fl-lp,#fl-lp *{transition:none !important;animation:none !important;scroll-behavior:auto !important}#fl-lp.fl-js .fl-rv{opacity:1;transform:none}}
+#fl-lp .fl-brand img{height:68px;width:auto;display:block}
+@media(max-width:640px){#fl-lp .fl-brand img{height:54px}}
+#fl-lp .fl-chip.fl-plan{cursor:pointer}
+#fl-lp .fl-chip.fl-plan:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(39,48,63,.12);background:#E2EBE0}
+#fl-lp .fl-chip.fl-plan[aria-pressed="true"]{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+#fl-lp .fl-leafpic.fl-photo{aspect-ratio:4/3.7;border-radius:110px var(--r) 110px var(--r);background:var(--cream);box-shadow:var(--shadow)}
+#fl-lp .fl-leafpic.fl-photo:hover{border-radius:70px var(--r) 70px var(--r);transform:scale(1.015)}
+#fl-lp .fl-leafpic.fl-photo:before,#fl-lp .fl-leafpic.fl-photo:after{display:none}
+#fl-lp .fl-leafpic.fl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#fl-lp .fl-leafpic.fl-photo figcaption{right:auto;max-width:78%}
+@media(max-width:600px){#fl-lp .fl-leafpic.fl-photo{border-radius:64px var(--r) 64px var(--r)}}
+#fl-lp .fl-brand img{height:86px}
+@media(max-width:640px){#fl-lp .fl-brand img{height:60px}}
+/* --- Squarespace fit: this block only exists on this page, so these rules only apply here --- */
+/* 1. Hide the Squarespace site menu and footer. The page brings its own header (logo, phone, Get started) and footer. */
+#header,.header-announcement-bar-wrapper,#footer-sections{display:none!important}
+/* 2. Let the page run edge to edge inside the Squarespace section that holds this Code Block. */
+body:not(.sqs-edit-mode-active) .page-section:has(#fl-lp){padding:0!important;min-height:0!important}
+body:not(.sqs-edit-mode-active) .page-section:has(#fl-lp) .content-wrapper{padding:0!important;margin:0!important;max-width:none!important;width:100%!important;display:block!important}
+body:not(.sqs-edit-mode-active) .page-section:has(#fl-lp) .content{width:100%!important;max-width:none!important}
+body:not(.sqs-edit-mode-active) .fluid-engine:has(#fl-lp){display:block!important;overflow:visible!important}
+body:not(.sqs-edit-mode-active) .page-section:has(#fl-lp) :is(.fe-block,.sqs-layout,.sqs-row,.row,.col,.sqs-block,.sqs-block-content,.sqs-code-container):has(#fl-lp){display:block!important;padding:0!important;margin:0!important;width:100%!important;max-width:none!important;float:none!important;position:static!important}
+/* 3. Keep Squarespace's own text styles from leaking into the page. */
+#fl-lp{text-align:left;letter-spacing:0;text-transform:none;word-spacing:0;-webkit-font-smoothing:auto}
+#fl-lp :where(h1,h2,h3,h4,p,a,li,ul,ol,dl,dt,dd,blockquote,figure,figcaption,summary,legend,label,button,input,textarea,strong,b,small,span){letter-spacing:inherit;text-transform:inherit;font-style:inherit;text-decoration-thickness:auto;word-spacing:inherit}
+#fl-lp :where(p,li,dt,dd,figcaption,summary,span,strong,b,a,legend,fieldset){font-family:inherit;font-size:inherit;line-height:inherit;color:inherit}
+#fl-lp :where(p,li,dt,dd,figcaption,span,a,legend){font-weight:inherit}
+#fl-lp :where(strong,b){font-weight:700}
+#fl-lp :where(ul,ol){margin:0;padding:0}
+#fl-lp :where(li){margin:0;padding:0}
+#fl-lp :where(blockquote,figure,dl,dd){margin:0;padding:0}
+#fl-lp :where(blockquote){quotes:none;border:0;font-size:inherit}
+#fl-lp :where(blockquote):before,#fl-lp :where(blockquote):after{content:none}
+#fl-lp :where(a){color:#B4521A;text-decoration:underline;background:none}
+#fl-lp :where(img){height:auto;border:0}
+#fl-lp :where(button){text-transform:none;letter-spacing:0;min-height:0;box-shadow:none}
+#fl-lp section{scroll-margin-top:0}
+/* 4. The HubSpot form sits in the designed form card. */
+#fl-lp .fl-hsform{margin-top:6px;min-height:220px}
+#fl-lp .fl-hsform iframe{width:100%!important;display:block}
+</style>
+<div id="fl-lp" class="fl-lp" data-fl-page="trans-c">
+<a class="fl-sr" href="#fl-main">Skip to content</a><div class="fl-transbar" aria-hidden="true"></div>
+<header class="fl-top"><div class="fl-wrap"><a class="fl-brand" href="#fl-main" aria-label="Freelife Behavioral Health"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/b136e91c-ff65-43ee-8a65-19e09c119fb1/Freelife+Logo+Leaf+Rainbow.jpg?format=500w" alt="Freelife Behavioral Health" width="295" height="166"></a>
+<div class="fl-top-actions"><a class="fl-tel" href="tel:+19082293578" aria-label="Call (908) 229-3578"><span>Call </span>(908) 229-3578</a><a class="fl-btn fl-sm" href="#start">Get started</a></div></div></header>
+<div id="fl-main"><div id="fl-live" class="fl-sr" aria-live="polite"></div><section class="fl-hero"><div class="fl-wrap fl-hero-grid"><div><p class="fl-eyebrow">Transgender therapists · Chicago and online across Illinois</p><h1>Find a trans-affirming therapist in Chicago</h1><p class="fl-lede">Therapy for trans women, trans men and nonbinary adults, with therapists whose own bios name this work. Read about them, choose who you would like to talk to and ask for them by name.</p>
+<div class="fl-cta-row"><a class="fl-btn" href="#start">Meet the therapists</a><a class="fl-btn fl-ghost" href="tel:+19082293578">Call (908) 229-3578</a></div>
+<ul class="fl-ticks"><li>Choose your own therapist</li><li>In person in Lakeview or online</li><li>BCBS PPO, Blue Choice PPO, Aetna PPO</li></ul></div><div class="fl-panel fl-chat" data-checkin="chat" aria-label="A quick hello">
+<h2>A quick hello</h2>
+<fieldset><legend>Hi, and welcome. What would you like help with first?</legend><div class="fl-chips"><button type="button" class="fl-chip" data-a="Exploring my gender" aria-pressed="false">Exploring my gender</button><button type="button" class="fl-chip" data-a="Coming out or transition stress" aria-pressed="false">Coming out or transition stress</button><button type="button" class="fl-chip" data-a="Anxiety or low mood" aria-pressed="false">Anxiety or low mood</button><button type="button" class="fl-chip" data-a="A relationship" aria-pressed="false">A relationship</button><button type="button" class="fl-chip" data-a="Something else" aria-pressed="false">Something else</button></div></fieldset><fieldset><legend>Thanks. Would you rather meet online or in person in Lakeview?</legend><div class="fl-chips"><button type="button" class="fl-chip" data-a="Online" data-setk="format" data-setv="Online" data-note="0" aria-pressed="false">Online</button><button type="button" class="fl-chip" data-a="In person" data-setk="format" data-setv="In person" data-note="0" aria-pressed="false">In person</button><button type="button" class="fl-chip" data-a="Either" data-setk="format" data-setv="Either" data-note="0" aria-pressed="false">Either</button></div></fieldset><fieldset><legend>Last one. Who is this for?</legend><div class="fl-chips"><button type="button" class="fl-chip" data-a="Individual therapy" aria-pressed="false">Just me</button><button type="button" class="fl-chip" data-a="Couples therapy" aria-pressed="false">Me and a partner</button></div></fieldset>
+<div class="fl-result" role="status"><p><strong>Got it. That is enough to match you.</strong></p><p>Your answers are saved to the form. Scroll down to meet the therapists, or go straight to the form.</p><a class="fl-btn fl-sm" href="#start">Go to the form</a> <button type="button" class="fl-chip" data-again>Start over</button></div>
+<p class="fl-hint">A short scripted hello, not a live chat. Your answers go into your note.</p></div></div></section><section class="fl-bg-white" id="signature"><div class="fl-wrap fl-rv"><p class="fl-eyebrow">Start with a person</p><h2>Who would you like to talk to?</h2><p class="fl-lede">Tap what matters to you and the therapists who list it in their bios step forward. Then ask for one by name.</p>
+<div data-matcher><div class="fl-chips" role="group" aria-label="Filter therapists by focus"><button type="button" class="fl-chip" data-f="trans" aria-pressed="false">Queer and trans adults</button><button type="button" class="fl-chip" data-f="gender" aria-pressed="false">Gender identity</button><button type="button" class="fl-chip" data-f="poly" aria-pressed="false">Open and poly relationships</button><button type="button" class="fl-chip" data-f="couples" aria-pressed="false">Couples</button><button type="button" class="fl-chip" data-f="poc" aria-pressed="false">Black and POC clients</button><button type="button" class="fl-chip" data-f="trauma" aria-pressed="false">Trauma</button><button type="button" class="fl-chip" data-f="online" aria-pressed="false">Mostly telehealth</button></div>
+<p class="fl-hint" data-match-out role="status">Showing the whole team. Tap a focus to see who lists it in their bio.</p>
+<div class="fl-grid fl-g3" style="margin-top:18px"><article class="fl-card fl-clin" data-tags="trans gender lgbtq gaymen poly women"><div class="fl-who"><span class="fl-avatar fl-has-photo"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/52fd8322-cd72-4ee4-b724-280174a2ca2f/20255922-ffcf-49a5-b5a6-cbae693cb1ce.JPG?format=300w" alt="Valerie Velarde" width="240" height="240" loading="lazy" style="object-position:50% 20%"></span><div><h3>Valerie Velarde, PsyD</h3><p class="fl-role">Staff Therapist · she/they</p></div></div>
+<ul class="fl-tags"><li>Queer and trans adults</li><li>Polyamory and non-monogamy</li><li>Gay men’s health</li><li>Depth psychology</li></ul><blockquote>“I believe you are the ultimate expert on you.”</blockquote>
+<button type="button" class="fl-chip" data-set="therapist::Valerie Velarde, PsyD" data-go="#start">Ask for Valerie</button></article><article class="fl-card fl-clin" data-tags="lgbtq poly gender religion online ace neuro anxiety"><div class="fl-who"><span class="fl-avatar fl-has-photo"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/f77ed312-3695-44b2-82b3-0ccb012eae5d/kyle-chupron-psyd_freelife.webp?format=300w" alt="Kyle Chupron" width="240" height="240" loading="lazy" style="object-position:50% 20%"></span><div><h3>Kyle Chupron, PsyD</h3><p class="fl-role">Staff Therapist · he/him</p></div></div>
+<ul class="fl-tags"><li>Gender identity development</li><li>Bisexuality and asexuality</li><li>Religious and queer identity</li><li>Healthy non-monogamy</li><li>Mostly telehealth</li></ul><blockquote>“Starting with a new therapist can be a very vulnerable but also a very rewarding experience.”</blockquote>
+<button type="button" class="fl-chip" data-set="therapist::Kyle Chupron, PsyD" data-go="#start">Ask for Kyle</button></article><article class="fl-card fl-clin" data-tags="lgbtq gender trauma gaymen substance grief anxiety"><div class="fl-who"><span class="fl-avatar fl-has-photo"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/a6e0dfa5-13d0-4f59-8167-1d8986474ef1/Benny+Professional+Photo.jpeg?format=300w" alt="Benjamin Gronich" width="240" height="240" loading="lazy" style="object-position:50% 20%"></span><div><h3>Benjamin Gronich, PsyD</h3><p class="fl-role">Staff Therapist · he/they</p></div></div>
+<ul class="fl-tags"><li>Sexual and gender identity</li><li>Trauma</li><li>Men’s issues</li><li>Grief</li><li>Substance use</li></ul><blockquote>“You know yourself better than anyone.”</blockquote>
+<button type="button" class="fl-chip" data-set="therapist::Benjamin Gronich, PsyD" data-go="#start">Ask for Benjamin</button></article><article class="fl-card fl-clin" data-tags="lgbtq poc anxiety neuro identity"><div class="fl-who"><span class="fl-avatar fl-has-photo"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/0dcec38f-47f7-4a72-8430-4d9669c600f8/Julleon+Headshot.jpg?format=300w" alt="Julleon Garrison" width="240" height="240" loading="lazy" style="object-position:50% 50%"></span><div><h3>Julleon Garrison, LCSW</h3><p class="fl-role">Staff Therapist</p></div></div>
+<ul class="fl-tags"><li>Black and POC clients</li><li>Identity and intersectionality</li><li>Anxiety and depression</li><li>ADHD</li></ul><blockquote>“An affirming space where you feel seen and understood.”</blockquote>
+<button type="button" class="fl-chip" data-set="therapist::Julleon Garrison, LCSW" data-go="#start">Ask for Julleon</button></article><article class="fl-card fl-clin" data-tags="gaymen couples kink poly anxiety substance lgbtq"><div class="fl-who"><span class="fl-avatar fl-has-photo"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/5dd978fe-8afd-445c-8f27-e5ecdbaa9620/Eric%2BPhoto.jpeg?format=300w" alt="Eric Aprill" width="240" height="240" loading="lazy" style="object-position:50% 20%"></span><div><h3>Eric Aprill, PsyD</h3><p class="fl-role">Staff Therapist · he/him</p></div></div>
+<ul class="fl-tags"><li>Individuals and couples</li><li>Men’s issues</li><li>Non-monogamy and kink communities</li><li>Anxiety and depression</li></ul><blockquote>“A non-judgmental space where you will feel safe to process your experiences.”</blockquote>
+<button type="button" class="fl-chip" data-set="therapist::Eric Aprill, PsyD" data-go="#start">Ask for Eric</button></article><article class="fl-card fl-clin" data-tags="fnd lgbtq couples ace trauma anxiety women"><div class="fl-who"><span class="fl-avatar fl-has-photo"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/aa9f8813-77f8-4d3d-8110-c4f9951cacf5/Luxon_Website+Picture.jpeg?format=300w" alt="Alex Luxon" width="240" height="240" loading="lazy" style="object-position:50% 50%"></span><div><h3>Alex Luxon, PhD</h3><p class="fl-role">Staff Therapist · she/hers</p></div></div>
+<ul class="fl-tags"><li>Functional Neurological Disorder</li><li>LGBTQ+ individuals and couples</li><li>Asexual and aromantic clients</li><li>Trauma-informed care</li></ul><blockquote>“To help you live a full and meaningful life, whatever that looks like for you.”</blockquote>
+<button type="button" class="fl-chip" data-set="therapist::Alex Luxon, PhD" data-go="#start">Ask for Alex</button></article></div></div>
+<p class="fl-hint">Focus areas come from each therapist’s own bio on freelifebh.com. Not sure who fits? Leave it blank and the team will suggest someone.</p><div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-tel" href="tel:+19082293578">or call (908) 229-3578</a></div></div></section>
+<section class="fl-bg-mist" id="signature"><div class="fl-wrap fl-rv"><p class="fl-eyebrow">Therapy that fits who you are</p><h2>Who is this for?</h2><p class="fl-lede">Every tab leads to the same team. The notes are different because the questions people bring are different.</p>
+<div data-tabs><div class="fl-tablist" role="tablist" aria-label="Who is this for?"><button type="button" class="fl-chip" role="tab" id="who-t0" aria-controls="who-p0">Trans women</button><button type="button" class="fl-chip" role="tab" id="who-t1" aria-controls="who-p1">Trans men</button><button type="button" class="fl-chip" role="tab" id="who-t2" aria-controls="who-p2">Nonbinary and gender expansive</button><button type="button" class="fl-chip" role="tab" id="who-t3" aria-controls="who-p3">Couples</button></div>
+<div class="fl-tabpanel" role="tabpanel" id="who-p0" aria-labelledby="who-t0"><h3>Therapy for trans women</h3><p>For trans women and transfeminine people at any point: before coming out, early in transition or years in. Bring dysphoria, safety worries, dating, family, work, or something that has nothing to do with being trans.</p><p style="margin:1em 0 0;font-weight:650">Want your therapist to know? Tap to add it to your note.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Therapy for trans women" aria-pressed="false">Therapy for trans women</button></div></div><div class="fl-tabpanel" role="tabpanel" id="who-p1" aria-labelledby="who-t1"><h3>Therapy for trans men</h3><p>For trans men and transmasculine people working through identity, family, visibility, relationships or everyday stress, with a therapist who understands the context.</p><p style="margin:1em 0 0;font-weight:650">Want your therapist to know? Tap to add it to your note.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Therapy for trans men" aria-pressed="false">Therapy for trans men</button></div></div><div class="fl-tabpanel" role="tabpanel" id="who-p2" aria-labelledby="who-t2"><h3>Therapy for nonbinary and gender-expansive adults</h3><p>For people whose gender sits outside or between the usual boxes. You will not be asked to pick a side or explain your pronouns twice.</p><p style="margin:1em 0 0;font-weight:650">Want your therapist to know? Tap to add it to your note.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Therapy for nonbinary or gender-expansive adults" aria-pressed="false">Therapy for nonbinary or gender-expansive adults</button></div></div><div class="fl-tabpanel" role="tabpanel" id="who-p3" aria-labelledby="who-t3"><h3>Therapy for trans people and their partners</h3><p>Freelife provides therapy with trans individuals and couples. That includes T4T relationships, and couples where one partner is transitioning and both of you are adjusting.</p><p style="margin:1em 0 0;font-weight:650">Want your therapist to know? Tap to add it to your note.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Couples therapy" aria-pressed="false">Couples therapy</button></div></div></div>
+<div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-tel" href="tel:+19082293578">or call (908) 229-3578</a></div></div></section>
+<section class="fl-bg-white" id="why"><div class="fl-wrap fl-rv"><div class="fl-split"><div><p class="fl-eyebrow">Why clients choose Freelife</p><h2>Why trans clients pick Freelife</h2>
+<div data-accgroup>
+<details class="fl-acc" open><summary>Therapy you can afford to keep coming to</summary><div class="fl-acc-body"><p>Freelife is in network with these plans:</p>
+<div class="fl-chips" role="group" aria-label="Tap your insurance plan to add it to your form"><button type="button" class="fl-chip fl-plan" data-plan="Blue Cross Blue Shield PPO" aria-pressed="false">Blue Cross Blue Shield PPO</button><button type="button" class="fl-chip fl-plan" data-plan="Blue Choice PPO" aria-pressed="false">Blue Choice PPO</button><button type="button" class="fl-chip fl-plan" data-plan="Aetna PPO" aria-pressed="false">Aetna PPO</button><button type="button" class="fl-chip fl-plan" data-plan="MyBlue Plus POS" aria-pressed="false">MyBlue Plus POS</button><button type="button" class="fl-chip fl-plan" data-plan="Self-pay or a different plan" aria-pressed="false">Self-pay or a different plan</button></div><p class="fl-hint" data-plan-out role="status">Tap your plan and it is added to your form.</p>
+<p style="margin-top:1em">On a different plan? Sessions are self-pay, at a discounted rate, and we can give you a superbill to send to your insurer for possible out-of-network reimbursement.</p>
+<div class="fl-pricebox"><div><b>$250</b><span>first session, self-pay rate</span></div><div><b>$200</b><span>each session after that</span></div></div>
+<p class="fl-fine">Rates as listed on freelifebh.com. We accept most major credit cards.</p></div></details>
+<details class="fl-acc"><summary>You can ask for your therapist by name</summary><div class="fl-acc-body"><p>Read the bios, pick who fits and tell us on the form. The team will confirm availability during your free consultation and suggest someone similar if they are full.</p></div></details><details class="fl-acc"><summary>Experience with trans clients, in the practice’s own words</summary><div class="fl-acc-body"><p>Freelife’s therapists have extensive experience providing therapy with trans individuals and couples, and the practice also provides training for other providers. Trans-affirming care is treated here as a critical part of supporting gender-expansive clients.</p></div></details><details class="fl-acc"><summary>A queer-run practice</summary><div class="fl-acc-body"><p>Freelife is an LGBTQ+ practice and most of the team is queer. You are talking with people who are part of the wider community.</p></div></details><details class="fl-acc"><summary>You lead. Your therapist follows.</summary><div class="fl-acc-body"><p>Your therapist is there to support you, and has no say over who you are. There is no test to pass and no outcome you are expected to reach.</p></div></details><details class="fl-acc"><summary>Online or in person, your call</summary><div class="fl-acc-body"><p>Meet by secure video from anywhere in Illinois, or come to the Lakeview office on Belmont.</p></div></details>
+</div><div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-tel" href="tel:+19082293578">or call (908) 229-3578</a></div></div>
+<figure class="fl-leafpic fl-photo" style="margin:0"><img src="https://images.squarespace-cdn.com/content/v1/61e454ebbc6b69673976b0a1/1752166204724-YZK2FSLGZ6SU0OODBI5G/neurodivergent+affirming+therapy?format=1000w" alt="Two people talking across a table" loading="lazy" style="object-position:70% 40%"><figcaption>These are people you can know.</figcaption></figure></div></div></section>
+<section class="fl-bg-soft"><div class="fl-wrap fl-rv"><p class="fl-eyebrow">What clients bring</p><h2>What would you like to work on?</h2><p class="fl-lede">Add any to your note.</p>
+<div class="fl-grid fl-g3" style="margin-top:18px"><article class="fl-card"><span class="fl-num">01</span><h3>Exploring your gender</h3><p>Room to ask questions and try out language without anyone rushing you to an answer.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Exploring your gender" aria-pressed="false">Add to my note</button></div></article><article class="fl-card"><span class="fl-num">02</span><h3>Coming out</h3><p>To family, friends, a partner or work. Who to tell, when, and how to look after yourself around it.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Coming out" aria-pressed="false">Add to my note</button></div></article><article class="fl-card"><span class="fl-num">03</span><h3>Dysphoria and euphoria</h3><p>Coping with the hard days, and noticing what makes you feel most like yourself.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Dysphoria and euphoria" aria-pressed="false">Add to my note</button></div></article><article class="fl-card"><span class="fl-num">04</span><h3>Family and relationships</h3><p>Partners adjusting, parents struggling, and relationships that shift as you do.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Family and relationships" aria-pressed="false">Add to my note</button></div></article><article class="fl-card"><span class="fl-num">05</span><h3>Stress about safety and the news</h3><p>Living with headlines and policies about your life, and staying steady through them.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Stress about safety and the news" aria-pressed="false">Add to my note</button></div></article><article class="fl-card"><span class="fl-num">06</span><h3>Dating and intimacy</h3><p>Disclosure, desire and T4T relationships, which Freelife has written about on its blog.</p><div class="fl-chips"><button type="button" class="fl-chip" data-add="Dating and intimacy" aria-pressed="false">Add to my note</button></div></article></div>
+<div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-tel" href="tel:+19082293578">or call (908) 229-3578</a></div></div></section>
+<section class="fl-bg-sage"><div class="fl-wrap fl-rv"><div class="fl-split fl-wide-left"><div><p class="fl-eyebrow">What affirming means here</p><h2>Support, with no gatekeeping</h2><p>You are the expert on who you are. Your therapist is there to help with what is hard and to back you up as you decide what you want, whether or not that includes social, legal or medical steps.</p><p>If you need a letter of support for gender-affirming medical care, mention it in your note. The team will tell you what Freelife can provide when they reach out.</p><div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-tel" href="tel:+19082293578">or call (908) 229-3578</a></div></div><div><div class="fl-panel"><h3>Words we use, and words we leave to you</h3><p>Freelife’s own pages say transgender, nonbinary and gender expansive. On this page “trans” is shorthand for all of those.</p><p>In session, the words that matter are yours. If your language changes, ours changes with it.</p></div></div></div></div></section>
+<section class="fl-bg-deep"><div class="fl-wrap fl-rv fl-split"><div><p class="fl-eyebrow">In a therapist’s words</p><p class="fl-quote">“I believe you are the ultimate expert on you.”</p><p class="fl-quote-by">Valerie Velarde, PsyD, Staff Therapist, whose work focuses on queer and trans adults</p></div><div><h2>In community with you</h2><p>Freelife is a queer-run practice. You will be met with openness and understanding, and you will be seen, heard and cared about.</p><div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-btn fl-ghost" href="tel:+19082293578">Call (908) 229-3578</a></div></div></div></section>
+<section class="fl-bg-soft" id="how"><div class="fl-wrap fl-rv"><div class="fl-split fl-wide-left"><div><p class="fl-eyebrow">How it works</p><h2>From this page to your first session</h2><p class="fl-lede">Three steps to start, then therapy at your pace.</p>
+<div class="fl-steps"><div class="fl-step"><div><h3>Tell us who and how</h3><p>Name a therapist if you have one in mind, and say whether you want online or in person.</p></div></div><div class="fl-step"><div><h3>Free consultation</h3><p>The team reaches out to answer questions and confirm the match, including your insurance.</p></div></div><div class="fl-step"><div><h3>First session</h3><p>A 45 to 60 minute conversation with your therapist, using the name and pronouns you gave.</p></div></div></div><div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-tel" href="tel:+19082293578">or call (908) 229-3578</a></div></div>
+<div class="fl-panel"><h3>Approaches your therapist may use</h3><ul class="fl-tags"><li>CBT</li><li>DBT</li><li>IFS</li><li>ACT</li><li>Psychodynamic therapy</li></ul><p style="margin-top:1em">Sessions run 45 to 60 minutes.</p></div></div></div></section>
+<section class="fl-bg-mist" id="where"><div class="fl-wrap fl-rv"><p class="fl-eyebrow">Online or in person</p><h2>Lakeview, or anywhere in Illinois by video</h2>
+<div data-tabs><div class="fl-tablist" role="tablist" aria-label="Session format"><button type="button" class="fl-chip" role="tab" id="fm-t0" aria-controls="fm-p0">Online, anywhere in Illinois</button><button type="button" class="fl-chip" role="tab" id="fm-t1" aria-controls="fm-p1">In person in Chicago</button></div>
+<div class="fl-tabpanel" role="tabpanel" id="fm-p0" aria-labelledby="fm-t0"><h3>Online therapy across Illinois</h3><p>Meet from home, the office or your car on a lunch break, as long as you are in Illinois at the time of the session. Freelife’s video platform is powered by Google and is HIPAA-compliant.</p><p>Online sessions bring a trans-affirming therapist to every part of Illinois.</p><div class="fl-chips"><button type="button" class="fl-chip" data-set="format::Online" data-go="#start">Choose online for my form</button></div></div>
+<div class="fl-tabpanel" role="tabpanel" id="fm-p1" aria-labelledby="fm-t1"><h3>In person on Belmont</h3><p>The office is at 1300 W Belmont Ave #503, Chicago, IL 60657, in Lakeview.</p><div class="fl-chips"><button type="button" class="fl-chip" data-set="format::In person" data-go="#start">Choose in person for my form</button></div></div></div></div></section>
+<section class="fl-bg-white" id="fit"><div class="fl-wrap fl-rv"><div class="fl-split"><div><p class="fl-eyebrow">A straight answer on fit</p><h2>Who this is for</h2><p>Freelife works with transgender, nonbinary and gender-expansive adults across Illinois, on their own or with partners.</p><p>Freelife is an outpatient therapy practice. It is a good fit for anxiety, depression, shame, life transitions, relationship and family difficulties, and for thinking through gender at your own pace.</p><p>It is not the right level of care for bipolar disorder, active suicidal thoughts or severe substance use. Freelife provides therapy only. It does not prescribe hormones or provide medical care.</p></div>
+<div class="fl-panel"><h3>Good to know before you reach out</h3><dl class="fl-kv"><dt>Who</dt><dd>Adults, 18 and older</dd><dt>Where</dt><dd>Illinois residents: online statewide, or in person in Chicago</dd><dt>Sessions</dt><dd>45 to 60 minutes</dd><dt>First step</dt><dd>A free consultation</dd></dl>
+<p class="fl-crisis" style="margin-top:1.2em">Freelife is not a crisis service. If you are in immediate danger or thinking about ending your life, call or text 988 (Suicide and Crisis Lifeline), Trans Lifeline at 877-565-8860, or call 911.</p></div></div></div></section>
+<section class="fl-bg-soft" id="faq"><div class="fl-wrap fl-rv"><div class="fl-narrow" style="width:auto;max-width:820px"><p class="fl-eyebrow">Questions people ask first</p><h2>Questions trans clients ask first</h2>
+<div data-accgroup><details class="fl-acc"><summary>Can I really choose my own therapist?</summary><div class="fl-acc-body"><p>Yes. Name the therapist you would like on the form. The team will confirm availability during your free consultation.</p></div></details><details class="fl-acc"><summary>What name and pronouns will you use for me?</summary><div class="fl-acc-body"><p>The ones you give us. The form asks for the name you go by and has an optional spot for pronouns.</p></div></details><details class="fl-acc"><summary>Will my therapist steer me toward or away from transition?</summary><div class="fl-acc-body"><p>No. Transition looks different for each person and can include social, legal or medical steps, or none of them. Your therapist supports the decisions you make and helps you think them through.</p></div></details><details class="fl-acc"><summary>Can you help with a letter of support for gender-affirming medical care?</summary><div class="fl-acc-body"><p>If a letter is part of what you need, say so in your note on the form. The team will tell you what Freelife can offer when they reach out, before you book anything.</p></div></details><details class="fl-acc"><summary>Can I come for something that has nothing to do with gender?</summary><div class="fl-acc-body"><p>Yes. Gender is one aspect of identity. Plenty of trans and nonbinary clients come for anxiety, work, grief or relationships and simply want a therapist who will not make their gender the topic.</p></div></details><details class="fl-acc"><summary>Do you work with teens or children?</summary><div class="fl-acc-body"><p>Freelife works with adults, 18 and older. Partners and family members who are adults are welcome to reach out for their own support.</p></div></details><details class="fl-acc"><summary>Do you take insurance?</summary><div class="fl-acc-body"><p>Yes. Freelife accepts Blue Cross Blue Shield PPO, Blue Choice PPO, Aetna PPO and MyBlue Plus POS plans. If you have a different plan, sessions are self-pay and we are happy to provide a superbill you can submit for possible out-of-network reimbursement.</p></div></details><details class="fl-acc"><summary>What does it cost without insurance?</summary><div class="fl-acc-body"><p>Freelife offers a self-pay discount to keep therapy affordable: $250 for the first session and $200 for each session after that. Most major credit cards are accepted.</p></div></details><details class="fl-acc"><summary>Do you offer online or in-person therapy?</summary><div class="fl-acc-body"><p>Both. Online sessions are available to anyone located in Illinois, on a HIPAA-compliant video platform powered by Google. In-person sessions are at 1300 W Belmont Ave #503, Chicago, IL 60657.</p></div></details><details class="fl-acc"><summary>What happens after I fill out the form?</summary><div class="fl-acc-body"><p>Someone from the Freelife team reaches out to set up a free consultation. From there you are matched with a therapist and can meet in person in Chicago or by telehealth.</p></div></details></div><div class="fl-cta-row"><a class="fl-btn" href="#start">Get started</a><a class="fl-tel" href="tel:+19082293578">or call (908) 229-3578</a></div></div></div></section>
+<section class="fl-bg-deep fl-band-cta"><div class="fl-narrow fl-rv"><h2>The right therapist makes it easier to say the hard thing</h2><p class="fl-lede" style="margin-inline:auto">Pick someone, or let us match you. Either way, the first conversation is free.</p><div class="fl-cta-row"><a class="fl-btn" href="#start">Request my therapist</a><a class="fl-btn fl-ghost" href="tel:+19082293578">Call (908) 229-3578</a></div></div></section>
+<section class="fl-bg-sage" id="start"><div class="fl-wrap fl-rv fl-split"><div><p class="fl-eyebrow">Getting started is easy</p><h2>Ask for your therapist</h2><p class="fl-lede">If you tapped “Ask for” on a therapist, their name is already on the form.</p>
+<div class="fl-steps"><div class="fl-step"><div><h3>Fill out the short form</h3><p>It takes about two minutes.</p></div></div><div class="fl-step"><div><h3>We reach out for your free consultation</h3><p>The Freelife team replies by the contact method you choose.</p></div></div><div class="fl-step"><div><h3>Meet your therapist</h3><p>In person in Chicago or by telehealth anywhere in Illinois.</p></div></div></div>
+<p style="margin-top:1.2em">Prefer to talk? Call <a class="fl-tel" href="tel:+19082293578">(908) 229-3578</a>.</p></div>
+<div class="fl-formwrap"><div class="fl-row2"><div class="fl-field"><label for="fl-goby">The name you go by</label><input type="text" id="fl-goby" name="goby" autocomplete="off"></div>
+<div class="fl-field"><label for="fl-pro">Pronouns <span class="fl-opt">(optional)</span></label><input type="text" id="fl-pro" name="pronouns" autocomplete="off"></div></div>
+<p class="fl-fine" style="margin:0 0 .8em">What you tapped on this page is filled in below for you. You can edit or delete any of it.</p>
+<div class="fl-hsform" id="fl-hsform"></div>
+<noscript><p>To get started, call <a href="tel:+19082293578">(908) 229-3578</a> or email info@freelifebh.com.</p></noscript>
+<p class="fl-fine" style="margin:1em 0 0">Please do not include medical details you would not want in an email. This form is for getting in touch, not for emergencies.</p></div></div></div></section></div><footer><div class="fl-wrap fl-cols"><div><h4>Freelife Behavioral Health</h4><p>Affirming therapy for LGBTQIA+ adults and their relationships, in Chicago and online across Illinois.</p></div>
+<div><h4>Visit</h4><p>In-person sessions:<br>1300 W Belmont Ave #503, Chicago, IL 60657</p></div><div><h4>Reach us</h4><p><a href="tel:+19082293578">(908) 229-3578</a><br>info@freelifebh.com</p></div></div>
+</footer>
+<div class="fl-mbar"><a class="fl-btn fl-ghost" href="tel:+19082293578">Call</a><a class="fl-btn" href="#start">Get started</a></div>
+</div>
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+<script>
+/* Freelife landing pages on Squarespace: page behavior + HubSpot form hand-off.
+   To point a page at a different HubSpot form, change the two IDs on the next line. */
+(function(){
+  var HS={portalId:"48258846",formId:"fddc98ce-de7c-44c3-8acd-26d9108522e5"};
+  var d=document, root=d.getElementById('fl-lp'); if(!root||root.getAttribute('data-fl-ready')) return;
+  root.setAttribute('data-fl-ready','1'); root.classList.add('fl-js');
+  var $=function(s,c){return (c||root).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||root).querySelectorAll(s))};
+  var live=$('#fl-live');
+  function say(t){ if(live){ live.textContent=''; setTimeout(function(){live.textContent=t},30);} }
+
+  /* ---- what the visitor taps is carried into the HubSpot form ---- */
+  var note=[], S={therapist:'',format:'',insurance:''};
+  function renderNote(){
+    $$('[data-note-list]').forEach(function(ul){
+      ul.innerHTML='';
+      note.forEach(function(t){
+        var li=d.createElement('li'); li.appendChild(d.createTextNode(t));
+        var b=d.createElement('button'); b.type='button'; b.setAttribute('aria-label','Remove '+t); b.textContent='\u00d7';
+        b.addEventListener('click',function(){ toggleNote(t,false); });
+        li.appendChild(b); ul.appendChild(li);
+      });
+    });
+    $$('[data-note-empty]').forEach(function(e){ e.hidden = note.length>0; });
+    $$('[data-note-count]').forEach(function(e){ e.textContent = note.length; });
+    $$('[data-note-some]').forEach(function(e){ e.hidden = note.length===0; });
+    $$('[data-add]').forEach(function(b){ b.setAttribute('aria-pressed', note.indexOf(b.dataset.add)>-1 ? 'true':'false'); });
+    sync();
+  }
+  function toggleNote(t,on){
+    var i=note.indexOf(t);
+    if(on===undefined) on = i<0;
+    if(on && i<0){ note.push(t); say('Added to your note: '+t); }
+    if(!on && i>-1){ note.splice(i,1); say('Removed from your note: '+t); }
+    renderNote();
+  }
+  function setField(k,v){
+    if(k in S){ S[k]=v; }
+    else { var el=$('[name="'+k+'"]'); if(el) el.value=v; }
+    $$('[data-show="'+k+'"]').forEach(function(o){ o.textContent=v; if(o.parentElement && o.parentElement.hasAttribute('data-show-wrap')) o.parentElement.hidden=false; });
+    say(v+' carried into the form'); sync();
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('[data-add]'); if(b){ toggleNote(b.dataset.add); }
+    var s=e.target.closest('[data-set]');
+    if(s){ var kv=s.dataset.set.split('::'); setField(kv[0],kv[1]); if(s.dataset.go){ var t=$(s.dataset.go); if(t) t.scrollIntoView(); } }
+    var p=e.target.closest('[data-plan]');
+    if(p){
+      var v=p.dataset.plan, on=p.getAttribute('aria-pressed')!=='true';
+      $$('[data-plan]').forEach(function(x){ x.setAttribute('aria-pressed', on && x.dataset.plan===v ? 'true':'false'); });
+      S.insurance = on ? v : '';
+      var msg = on ? v+' is added to your form. Tap it again to remove it.' : 'Tap your plan and it is added to your form.';
+      $$('[data-plan-out]').forEach(function(o){ o.textContent=msg; });
+      say(on ? v+' added to your form' : v+' removed from your form'); sync();
+    }
+  });
+
+  /* ---- HubSpot form: find it, then keep it filled from the taps ---- */
+  var touched={}, applied={}, hooked=null;
+  function hsRoot(){
+    var box=d.getElementById('fl-hsform'); if(!box) return null;
+    var f=box.querySelector('iframe');
+    if(f){ try{ var doc=f.contentDocument; if(doc && doc.querySelector('form')) return doc; }catch(e){} return null; }
+    return box.querySelector('form') ? box : null;
+  }
+  function setVal(el,v){
+    var w=el.ownerDocument.defaultView||window;
+    var proto=el.tagName==='TEXTAREA' ? w.HTMLTextAreaElement.prototype : w.HTMLInputElement.prototype;
+    var desc=Object.getOwnPropertyDescriptor(proto,'value');
+    if(desc && desc.set) desc.set.call(el,v); else el.value=v;
+    el.dispatchEvent(new w.Event('input',{bubbles:true}));
+    el.dispatchEvent(new w.Event('change',{bubbles:true}));
+  }
+  function val(id){ var e=d.getElementById(id); return e ? e.value.trim() : ''; }
+  var FORMAT={'Online':'Telehealth','In person':'In Person','Either':'both'};
+  function sync(){
+    var r=hsRoot(); if(!r) return;
+    if(hooked!==r){
+      hooked=r; touched={}; applied={};
+      var mark=function(e){ if(e.isTrusted && e.target && e.target.name) touched[e.target.name]=1; };
+      r.addEventListener('input',mark,true); r.addEventListener('click',mark,true);
+    }
+    var lines=[], goby=val('fl-goby'), pro=val('fl-pro');
+    if(goby) lines.push('Name I go by: '+goby+'.');
+    if(pro) lines.push('Pronouns: '+pro+'.');
+    if(S.therapist) lines.push('Therapist I would like: '+S.therapist+'.');
+    if(note.length) lines.push('I tapped: '+note.join('; ')+'.');
+    var want={message:lines.join('\n'), insurance:S.insurance};
+    Object.keys(want).forEach(function(k){
+      var el=r.querySelector('[name="'+k+'"]'); if(!el || touched[k]) return;
+      if(want[k]===(applied[k]||'')) return;
+      setVal(el,want[k]); applied[k]=want[k];
+    });
+    var fmt=FORMAT[S.format]||'';
+    if(fmt!==(applied.format||'') && !touched.telehealth_or_in_person){
+      Array.prototype.forEach.call(r.querySelectorAll('[name="telehealth_or_in_person"]'),function(c){
+        if(c.checked!==(c.value===fmt)) c.click();
+      });
+      applied.format=fmt;
+    }
+  }
+  function startForm(){
+    var box=d.getElementById('fl-hsform'); if(!box) return;
+    var tries=0;
+    (function make(){
+      if(window.hbspt && hbspt.forms && hbspt.forms.create){
+        hbspt.forms.create({portalId:HS.portalId, formId:HS.formId, target:'#fl-hsform'});
+      } else if(tries++<100){ setTimeout(make,150); }
+    })();
+    setInterval(sync,500);
+  }
+  root.addEventListener('input',function(e){ if(e.target && (e.target.id==='fl-goby'||e.target.id==='fl-pro'||e.target.id==='h-goby')) sync(); });
+
+  /* ---- check-in and chat: short question flows in the hero ---- */
+  $$('[data-checkin]').forEach(function(box){
+    var qs=$$('fieldset',box), res=$('.fl-result',box), dots=$$('.fl-steps-dots i',box), picked=[];
+    if(qs[0]) qs[0].classList.add('fl-on');
+    if(res) res.hidden=true;
+    qs.forEach(function(fs,i){
+      $$('button[data-a]',fs).forEach(function(btn){
+        btn.addEventListener('click',function(){
+          $$('button[data-a]',fs).forEach(function(x){x.setAttribute('aria-pressed','false')});
+          btn.setAttribute('aria-pressed','true');
+          picked[i]=btn.dataset.a;
+          if(btn.dataset.note!=='0') toggleNote(btn.dataset.a,true);
+          if(btn.dataset.setk) setField(btn.dataset.setk,btn.dataset.setv||btn.dataset.a);
+          if(dots[i]) dots[i].classList.add('fl-on');
+          if(box.dataset.checkin==='chat'){
+            var me=d.createElement('p'); me.className='fl-bubble fl-me'; me.textContent=btn.textContent; fs.appendChild(me);
+            $$('.fl-chips',fs).forEach(function(c){c.hidden=true});
+          } else { fs.classList.remove('fl-on'); }
+          if(qs[i+1]){ qs[i+1].classList.add('fl-on'); var f=$('button',qs[i+1]); if(f) f.focus({preventScroll:true}); }
+          else if(res){
+            res.hidden=false;
+            var out=$('[data-picked]',res); if(out) out.textContent=picked.filter(Boolean).join(' and ').toLowerCase();
+            var extra=$('[data-reply-'+(btn.dataset.r||'x')+']',res); $$('[data-reply]',res).forEach(function(x){x.hidden=true}); if(extra) extra.hidden=false;
+            res.setAttribute('tabindex','-1'); res.focus({preventScroll:true});
+          }
+        });
+      });
+    });
+    var again=$('[data-again]',box);
+    if(again) again.addEventListener('click',function(){
+      picked=[]; qs.forEach(function(fs,i){ fs.classList.toggle('fl-on',i===0); $$('.fl-me',fs).forEach(function(m){m.remove()}); $$('.fl-chips',fs).forEach(function(c){c.hidden=false}); $$('button[data-a]',fs).forEach(function(x){x.setAttribute('aria-pressed','false')}); });
+      dots.forEach(function(x){x.classList.remove('fl-on')}); res.hidden=true;
+    });
+  });
+
+  /* ---- tabs (also used for path pickers and format toggles) ---- */
+  $$('[data-tabs]').forEach(function(box){
+    var tabs=$$('[role=tab]',box), panels=$$('[role=tabpanel]',box);
+    function show(i,focus){
+      tabs.forEach(function(t,j){ t.setAttribute('aria-selected', j===i?'true':'false'); t.tabIndex = j===i?0:-1; });
+      panels.forEach(function(p,j){ p.hidden = j!==i; });
+      if(focus) tabs[i].focus();
+      if(box._onshow) box._onshow(i);
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){ show(i); });
+      t.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); show((i+1)%tabs.length,true); }
+        if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); show((i-1+tabs.length)%tabs.length,true); }
+      });
+    });
+    box._show=show; show(0);
+  });
+
+  /* ---- therapist matcher ---- */
+  $$('[data-matcher]').forEach(function(box){
+    var chips=$$('[data-f]',box), cards=$$('[data-tags]',box), out=$('[data-match-out]',box);
+    chips.forEach(function(c){
+      c.addEventListener('click',function(){
+        var on=c.getAttribute('aria-pressed')!=='true';
+        chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
+        c.setAttribute('aria-pressed',on?'true':'false');
+        var n=0;
+        cards.forEach(function(k){
+          var hit = on && (' '+k.dataset.tags+' ').indexOf(' '+c.dataset.f+' ')>-1;
+          k.classList.toggle('fl-hit',hit); k.classList.toggle('fl-dim',on&&!hit); if(hit) n++;
+        });
+        var msg = on ? (n+(n===1?' therapist lists':' therapists list')+' this in their bio: '+c.textContent.trim()+'.') : 'Showing the whole team.';
+        if(out) out.textContent=msg; say(msg);
+        if(on && c.dataset.note!=='0') toggleNote('Looking for: '+c.textContent.trim(),true);
+      });
+    });
+  });
+
+  /* ---- constellation map ---- */
+  var L={
+    solo:{n:[[150,100,'You',1]],l:[]},
+    two:{n:[[105,100,'You',1],[195,100,'Partner']],l:[[0,1]]},
+    open:{n:[[105,100,'You',1],[195,100,'Partner'],[60,40,''],[240,160,'']],l:[[0,1],[0,2,1],[1,3,1]]},
+    vee:{n:[[150,60,'You',1],[80,150,'Partner'],[220,150,'Partner']],l:[[0,1],[0,2]]},
+    triad:{n:[[150,50,'You',1],[80,150,'Partner'],[220,150,'Partner']],l:[[0,1],[0,2],[1,2]]},
+    poly:{n:[[110,70,'You',1],[190,60,''],[240,130,''],[150,160,''],[60,140,'']],l:[[0,1],[1,2],[0,3],[0,4],[2,3,1]]},
+    ds:{n:[[105,100,'You',1],[195,100,'Partner']],l:[[0,1],[0,1,1]]},
+    'new':{n:[[150,100,'You',1],[70,55,''],[235,60,''],[225,155,'']],l:[[0,1,1],[0,2,1],[0,3,1]]}
+  };
+  $$('[data-map]').forEach(function(svg){
+    function draw(k){
+      var m=L[k]||L.solo, ns='http://www.w3.org/2000/svg'; svg.innerHTML='';
+      m.l.forEach(function(e){ var a=m.n[e[0]],b=m.n[e[1]],ln=d.createElementNS(ns,'line'); ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]+(e[2]&&k==='ds'?10:0));ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+(e[2]&&k==='ds'?10:0)); if(e[2]) ln.setAttribute('class','fl-dash'); svg.appendChild(ln); });
+      m.n.forEach(function(p){ var c=d.createElementNS(ns,'circle'); c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',p[3]?17:13); if(p[3]) c.setAttribute('class','fl-you'); svg.appendChild(c);
+        if(p[2]){ var t=d.createElementNS(ns,'text'); t.setAttribute('x',p[0]);t.setAttribute('y',p[1]+32);t.setAttribute('text-anchor','middle'); t.textContent=p[2]; svg.appendChild(t);} });
+    }
+    var box=svg.closest('[data-tabs]'), keys=(svg.dataset.map||'').split(',');
+    if(box){ box._onshow=function(i){ draw(keys[i]); }; }
+    draw(keys[0]);
+  });
+
+  /* one open item per accordion group */
+  $$('[data-accgroup]').forEach(function(g){
+    var items=$$('details',g);
+    items.forEach(function(it){ it.addEventListener('toggle',function(){ if(it.open) items.forEach(function(o){ if(o!==it) o.open=false; }); }); });
+  });
+
+  /* fade sections in as they arrive */
+  var rv=$$('.fl-rv');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('fl-in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('fl-in'); }); }
+  renderNote();
+  startForm();
+})();
+</script>
