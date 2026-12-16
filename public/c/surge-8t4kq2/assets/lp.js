@@ -7,13 +7,14 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
 
   /* ---- what the visitor tapped, carried into every form ---- */
-  var state = { age: '', concerns: [], question: '', focus: '' };
+  var state = { age: '', concerns: [], question: '', focus: '', insurance: '' };
   function summary() {
     var parts = [];
     if (state.age) parts.push('Child is ' + state.age);
     if (state.focus) parts.push('Hardest right now: ' + state.focus);
     if (state.concerns.length) parts.push('On your mind: ' + state.concerns.join(', '));
     if (state.question) parts.push('You asked: ' + state.question.replace(/[?.]+$/, ''));
+    if (state.insurance) parts.push('Insurance: ' + state.insurance);
     return parts;
   }
   function sync() {
@@ -25,6 +26,7 @@
     $$('input[name="context"]').forEach(function (i) { i.value = parts.join(' | '); });
     $$('[data-age]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-age') === state.age)); });
     $$('[data-concern]').forEach(function (b) { b.setAttribute('aria-pressed', String(state.concerns.indexOf(b.getAttribute('data-concern')) > -1)); });
+    $$('[data-ins-plan]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ins-plan') === state.insurance)); });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -55,7 +57,11 @@
         } else {
           h.textContent = n === 1 ? 'That is something we work on.' : 'Those are things we work on.';
           p.textContent = 'Your BCBA starts with an assessment, then sets goals around what matters most at home. Your list so far:';
-          list.innerHTML = state.concerns.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+          list.innerHTML = state.concerns.map(function (c) {
+            var src = $$('[data-concern]').filter(function (x) { return x.getAttribute('data-concern') === c; })[0];
+            var d = src ? src.getAttribute('data-desc') : '';
+            return '<li><b>' + esc(c) + '</b>' + (d ? '<span>' + esc(d) + '</span>' : '') + '</li>';
+          }).join('');
         }
       }
     });
@@ -72,8 +78,8 @@
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pick(i); });
       t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); pick((i - 1 + tabs.length) % tabs.length, true); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick((i - 1 + tabs.length) % tabs.length, true); }
       });
     });
     pick(0);
@@ -85,6 +91,22 @@
     ds.forEach(function (d) {
       d.addEventListener('toggle', function () {
         if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
+  });
+
+  /* insurance: tap your plan, see where you stand, carry it into the form */
+  $$('[data-ins]').forEach(function (box) {
+    var out = $('[data-ins-reply]', box);
+    $$('[data-ins-plan]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-ins-plan'), kind = b.getAttribute('data-ins-kind');
+        if (state.insurance === v) { state.insurance = ''; out.hidden = true; sync(); return; }
+        state.insurance = v;
+        $$('[data-ins-for]', out).forEach(function (p) { p.hidden = p.getAttribute('data-ins-for') !== kind; });
+        $$('[data-ins-name]', out).forEach(function (n) { n.textContent = v; });
+        out.hidden = false;
+        sync();
       });
     });
   });
