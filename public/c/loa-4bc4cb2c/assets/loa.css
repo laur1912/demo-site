@@ -91,8 +91,9 @@ section{padding:76px 0;position:relative}
 .chip{font:inherit;font-size:.95rem;font-weight:600;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;transition:background .2s,transform .15s,box-shadow .2s;text-align:left}
 .chip:hover{background:var(--sun-pale);transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
 .chip[aria-pressed="true"],.chip.on{background:var(--sun);box-shadow:0 3px 0 var(--ink)}
-.chip.plan{cursor:default;border-style:solid;background:var(--paper)}
-.chip.plan:hover{transform:none;box-shadow:none;background:var(--sun-pale)}
+.chips>li{display:flex}
+
+.plan-out{font-size:.9rem;font-weight:600;color:var(--ink);margin:0 0 14px;min-height:1.4em}
 .plan-note{font-size:.84rem;color:var(--ink-soft);margin:6px 0 14px}
 .dark .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .dark .chip:hover{background:rgba(255,255,255,.12);box-shadow:0 4px 0 var(--sun)}
@@ -222,7 +223,7 @@ input[type=range].dim{width:100%;accent-color:var(--sun-deep);height:44px;cursor
 .scale{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--ink-soft)}
 /* flip cards */
 .flip{perspective:900px;min-height:210px;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left;color:var(--ink);display:block;width:100%}
-.flip .in{position:relative;min-height:210px;transition:transform .5s;transform-style:preserve-3d}
+.flip .in{display:block;position:relative;min-height:210px;transition:transform .5s;transform-style:preserve-3d}
 .flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
 .flip .f,.flip .b{position:absolute;inset:0;border-radius:var(--r);padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;border:2px solid var(--ink)}
 .flip .f{background:var(--ink);color:#fff}.flip .f b{font-family:var(--head);font-size:1.25rem;font-weight:600;color:#fff}
