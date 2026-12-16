@@ -10,6 +10,16 @@
       "index": false,
       "approvedBy": "sample",
       "liveSince": "sample"
+    },
+    {
+      "slug": "awake-rooted",
+      "host": "start.awakeandrootedwellness.com",
+      "client": "Awake & Rooted Wellness & Recovery",
+      "googleTagId": "",
+      "hubspotPortalId": "248391617",
+      "index": false,
+      "approvedBy": "Lauren Parker and Jade Rasmussen (account director), Dec 15, 2026",
+      "liveSince": "pending"
     }
   ]
 }
