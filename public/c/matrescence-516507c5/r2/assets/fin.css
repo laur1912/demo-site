@@ -234,3 +234,51 @@ html.night a.btn--coral:hover,html.night .btn--coral:hover{color:var(--olive-dk)
 .why{align-items:start}
 html.night .sec--plum .btn--coral,html.night .final .btn--coral{color:var(--olive-dk)}
 html.night .sec--plum .btn--coral:hover,html.night .final .btn--coral:hover,html.night .hd a.btn--coral:hover{color:#4a2a4b}
+
+/* Dec 15 revision: roomier hero, sharper photos */
+.hero .eyebrow{margin-bottom:18px}
+.hero h1{line-height:1.13;margin-bottom:24px;text-wrap:balance}
+.hero .lede{line-height:1.7;margin:0}
+.hero__cta{margin:30px 0 0;gap:14px 26px}
+.hero .pills{margin-top:30px;gap:10px}
+.hero .pills li{padding:8px 16px 8px 12px}
+.hero__phases{margin-top:30px}
+.hero__photo{margin-top:46px;max-width:none;aspect-ratio:3/2;border-radius:28px}
+.hero__photo img{display:block}
+.fcard{padding:32px 32px 28px}
+.fcard__top{margin-bottom:16px}
+.fcard h2,.fcard h3{margin-bottom:8px}
+.fcard .sub{margin-bottom:20px}
+.fcard .chips{gap:10px;margin-bottom:22px}
+.fcard .f-or{margin-top:16px}
+.chat__log{padding-top:22px;padding-bottom:24px}
+@media (min-width:981px){
+  .hero{padding:78px 0 104px}
+  .hero__grid{grid-template-columns:1.04fr .96fr;gap:76px}
+  .hero h1{font-size:clamp(36px,4.2vw,54px)}
+  .hero .lede{max-width:560px}
+}
+@media (min-width:641px) and (max-width:980px){
+  .hero{padding:56px 0 72px}
+  .hero__grid{gap:40px}
+}
+@media (max-width:640px){
+  .hero{padding:26px 0 48px}
+  .hero .eyebrow{margin-bottom:0}
+  .hero h1{font-size:31px;margin-bottom:0}
+  .hero .lede{font-size:16.5px;line-height:1.62}
+  .hero__cta{margin:6px 0 4px;gap:10px 16px}
+  .hero__grid{gap:20px}
+  .hero .pills{margin-top:6px;gap:8px}
+  .hero .pills li{padding:6px 12px 6px 9px}
+  .fcard{padding:24px 20px 22px}
+  .fcard .chips{gap:8px;margin-bottom:18px}
+  .fcard .sub{margin-bottom:16px}
+}
+/* photos: one shape, no baked-in graphics */
+.frame{padding:12px}
+.frame img{display:block;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
+.split>.rv>img,.feel>.rv>img,.rv>img[src*="/img/p/"]{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-sm)}
+.hero .hero__photo{border-radius:28px}
+.hero__lead>.frame{max-width:none!important;margin-top:46px!important;padding:0;background:none;border-radius:28px;box-shadow:var(--shadow)}
+.hero__lead>.frame img{aspect-ratio:3/2;border-radius:0;object-position:50% 30%}
