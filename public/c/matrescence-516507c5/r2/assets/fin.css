@@ -1,8 +1,11 @@
 /* Matrescence landing pages: brand pass, Dec 14. Loaded after r2.css.
    Sources: live site computed styles (buttons: olive #45503b, hover sage #a6c8b0 with olive text and an arrow; DM Sans uppercase labels;
-   tiles that turn white or plum on hover), logo file (light mauve #c4b6bd moons), phase tints from the approved brand ideas. */
-:root{--mauve:#c4b6bd;--mauve-line:#b098a4;--navy:#26374f;
-  --t-trying:#f4e1e4;--t-expecting:#f7e4d7;--t-postpartum:#f4e8d3;--t-little:#e3e8db;--t-school:#dce5df;--t-teens:#d9e1ea;--t-midlife:#e6dce7}
+   tiles that turn white or plum on hover), logo file (light mauve #c4b6bd moons). Phase tints are lighter steps of the five current brand colors. */
+:root{--mauve:#c4b6bd;--mauve-line:#b098a4;
+  /* Phase and section tints. Dec 16: the expanded pastel palette is not final, so every tint here is a lighter step of one of
+     the five current brand colors (coral #f7838d, cream #fff4ed, sage #a6c8b0, olive #45503b, plum #904b91). Change them here for all pages. */
+  --t-trying:#fbdcdf;--t-expecting:#fdeced;--t-postpartum:#f5eaf5;--t-little:#e4f0e8;--t-school:#d3e4d8;--t-teens:#e3e5e2;--t-midlife:#e6d3e7;
+  --s-plum:#f1e4f1;--s-sage:#dbe9df;--s-coral:#fdeced;--s-rose:#fbdcdf}
 .eyebrow,.fcard__kick,.mmap__cols h4,.flip__f small,.carry b{font-family:'DM Sans','Cabin',sans-serif}
 html.js .rv{opacity:0;transform:translateY(22px)}
 .rv{opacity:1;transform:none}
@@ -167,7 +170,7 @@ html.js .rv.in{opacity:1;transform:none}
 .sent select{font:600 .8em 'Cabin',sans-serif;color:var(--plum);background:var(--plum-lt);border:0;border-bottom:2px solid var(--plum);border-radius:10px 10px 0 0;padding:4px 8px;max-width:100%;cursor:pointer;transition:background .2s}
 .sent select:hover{background:var(--sage-lt)}
 .feel{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.sec--tint{background:var(--t-midlife)}.sec--blue{background:var(--t-teens)}.sec--sand{background:var(--t-postpartum)}.sec--rose{background:var(--t-trying)}
+.sec--tint{background:var(--s-plum)}.sec--blue{background:var(--s-sage)}.sec--sand{background:var(--s-coral)}.sec--rose{background:var(--s-rose)}
 .stat{display:flex;gap:16px;align-items:center;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow-sm);margin-top:18px;transition:transform .25s var(--ease)}
 .stat:hover{transform:translateY(-3px)}
 .stat b{font:600 34px 'Lora',serif;color:var(--plum);white-space:nowrap}
