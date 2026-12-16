@@ -197,14 +197,14 @@
     if (!ins || ins === 'skip' || !PLAN[ins]) return null;
     var p = PLAN[ins];
     if (state === 'IL'){
-      if (p.tag) return {cls:'ok', title:'Good news: we are in network with ' + p.label + ' in Illinois', body:countPlan('IL', p.tag) + ' of our Illinois therapists list ' + p.tag + ' on their profiles. Your copay or deductible depends on your plan, so we suggest a quick call to your insurer about therapy benefits. <span class="ph">[CONFIRM: does intake check benefits for the client?]</span>', short:'In network: ' + p.label + ' (IL)'};
+      if (p.tag) return {cls:'ok', title:'Good news: we are in network with ' + p.label + ' in Illinois', body:countPlan('IL', p.tag) + ' of our Illinois therapists list ' + p.tag + ' on their profiles. Your copay or deductible depends on your plan, so send us your plan name and member ID and we will check your benefits before you book.', short:'In network: ' + p.label + ' (IL)'};
     } else {
-      if (p.tag === B) return {cls:'ok', title:'Good news: we are in network with Blue Cross Blue Shield of Texas', body:'Your copay or deductible depends on your plan, so we suggest a quick call to your insurer about therapy benefits. <span class="ph">[CONFIRM: does intake check benefits for the client?]</span>', short:'In network: BCBS of Texas'};
-      if (p.tag) return {cls:'maybe', title:p.label + ' in Texas: we will confirm on the call', body:'Both of our Texas therapists list ' + p.tag + ' on their profiles. <span class="ph">[CONFIRM: Texas plans in network besides BCBS]</span>', short:p.label + ' (TX, to confirm)'};
+      if (p.tag === B) return {cls:'ok', title:'Good news: we are in network with Blue Cross Blue Shield of Texas', body:'Your copay or deductible depends on your plan, so send us your plan name and member ID and we will check your benefits before you book.', short:'In network: BCBS of Texas'};
+      if (p.tag) return {cls:'ok', title:'Good news: we are in network with ' + p.label + ' in Texas', body:'Your copay or deductible depends on your plan. Send us your plan name and member ID and we will check your benefits for you.', short:'In network: ' + p.label + ' (TX)'};
     }
-    if (ins === 'none') return {cls:'maybe', title:'No insurance? Ask about our sliding scale', body:'Our team includes an advanced-level intern whose profile lists sliding scale spots for clients without insurance, and we offer self-pay options. <span class="ph">[CONFIRM: self-pay fee and sliding scale range]</span>', short:'No insurance: sliding scale / self-pay'};
-    if (ins === 'medicaid') return {cls:'maybe', title:'Medicaid and Medicare are not on our published list', body:'Call us and we will give you a straight answer, or point you to someone who takes your plan. <span class="ph">[CONFIRM: Medicaid / Medicare accepted?]</span>', short:'Medicaid/Medicare (ask)'};
-    return {cls:'maybe', title:'We are likely out of network with that plan', body:'Many plans repay part of out-of-network therapy. We can give you a superbill (a detailed receipt) to send to your insurer, and we offer self-pay options. <span class="ph">[CONFIRM: self-pay fee]</span>', short:'Out of network: ' + p.label};
+    if (ins === 'none') return {cls:'maybe', title:'No insurance? Ask about our sliding scale', body:'We offer self-pay and sliding scale options for clients without insurance. Ask us and we will tell you what a session costs before you book.', short:'No insurance: sliding scale / self-pay'};
+    if (ins === 'medicaid') return {cls:'maybe', title:'Medicaid and Medicare are not on our published list', body:'Call us and we will walk you through your options, including self-pay, a sliding scale and a monthly superbill.', short:'Medicaid/Medicare (ask)'};
+    return {cls:'maybe', title:'We are likely out of network with that plan', body:'Many plans repay part of out-of-network therapy. We can give you a superbill (a detailed receipt) to send to your insurer, and we offer self-pay options. Ask us and we will tell you what a session costs before you book.', short:'Out of network: ' + p.label};
   }
   MX.cover = cover;
   function showCover(out, res){
@@ -341,40 +341,91 @@
     });
   });
 
-  /* ---------- therapist matcher ---------- */
-  $$('[data-matcher]').forEach(function(m){
-    var out = m.querySelector('.tlist'), meta = m.querySelector('[data-meta]'), more = m.querySelector('[data-more]'), all = false;
-    var fixed = m.getAttribute('data-state');
-    function picks(){ return $$('[name=mfocus]:checked', m).map(function(x){ return x.value; }); }
+  /* ---------- therapist filters: same groups, labels and logic as matrescence-therapy.com/find-a-therapist ---------- */
+  var SLIDE = 'Sliding Scale (No Insurance)';
+  function terms(t, tax){
+    if (tax === 'specialty') return t.t;
+    if (tax === 'insurance') return t.i.concat(t.sliding ? [SLIDE] : []);
+    return t.s.map(function(s){ return s === 'TX' ? 'Texas' : 'Illinois'; });
+  }
+  $$('[data-matcher]').forEach(function(m, mi){
+    var side = m.querySelector('.matcher__side'), out = m.querySelector('.tlist'), more = m.querySelector('[data-more]'), all = false;
+    var home = m.getAttribute('data-state') === 'TX' ? 'Texas' : 'Illinois';
+    var quick = $$('[name=mfocus]', m).map(function(x){ return x.value; });
+    var spec = {}; T.forEach(function(t){ t.t.forEach(function(x){ spec[x] = 1; }); });
+    var TAX = [
+      {key:'specialty', label:'Specialty', opts:Object.keys(spec).sort(function(a, b){ return a.toLowerCase() < b.toLowerCase() ? -1 : 1; })},
+      {key:'insurance', label:'Insurance', opts:['Aetna', 'BCBS', 'Cigna', SLIDE, 'UHC']},
+      {key:'location', label:'Location', opts:['Illinois', 'Texas']}
+    ];
+    side.className = 'tfil rv in';
+    side.innerHTML = '<div class="tfil__hd"><span class="tfil__title">Filter therapists</span><span class="tfil__act"><span class="tfil__count" data-meta aria-live="polite"></span><button type="button" class="tfil__clear" data-clear>Clear all</button></span></div>' +
+      '<div class="tfil__row">' + TAX.map(function(g){
+        return '<div class="tdd" data-tax="' + g.key + '"><button type="button" class="tdd__btn" aria-expanded="false" aria-controls="tdd-' + mi + '-' + g.key + '"><span>' + g.label + '</span><b class="tdd__badge" hidden></b><i aria-hidden="true"></i></button>' +
+          '<div class="tdd__panel" id="tdd-' + mi + '-' + g.key + '" role="group" aria-label="' + g.label + '">' + g.opts.map(function(o){
+            return '<label><input type="checkbox" value="' + esc(o) + '"' + (g.key === 'location' && o === home ? ' checked' : '') + '><span>' + esc(o) + '</span></label>';
+          }).join('') + '</div></div>';
+      }).join('') + '</div>' +
+      (quick.length ? '<div class="tfil__quick"><span>Often on this page:</span>' + quick.map(function(q){ return '<button type="button" class="tq" aria-pressed="false" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>' : '');
+    var meta = side.querySelector('[data-meta]'), clear = side.querySelector('[data-clear]');
+    function picked(tax){ return $$('.tdd[data-tax="' + tax + '"] input:checked', side).map(function(x){ return x.value; }); }
+    function qTags(q){ return (FOCUS[q] || []).filter(function(x){ return spec[x]; }); }
     function run(){
-      var st = fixed || ((m.querySelector('[name=mstate]:checked') || {}).value) || 'IL';
-      var ins = (m.querySelector('[name=mins]') || {}).value || '';
-      var ps = picks(), tags = [];
-      ps.forEach(function(p){ tags = tags.concat(FOCUS[p] || []); });
-      var list = T.filter(function(t){ return t.s.indexOf(st) > -1; }).map(function(t){
-        var hits = t.t.filter(function(x){ return tags.indexOf(x) > -1; });
-        return {t:t, hits:hits, score:hits.length + (/PMH-C/.test(t.c) && ps.length ? 0.3 : 0)};
+      var sel = {}; TAX.forEach(function(g){ sel[g.key] = picked(g.key); });
+      TAX.forEach(function(g){
+        var b = side.querySelector('.tdd[data-tax="' + g.key + '"] .tdd__badge'), n = sel[g.key].length;
+        b.hidden = !n; b.textContent = n;
       });
-      if (ins && PLAN[ins] && PLAN[ins].tag) list = list.filter(function(x){ return x.t.i.indexOf(PLAN[ins].tag) > -1; });
-      if (ins === 'none') list = list.filter(function(x){ return x.t.sliding; });
-      if (ps.length) list = list.filter(function(x){ return x.hits.length; });
-      list.sort(function(a, b){ return b.score - a.score; });
+      $$('.tq', side).forEach(function(b){
+        var tg = qTags(b.getAttribute('data-q'));
+        b.setAttribute('aria-pressed', tg.length && tg.every(function(x){ return sel.specialty.indexOf(x) > -1; }) ? 'true' : 'false');
+      });
+      clear.disabled = !(sel.specialty.length || sel.insurance.length || sel.location.length !== 1 || sel.location[0] !== home);
+      var list = T.filter(function(t){
+        return TAX.every(function(g){
+          if (!sel[g.key].length) return true;
+          var have = terms(t, g.key);
+          return sel[g.key].some(function(x){ return have.indexOf(x) > -1; });
+        });
+      }).map(function(t, k){
+        var hits = t.t.filter(function(x){ return sel.specialty.indexOf(x) > -1; });
+        return {t:t, hits:hits, k:k};
+      });
+      list.sort(function(a, b){ return b.hits.length - a.hits.length || a.k - b.k; });
       var n = list.length, shown = all ? list : list.slice(0, 6);
-      meta.textContent = n ? (ps.length ? n + (n === 1 ? ' therapist lists ' : ' therapists list ') + 'what you picked' : 'Showing ' + Math.min(6, n) + ' of ' + n + ' therapists. Pick a focus to narrow it down.') : '';
+      meta.textContent = n + (n === 1 ? ' therapist' : ' therapists');
       out.innerHTML = n ? shown.map(function(x){
-        var t = x.t, tg = t.t.slice().sort(function(a, b){ return (x.hits.indexOf(b) > -1) - (x.hits.indexOf(a) > -1); }).slice(0, 5);
+        var t = x.t, tg = t.t.slice().sort(function(a, b){ return (x.hits.indexOf(b) > -1) - (x.hits.indexOf(a) > -1); }).slice(0, 5), ins = terms(t, 'insurance');
         return '<article class="tcard' + (ctx.therapist === t.n ? ' is-picked' : '') + '" data-name="' + esc(t.n) + '"><div class="tcard__hd"><img src="' + pic(t) + '" alt="' + esc(t.n) + '" width="68" height="68" loading="lazy"><div><h3>' + esc(t.n) + '</h3><div class="cred">' + esc(t.c) + '</div></div></div>' +
-          '<div class="tags">' + tg.map(function(g){ return '<span' + (x.hits.indexOf(g) > -1 ? ' class="hit"' : '') + '>' + esc(g) + '</span>'; }).join('') + '</div>' +
-          '<div class="cred">' + (t.s.length > 1 ? 'Illinois and Texas' : t.s[0] === 'TX' ? 'Texas' : 'Illinois') + (t.i.length ? ' · ' + t.i.join(', ') : t.sliding ? ' · Sliding scale (no insurance)' : '') + '</div>' +
+          '<div class="tags">' + tg.map(function(g){ return '<span' + (x.hits.indexOf(g) > -1 ? ' class="hit"' : '') + '>' + esc(g) + '</span>'; }).join('') + (t.t.length > 5 ? '<span class="more">+' + (t.t.length - 5) + ' more</span>' : '') + '</div>' +
+          '<div class="cred">' + terms(t, 'location').join(' and ') + (ins.length ? ' · ' + ins.join(', ') : '') + '</div>' +
           '<button type="button" class="btn btn--ghost btn--sm" data-ask="' + esc(t.n) + '">Ask for ' + esc(t.n.split(' ')[0]) + '</button></article>';
-      }).join('') : '<div class="card" style="grid-column:1/-1"><h3>No exact match with those filters</h3><p style="margin:0">That happens. Our intake coordinator knows every therapist\'s openings and can still find you a fit. <a href="#start" data-go>Start a request</a> and tell us what you picked.</p></div>';
+      }).join('') : '<div class="card" style="grid-column:1/-1"><h3>No therapists match those filters</h3><p style="margin:0 0 12px">Our intake coordinator knows every therapist\'s openings and can still find you a fit.</p><button type="button" class="btn btn--ghost btn--sm" data-clear2>Clear filters</button> <a class="btn btn--coral btn--sm" href="#start" data-go>Find my therapist</a></div>';
       if (more){ more.hidden = n <= 6; more.textContent = all ? 'Show fewer' : 'Show all ' + n; }
     }
-    m.addEventListener('change', function(e){ if (e.target.closest('.matcher__side')){ all = false; run(); } });
+    function reset(){
+      $$('.tdd input', side).forEach(function(x){ x.checked = x.closest('.tdd').getAttribute('data-tax') === 'location' && x.value === home; });
+      all = false; run();
+    }
+    function closeAll(except){ $$('.tdd', side).forEach(function(d){ if (d !== except){ d.classList.remove('is-open'); d.querySelector('.tdd__btn').setAttribute('aria-expanded', 'false'); } }); }
+    side.addEventListener('click', function(e){
+      var b = e.target.closest('.tdd__btn'), q = e.target.closest('.tq');
+      if (b){ var d = b.parentNode, open = !d.classList.contains('is-open'); closeAll(d); d.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      else if (q){
+        var tg = qTags(q.getAttribute('data-q')), on = q.getAttribute('aria-pressed') !== 'true';
+        $$('.tdd[data-tax="specialty"] input', side).forEach(function(x){ if (tg.indexOf(x.value) > -1) x.checked = on; });
+        all = false; run();
+      }
+      else if (e.target.closest('[data-clear]')) reset();
+    });
+    side.addEventListener('change', function(){ all = false; run(); });
+    side.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ var d = e.target.closest('.tdd'); closeAll(); if (d) d.querySelector('.tdd__btn').focus(); } });
+    document.addEventListener('click', function(e){ if (!side.contains(e.target)) closeAll(); });
     if (more) more.addEventListener('click', function(){ all = !all; run(); });
     out.addEventListener('click', function(e){
+      if (e.target.closest('[data-clear2]')) return reset();
       var b = e.target.closest('[data-ask]'); if (!b) return;
-      picks().forEach(function(p){ MX.add(p, true); });
+      $$('.tq[aria-pressed=true]', side).forEach(function(q){ MX.add(q.getAttribute('data-q'), true); });
       MX.pickTherapist(b.getAttribute('data-ask'));
     });
     run();
@@ -393,7 +444,6 @@
   });
 
   /* ---------- flip cards, reveal timeline, tabs ---------- */
-  $$('.flip').forEach(function(b){ b.addEventListener('click', function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
   $$('.tl button').forEach(function(b){
     var body = document.getElementById(b.getAttribute('aria-controls'));
     b.addEventListener('click', function(){
@@ -401,6 +451,17 @@
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
       body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
     });
+  });
+  $$('.tl').forEach(function(tl){
+    var b = tl.querySelector('button[aria-controls]'); if (!b) return;
+    var body = document.getElementById(b.getAttribute('aria-controls')); if (!body) return;
+    b.setAttribute('aria-expanded', 'true'); body.style.maxHeight = '600px';
+  });
+  $$('.hero__form').forEach(function(h){
+    if (h.querySelector('.after')) return;
+    var u = document.createElement('ul'); u.className = 'after';
+    u.innerHTML = ['We reply within a couple of business days', 'We check your benefits before you book', 'Kids are welcome in session', 'Video opens in your browser, no app'].map(function(t){ return '<li>' + t + '</li>'; }).join('');
+    h.appendChild(u);
   });
   $$('[data-tabs]').forEach(function(t){
     var btns = $$('[role=tab]', t), panels = $$('[role=tabpanel]', t);
