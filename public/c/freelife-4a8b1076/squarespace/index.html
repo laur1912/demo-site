@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Freelife landing pages: Squarespace install guide</title>
+<style>
+:root{--cream:#FBF7EF;--ink:#1F2A37;--blue:#2F5D8A;--blue-soft:#E4EEF7;--green:#3F7D5C;--green-soft:#E3F1E8;--line:#DDD6C8;--purple:#6B4FA0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{width:min(980px,100% - 36px);margin:0 auto}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:28px 0 22px}
+.kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:700;margin:0 0 6px}
+h1{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;margin:0 0 .4em}h2{font-size:1.35rem;margin:2.2em 0 .5em;color:var(--blue)}h3{font-size:1.08rem;margin:0}
+p{margin:0 0 .9em}code{background:#F1ECE1;border-radius:5px;padding:.08em .35em;font-size:.9em;word-break:break-word}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.facts li{background:var(--blue-soft);border-radius:12px;padding:10px 12px;font-size:.9rem}.facts b{display:block;font-size:1.05rem}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}nav.toc a{font-size:.9rem;text-decoration:none;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3em .85em}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px 58px;margin:0 0 10px}
+ol.steps>li:before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center}
+ol.steps li p:last-child{margin-bottom:0}ol.steps b.t{display:block;margin-bottom:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.card-head{display:flex;gap:12px;align-items:flex-start}.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.sub{margin:2px 0 0;font-size:.9rem;color:#4B5563}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.btn{font:inherit;font-size:.92rem;font-weight:600;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:.45em 1em;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--blue);color:#fff}.btn.ghost{border-color:var(--line);color:var(--ink)}.btn.ok{background:var(--green);border-color:var(--green);color:#fff}
+.size{font-size:.82rem;color:#6B7280}
+dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:8px 0 0;font-size:.92rem}dt{font-weight:700}dd{margin:0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.mini{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:.15em .7em;cursor:pointer;flex:none}
+@media(max-width:640px){dl{grid-template-columns:1fr}}
+.box{border-radius:14px;padding:14px 16px;margin:0 0 12px}.box.green{background:var(--green-soft)}.box.blue{background:var(--blue-soft)}.box.plain{background:#fff;border:1px solid var(--line)}
+pre{background:#1F2A37;color:#F3F4F6;border-radius:12px;padding:12px 14px;overflow:auto;font-size:.84rem;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.92rem}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--blue-soft)}tr:last-child td{border-bottom:0}
+ul.check{list-style:none;padding:0;margin:0}ul.check li{padding:6px 0 6px 28px;position:relative;border-bottom:1px dashed var(--line)}ul.check li:before{content:"";position:absolute;left:2px;top:11px;width:14px;height:14px;border:2px solid var(--green);border-radius:4px}
+footer{margin:40px 0 60px;font-size:.85rem;color:#6B7280}
+</style></head><body>
+<header class="top"><div class="wrap">
+<p class="kicker">Freelife Behavioral Health · Squarespace hand-off</p>
+<h1>Freelife landing pages: Squarespace install guide</h1>
+<p>Everything needed to put the approved landing pages on freelifebh.com. Each page is one piece of code that goes into one Squarespace Code Block. The code brings its own header and footer and hides the Squarespace menu on that page only.</p>
+<ul class="facts"><li><b>10 pages</b>one Code Block each</li><li><b>No uploads</b>photos and logo already sit in Freelife's Squarespace library</li><li><b>Same HubSpot form</b>leads and the thank-you page work as they do today</li><li><b>About 10 minutes</b>per page, including the test</li></ul>
+<nav class="toc"><a href="#install">Install a page</a><a href="#pages">The 10 pages</a><a href="#menu">The Squarespace menu</a><a href="#live">Going live</a><a href="#test">Test list</a><a href="#know">Good to know</a><a href="#fix">If something looks off</a></nav>
+</div></header>
+<main class="wrap">
+
+<h2 id="install">Install a page</h2>
+<ol class="steps">
+<li><b class="t">Make the page</b><p>In Squarespace, open Pages and add a new blank page under Not Linked, so it stays out of the site menu. Name it and set its URL slug. If you are replacing a page that ads already point to, see <a href="#live">Going live</a> first.</p></li>
+<li><b class="t">Add one empty section with one Code Block</b><p>Edit the page, add a blank section and delete anything Squarespace put in it. Click Add block, then Code. The whole landing page lives in this single block, so the page needs no other sections or blocks.</p></li>
+<li><b class="t">Paste the code</b><p>Click the pencil on the Code Block. Set Mode to HTML and leave Display Source off. Delete the sample text in the box, then paste the page code from the <a href="#pages">list below</a> (use the Copy page code button so nothing is cut off). Apply and save the page.</p></li>
+<li><b class="t">Fill in the SEO fields</b><p>Open the page settings (gear icon), go to SEO, and paste the SEO title and SEO description listed with that page. For test versions you may not keep (the B and C versions), switch on Hide page from search results.</p></li>
+<li><b class="t">Look at it logged out</b><p>Squarespace turns scripts off while you are logged in, so inside the editor the page shows without the HubSpot form and the buttons do nothing. That is expected. Open the page in a private browser window, or use Preview in Safe Mode, and run the <a href="#test">test list</a>.</p></li>
+</ol>
+<div class="box blue"><p><b>Plan check:</b> Squarespace only runs scripts in Code Blocks on the Core, Plus and Advanced plans. Freelife's current ad pages already run a HubSpot script from a Code Block, so the site's plan covers this.</p></div>
+
+<h2 id="pages">The 10 pages</h2>
+<p>Each card has the code for one page, its SEO fields and a link to the approved design so you can compare.</p>
+
+<article class="card" id="p-queer-women">
+  <div class="card-head"><span class="n">1</span><div><h3>Queer Women</h3>
+  <p class="sub">Replaces the page the ad points to today: <code>freelifebh.com/hello-therapy-for-queer-women</code></p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/queer-women.txt">Copy page code</button>
+  <a class="btn" href="code/queer-women.txt" download="freelife-queer-women.txt">Download as a file</a>
+  <a class="btn ghost" href="../queer-women/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">61 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Therapy for Queer Women in Chicago | Freelife Behavioral Health</span><button class="mini" data-copy="Therapy for Queer Women in Chicago | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Therapy for lesbian, bi, queer and trans women in Chicago and online across Illinois. Individual and couples therapy from LGBTQ+ professionals.</span><button class="mini" data-copy="Therapy for lesbian, bi, queer and trans women in Chicago and online across Illinois. Individual and couples therapy from LGBTQ+ professionals.">Copy</button></dd>
+    
+  </dl>
+</article>
+
+<article class="card" id="p-lgbtq">
+  <div class="card-head"><span class="n">2</span><div><h3>LGBTQ+</h3>
+  <p class="sub">Replaces the page the ad points to today: <code>freelifebh.com/hello-lgbtq-therapy</code></p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/lgbtq.txt">Copy page code</button>
+  <a class="btn" href="code/lgbtq.txt" download="freelife-lgbtq.txt">Download as a file</a>
+  <a class="btn ghost" href="../lgbtq/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">67 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>LGBTQ+ Therapists in Chicago | Freelife Behavioral Health</span><button class="mini" data-copy="LGBTQ+ Therapists in Chicago | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>LGBTQ+ therapy in Chicago and online across Illinois, provided by LGBTQ+ professionals. Individual and couples therapy. In network with BCBS PPO, Blue Choice PPO and Aetna PPO.</span><button class="mini" data-copy="LGBTQ+ therapy in Chicago and online across Illinois, provided by LGBTQ+ professionals. Individual and couples therapy. In network with BCBS PPO, Blue Choice PPO and Aetna PPO.">Copy</button></dd>
+    
+  </dl>
+</article>
+
+<article class="card" id="p-fnd">
+  <div class="card-head"><span class="n">3</span><div><h3>FND</h3>
+  <p class="sub">Replaces the page the ad points to today: <code>freelifebh.com/start-functional-neurological-disorder-therapy</code></p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/fnd.txt">Copy page code</button>
+  <a class="btn" href="code/fnd.txt" download="freelife-fnd.txt">Download as a file</a>
+  <a class="btn ghost" href="../fnd/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">60 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>FND Therapy in Chicago and Illinois | Freelife Behavioral Health</span><button class="mini" data-copy="FND Therapy in Chicago and Illinois | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Therapy for Functional Neurological Disorder (FND) in Chicago and online across Illinois. CBT for FND, POTS, PPPD and post-concussion symptoms.</span><button class="mini" data-copy="Therapy for Functional Neurological Disorder (FND) in Chicago and online across Illinois. CBT for FND, POTS, PPPD and post-concussion symptoms.">Copy</button></dd>
+    
+  </dl>
+</article>
+
+<article class="card" id="p-gay-men-a">
+  <div class="card-head"><span class="n">4</span><div><h3>Gay Men's Therapy (version A)</h3>
+  <p class="sub">Replaces the page the ad points to today: <code>freelifebh.com/hello-therapy-for-gay-men</code></p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/gay-men-a.txt">Copy page code</button>
+  <a class="btn" href="code/gay-men-a.txt" download="freelife-gay-men-a.txt">Download as a file</a>
+  <a class="btn ghost" href="../gay-men-a/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">64 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Therapy for Gay Men in Chicago | Freelife Behavioral Health</span><button class="mini" data-copy="Therapy for Gay Men in Chicago | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Therapy for gay men in Chicago and online across Illinois, from a practice run by LGBTQ+ professionals. In network with BCBS PPO, Blue Choice PPO, Aetna PPO and MyBlue Plus POS.</span><button class="mini" data-copy="Therapy for gay men in Chicago and online across Illinois, from a practice run by LGBTQ+ professionals. In network with BCBS PPO, Blue Choice PPO, Aetna PPO and MyBlue Plus POS.">Copy</button></dd>
+    
+  </dl>
+</article>
+
+<article class="card" id="p-gay-men-b">
+  <div class="card-head"><span class="n">5</span><div><h3>Gay Men's Therapy (version B)</h3>
+  <p class="sub">New page. It needs a new URL and a new final URL in Google Ads.</p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/gay-men-b.txt">Copy page code</button>
+  <a class="btn" href="code/gay-men-b.txt" download="freelife-gay-men-b.txt">Download as a file</a>
+  <a class="btn ghost" href="../gay-men-b/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">65 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Gay Therapists in Chicago | Freelife Behavioral Health</span><button class="mini" data-copy="Gay Therapists in Chicago | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Meet gay and queer therapists in Chicago. In-person sessions in Lakeview and online therapy across Illinois. Free consultation.</span><button class="mini" data-copy="Meet gay and queer therapists in Chicago. In-person sessions in Lakeview and online therapy across Illinois. Free consultation.">Copy</button></dd>
+    
+  </dl>
+</article>
+
+<article class="card" id="p-kink-a">
+  <div class="card-head"><span class="n">6</span><div><h3>Kink (version A)</h3>
+  <p class="sub">Replaces the page the ad points to today: <code>freelifebh.com/hello-kink-positive-therapy</code></p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/kink-a.txt">Copy page code</button>
+  <a class="btn" href="code/kink-a.txt" download="freelife-kink-a.txt">Download as a file</a>
+  <a class="btn ghost" href="../kink-a/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">62 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Kink-Friendly Therapists in Chicago | Freelife Behavioral Health</span><button class="mini" data-copy="Kink-Friendly Therapists in Chicago | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Kink-friendly, kink-aware therapists in Chicago and online across Illinois. Therapy for kinky, poly and non-monogamous adults. Free consultation.</span><button class="mini" data-copy="Kink-friendly, kink-aware therapists in Chicago and online across Illinois. Therapy for kinky, poly and non-monogamous adults. Free consultation.">Copy</button></dd>
+    
+  </dl>
+</article>
+
+<article class="card" id="p-kink-b">
+  <div class="card-head"><span class="n">7</span><div><h3>Kink (version B)</h3>
+  <p class="sub">New page. It needs a new URL and a new final URL in Google Ads.</p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/kink-b.txt">Copy page code</button>
+  <a class="btn" href="code/kink-b.txt" download="freelife-kink-b.txt">Download as a file</a>
+  <a class="btn ghost" href="../kink-b/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">65 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Kink and Poly Friendly Therapists in Illinois | Freelife Behavioral Health</span><button class="mini" data-copy="Kink and Poly Friendly Therapists in Illinois | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Kink and poly friendly therapists in Chicago and online across Illinois, for you and your partners. Therapy for open, polyamorous and non-monogamous relationships.</span><button class="mini" data-copy="Kink and poly friendly therapists in Chicago and online across Illinois, for you and your partners. Therapy for open, polyamorous and non-monogamous relationships.">Copy</button></dd>
+    
+  </dl>
+</article>
+
+<article class="card" id="p-trans-a">
+  <div class="card-head"><span class="n">8</span><div><h3>Transgender therapy (version A)</h3>
+  <p class="sub">New page. It needs a new URL and a new final URL in Google Ads.</p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/trans-a.txt">Copy page code</button>
+  <a class="btn" href="code/trans-a.txt" download="freelife-trans-a.txt">Download as a file</a>
+  <a class="btn ghost" href="../trans-a/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">65 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Transgender Therapy in Chicago and Illinois | Freelife Behavioral Health</span><button class="mini" data-copy="Transgender Therapy in Chicago and Illinois | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Transgender and gender-affirming therapy for trans and nonbinary adults in Chicago and online across Illinois, from a queer-run practice. Free consultation.</span><button class="mini" data-copy="Transgender and gender-affirming therapy for trans and nonbinary adults in Chicago and online across Illinois, from a queer-run practice. Free consultation.">Copy</button></dd>
+    <dt>Note</dt><dd><span>This page promises visitors a place for the name they go by and their pronouns, so its form card has two extra boxes above the HubSpot form. What a visitor types there is added to the HubSpot message field.</span></dd>
+  </dl>
+</article>
+
+<article class="card" id="p-trans-b">
+  <div class="card-head"><span class="n">9</span><div><h3>Transgender therapy (version B)</h3>
+  <p class="sub">New page. It needs a new URL and a new final URL in Google Ads.</p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/trans-b.txt">Copy page code</button>
+  <a class="btn" href="code/trans-b.txt" download="freelife-trans-b.txt">Download as a file</a>
+  <a class="btn ghost" href="../trans-b/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">67 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Gender Therapists in Illinois | Freelife Behavioral Health</span><button class="mini" data-copy="Gender Therapists in Illinois | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>See a gender therapist in Chicago or online across Illinois. Gender identity therapy for adults who are questioning, exploring or settled. Free consultation.</span><button class="mini" data-copy="See a gender therapist in Chicago or online across Illinois. Gender identity therapy for adults who are questioning, exploring or settled. Free consultation.">Copy</button></dd>
+    <dt>Note</dt><dd><span>This page promises visitors a place for the name they go by and their pronouns, so its form card has two extra boxes above the HubSpot form. What a visitor types there is added to the HubSpot message field.</span></dd>
+  </dl>
+</article>
+
+<article class="card" id="p-trans-c">
+  <div class="card-head"><span class="n">10</span><div><h3>Transgender therapy (version C)</h3>
+  <p class="sub">New page. It needs a new URL and a new final URL in Google Ads.</p></div></div>
+  <div class="row"><button class="btn primary" data-copy-file="code/trans-c.txt">Copy page code</button>
+  <a class="btn" href="code/trans-c.txt" download="freelife-trans-c.txt">Download as a file</a>
+  <a class="btn ghost" href="../trans-c/" target="_blank" rel="noopener">See the approved design</a>
+  <span class="size">66 KB of the 400 KB a Code Block allows</span></div>
+  <dl>
+    <dt>SEO title</dt><dd><span>Trans-Affirming Therapists in Chicago | Freelife Behavioral Health</span><button class="mini" data-copy="Trans-Affirming Therapists in Chicago | Freelife Behavioral Health">Copy</button></dd>
+    <dt>SEO description</dt><dd><span>Find a transgender-affirming therapist in Chicago. Therapy for trans women, trans men and nonbinary adults, in person or online across Illinois.</span><button class="mini" data-copy="Find a transgender-affirming therapist in Chicago. Therapy for trans women, trans men and nonbinary adults, in person or online across Illinois.">Copy</button></dd>
+    <dt>Note</dt><dd><span>This page promises visitors a place for the name they go by and their pronouns, so its form card has two extra boxes above the HubSpot form. What a visitor types there is added to the HubSpot message field.</span></dd>
+  </dl>
+</article>
+
+<h2 id="menu">The Squarespace menu</h2>
+<div class="box green"><p><b>You do not need to change any Squarespace setting.</b> The pasted code hides the Squarespace header (logo and menu) and the Squarespace footer on the page it sits on. Every other page on the site keeps its menu. The landing page shows its own bar instead: the Freelife logo, the phone number and a Get started button that stays at the top while you scroll, plus a Call and Get started bar at the bottom on phones.</p></div>
+<p>This is the line that does it. It is near the end of the <code>&lt;style&gt;</code> part of every page's code, under the comment that starts "Squarespace fit":</p>
+<pre>#header,.header-announcement-bar-wrapper,#footer-sections{display:none!important}</pre>
+<p><b>To keep the Squarespace footer</b> on a page, delete <code>,#footer-sections</code> from that line. <b>To bring the menu back</b>, delete the whole line.</p>
+<p><b>Optional, only if you see the old menu flash for a moment while the page loads:</b> open that page's settings, go to Advanced, and paste this into Page Header Code Injection. It does the same job a little earlier in the page load.</p>
+<pre id="hide-snippet">&lt;style&gt;#header,.header-announcement-bar-wrapper,#footer-sections{display:none!important}&lt;/style&gt;</pre>
+<p><button class="btn" data-copy="&lt;style&gt;#header,.header-announcement-bar-wrapper,#footer-sections{display:none!important}&lt;/style&gt;">Copy this snippet</button></p>
+<p>Use the page's own settings for this. Do not paste it into the site-wide Code Injection under the website settings, because that would hide the menu on every page of the site.</p>
+
+<h2 id="live">Going live</h2>
+<p>Ads point at five pages today. There are two ways to switch each one, and you can mix them.</p>
+<table><tr><th>Option</th><th>How</th><th>Ads change needed</th></tr>
+<tr><td><b>Keep the URL</b> (simplest for ads)</td><td>Duplicate the current page first so there is a backup. On the original, delete its sections, then add the one section and Code Block as above.</td><td>None. The ad URL stays the same.</td></tr>
+<tr><td><b>New URL</b> (best for testing A against B)</td><td>Build the new page under Not Linked with a new slug and leave the current page alone.</td><td>Change the ad group's final URL in Google Ads once the page passes the test list.</td></tr></table>
+<p style="margin-top:14px">Where ads point today:</p>
+<table><tr><th>Ad group</th><th>Current final URL</th><th>New page or pages</th></tr>
+<tr><td>Queer Women</td><td><code>/hello-therapy-for-queer-women</code></td><td>Queer Women</td></tr>
+<tr><td>LGBTQ+</td><td><code>/hello-lgbtq-therapy</code></td><td>LGBTQ+</td></tr>
+<tr><td>FND</td><td><code>/start-functional-neurological-disorder-therapy</code></td><td>FND</td></tr>
+<tr><td>Gay Men's Therapy</td><td><code>/hello-therapy-for-gay-men</code></td><td>Gay Men A or B</td></tr>
+<tr><td>Kink</td><td><code>/hello-kink-positive-therapy</code></td><td>Kink A or B</td></tr>
+<tr><td>Transgender (new ad group)</td><td>None yet</td><td>Trans A, B or C, each on a new URL</td></tr></table>
+<p style="margin-top:10px">Which A, B or C version goes to which ad group is the account lead's call. Suggested slugs for new URLs follow the site's pattern, for example <code>/hello-transgender-therapy</code>, <code>/hello-gender-therapist</code> and <code>/hello-trans-affirming-therapist</code>.</p>
+
+<h2 id="test">Test list (logged out, once per page)</h2>
+<div class="box plain"><ul class="check">
+<li>The Squarespace menu and footer are gone, and the Freelife bar with the phone number and Get started button stays at the top as you scroll.</li>
+<li>The page runs edge to edge with no white margins at the sides.</li>
+<li>Photos and therapist headshots load.</li>
+<li>Tapping an answer at the top, an insurance plan, an "Add to my note" button or an "Ask for" button, then scrolling to the form, shows that choice already filled in on the HubSpot form.</li>
+<li>Get started buttons jump down to the form. Phone links start a call on a phone.</li>
+<li>On a phone, the Call and Get started bar sits at the bottom of the screen.</li>
+<li>Send one test lead. You should land on <code>freelifebh.com/thank-you</code>, and the contact should appear in HubSpot with the message and insurance filled in. Delete the test contact afterwards.</li>
+</ul></div>
+
+<h2 id="know">Good to know</h2>
+<div class="box plain">
+<p><b>The form is Freelife's existing HubSpot form</b>, the same one on the current ad pages, sitting inside the designed form card. Submissions, notifications, the redirect to <code>/thank-you</code> and conversion tracking are unchanged. Its fields are HubSpot's: first name, last name, phone, email and the message are required. Any change to the questions is made in HubSpot, not in this code.</p>
+<p><b>To use a different HubSpot form on a page</b>, find this line near the bottom of the code and change the form ID:</p>
+<pre>var HS={portalId:"48258846",formId:"fddc98ce-de7c-44c3-8acd-26d9108522e5"};</pre>
+<p><b>Fonts.</b> The pages use Kepler, the font the Freelife site already loads from Adobe Fonts through Squarespace. Nothing to install.</p>
+<p><b>Images.</b> The logo, photos and headshots load from Freelife's own Squarespace image library, where they already live. If someone removes one of those images from the site's asset library, it will also disappear from these pages.</p>
+<p><b>Phone number.</b> Every page uses (908) 229-3578, the number on the current ad pages. To change it, find and replace both <code>(908) 229-3578</code> and <code>+19082293578</code> in the code before pasting.</p>
+<p><b>Editing copy later.</b> The text is plain HTML between the <code>&lt;div id="fl-lp"&gt;</code> line and the first <code>&lt;script&gt;</code> line. Small wording edits can be made right in the Code Block.</p>
+<p><b>One Code Block per page.</b> Do not paste two of these pages into the same Squarespace page.</p>
+</div>
+
+<h2 id="fix">If something looks off</h2>
+<table><tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>No form, and buttons do nothing</td><td>You are logged in to Squarespace. Check in a private window. If it still happens logged out, turn off any ad blocker and reload.</td></tr>
+<tr><td>The code shows as text on the page</td><td>In the Code Block, set Mode to HTML and turn Display Source off.</td></tr>
+<tr><td>White margins around the page, or the Squarespace menu is showing</td><td>The paste was cut short. Clear the Code Block and paste again with the Copy page code button. The code should start with <code>&lt;!-- Freelife landing page</code> and end with <code>&lt;/script&gt;</code>.</td></tr>
+<tr><td>The Code Block is hard to select in the editor</td><td>Use the option to disable scripts in preview, then edit the block.</td></tr>
+<tr><td>Anything else</td><td>Send the page URL and a screenshot to the LMR team and we will adjust the code.</td></tr></table>
+
+<footer>Prepared by LMR for the Freelife web hand-off. Squarespace 7.1. Code Block limits and plan rules are from Squarespace's help article "Add custom code to a page with code blocks".</footer>
+</main>
+<script>
+(function(){
+  function done(b,t){var o=b.textContent;b.textContent=t;b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1800)}
+  function put(text,b){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(b,'Copied')},function(){fallback(text,b)})}else fallback(text,b)
+  }
+  function fallback(text,b){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(b,'Copied')}catch(e){done(b,'Copy failed, use Download')}ta.remove()}
+  var cache={};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-file]'),function(b){var f=b.dataset.copyFile;fetch(f).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){cache[f]=t}).catch(function(){})});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy],[data-copy-file]');if(!b)return;
+    if(b.dataset.copy!==undefined){put(b.dataset.copy,b);return}
+    var f=b.dataset.copyFile;
+    if(cache[f]){put(cache[f],b);return}
+    fetch(f).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){cache[f]=t;put(t,b)}).catch(function(){done(b,'Could not load, use Download')})
+  });
+})();
+</script></body></html>
