@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank You | Awake &amp; Rooted</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://start.awakeandrootedwellness.com/thank-you">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://static.wixstatic.com">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="assets/lp.css">
+<script>
+(function () {
+  var LIVE_HOST = "start.awakeandrootedwellness.com"; // must equal "host" in clients/sites.json
+  var GOOGLE_TAG_ID = "AW-XXXXXXXXXX";      // the client's Google Ads tag id (LMR's standard)
+  var GTM_ID = "";                          // only if this client uses Tag Manager instead: "GTM-XXXXXXX"
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var hasTag = /^(AW|G|GT)-/.test(GOOGLE_TAG_ID) && !/X{4}/.test(GOOGLE_TAG_ID);
+  var hasGtm = /^GTM-/.test(GTM_ID) && !/X{4}/.test(GTM_ID);
+  if (location.hostname !== LIVE_HOST || (!hasTag && !hasGtm)) {
+    window.lmrTracking = "off: this is not the live hostname, or no tag id is filled in";
+    return;
+  }
+  window.lmrTracking = "on";
+  function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  if (hasTag) {
+    load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_TAG_ID);
+    gtag("js", new Date());
+    gtag("config", GOOGLE_TAG_ID);
+  }
+  if (hasGtm) {
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    load("https://www.googletagmanager.com/gtm.js?id=" + GTM_ID);
+  }
+})();
+</script>
+<script>
+(function () {
+  var CONVERSION_SEND_TO = "AW-XXXXXXXXXX/XXXXXXXXXXXX"; // from the event snippet in the client's Google Ads
+  window.dataLayer = window.dataLayer || [];
+  // For clients on Tag Manager: their conversion tag can fire on this event.
+  window.dataLayer.push({ event: "lp_form_submit", page_path: location.pathname });
+  if (window.lmrTracking !== "on" || /X{4}/.test(CONVERSION_SEND_TO)) return;
+  gtag("event", "conversion", { send_to: CONVERSION_SEND_TO });
+})();
+</script>
+<style>
+.ty{background:var(--brand);color:#fff;text-align:center;padding:72px 0 64px}
+.ty h1{color:#fff;font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
+.ty p{color:#e3ecf4;font-size:18.5px;max-width:56ch;margin:0 auto}
+.ty .tick{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 22px}
+.ty .tick svg{width:30px;height:30px;stroke:#fff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.next{max-width:760px;margin:0 auto}
+.next ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px;counter-reset:n}
+.next li{counter-increment:n;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 64px;position:relative}
+.next li::before{content:counter(n);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
+.next li h3{font-size:19px;margin-bottom:4px}
+.next li p{margin:0;color:var(--mute)}
+.next .cta-row{margin-top:26px;justify-content:center}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar__in">
+ <a class="brand" href="./"><img src="https://static.wixstatic.com/media/552520_717620898f1542398095c761f8a9f7e7~mv2.png/v1/fill/w_92,h_92,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/552520_717620898f1542398095c761f8a9f7e7~mv2.png" alt="Awake &amp; Rooted Wellness &amp; Recovery logo" width="46" height="46"><span><b>Awake &amp; Rooted</b><small>Wellness &amp; Recovery</small></span></a>
+ <div class="topbar__right"><a class="tel" href="tel:+14435712279">443-571-2279</a></div>
+</div></header>
+
+<main id="top">
+<section class="ty"><div class="wrap">
+ <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+ <h1>Thank you. We have your request.</h1>
+ <p>Reaching out takes effort, and we're glad you did. Our goal is to respond within one business day, if not the same day.</p>
+</div></section>
+
+<section class="sec--paper"><div class="wrap next">
+ <p class="eyebrow">What happens next</p>
+ <h2>You'll hear from a real person on our team</h2>
+ <ol>
+  <li><h3>We contact you</h3><p>Someone from our administrative and care coordination team reaches out using the details you sent.</p></li>
+  <li><h3>We answer your questions</h3><p>That includes helping verify your insurance benefits before anything is scheduled.</p></li>
+  <li><h3>You decide what comes next</h3><p>Your free consultation comes with no commitment.</p></li>
+ </ol>
+ <p class="cta-row"><a class="btn btn--accent" href="tel:+14435712279">Call 443-571-2279</a></p>
+</div></section>
+</main>
+<div class="crisis"><div class="wrap"><b>If you or someone you love is in crisis,</b> call or text <a href="tel:988"><b>988</b></a>, the Suicide &amp; Crisis Lifeline, any time. For a medical emergency, call 911.</div></div>
+<footer><div class="wrap"><span class="tagline">Wellness starts where awareness begins.</span>Awake &amp; Rooted Wellness &amp; Recovery, LLC. Virtual counseling by secure video. Licensed in Maryland, Virginia, Alaska, Texas and Florida. <a href="mailto:info@awakeandrootedwellness.com">info@awakeandrootedwellness.com</a></div></footer>
+<script src="assets/lp.js"></script>
+<script>
+(function () {
+  var LIVE_HOST = "start.awakeandrootedwellness.com"; // same value as in tracking-head.html
+  var HS_TRACKING_SRC = "PASTE-SRC-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  var HS_SCRIPT_ID = "PASTE-ID-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  if (location.hostname !== LIVE_HOST || /^PASTE-/.test(HS_TRACKING_SRC)) return;
+  var s = document.createElement("script");
+  s.async = true; s.defer = true; s.type = "text/javascript";
+  if (!/^PASTE-/.test(HS_SCRIPT_ID)) s.id = HS_SCRIPT_ID;
+  s.src = HS_TRACKING_SRC;
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

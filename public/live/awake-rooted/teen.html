@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teen Therapist Online | Therapy for Teens and Teen Counseling | Awake &amp; Rooted</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://start.awakeandrootedwellness.com/teen">
+<meta name="description" content="A teen therapist by secure video. Therapy for teens and teen counseling after school and in the evening, with parents kept in the loop. Free consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://static.wixstatic.com">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="assets/lp.css">
+<script>
+(function () {
+  var LIVE_HOST = "start.awakeandrootedwellness.com"; // must equal "host" in clients/sites.json
+  var GOOGLE_TAG_ID = "AW-XXXXXXXXXX";      // the client's Google Ads tag id (LMR's standard)
+  var GTM_ID = "";                          // only if this client uses Tag Manager instead: "GTM-XXXXXXX"
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var hasTag = /^(AW|G|GT)-/.test(GOOGLE_TAG_ID) && !/X{4}/.test(GOOGLE_TAG_ID);
+  var hasGtm = /^GTM-/.test(GTM_ID) && !/X{4}/.test(GTM_ID);
+  if (location.hostname !== LIVE_HOST || (!hasTag && !hasGtm)) {
+    window.lmrTracking = "off: this is not the live hostname, or no tag id is filled in";
+    return;
+  }
+  window.lmrTracking = "on";
+  function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  if (hasTag) {
+    load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_TAG_ID);
+    gtag("js", new Date());
+    gtag("config", GOOGLE_TAG_ID);
+  }
+  if (hasGtm) {
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    load("https://www.googletagmanager.com/gtm.js?id=" + GTM_ID);
+  }
+})();
+</script>
+<style>
+.hero{background:linear-gradient(180deg,#e4f1f9 0%,var(--cream) 100%);padding:44px 0 58px;position:relative;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+@media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:24px}}
+.hero h1{font-size:clamp(32px,4.3vw,50px);margin-bottom:14px}
+.hero h1 span{color:var(--brand-d);font-style:italic;font-weight:500}
+.hero .lede{font-size:18.5px;max-width:58ch}
+.hero .call{font-size:16px;margin-top:14px}
+.hero .call a{font-weight:800;color:var(--deep)}
+.sprout{position:absolute;left:-30px;bottom:-10px;width:220px;opacity:.18;pointer-events:none}
+@media (max-width:900px){.sprout{display:none}}
+/* step form */
+.steps-form .bar{display:flex;gap:6px;margin-bottom:14px}
+.steps-form .bar i{flex:1;height:6px;border-radius:6px;background:#e5dccb}
+.steps-form .bar i.on{background:var(--brand)}
+.steps-form .q{font-family:Lora,serif;font-size:21px;color:var(--deep);margin:0 0 12px;font-weight:600}
+.step{display:none}.step.on{display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:440px){.opts{grid-template-columns:1fr}}
+.opt{all:unset;cursor:pointer;border:1.5px solid #cbbfa8;border-radius:12px;padding:12px 14px;font-weight:700;color:var(--deep);background:#fff;line-height:1.3}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:#eaf4fb;box-shadow:inset 0 0 0 1px var(--brand)}
+.step.on{animation:fadein .3s ease}
+.steps-form .bar i{transition:background .3s}
+.sprout{animation:sway 9s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.nav .back{all:unset;cursor:pointer;color:var(--mute);font-weight:700;font-size:15px}
+.nav .btn{width:auto}
+.summary{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-bottom:12px}
+/* see vs underneath */
+.pairs{display:grid;gap:10px;margin-top:22px}
+.pair{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.pair .see{font-weight:800;color:var(--deep)}
+.pair .arrow{color:var(--accent);font-size:22px;text-align:center}
+.pair .under{color:var(--mute);font-style:italic;font-family:Lora,serif}
+@media (max-width:620px){.pair{grid-template-columns:1fr}.pair .arrow{text-align:left;transform:rotate(90deg);width:20px}}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+@media (max-width:900px){.loop{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.loop{grid-template-columns:1fr}}
+.loop .card{border-top:5px solid var(--brand)}
+.loop .card:nth-child(2){border-top-color:var(--accent)}.loop .card:nth-child(3){border-top-color:#068fd0}.loop .card:nth-child(4){border-top-color:var(--deep)}
+.loop .who{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.day{background:var(--brand);color:#dce5ec}
+.day h2{color:#fff}.day .eyebrow{color:var(--sun)}
+.day__grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+@media (max-width:820px){.day__grid{grid-template-columns:1fr}}
+.clock{display:grid;gap:10px}
+.clock div{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid #1d4a72;border-radius:12px;padding:12px 16px}
+.clock b{font-family:Lora,serif;font-size:20px;color:var(--sun)}
+.day .confirm{background:#fff3c4}
+.band{background:var(--brand);color:#fff;text-align:center}
+.band h2{color:#fff}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar__in">
+ <a class="brand" href="#top"><img src="https://static.wixstatic.com/media/552520_717620898f1542398095c761f8a9f7e7~mv2.png/v1/fill/w_92,h_92,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/552520_717620898f1542398095c761f8a9f7e7~mv2.png" alt="Awake &amp; Rooted Wellness &amp; Recovery logo" width="46" height="46"><span><b>Awake &amp; Rooted</b><small>Wellness &amp; Recovery</small></span></a>
+ <div class="topbar__right"><a class="tel" href="tel:+14435712279">443-571-2279</a><a class="btn btn--sm" href="#checkin">Start the check-in</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <svg class="sprout" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="#01294b" stroke-width="5" stroke-linecap="round"><path d="M100 140V30"/><path d="M100 80c0-30 24-46 58-46 0 30-24 46-58 46z"/><path d="M100 104c0-25-20-38-50-38 0 25 20 38 50 38z"/><path d="M0 140h200"/><path d="M100 140c0 30-40 40-90 60"/><path d="M100 140c0 40-15 70-40 110"/><path d="M100 140v110"/><path d="M100 140c0 40 15 70 40 110"/><path d="M100 140c0 30 40 40 90 60"/></g></svg>
+ <div class="wrap hero__grid">
+ <div>
+  <p class="eyebrow">For parents and caregivers</p>
+  <h1>A Teen Therapist Online, <span>with parents in the loop</span></h1>
+  <p class="lede">Looking for a teen therapist? Awake &amp; Rooted offers therapy for teens and teen counseling by secure video. Teens often show stress before they can say it. When your teen is pulling away, acting out or carrying more than they can put into words, a therapist helps them talk, and helps you understand how to support them, with sessions after school and in the evening.</p>
+  <ul class="facts facts--light">
+   <li>Teens, kids and families</li><li>After-school and evening times</li><li>Medicaid and major insurance plans</li><li>Free consultation</li>
+  </ul>
+  <p class="call">Want to talk to a person first? Call <a href="tel:+14435712279">443-571-2279</a></p>
+ </div>
+
+ <div class="form steps-form" id="checkin" aria-label="Family check-in" role="group" data-lp-answers>
+  <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="step on" data-step="1">
+   <p class="q">Who is this for?</p>
+   <div class="opts" data-single data-key="who">
+    <button type="button" class="opt" aria-pressed="false">My teen (13 to 17)</button>
+    <button type="button" class="opt" aria-pressed="false">My child (6 to 12)</button>
+    <button type="button" class="opt" aria-pressed="false">Our whole family</button>
+    <button type="button" class="opt" aria-pressed="false">Me (I'm 18 or older)</button>
+   </div>
+  </div>
+  <div class="step" data-step="2">
+   <p class="q">What's been going on? <span class="small" style="font-family:'Nunito Sans';font-size:14px">Pick any</span></p>
+   <div class="opts" data-key="what">
+    <button type="button" class="opt" aria-pressed="false">Won't talk to us</button>
+    <button type="button" class="opt" aria-pressed="false">Anger or outbursts</button>
+    <button type="button" class="opt" aria-pressed="false">School trouble or skipping</button>
+    <button type="button" class="opt" aria-pressed="false">Anxious or withdrawn</button>
+    <button type="button" class="opt" aria-pressed="false">Grief or a big change</button>
+    <button type="button" class="opt" aria-pressed="false">Sleep or screen time</button>
+    <button type="button" class="opt" aria-pressed="false">Court, probation or school discipline</button>
+    <button type="button" class="opt" aria-pressed="false">Family conflict or divorce</button>
+   </div>
+  </div>
+  <div class="step" data-step="3">
+   <p class="q">When could sessions happen?</p>
+   <div class="opts" data-key="when">
+    <button type="button" class="opt" aria-pressed="false">Right after school</button>
+    <button type="button" class="opt" aria-pressed="false">Evenings</button>
+    <button type="button" class="opt" aria-pressed="false">Weekends</button>
+    <button type="button" class="opt" aria-pressed="false">Daytime</button>
+   </div>
+  </div>
+  <div class="step" data-step="4">
+   <p class="q">Where should we reach you?</p>
+   <div class="summary" id="sum"></div>
+   <div class="hs-slot"><div class="hs-form-frame" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
+  </div>
+  <div class="nav"><button type="button" class="back" id="back" hidden>Back</button><span class="small" id="stepTxt">Step 1 of 4</span><button type="button" class="btn btn--sm" id="next">Next</button></div>
+ </div>
+ </div>
+</section>
+
+<section class="sec--paper"><div class="wrap">
+ <p class="eyebrow">Behavior is often a message</p>
+ <h2>What you see at home, and what can sit underneath it</h2>
+ <p class="lead">Teens often show stress before they can say it. Counseling looks at your child's family, school, friendships and what has changed lately, along with the behavior itself.</p>
+ <div class="pairs">
+  <div class="pair"><span class="see">The bedroom door stays shut</span><span class="arrow" aria-hidden="true">&#8594;</span><span class="under">can sometimes be worry or low mood they don't have words for yet</span></div>
+  <div class="pair"><span class="see">Blow-ups over small things</span><span class="arrow" aria-hidden="true">&#8594;</span><span class="under">can sometimes be stress that has nowhere else to go</span></div>
+  <div class="pair"><span class="see">Grades slipping, skipping class</span><span class="arrow" aria-hidden="true">&#8594;</span><span class="under">can sometimes be trouble with friends, focus or something at school</span></div>
+  <div class="pair"><span class="see">Up all night on their phone</span><span class="arrow" aria-hidden="true">&#8594;</span><span class="under">can sometimes be a way to avoid thoughts that feel heavier at night</span></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <p class="eyebrow">What makes us different</p>
+ <h2>Why parents choose <em>Awake &amp; Rooted</em></h2>
+ <div class="why" data-why>
+  <div class="why__list">
+   <details name="why" data-ph="m" open><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M12 11c-3 2-5 5-5 9M12 11c3 2 5 5 5 9M12 11v10M4 8h16"/></svg></span><span>We look at your whole situation</span></summary><div class="why__body"><p>We ask about your sleep, your family, your work and what has changed lately before we talk about symptoms. Money, culture and circumstance are part of the story, and your plan is built around the life you have.</p><p>We start with your life. The diagnosis is one part of it.</p></div></details>
+   <details name="why" data-ph="j"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><span>Help that reaches past the session</span></summary><div class="why__body"><p>Stress about housing, work or benefits follows you into every session. Juanita, our Client Support &amp; Care Coordination Specialist, helps clients find publicly available resources for affordable housing, employment, Medicaid and SNAP, food assistance, identification documents and technology access, and connects them with community organizations.</p><p>If something outside of counseling is making things harder, tell us. Juanita's support is nonclinical, and resource availability varies by location and individual eligibility.</p></div></details>
+   <details name="why" data-ph="j"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span>Affordable care through Medicaid and major insurance plans</span></summary><div class="why__body"><div class="ins"><span>Maryland Medicaid<small>All HealthChoice plans</small></span><span>Virginia Medicaid<small>All Medicaid health plans</small></span><span>Cigna<small>Maryland and Virginia</small></span><span>Aetna<small>Maryland</small></span><span>CareFirst<small>Maryland</small></span><span>UnitedHealthcare / Optum Behavioral Health<small>Maryland</small></span></div><p>Good counseling should be within reach. Our team can help you verify your insurance benefits before you begin treatment. Copays, deductibles, referral requirements and out-of-pocket expenses vary by plan.</p><p>Plan not listed? Ask us anyway. Self-pay options are available in every state we serve.</p></div></details>
+   <details name="why" data-ph="m"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span>No judgment, wherever you're starting</span></summary><div class="why__body"><p>Anger, family chaos, a court date, a rough year. We've heard it, and we don't flinch. You'll be treated as a whole person with a life and a story.</p><p>We're warm and we're direct. You'll leave sessions with something you can use that week.</p></div></details>
+   <details name="why" data-ph="m"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>An experienced founder, licensed in five states</span></summary><div class="why__body"><p>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC, has more than a decade of experience in community mental health, crisis work and youth therapy. He is licensed in Maryland (LCPC, LCADC), Virginia (LPC), Alaska (LPC), Florida (LMHC) and Texas (LPC).</p><p>Holding two Maryland licenses means that when stress, mood and coping habits are tangled together, one counselor can work on all of it.</p></div></details>
+   <details name="why" data-ph="n"><summary><span class="why__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c3 0 4.5 2 4.5 5"/></svg></span><span>A team with more than one background</span></summary><div class="why__body"><p>Malcolm sees clients in all five states. In Maryland, Najla Abdullah, BSW, ADT, also works with clients. She brings more than six years of group work and women's wellness, so Maryland clients can ask for the person whose background fits them best.</p></div></details>
+  </div>
+  <div class="why__photo">
+   <figure data-ph="j"><img src="assets/juanita.webp" alt="Juanita Broadnax, Client Support &amp; Care Coordination Specialist" width="500" height="400" loading="lazy"><figcaption>Juanita Broadnax<small>Client Support &amp; Care Coordination Specialist</small></figcaption></figure>
+   <figure data-ph="m" class="on"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC" width="500" height="400" loading="lazy"><figcaption>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC<small>Founder and Clinical Director</small></figcaption></figure>
+   <figure data-ph="n"><img src="https://static.wixstatic.com/media/f83e2b_4d838d3193884402b89a5fe706e9a8f9~mv2.jpg/v1/crop/x_0,y_240,w_2400,h_1920/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d4ab2e38-7bd8-4da6-9a19-85d6e4de46e3_edited.jpg" alt="Najla Abdullah, BSW, ADT" width="500" height="400" loading="lazy"><figcaption>Najla Abdullah, BSW, ADT<small>Chief Operating Officer. Sees clients in Maryland.</small></figcaption></figure>
+  </div>
+ </div>
+ <p class="cta-row"><a class="btn btn--accent" href="#checkin">Start the check-in</a><a class="tel" href="tel:+14435712279">or call 443-571-2279</a></p>
+</div></section>
+
+<section class="sec--teal"><div class="wrap">
+ <p class="eyebrow">For parents on the fence</p>
+ <h2>Is it time to call a <em>teen therapist</em>?</h2>
+ <p class="lead">Tick anything that's true right now. This is a conversation starter and not a diagnosis.</p>
+ <div class="checks" data-checks data-carry data-none="Tick anything that's true for your family." data-some="You ticked {n}. That's enough to make a free consultation worth it.">
+  <label class="check"><input type="checkbox"><span>It has lasted more than a couple of weeks</span></label>
+  <label class="check"><input type="checkbox"><span>It's showing up at school as well as at home</span></label>
+  <label class="check"><input type="checkbox"><span>They've dropped friends or activities they used to like</span></label>
+  <label class="check"><input type="checkbox"><span>The whole house is walking on eggshells</span></label>
+  <label class="check"><input type="checkbox"><span>What used to work as a parent has stopped working</span></label>
+  <label class="check"><input type="checkbox"><span>Your gut says something is off</span></label>
+  <p class="checks__out" role="status"><span></span><a class="btn btn--accent btn--sm" href="#checkin">Start the check-in</a></p>
+ </div>
+ <p class="small" style="margin-top:12px">If your teen talks about hurting themselves, call or text 988 right away.</p>
+</div></section>
+
+<section><div class="wrap">
+ <p class="eyebrow">How parents fit in</p>
+ <h2>Your teen gets their own space, and <em>you stay in the loop</em></h2>
+ <p class="lead">At the start, we explain to both of you what stays between your teen and their counselor and what gets shared with you, including anything about safety.</p>
+ <div class="loop">
+  <div class="card"><p class="who">Parent</p><h3>You call first</h3><p>Tell us what you're seeing and ask your questions on a free consultation.</p></div>
+  <div class="card"><p class="who">Teen</p><h3>Their own sessions</h3><p>Your teen meets their counselor by video and builds trust at their own pace.</p></div>
+  <div class="card"><p class="who">Parent</p><h3>Check-ins with you</h3><p>You hear how things are going and get ideas to try at home.</p></div>
+  <div class="card"><p class="who">Family</p><h3>Family sessions</h3><p>When it helps, everyone talks together, with someone keeping it on track.</p></div>
+ </div>
+</div></section>
+
+<section class="sec--sand"><div class="wrap">
+ <p class="eyebrow">The conversation before the first session</p>
+ <h2>Talking to your teen about therapy</h2>
+ <p class="lead">Most parents worry about this part. Some sample wording, to put in your own words.</p>
+ <div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Talking to your teen about therapy">
+   <button type="button" role="tab" id="tt1" aria-controls="tp1" aria-selected="true">What to say</button>
+   <button type="button" role="tab" id="tt2" aria-controls="tp2" aria-selected="false" tabindex="-1">What to skip</button>
+   <button type="button" role="tab" id="tt3" aria-controls="tp3" aria-selected="false" tabindex="-1">If they say no</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" id="tp1" aria-labelledby="tt1"><div class="tabs__cols">
+   <div><h3>Short, calm and on their side</h3><p class="say">"I've noticed you seem stressed, and I want you to have someone who's in your corner. It's by video from your room. Try one session and tell me what you think."</p></div>
+   <div><h3>What helps</h3><ul><li>Pick a low-pressure moment, like a drive</li><li>Give them a choice in something, such as the day or time</li><li>Tell them what stays private between them and their counselor</li><li>Say that you'll be doing some of the work too</li></ul></div>
+  </div></div>
+  <div class="tabs__panel" role="tabpanel" id="tp2" aria-labelledby="tt2"><div class="tabs__cols">
+   <div><h3>Things that tend to backfire</h3><ul><li>Presenting therapy as a punishment or a consequence</li><li>Bringing it up in the middle of an argument</li><li>Comparing them to a sibling or a friend</li><li>Promising you'll hear everything they say</li></ul></div>
+   <div><h3>Try this</h3><p>Describe what you've noticed and how it worries you, then stop and listen. A teen who feels heard is more likely to give it a try.</p></div>
+  </div></div>
+  <div class="tabs__panel" role="tabpanel" id="tp3" aria-labelledby="tt3"><div class="tabs__cols">
+   <div><h3>A first no is common</h3><p>You can still do the free consultation yourself and leave with ideas to try at home. Many teens come around once the pressure is off.</p></div>
+   <div><h3>What helps</h3><ul><li>Ask what would make it easier, and take the answer seriously</li><li>Offer one session as a trial</li><li>Let them see the counselor's photo and background first</li><li>Come back to it in a week</li></ul></div>
+  </div></div>
+ </div>
+</div></section>
+
+<section class="day"><div class="wrap day__grid">
+ <div>
+  <p class="eyebrow">Built around a school day</p>
+  <h2>Therapy that fits around the school day</h2>
+  <p>Sessions happen over secure video from home, so your teen can log on from their room after school. Evening and weekend times help working parents join when they need to.</p>
+  <p>We are committed to reducing barriers to treatment. If technology is getting in the way of sessions, tell us, and we'll help your family explore available technology and accessibility resources.</p>
+ </div>
+ <div class="clock">
+  <div><b>3:30 pm</b><span>Home from school, log on from their room</span></div>
+  <div><b>6:30 pm</b><span>Evening times for working parents</span></div>
+  <div><b>Saturday</b><span>Weekend appointments available</span></div>
+ </div>
+</div></section>
+
+<section class="sec--paper"><div class="wrap">
+ <p class="eyebrow">Support that reaches past the session</p>
+ <h2>We work with the people around your child</h2>
+ <div class="grid g3" style="margin-top:20px">
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6-9 6z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg></div><h3>Schools</h3><p>We can coordinate with school counselors when you'd like us to.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/></svg></div><h3>Courts and probation</h3><p>Experience with juvenile justice, probation and court-referred youth, with documentation when needed.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Home and family needs</h3><p>Juanita helps families find publicly available resources for housing, employment, Medicaid and SNAP, food assistance and technology access.</p></div>
+ </div>
+</div></section>
+
+<section class="quote-band"><div class="wrap qb">
+ <div class="qb__ph"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, founder of Awake &amp; Rooted" width="210" height="210" loading="lazy"></div>
+ <blockquote><p class="qb__tag">Wellness starts where awareness begins</p><p>"I meet you right where you are, and walk with you <mark>until you become who you're meant to be</mark>."</p>
+ <cite>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC<small>Founder and Clinical Director, Awake &amp; Rooted</small></cite></blockquote>
+</div></section>
+<section><div class="wrap">
+ <p class="eyebrow">Who your family will meet</p>
+ <h2>The Awake &amp; Rooted team</h2>
+ <div class="team" style="margin-top:20px">
+  <article class="person"><img src="https://static.wixstatic.com/media/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg/v1/crop/x_0,y_113,w_2100,h_1680/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f83e2b_77200719db264e25b9eb1930ec600f3a~mv2.jpg" alt="Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC" width="500" height="400" loading="lazy"><div class="person__b"><h3>Malcolm Broadnax, MS, LCPC, LCADC, LPC, LMHC</h3><p class="role">Founder and Clinical Director</p><p>More than a decade of experience that includes youth therapy, crisis work and community mental health.</p><div class="tags"><span>Teens and families</span><span>Anger</span><span>Youth</span></div></div></article>
+  <article class="person"><img src="https://static.wixstatic.com/media/f83e2b_4d838d3193884402b89a5fe706e9a8f9~mv2.jpg/v1/crop/x_0,y_240,w_2400,h_1920/fill/w_500,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d4ab2e38-7bd8-4da6-9a19-85d6e4de46e3_edited.jpg" alt="Najla Abdullah, BSW, ADT" width="500" height="400" loading="lazy"><div class="person__b"><h3>Najla Abdullah, BSW, ADT</h3><p class="role">Chief Operating Officer</p><p>Leads groups and supports women's wellness, with more than six years of experience. Sees clients in Maryland.</p><div class="tags"><span>Women's wellness</span><span>Groups</span><span>Maryland</span></div></div></article>
+  <article class="person"><img src="assets/juanita.webp" alt="Juanita Broadnax" width="500" height="400" loading="lazy"><div class="person__b"><h3>Juanita Broadnax</h3><p class="role">Client Support &amp; Care Coordination Specialist</p><p>Helps parents with intake questions, scheduling and publicly available community resources.</p><div class="tags"><span>Scheduling</span><span>Resources</span></div></div></article>
+ </div>
+ <p class="cta-row"><a class="btn btn--accent" href="#checkin">Start the check-in</a><a class="tel" href="tel:+14435712279">or call 443-571-2279</a></p>
+</div></section>
+
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="grid g2" style="align-items:start;gap:34px">
+  <div>
+   <p class="eyebrow">Insurance</p>
+   <h2>Plans we accept</h2>
+   <div class="ins"><span>Maryland Medicaid<small>All HealthChoice plans</small></span><span>Virginia Medicaid<small>All Medicaid health plans</small></span><span>Cigna<small>Maryland and Virginia</small></span><span>Aetna<small>Maryland</small></span><span>CareFirst<small>Maryland</small></span><span>UnitedHealthcare / Optum Behavioral Health<small>Maryland</small></span></div>
+   <p class="small" style="margin-top:12px">Our team can help you verify your insurance benefits before you begin treatment. Copays, deductibles, referral requirements and out-of-pocket expenses vary by plan. Self-pay options are available too.</p>
+  </div>
+  <div class="faq">
+   <p class="eyebrow">Parents ask</p>
+   <details><summary>What ages do you see?</summary><p>School-age children, teens and adults, plus parents and caregivers.</p></details>
+   <details><summary>What if my teen doesn't want to go?</summary><p>That's common. Start with a consultation yourself. Many teens are more willing once they know they can log on from their own room and talk to someone who isn't judging them.</p></details>
+   <details><summary>Will you tell me what my teen says?</summary><p>We'll explain the privacy rules to both of you at the start. Your teen needs room to talk openly, and you'll still hear how things are going and anything that affects their safety.</p></details>
+   <details><summary>Does online therapy work for teens?</summary><p>For many teens video feels easier than an office. If it isn't the right fit, we'll talk with you about other options.</p></details>
+   <details><summary>How soon will someone call me back?</summary><p>Consultation requests are handled by our administrative and care coordination team, with clinical questions directed to the appropriate clinician when necessary. Our goal is to respond to all consultation requests within one business day, if not the same day.</p></details>
+   <details><summary>Can you work with probation or a court referral?</summary><p>Yes. We work with court-referred youth and families and can provide documentation when needed.</p></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="close" id="closing"><div class="wrap close__grid">
+ <div>
+  <p class="eyebrow">For parents</p>
+  <h2>Start with a free call, <em>just for you</em></h2>
+  <p class="lead">Tell us what you're seeing at home. Your teen doesn't need to be on the call.</p>
+  <ul><li>Free, with no commitment</li><li>After-school and evening sessions</li><li>You stay in the loop</li></ul>
+  <p>Prefer to talk now? <a class="tel" href="tel:+14435712279">Call 443-571-2279</a></p>
+ </div>
+ <div class="form" aria-label="Request a free parent consultation" role="group">
+  <h3>Request a free parent consultation</h3>
+  <p class="sub">Leave your name and number. Our goal is to respond within one business day, if not the same day.</p>
+  <div class="hs-slot"><div class="hs-form-frame" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
+ </div>
+</div></section>
+</main>
+
+<div class="crisis"><div class="wrap"><b>If your child is in crisis,</b> call or text <a href="tel:988"><b>988</b></a>, the Suicide &amp; Crisis Lifeline, any time. For a medical emergency, call 911.</div></div>
+<footer><div class="wrap"><span class="tagline">Wellness starts where awareness begins.</span>Awake &amp; Rooted Wellness &amp; Recovery, LLC. Virtual counseling by secure video. Licensed in Maryland, Virginia, Alaska, Texas and Florida. <a href="mailto:info@awakeandrootedwellness.com">info@awakeandrootedwellness.com</a></div></footer>
+<div class="stick"><a class="btn btn--ghost btn--sm" href="tel:+14435712279">Call</a><a class="btn btn--sm" href="#checkin">Start check-in</a></div>
+<script src="assets/lp.js"></script>
+<script>
+/* This client's own HubSpot form (portal 248391617). live.js reads this. */
+(function () {
+  var LIVE_HOST = "start.awakeandrootedwellness.com"; // must equal "host" in clients/sites.json
+  window.lpForm = {
+    host: LIVE_HOST,
+    portalId: "248391617", formId: "9385a33b-1fbe-44b7-9ed4-86dea947c212", region: "na2",
+    page: "teen",
+    // Optional. Internal name of a hidden HubSpot field that receives what the visitor tapped
+    // on the page, written as HubSpot shows it for the form, for example "0-1/lp_answers".
+    // Empty = taps are not sent.
+    answersField: ""
+  };
+})();
+</script>
+<script src="assets/live.js"></script>
+<script>
+(function(){
+ const f=document.getElementById('checkin'),steps=[...f.querySelectorAll('.step')],bars=[...f.querySelectorAll('.bar i')];
+ const next=document.getElementById('next'),back=document.getElementById('back'),txt=document.getElementById('stepTxt');let i=0;
+ f.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+  if(g.hasAttribute('data-single')){g.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');if(i===0)setTimeout(()=>go(1),180);}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');}));
+ function picks(k){return [...f.querySelectorAll(`.opts[data-key="${k}"] .opt[aria-pressed="true"]`)].map(b=>b.textContent)}
+ function go(d){i=Math.max(0,Math.min(3,i+d));steps.forEach((s,n)=>s.classList.toggle('on',n===i));bars.forEach((b,n)=>b.classList.toggle('on',n<=i));
+  back.hidden=i===0;next.hidden=i===3;txt.textContent=`Step ${i+1} of 4`;
+  if(i===3){const p=[picks('who').join(''),picks('what').join(', '),picks('when').join(', ')];
+   document.getElementById('sum').textContent=[p[0]&&('For: '+p[0]),p[1]&&('Going on: '+p[1]),p[2]&&('Times: '+p[2])].filter(Boolean).join(' · ')||'You can skip the questions. We will ask on the call.';}}
+ next.addEventListener('click',()=>go(1));back.addEventListener('click',()=>go(-1));
+})();
+</script>
+<script>
+(function () {
+  var LIVE_HOST = "start.awakeandrootedwellness.com"; // same value as in tracking-head.html
+  var HS_TRACKING_SRC = "PASTE-SRC-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  var HS_SCRIPT_ID = "PASTE-ID-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  if (location.hostname !== LIVE_HOST || /^PASTE-/.test(HS_TRACKING_SRC)) return;
+  var s = document.createElement("script");
+  s.async = true; s.defer = true; s.type = "text/javascript";
+  if (!/^PASTE-/.test(HS_SCRIPT_ID)) s.id = HS_SCRIPT_ID;
+  s.src = HS_TRACKING_SRC;
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
