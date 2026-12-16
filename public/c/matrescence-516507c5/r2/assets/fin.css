@@ -282,3 +282,4 @@ html.night .sec--plum .btn--coral:hover,html.night .final .btn--coral:hover,html
 .hero .hero__photo{border-radius:28px}
 .hero__lead>.frame{max-width:none!important;margin-top:46px!important;padding:0;background:none;border-radius:28px;box-shadow:var(--shadow)}
 .hero__lead>.frame img{aspect-ratio:3/2;border-radius:0;object-position:50% 30%}
+@media (min-width:981px){.toast{left:28px;transform:translate(0,20px)}.toast.on{transform:none}}
