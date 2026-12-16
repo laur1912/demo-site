@@ -304,7 +304,7 @@ body:not(.sqs-edit-mode-active) .page-section:has(#fl-lp) :is(.fe-block,.sqs-lay
 <div class="fl-formwrap"><p class="fl-fine" style="margin:0 0 .8em">What you tapped on this page is filled in below for you. You can edit or delete any of it.</p>
 <div class="fl-hsform" id="fl-hsform"></div>
 <noscript><p>To get started, call <a href="tel:+19082293578">(908) 229-3578</a> or email info@freelifebh.com.</p></noscript>
-<p class="fl-fine" style="margin:1em 0 0">Please do not include medical details you would not want in an email. This form is for getting in touch, not for emergencies.</p></div></div></div></section></div><footer><div class="fl-wrap fl-cols"><div><h4>Freelife Behavioral Health</h4><p>Affirming therapy for LGBTQIA+ adults and their relationships, in Chicago and online across Illinois.</p></div>
+<p class="fl-fine" style="margin:1em 0 0">Please do not include medical details you would not want in an email. This form is for getting in touch, not for emergencies.</p></div></div></section></div><footer><div class="fl-wrap fl-cols"><div><h4>Freelife Behavioral Health</h4><p>Affirming therapy for LGBTQIA+ adults and their relationships, in Chicago and online across Illinois.</p></div>
 <div><h4>Visit</h4><p>In-person sessions:<br>1300 W Belmont Ave #503, Chicago, IL 60657</p></div><div><h4>Reach us</h4><p><a href="tel:+19082293578">(908) 229-3578</a><br>info@freelifebh.com</p></div></div>
 </footer>
 <div class="fl-mbar"><a class="fl-btn fl-ghost" href="tel:+19082293578">Call</a><a class="fl-btn" href="#start">Get started</a></div>
