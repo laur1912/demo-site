@@ -44,6 +44,16 @@
     $$('[data-show="'+k+'"]').forEach(function(o){ o.textContent=v; if(o.parentElement && o.parentElement.hasAttribute('data-show-wrap')) o.parentElement.hidden=false; });
     say(v+' carried into the form');
   }
+  /* ---- insurance: tap a plan to carry it into the form ---- */
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-plan]'); if(!b) return;
+    var v=b.dataset.plan, on=b.getAttribute('aria-pressed')!=='true';
+    $$('[data-plan]').forEach(function(x){ x.setAttribute('aria-pressed', on && x.dataset.plan===v ? 'true':'false'); });
+    var f=d.getElementsByName('insurance')[0]; if(f) f.value = on ? v : '';
+    var msg = on ? v+' is added to your form. Tap it again to remove it.' : 'Tap your plan and it is added to your form.';
+    $$('[data-plan-out]').forEach(function(o){ o.textContent=msg; });
+    say(on ? v+' added to your form' : v+' removed from your form');
+  });
   var ta0=$('#f-note'); if(ta0){ ta0.addEventListener('input',function(){ ta0.dataset.touched='1'; }); }
 
   /* ---- check-in and chat: short question flows in the hero ---- */
