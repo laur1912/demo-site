@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Freelife Behavioral Health</title>
+<meta name="description" content="Affirming therapy for LGBTQIA+ adults and their relationships, in Chicago and online across Illinois.">
+<link rel="canonical" href="https://start.freelifebh.com/">
+<link rel="icon" href="assets/freelife-logo.png">
+<link rel="preload" href="assets/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fl-live.css">
+<script>
+(function () {
+  var LIVE_HOST = "start.freelifebh.com"; // must equal "host" in clients/sites.json
+  var GOOGLE_TAG_ID = "AW-XXXXXXXXXX";      // not used: Freelife runs its tags through Tag Manager
+  var GTM_ID = "GTM-TLWQM4T";                 // Freelife's own Tag Manager container, the same one on www.freelifebh.com
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var hasTag = /^(AW|G|GT)-/.test(GOOGLE_TAG_ID) && !/X{4}/.test(GOOGLE_TAG_ID);
+  var hasGtm = /^GTM-/.test(GTM_ID) && !/X{4}/.test(GTM_ID);
+  if (location.hostname !== LIVE_HOST || (!hasTag && !hasGtm)) {
+    window.lmrTracking = "off: this is not the live hostname, or no tag id is filled in";
+    return;
+  }
+  window.lmrTracking = "on";
+  function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  if (hasTag) {
+    load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_TAG_ID);
+    gtag("js", new Date());
+    gtag("config", GOOGLE_TAG_ID);
+  }
+  if (hasGtm) {
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    load("https://www.googletagmanager.com/gtm.js?id=" + GTM_ID);
+  }
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=https://www.freelifebh.com/">
+</head><body>
+<div id="fl-lp" class="fl-lp">
+<div class="fl-rainbow" aria-hidden="true"></div>
+<header class="fl-top"><div class="fl-wrap"><a class="fl-brand" href="https://www.freelifebh.com/" aria-label="Freelife Behavioral Health"><img src="assets/freelife-logo.png" alt="Freelife Behavioral Health" width="295" height="166"></a>
+<div class="fl-top-actions"><a class="fl-tel" href="tel:+19082293578" aria-label="Call (908) 229-3578"><span>Call </span>(908) 229-3578</a></div></div></header>
+<main id="fl-main">
+<section class="fl-ty"><div class="fl-wrap"><h1>Freelife Behavioral Health</h1><p class="fl-lede">You are being taken to our website.</p><div class="fl-cta-row"><a class="fl-btn" href="https://www.freelifebh.com/">Go to freelifebh.com</a></div></div></section></main>
+<footer><div class="fl-wrap fl-cols"><div><h4>Freelife Behavioral Health</h4><p>Affirming therapy for LGBTQIA+ adults and their relationships, in Chicago and online across Illinois.</p></div>
+<div><h4>Visit</h4><p>In-person sessions:<br>1300 W Belmont Ave #503, Chicago, IL 60657</p></div><div><h4>Reach us</h4><p><a href="tel:+19082293578">(908) 229-3578</a><br>info@freelifebh.com</p></div></div>
+<div class="fl-wrap"><p class="fl-fine" style="color:#AEB6C4;margin-top:18px">Freelife Behavioral Health LLC · <a href="https://www.freelifebh.com/" style="color:#AEB6C4">freelifebh.com</a></p></div></footer>
+</div>
+</body></html>
