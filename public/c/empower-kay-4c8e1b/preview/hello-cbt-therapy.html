@@ -300,19 +300,8 @@ html:not(.js) .ewl:not(#ewl-x) .flip__btn{min-height:0;display:grid;gap:8px}
 .ewl:not(#ewl-x) img{height:auto}
 .ewl:not(#ewl-x) .carry{margin:0 0 14px}
 .ewl:not(#ewl-x) .carry small{flex-basis:100%;color:#4F6B58}
+.ewl:not(#ewl-x) .carry em{flex:1 1 60%}
 .ewl:not(#ewl-x) .ewl-hs{min-height:120px}
-.ewl:not(#ewl-x) .ewl-hs .hs-form fieldset{max-width:none;border:0;padding:0;margin:0}
-.ewl:not(#ewl-x) .ewl-hs .hs-form .hs-form-field{margin:0 0 14px}
-.ewl:not(#ewl-x) .ewl-hs .hs-form label{font-size:.9rem;font-weight:500;color:#2E4A3B}
-.ewl:not(#ewl-x) .ewl-hs .hs-form .input{margin-right:0}
-.ewl:not(#ewl-x) .ewl-hs .hs-form input:not([type=checkbox]):not([type=radio]):not([type=submit]),.ewl:not(#ewl-x) .ewl-hs .hs-form textarea,.ewl:not(#ewl-x) .ewl-hs .hs-form select{font:400 16px 'DM Sans',Arial,sans-serif;color:#1F3329;background:#fff;border:1.5px solid rgba(46,74,59,.25);border-radius:14px;padding:13px 14px;width:100%;max-width:100%;box-sizing:border-box}
-.ewl:not(#ewl-x) .ewl-hs .hs-form textarea{min-height:110px}
-.ewl:not(#ewl-x) .ewl-hs .hs-form input:focus,.ewl:not(#ewl-x) .ewl-hs .hs-form textarea:focus,.ewl:not(#ewl-x) .ewl-hs .hs-form select:focus{outline:0;border-color:#1F3329;box-shadow:0 0 0 4px rgba(143,169,181,.35)}
-.ewl:not(#ewl-x) .ewl-hs .hs-form ul{list-style:none;margin:0;padding:0}
-.ewl:not(#ewl-x) .ewl-hs .hs-form .hs-error-msgs label{color:#B4442F;font-weight:400}
-.ewl:not(#ewl-x) .ewl-hs .hs-form input[type=submit],.ewl:not(#ewl-x) .ewl-hs .hs-form .hs-button{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:16px 30px;border-radius:999px;background:#1F3329;color:#F6F1E7;font:500 17px 'DM Sans',Arial,sans-serif;border:1.5px solid #1F3329;cursor:pointer}
-.ewl:not(#ewl-x) .ewl-hs .hs-form input[type=submit]:hover,.ewl:not(#ewl-x) .ewl-hs .hs-form .hs-button:hover{background:#2E4A3B}
-.ewl:not(#ewl-x) .ewl-hs .submitted-message{font-size:1.1rem}
 
 </style>
 <script>document.documentElement.className+=' js';setTimeout(function(){if(!window.ewlReady)document.documentElement.className=document.documentElement.className.replace(/(^| )js( |$)/,' ')},4000);function ewFb(i){var f=(i.getAttribute('data-fb')||'').split('|').filter(Boolean);if(f.length){i.setAttribute('data-fb',f.slice(1).join('|'));i.src=f[0]}else{i.onerror=null;i.style.display='none';var p=i.closest('figure,.logo,.badges,.foot__badges');if(p)p.classList.add('noimg')}}</script></div></div></div></div></div>
@@ -437,7 +426,7 @@ html:not(.js) .ewl:not(#ewl-x) .flip__btn{min-height:0;display:grid;gap:8px}
 <p class="orcall">Prefer to talk? <a class="btn btn--ghost btn--light" href="tel:+16142855431"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Call 614.285.5431</a></p>
 <p class="fine">If you're in crisis, call or text 988. In an emergency, call 911.</p></div>
 <div class="formcard rv"><h3>Request your free consult</h3><p>Only share what feels comfortable. You can tell us more on the call.</p>
-<div class="carry" data-carry hidden><span>You told us:</span><em></em><button type="button" class="linkbtn" data-carry-clear>Clear</button><small data-carry-hint></small></div>
+<div class="carry" data-carry hidden><span>You told us:</span><em></em><button type="button" class="linkbtn" data-carry-copy>Copy</button><button type="button" class="linkbtn" data-carry-clear>Clear</button><small>Paste this into the message box below if you would like Jordan to see it.</small></div>
 <div id="ewl-hs-form" class="ewl-hs"><p class="ewl-hs__loading">Loading the form…</p></div>
 <noscript><p>The form needs JavaScript. You can also email <a href="mailto:jordan.allen@empowerwellnessts.com">jordan.allen@empowerwellnessts.com</a>.</p></noscript>
 <p class="fine">Please don't include sensitive details here. This form isn't monitored for emergencies.</p></div>
@@ -445,26 +434,16 @@ html:not(.js) .ewl:not(#ewl-x) .flip__btn{min-height:0;display:grid;gap:8px}
 </div>
 <script>
 (function(){
-  var box=document.getElementById('ewl-hs-form'),last='',tries=0;
-  function field(){
-    var t=box.querySelector('textarea');
-    if(!t){var f=box.querySelector('iframe');try{if(f&&f.contentDocument)t=f.contentDocument.querySelector('textarea')}catch(e){}}
-    return t;
-  }
-  // Copies the visitor's taps into the first message box of the form, only while that box is empty or still holds our own text.
-  window.ewlFill=function(txt){
-    var hint=document.querySelector('[data-carry-hint]'),t=field(),ok=false;
-    try{
-      if(t&&(t.value===''||t.value===last)){
-        var d=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(t),'value');
-        if(d&&d.set)d.set.call(t,txt);else t.value=txt;
-        t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));
-        ok=t.value===txt;last=txt;
-      }
-    }catch(e){}
-    if(hint)hint.textContent=ok?'Added to your message below. Change it any way you like.':'Copy this into your message if you would like Jordan to see it.';
-  };
-  function ready(){var l=box.querySelector('.ewl-hs__loading');if(l)l.parentNode.removeChild(l);var em=document.querySelector('[data-carry] em');if(em&&em.textContent)window.ewlFill(em.textContent)}
+  var box=document.getElementById('ewl-hs-form'),tries=0;
+  // The HubSpot form sits in its own frame, so the page cannot write into it. The visitor's taps are shown above the form with a Copy button.
+  var cp=document.querySelector('[data-carry-copy]');
+  if(cp)cp.addEventListener('click',function(){
+    var em=document.querySelector('[data-carry] em'),txt=em?em.textContent:'';
+    function done(ok){cp.textContent=ok?'Copied':'Select the text to copy';setTimeout(function(){cp.textContent='Copy'},2500)}
+    function old(){try{var t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=document.execCommand('copy');document.body.removeChild(t);done(ok)}catch(e){done(false)}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},old)}else old();
+  });
+  function ready(){var l=box.querySelector('.ewl-hs__loading');if(l)l.parentNode.removeChild(l)}
   function make(){
     if(window.hbspt&&window.hbspt.forms){window.hbspt.forms.create({region:"na2",portalId:"247814943",formId:"b763cce5-7b16-4ea1-a260-a54d61c92702",target:"#ewl-hs-form",onFormReady:ready});return}
     if(tries++<80)setTimeout(make,250);
@@ -496,7 +475,6 @@ html:not(.js) .ewl:not(#ewl-x) .flip__btn{min-height:0;display:grid;gap:8px}
     if (note && (note.value === '' || note.value === lastAuto)) { note.value = txt; }
     lastAuto = txt;
     if (carry) { carry.hidden = !txt; $('em', carry).textContent = txt; }
-    if (window.ewlFill) window.ewlFill(txt);
     $$('.obar__n').forEach(function (n) {
       var c = state.outs.length;
       n.textContent = c ? c + ' picked. You\u2019ll see ' + (c === 1 ? 'it' : 'them') + ' at the form.' : 'Nothing picked yet.';
