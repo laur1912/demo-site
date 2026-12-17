@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hope Therapy Group: putting the new landing pages live</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FAF6EC;color:#1F2A37;font:16px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;color:#17365D}h2{font-size:24px;color:#17365D;margin:46px 0 10px;padding-top:18px;border-top:3px solid #CFE0D2}h3{font-size:18px;margin:26px 0 6px;color:#1F5F8B}
+.lead{font-size:18px}.note{background:#E7F0F7;border-left:5px solid #1F5F8B;border-radius:8px;padding:14px 18px;margin:16px 0}
+.warn{background:#FFF4D6;border-left:5px solid #D9A400;border-radius:8px;padding:14px 18px;margin:16px 0}
+.good{background:#E4F1E6;border-left:5px solid #2F7D4F;border-radius:8px;padding:14px 18px;margin:16px 0}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}ol.steps>li{counter-increment:s;position:relative;padding:10px 0 10px 50px;border-bottom:1px solid #E6DFCB}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:9px;width:34px;height:34px;border-radius:50%;background:#1F5F8B;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:14px;margin:12px 0}th{background:#17365D;color:#fff;text-align:left}th,td{padding:9px 11px;border-bottom:1px solid #EEE7D6;vertical-align:top}
+code{background:#EEF2F6;border-radius:4px;padding:1px 6px;font-size:13px;word-break:break-all}a{color:#1F5F8B;font-weight:600;overflow-wrap:anywhere}.gh-row,.gh-box,.v-row,.dv-bar{max-width:100%}
+.tag{font-size:12px;font-weight:700;border-radius:50px;padding:3px 10px}.tag.replace{background:#E7F0F7;color:#17365D}.tag.new{background:#E4F1E6;color:#1E5E3A}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.routes a{display:block;background:#fff;border:2px solid #CFE0D2;border-radius:12px;padding:16px;text-decoration:none;color:#1F2A37;font-weight:400;transition:transform .15s,border-color .15s}.routes a:hover{transform:translateY(-3px);border-color:#1F5F8B}.routes b{display:block;color:#17365D;font-size:17px}.routes small{color:#6B4FA0;font-weight:700}
+.shot{margin:16px 0 22px}.win{border:1px solid #C9CFD6;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 8px 22px rgba(23,54,93,.10)}
+.bar{background:#E9EDF1;padding:8px 12px;display:flex;align-items:center;gap:6px}.bar i{width:10px;height:10px;border-radius:50%;background:#C3CAD2}.bar span{margin-left:8px;background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;color:#55606C;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scr{padding:18px 20px;font-size:14px}figcaption{font-size:13.5px;color:#55606C;margin-top:8px}
+.gh-h{font-size:17px;margin-bottom:10px}.gh-t{font-size:20px;font-weight:700;margin-bottom:10px}.gh-row{margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gh-box{border:1px solid #D5DBE1;border-radius:8px;padding:14px;margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.gh-box small{flex-basis:100%;color:#55606C}
+.pill{background:#EEF2F6;border:1px solid #D5DBE1;border-radius:6px;padding:3px 9px;font-size:13px}.pill.open{background:#2F7D4F;color:#fff;border:0;border-radius:50px}.ok{color:#2F7D4F;font-weight:700}
+.btn{display:inline-block;border-radius:6px;padding:7px 14px;font-weight:700;color:#fff;font-size:13.5px}.btn.green{background:#2F7D4F}.btn.blue{background:#2B87DA}.btn.purple{background:#6B4FA0}
+.n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#D9A400;color:#1F2A37;align-items:center;justify-content:center;font-size:13px;font-weight:800;box-shadow:0 0 0 3px rgba(217,164,0,.3);margin:0 4px}
+.v-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid #D5DBE1;border-radius:8px;padding:11px 14px;margin-top:8px}.v-row.dim{color:#6B7785}
+.drop{border:2px dashed #9FB3C8;border-radius:10px;padding:26px 16px;text-align:center;font-weight:700;background:#F6F9FC}.drop small{display:block;font-weight:400;color:#55606C;margin-top:6px}.drop.sm{padding:14px;margin:10px 0}
+.inp{border:1px solid #C9CFD6;border-radius:6px;padding:7px 10px;margin:8px 0;flex-basis:100%;background:#fff}.inp.big{font-size:18px;font-weight:700}.slug{background:#FFF4D6;padding:1px 5px;border-radius:4px}
+.dv-bar{background:#6B4FA0;border-radius:50px;padding:8px 14px;display:inline-flex;gap:10px;align-items:center;color:#fff}.dv-i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center}.dv-i.hot{background:#fff;color:#6B4FA0;font-weight:800}.dv-save{background:#2F9E8F;border-radius:50px;padding:5px 14px;font-weight:700}
+.dv-modal{border:1px solid #D5DBE1;border-radius:10px;margin-top:14px;padding:0 16px 16px;max-width:430px}.dv-mh{background:#6B4FA0;color:#fff;margin:0 -16px 10px;padding:10px 16px;font-weight:700;border-radius:9px 9px 0 0}.dv-tabs span{display:inline-block;padding:6px 14px;color:#6B7785}.dv-tabs .on{border-bottom:3px solid #2B87DA;color:#1F2A37;font-weight:700}.dv-modal label{display:block;margin:6px 0}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.thumbs a{display:block;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;border:1px solid #E6DFCB}.thumbs img{width:100%;display:block}.thumbs span{display:block;padding:6px 10px;font-size:13px}
+ul.ck{list-style:none;padding:0}ul.ck li{padding:7px 0 7px 32px;position:relative;border-bottom:1px solid #E6DFCB}ul.ck li::before{content:"";position:absolute;left:2px;top:10px;width:17px;height:17px;border:2px solid #2F7D4F;border-radius:4px;background:#fff}
+@media (max-width:720px){.routes,.thumbs{grid-template-columns:1fr 1fr}table{font-size:12.5px}h1{font-size:26px}}
+@media print{body{background:#fff}.shot,.note,.warn,.good,ol.steps>li,tr{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body><div class="wrap">
+<h1>Hope Therapy Group: putting the new landing pages live</h1>
+<p class="lead">For Kay. Six current pages get replaced and three new pages get added on start.hopetherapygroup.com. Plan on 15 minutes, plus 10 minutes of checks.</p>
+<div class="warn"><b>About the pictures.</b> The screens in this guide are drawings made to match what you will see. They are not captures of the real account, so small details such as colors and exact wording may differ.</div>
+<div class="note"><b>Read this first.</b> start.hopetherapygroup.com is not a WordPress site today. It is a small site of plain HTML files kept on GitHub (<a href="https://github.com/laur1912/hope-therapy-group">laur1912/hope-therapy-group</a>) and published by Vercel. That means the pages go live by updating files on GitHub (Route 1 or 2). The Divi JSON files are also in the hand-off for any time the pages are kept in WordPress with Divi (Route 3).</div>
+<div class="routes">
+<a href="#r1"><small>Fastest, 3 clicks</small><b>Route 1: Merge on GitHub</b>The new files are already waiting on GitHub as a branch.</a>
+<a href="#r2"><small>No branch needed</small><b>Route 2: Upload the files</b>Drag the site folder into GitHub.</a>
+<a href="#r3"><small>Only for WordPress + Divi</small><b>Route 3: Import the JSON</b>Import over existing pages, create three new ones.</a></div>
+
+<h2>What changes</h2>
+<div style="overflow-x:auto"><table><tr><th>Page</th><th>Address</th><th>Action</th><th>Site file (Routes 1 and 2)</th><th>JSON file (Route 3)</th></tr><tr><td><b>Individual</b></td><td>start.hopetherapygroup.com/</td><td><span class="tag replace">Replace</span></td><td><code>index.html</code></td><td><code>hope-individual-lp.json</code></td></tr><tr><td><b>Couples</b></td><td>start.hopetherapygroup.com/couples</td><td><span class="tag replace">Replace</span></td><td><code>couples/index.html</code></td><td><code>hope-couples-lp.json</code></td></tr><tr><td><b>Family</b></td><td>start.hopetherapygroup.com/family</td><td><span class="tag replace">Replace</span></td><td><code>family/index.html</code></td><td><code>hope-family-lp.json</code></td></tr><tr><td><b>Child</b></td><td>start.hopetherapygroup.com/child</td><td><span class="tag replace">Replace</span></td><td><code>child/index.html</code></td><td><code>hope-child-lp.json</code></td></tr><tr><td><b>Trauma</b></td><td>start.hopetherapygroup.com/trauma</td><td><span class="tag replace">Replace</span></td><td><code>trauma/index.html</code></td><td><code>hope-trauma-lp.json</code></td></tr><tr><td><b>Grief</b></td><td>start.hopetherapygroup.com/grief</td><td><span class="tag replace">Replace</span></td><td><code>grief/index.html</code></td><td><code>hope-grief-lp.json</code></td></tr><tr><td><b>Teen</b></td><td>start.hopetherapygroup.com/teen</td><td><span class="tag new">New</span></td><td><code>teen/index.html</code></td><td><code>hope-teen-lp.json</code></td></tr><tr><td><b>Marriage</b></td><td>start.hopetherapygroup.com/marriage</td><td><span class="tag new">New</span></td><td><code>marriage/index.html</code></td><td><code>hope-marriage-lp.json</code></td></tr><tr><td><b>EMDR</b></td><td>start.hopetherapygroup.com/emdr</td><td><span class="tag new">New</span></td><td><code>emdr/index.html</code></td><td><code>hope-emdr-lp.json</code></td></tr></table></div>
+<p>Three photos are added too: <code>images/hope-teen-hero.webp</code>, <code>images/hope-marriage-hero.webp</code>, <code>images/hope-emdr-hero.webp</code>. The thank-you page is not touched.</p>
+<div class="thumbs"><a href="/c/hope-lp-4e9b7c21/a/teen/index.html"><img src="/c/hope-lp-4e9b7c21/assets/thumbs/a-teen.jpg" alt=""><span>Teen (new)</span></a><a href="/c/hope-lp-4e9b7c21/a/marriage/index.html"><img src="/c/hope-lp-4e9b7c21/assets/thumbs/a-marriage.jpg" alt=""><span>Marriage (new)</span></a><a href="/c/hope-lp-4e9b7c21/a/emdr/index.html"><img src="/c/hope-lp-4e9b7c21/assets/thumbs/a-emdr.jpg" alt=""><span>EMDR (new)</span></a><a href="/c/hope-lp-4e9b7c21/a/child/index.html"><img src="/c/hope-lp-4e9b7c21/assets/thumbs/a-child.jpg" alt=""><span>Child (updated)</span></a></div>
+<div class="warn"><b>Before you start,</b> confirm with Lauren which layout was approved: Layout A (photo first) or Layout B (form first). Use only that hand-off folder (<code>handoff-a</code> or <code>handoff-b</code>) or that branch. Do not mix the two.</div>
+
+<h2 id="r1">Route 1: Merge on GitHub (recommended)</h2>
+<p>You need a GitHub login that can write to <code>laur1912/hope-therapy-group</code>. If you do not have one, ask Lauren to add you as a collaborator, or ask her to do these three clicks.</p>
+<ol class="steps">
+<li>Open the link for the approved layout:<br>Layout A: <a href="https://github.com/laur1912/hope-therapy-group/compare/main...lp-dec16-layout-a">https://github.com/laur1912/hope-therapy-group/compare/main...lp-dec16-layout-a</a><br>Layout B: <a href="https://github.com/laur1912/hope-therapy-group/compare/main...lp-dec16-layout-b">https://github.com/laur1912/hope-therapy-group/compare/main...lp-dec16-layout-b</a></li>
+<li>Press <b>Create pull request</b>, then press <b>Create pull request</b> again on the next screen. <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>github.com/laur1912/hope-therapy-group/compare/main...lp-dec16-layout-a</span></div><div class="scr">
+<div class="gh-h">laur1912 / <b>hope-therapy-group</b></div>
+<div class="gh-t">Comparing changes</div>
+<div class="gh-row"><span class="pill">base: main</span> ← <span class="pill">compare: lp-dec16-layout-a</span> <span class="ok">✓ Able to merge</span></div>
+<div class="gh-box"><span class="btn green">Create pull request</span> <b class="n">1</b><small>12 files changed: 6 pages updated, 3 pages added, 3 photos added</small></div></div></div><figcaption>Drawing of the GitHub compare page. Press the green Create pull request button, then press it once more on the next screen.</figcaption></figure></li>
+<li>Wait about a minute for the Vercel check. Open <b>Visit Preview</b> and look at /teen, /marriage, /emdr and /child on the preview address. Do not send the form on the preview: it is the real HubSpot form.</li>
+<li>Press <b>Merge pull request</b>, then <b>Confirm merge</b>. <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>github.com/laur1912/hope-therapy-group/pull/…</span></div><div class="scr">
+<div class="gh-h">Landing page update, layout A <span class="pill open">Open</span></div>
+<div class="gh-box"><div class="ok">✓ Vercel: Deployment has completed</div><small>Visit Preview opens a private copy of the site with the new pages.</small></div>
+<div class="gh-box"><span class="btn green">Merge pull request</span> <b class="n">2</b> <span class="arrow">then</span> <span class="btn green">Confirm merge</span> <b class="n">3</b></div></div></div><figcaption>Drawing of the pull request page. Wait for the Vercel check to finish, open Visit Preview to look at the pages, then Merge pull request and Confirm merge.</figcaption></figure></li>
+<li>Vercel publishes the site by itself in about a minute. The Google tag is added to every page automatically during publishing, so do not paste any tag into the pages. <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>vercel.com/…/hope-therapy-group/deployments</span></div><div class="scr">
+<div class="gh-t">Deployments</div>
+<div class="v-row"><b>Production</b><span class="ok">● Ready</span><span>main · Merge pull request</span><span>1m ago</span> <b class="n">4</b></div>
+<div class="v-row dim"><b>Production</b><span>● Ready</span><span>main · Add Google Ads conversion snippet</span><span>earlier</span><span class="pill">⋯ Instant Rollback</span> <b class="n">5</b></div></div></div><figcaption>Drawing of the Vercel deployments list. The top row turns Ready about a minute after the merge. The row under it is the old site: its menu has Instant Rollback if anything looks wrong.</figcaption></figure></li>
+<li>Go to <a href="#checks">Checks after going live</a>.</li></ol>
+
+<h2 id="r2">Route 2: Upload the files by hand</h2>
+<ol class="steps">
+<li>Unzip <code>hope-handoff-a.zip</code> or <code>hope-handoff-b.zip</code> (the approved layout). Open the <b>site</b> folder inside it.</li>
+<li>Go to <a href="https://github.com/laur1912/hope-therapy-group">https://github.com/laur1912/hope-therapy-group</a>. Press <b>Add file</b>, then <b>Upload files</b>.</li>
+<li>Select everything inside the <b>site</b> folder and drag it onto the page. Drag the contents, not the site folder itself, so that <code>index.html</code> lands at the top level. <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>github.com/laur1912/hope-therapy-group/upload/main</span></div><div class="scr">
+<div class="gh-h">hope-therapy-group / <b>Upload files</b></div>
+<div class="drop">Drag files here to add them to your repository <b class="n">1</b><small>Drag everything inside the <b>site</b> folder: index.html, the child, couples, family, grief, trauma, teen, marriage and emdr folders, and the images folder</small></div>
+<div class="gh-box"><b>Commit changes</b><div class="inp">Landing page update Dec 2026</div><label>◉ Commit directly to the main branch</label><br><span class="btn green">Commit changes</span> <b class="n">2</b></div></div></div><figcaption>Drawing of the GitHub upload screen (Add file, then Upload files). Files with the same name replace the old ones. New folders are added.</figcaption></figure></li>
+<li>Check the file list under the drop area. You should see 9 index.html files and 3 photos.</li>
+<li>Type a short note such as "Landing page update Dec 2026", keep <b>Commit directly to the main branch</b> selected, and press <b>Commit changes</b>.</li>
+<li>Vercel publishes in about a minute. Go to <a href="#checks">Checks after going live</a>.</li></ol>
+
+<h2 id="r3">Route 3: Import the Divi JSON files (WordPress + Divi only)</h2>
+<p>Use this only if the Hope pages are being kept in a WordPress site with the Divi Builder. Each JSON file is one full page: every section is its own Code module, and the photos are packed inside the file.</p>
+<h3>Replace the six current pages</h3>
+<ol class="steps">
+<li>In WordPress go to <b>Pages</b>, find the page (for example Child) and open it with the <b>Divi Builder</b>.</li>
+<li>Press the <b>Portability</b> icon (two arrows, up and down) in the builder bar.</li>
+<li>Choose the <b>Import</b> tab and pick the matching file from the <code>divi-json</code> folder (see the table above).</li>
+<li>Tick <b>Replace existing content</b>. Tick <b>Download backup before importing</b> so you keep a copy of the old page. Press <b>Import Divi Builder Layout</b>. <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>…/wp-admin/post.php?post=…&action=edit (Divi Builder)</span></div><div class="scr">
+<div class="dv-bar"><span class="dv-i">+</span><span class="dv-i">⚙</span><span class="dv-i hot">⇅</span> <b class="n">1</b><span class="dv-i">🗑</span><span class="dv-save">Save</span></div>
+<div class="dv-modal"><div class="dv-mh">Portability</div><div class="dv-tabs"><span>Export</span><span class="on">Import</span> <b class="n">2</b></div>
+<div class="drop sm">Choose file: hope-child-lp.json <b class="n">3</b></div>
+<label>☑ Replace existing content <b class="n">4</b></label><label>☑ Download backup before importing</label>
+<span class="btn blue">Import Divi Builder Layout</span> <b class="n">5</b></div></div></div><figcaption>Drawing of the Divi Builder import window. The two-arrow icon opens Portability. Tick Replace existing content so the old sections are removed.</figcaption></figure></li>
+<li>Find the section named <b>S11 Schedule An Appointment</b> and confirm the HubSpot form shows. Press <b>Save</b>, then <b>Update</b>.</li>
+<li>Repeat for Individual, Couples, Family, Trauma and Grief.</li></ol>
+<h3>Create the three new pages</h3>
+<ol class="steps">
+<li><b>Pages</b>, then <b>Add New</b>. Title: the page headline (Teen Therapist in San Diego and Los Angeles, Marriage Counseling in San Diego and Los Angeles, EMDR Therapy in San Diego and Los Angeles).</li>
+<li>Set the address ending to <code>teen</code>, <code>marriage</code> or <code>emdr</code>. Set the template to <b>Blank Page</b> so the theme header and footer do not show. <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>…/wp-admin/post-new.php?post_type=page</span></div><div class="scr">
+<div class="gh-t">Add New Page</div><div class="inp big">Teen Therapist in San Diego and Los Angeles <b class="n">1</b></div>
+<div class="gh-row"><small>Permalink: start.hopetherapygroup.com/<b class="slug">teen</b> <b class="n">2</b></small></div>
+<div class="gh-row"><small>Template: <b>Blank Page</b> <b class="n">3</b></small> <span class="btn purple">Use Divi Builder</span> <b class="n">4</b></div></div></div><figcaption>Drawing of a new WordPress page. Set the title, the address ending (teen, marriage or emdr) and the Blank Page template, then open the Divi Builder and import the matching file.</figcaption></figure></li>
+<li>Press <b>Use Divi Builder</b>, open <b>Portability</b>, import the matching JSON file, then <b>Publish</b>.</li>
+<li>In WordPress the Google tag is not added automatically. Confirm the site-wide Google Ads tag (AW-11350401464) is on the new pages through the site's header code before sending ad traffic.</li></ol>
+
+<h2 id="checks">Checks after going live</h2>
+<ul class="ck">
+<li>Open all nine addresses from the table on a computer and on your phone. Each shows the new call button next to Start The Conversation.</li>
+<li>/child says "Child Therapy" in the headline and the word adolescent does not appear anywhere on the page.</li>
+<li>On one page, tap an insurance plan, then scroll to the form. A "You told us" line shows above the form.</li>
+<li>Send one test request with the name <b>LMR TEST</b>. You land on /thank-you. Ask the account lead to remove the test contact in Hope's HubSpot.</li>
+<li>In HubSpot, open the test contact and check whether the message field holds the plan you tapped. If it is empty, the form still works. Tell Lauren so the prefill can be adjusted.</li>
+<li>On your phone, the bar at the bottom shows Call and Book an appointment.</li>
+<li>Tell Lauren the pages are live so the Google Ads changes can start. The Teen, Marriage and EMDR ad groups must not point at /teen, /marriage or /emdr before those pages load.</li></ul>
+
+<h2>If something looks wrong</h2>
+<div class="good"><b>Routes 1 and 2:</b> in Vercel open the hope-therapy-group project, go to Deployments, find the previous Production row, open its menu and choose <b>Instant Rollback</b>. The old pages are back in seconds. Then tell Lauren what you saw.<br><b>Route 3:</b> import the backup file Divi downloaded in step 4, with Replace existing content ticked.</div>
+</div></body></html>
