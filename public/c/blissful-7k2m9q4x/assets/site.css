@@ -226,3 +226,7 @@ footer a{color:#fff}
   td:first-child{font-weight:700;background:var(--mist-l);border-top:0;text-align:left;display:block}
   td[data-l]::before{content:attr(data-l);font-weight:500;color:var(--soft);text-align:left;flex:0 1 46%}
 }
+
+.find.q{grid-template-columns:64px minmax(0,1fr)}
+.find.q .btn{padding:8px 16px;font-size:14px}
+@media(max-width:860px){.find.q{grid-template-columns:44px minmax(0,1fr)}}
