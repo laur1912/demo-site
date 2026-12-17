@@ -1,0 +1,890 @@
+<!-- Surge ABA landing page: ABA Therapy. Paste this whole file into ONE Squarespace Code Block set to HTML. Prepared by LMR. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Serif+Display&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* --- Keep Squarespace's own text styles from leaking into the landing page --- */
+#sg-lp{text-align:left;letter-spacing:0;text-transform:none;word-spacing:0}
+#sg-lp :where(h1,h2,h3,h4,p,a,li,ul,ol,dl,dt,dd,blockquote,cite,figure,figcaption,summary,label,button,strong,b,small,span){letter-spacing:inherit;text-transform:inherit;font-style:inherit;word-spacing:inherit;text-decoration-thickness:auto}
+#sg-lp :where(p,li,dt,dd,figcaption,summary,span,strong,b,a,cite,blockquote){font-family:inherit;font-size:inherit;line-height:inherit;color:inherit}
+#sg-lp :where(p,li,dt,dd,figcaption,span,a){font-weight:inherit}
+#sg-lp :where(strong,b){font-weight:700}
+#sg-lp :where(h4){font-family:inherit;margin:0;color:inherit;line-height:1.3}
+#sg-lp :where(li){margin:0;padding:0}
+#sg-lp :where(blockquote,figure,dl,dd,dt){margin:0;padding:0}
+#sg-lp :where(blockquote){quotes:none;border:0}
+#sg-lp :where(blockquote)::before,#sg-lp :where(blockquote)::after{content:none}
+#sg-lp :where(a){background:none}
+#sg-lp :where(img){height:auto;border:0}
+#sg-lp :where(button){text-transform:none;letter-spacing:0;min-height:0;box-shadow:none;background:none;border:0;border-radius:0;padding:0;margin:0;-webkit-appearance:none;appearance:none}
+#sg-lp{--purple:#825BBF;--purple-d:#6645A0;--green:#275332;--leaf:#4C7142;--ink:#2D3142;--muted:#5B6072;
+--lav:#F2E9F7;--lav2:#E8E0F8;--sage:#E2EFE4;--paper:#FBFAF7;--line:#E3DDEC;--flag:#FFE27A;
+--serif:'DM Serif Display',Georgia,'Times New Roman',serif;--sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--script:'Caveat','Segoe Script',cursive;
+--pad:clamp(18px,5vw,56px);--max:1160px;--r:22px}
+html:has(#sg-lp){scroll-behavior:smooth}
+#sg-lp,#sg-lp *,#sg-lp *::before,#sg-lp *::after{box-sizing:border-box}
+#sg-lp{font-family:var(--sans);color:var(--ink);background:#fff;font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#sg-lp img{max-width:100%;display:block}
+#sg-lp a{color:inherit}
+#sg-lp h1,#sg-lp h2,#sg-lp h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;color:var(--green);letter-spacing:-.01em}
+#sg-lp p{margin:0}
+#sg-lp ul,#sg-lp ol{margin:0;padding:0;list-style:none}
+#sg-lp button{font:inherit;color:inherit;cursor:pointer}
+#sg-lp .sg-wrap{width:min(var(--max),100%);margin:0 auto;padding:0 var(--pad)}
+#sg-lp .sg-sec{padding:clamp(52px,7.5vw,96px) 0;position:relative}
+#sg-lp .sg-sec--lav{background:var(--lav)}
+#sg-lp .sg-sec--sage{background:var(--sage)}
+#sg-lp .sg-sec--paper{background:var(--paper)}
+#sg-lp .sg-sec--green{background:var(--green);color:#fff}
+#sg-lp .sg-sec--green h2,#sg-lp .sg-sec--green h3{color:#fff}
+#sg-lp .sg-sec--purple{background:var(--purple);color:#fff}
+#sg-lp .sg-sec--purple h2{color:#fff}
+#sg-lp .sg-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);margin-bottom:12px;display:block}
+#sg-lp .sg-sec--green .sg-eyebrow,#sg-lp .sg-sec--purple .sg-eyebrow{color:#DCCFF3}
+#sg-lp .sg-sec-h{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:14px;max-width:22ch}
+#sg-lp .sg-sec-sub{font-size:1.08rem;color:var(--muted);max-width:60ch}
+#sg-lp .sg-sec--green .sg-sec-sub,#sg-lp .sg-sec--purple .sg-sec-sub{color:#E9F1EA}
+#sg-lp .sg-head{margin-bottom:clamp(26px,4vw,44px)}
+#sg-lp .sg-script{font-family:var(--script);font-size:1.7rem;color:var(--purple);line-height:1;display:inline-block;transform:rotate(-3deg)}
+#sg-lp .sg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sg-lp :focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+#sg-lp .sg-sec--green :focus-visible,#sg-lp .sg-sec--purple :focus-visible{outline-color:#fff}
+#sg-lp .sg-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--purple);color:#fff;border:2px solid var(--purple);border-radius:999px;padding:15px 26px;font-weight:700;font-size:1.02rem;text-decoration:none;line-height:1.15;position:relative;transition:background .2s,transform .2s,box-shadow .2s,color .2s;min-height:52px;text-align:center}
+#sg-lp .sg-btn::after{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--rays) center/contain no-repeat;mask:var(--rays) center/contain no-repeat;opacity:0;margin-left:-28px;transition:opacity .2s,margin .2s,transform .4s}
+#sg-lp .sg-btn:hover,#sg-lp .sg-btn:focus-visible{background:var(--purple-d);border-color:var(--purple-d);transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(102,69,160,.7)}
+#sg-lp .sg-btn:hover::after,#sg-lp .sg-btn:focus-visible::after{opacity:1;margin-left:0;transform:rotate(45deg)}
+#sg-lp .sg-btn--ghost{background:transparent;color:var(--green);border-color:var(--green)}
+#sg-lp .sg-btn--ghost:hover,#sg-lp .sg-btn--ghost:focus-visible{background:var(--green);border-color:var(--green);color:#fff;box-shadow:none}
+#sg-lp .sg-btn--white{background:#fff;color:var(--green);border-color:#fff}
+#sg-lp .sg-btn--white:hover,#sg-lp .sg-btn--white:focus-visible{background:var(--lav);border-color:var(--lav);color:var(--green)}
+#sg-lp .sg-btn--block{width:100%}
+#sg-lp{--rays:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5'/%3E%3C/g%3E%3C/svg%3E")}
+#sg-lp .sg-tel{font-weight:700;text-decoration:none;white-space:nowrap;background:linear-gradient(var(--lav2),var(--lav2)) 0 100%/100% 2px no-repeat;transition:background-size .25s;padding:2px 0}
+#sg-lp .sg-tel:hover{background-size:100% 100%}
+#sg-lp .sg-sec--green .sg-tel,#sg-lp .sg-sec--purple .sg-tel{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28))}
+#sg-lp .sg-top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#sg-lp .sg-top .sg-wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+#sg-lp .sg-top .sg-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+#sg-lp .sg-top .sg-logo img{height:44px;width:auto}
+#sg-lp .sg-top .sg-logo b{font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--green);letter-spacing:.04em}
+#sg-lp .sg-top .sg-open{font-size:.84rem;color:var(--muted);display:flex;align-items:center;gap:7px}
+#sg-lp .sg-dot{width:9px;height:9px;border-radius:50%;background:#b9b9c4;flex:none}
+#sg-lp .sg-is-open .sg-dot{background:#2f9e56;box-shadow:0 0 0 4px rgba(47,158,86,.18)}
+#sg-lp .sg-top .sg-btn{padding:10px 20px;min-height:44px;font-size:.95rem}
+@media(max-width:760px){#sg-lp .sg-top .sg-open,#sg-lp .sg-top .sg-btn{display:none}#sg-lp .sg-top .sg-wrap{min-height:58px}#sg-lp .sg-top .sg-logo img{height:38px}#sg-lp .sg-top .sg-logo b{font-size:1.15rem}}
+#sg-lp .sg-hero{background:linear-gradient(180deg,var(--lav) 0%,#fff 100%);padding:clamp(26px,5vw,64px) 0 clamp(40px,6vw,72px);position:relative;overflow:hidden}
+#sg-lp .sg-hero .sg-wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,4vw,56px);align-items:center}
+#sg-lp .sg-hero h1{font-size:clamp(2.15rem,5.2vw,3.7rem);margin-bottom:16px}
+#sg-lp .sg-hero .sg-lede{font-size:clamp(1.04rem,1.6vw,1.2rem);color:var(--ink);max-width:54ch;margin-bottom:20px}
+#sg-lp .sg-hero .sg-cta-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+#sg-lp .sg-hero .sg-or{font-size:.98rem;color:var(--muted)}
+#sg-lp .sg-ticks{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0}
+#sg-lp .sg-ticks li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 12px;font-size:.9rem;font-weight:600;display:flex;gap:7px;align-items:center;transition:border-color .2s,transform .2s}
+#sg-lp .sg-ticks li:hover{border-color:var(--leaf);transform:translateY(-2px)}
+#sg-lp .sg-ticks li::before{content:"";width:14px;height:14px;background:var(--leaf);-webkit-mask:var(--leafm) center/contain no-repeat;mask:var(--leafm) center/contain no-repeat;flex:none}
+#sg-lp{--leafm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21C3 9 10 3 21 3c0 11-6 18-18 18z'/%3E%3C/svg%3E")}
+#sg-lp .sg-photo{position:relative;border-radius:46% 46% var(--r) var(--r)/34% 34% var(--r) var(--r);overflow:hidden;background:var(--lav2)}
+#sg-lp .sg-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+#sg-lp .sg-photo:hover img{transform:scale(1.05)}
+#sg-lp .sg-hero-art{position:relative;max-width:440px;margin-left:auto;width:100%}
+#sg-lp .sg-hero-art .sg-photo{aspect-ratio:4/4.6}
+#sg-lp .sg-hero-art .sg-rays{position:absolute;inset:-9% -9% auto -9%;width:118%;color:var(--purple);opacity:.55;pointer-events:none}
+#sg-lp .sg-hero-art .sg-tag{position:absolute;left:-14px;bottom:26px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 14px 34px -18px rgba(45,49,66,.5);font-size:.9rem;font-weight:600;max-width:230px;line-height:1.35}
+#sg-lp .sg-hero-art .sg-tag small{display:block;font-weight:500;color:var(--muted)}
+@media(max-width:900px){#sg-lp .sg-hero .sg-wrap{grid-template-columns:1fr}#sg-lp .sg-hero-art{max-width:340px;margin:0 auto}#sg-lp .sg-hero-art .sg-tag{left:0}}
+#sg-lp .sg-hero--formfirst .sg-wrap{grid-template-rows:auto auto;align-items:start}
+#sg-lp .sg-hero--formfirst .sg-h-intro{grid-column:1;grid-row:1;align-self:end}
+#sg-lp .sg-hero--formfirst .sg-h-extra{grid-column:1;grid-row:2}
+#sg-lp .sg-hero--formfirst .sg-h-form{grid-column:2;grid-row:1/3;align-self:center}
+@media(max-width:900px){#sg-lp .sg-hero--formfirst .sg-h-intro,#sg-lp .sg-hero--formfirst .sg-h-extra,#sg-lp .sg-hero--formfirst .sg-h-form{grid-column:1;grid-row:auto}#sg-lp .sg-hero--formfirst .sg-wrap{gap:18px}#sg-lp .sg-hero--formfirst .sg-h-extra{order:3}#sg-lp .sg-hero--formfirst .sg-eyebrow{margin-bottom:8px}#sg-lp .sg-hero--formfirst{padding-top:18px}#sg-lp .sg-hero--formfirst h1{margin-bottom:10px}#sg-lp .sg-hero--formfirst .sg-lede{margin-bottom:0}}
+#sg-lp .sg-who{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:10px 12px;background:var(--lav);border-radius:14px;font-size:.88rem;line-height:1.35}
+#sg-lp .sg-who img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
+#sg-lp .sg-who b{display:block;color:var(--green)}
+#sg-lp .sg-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px);box-shadow:0 18px 44px -30px rgba(45,49,66,.45)}
+#sg-lp .sg-form h3{font-size:1.5rem;margin-bottom:6px}
+#sg-lp .sg-form .sg-note{font-size:.93rem;color:var(--muted);margin-bottom:14px}
+#sg-lp .sg-field{display:block;margin-bottom:12px}
+#sg-lp .sg-field>span,#sg-lp .sg-lbl{display:block;font-size:.86rem;font-weight:700;margin-bottom:5px;color:var(--ink)}
+#sg-lp .sg-field input,#sg-lp .sg-field textarea{width:100%;font:inherit;padding:13px 14px;border:1.5px solid #cfc8dc;border-radius:12px;background:#fff;color:var(--ink);min-height:50px;transition:border-color .2s,box-shadow .2s}
+#sg-lp .sg-field textarea{min-height:84px;resize:vertical}
+#sg-lp .sg-field input:hover,#sg-lp .sg-field textarea:hover{border-color:var(--purple)}
+#sg-lp .sg-field input:focus,#sg-lp .sg-field textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(130,91,191,.18)}
+#sg-lp .sg-field.sg-bad input{border-color:#b3261e}
+#sg-lp .sg-field .sg-err{color:#b3261e;font-size:.84rem;font-weight:600;margin:4px 0 0;display:none}
+#sg-lp .sg-field.sg-bad .sg-err{display:block}
+#sg-lp .sg-chips{display:flex;flex-wrap:wrap;gap:8px}
+#sg-lp .sg-chip{background:#fff;border:1.5px solid #cfc8dc;border-radius:999px;padding:9px 15px;font-weight:600;font-size:.94rem;min-height:44px;transition:background .18s,border-color .18s,transform .18s,color .18s;text-align:left;line-height:1.25}
+#sg-lp .sg-chip:hover{border-color:var(--purple);transform:translateY(-2px);background:var(--lav)}
+#sg-lp .sg-chip[aria-pressed="true"],#sg-lp .sg-chip[aria-selected="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+#sg-lp .sg-chip[aria-pressed="true"]::before{content:"✓ ";font-weight:800}
+#sg-lp .sg-fine{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.45}
+#sg-lp .sg-picked{background:var(--sage);border-radius:12px;padding:10px 12px;font-size:.88rem;margin-bottom:12px;display:none}
+#sg-lp .sg-picked.sg-on{display:block}
+#sg-lp .sg-picked b{color:var(--green)}
+#sg-lp .sg-done{display:none;text-align:center;padding:10px 0}
+#sg-lp .sg-done h3{margin-bottom:8px}
+#sg-lp .sg-form.sg-sent .sg-done{display:block}
+#sg-lp .sg-form.sg-sent form{display:none}
+#sg-lp .sg-prog{height:6px;background:var(--lav2);border-radius:99px;overflow:hidden;margin:4px 0 16px}
+#sg-lp .sg-prog i{display:block;height:100%;width:33%;background:var(--purple);border-radius:99px;transition:width .35s}
+#sg-lp .sg-stepn{font-size:.8rem;font-weight:700;color:var(--purple);letter-spacing:.08em;text-transform:uppercase}
+#sg-lp.sg-js [data-step]{display:none}
+#sg-lp.sg-js [data-step].sg-on{display:block}
+#sg-lp .sg-back{background:none;border:0;padding:8px 4px;font-size:.9rem;color:var(--muted);text-decoration:underline;margin-top:6px}
+#sg-lp .sg-back:hover{color:var(--purple)}
+#sg-lp .sg-strip{background:var(--green);color:#fff;padding:16px 0}
+#sg-lp .sg-strip ul{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;font-weight:600;font-size:.96rem}
+#sg-lp .sg-strip li{display:flex;gap:9px;align-items:center}
+#sg-lp .sg-strip li::before{content:"";width:15px;height:15px;background:#BFE0C3;-webkit-mask:var(--leafm) center/contain no-repeat;mask:var(--leafm) center/contain no-repeat}
+#sg-lp .sg-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4.5vw,64px);align-items:center}
+#sg-lp .sg-two--top{align-items:start}
+@media(max-width:860px){#sg-lp .sg-two{grid-template-columns:1fr}}
+#sg-lp .sg-cta-line{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+#sg-lp .sg-board{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+@media(max-width:860px){#sg-lp .sg-board{grid-template-columns:1fr}}
+#sg-lp .sg-board .sg-chips{gap:10px}
+#sg-lp .sg-board .sg-chip{padding:12px 16px;border-radius:16px}
+#sg-lp .sg-reply{background:#fff;border-radius:var(--r);padding:24px;border:1px solid var(--line);position:sticky;top:90px}
+#sg-lp .sg-reply h3{font-size:1.35rem;margin-bottom:8px}
+#sg-lp .sg-reply p{color:var(--muted);margin-bottom:14px}
+#sg-lp .sg-reply ul{margin-bottom:14px}
+#sg-lp .sg-reply li{padding:8px 0 8px 26px;border-top:1px dashed var(--line);position:relative;font-size:.96rem}
+#sg-lp .sg-reply li::before{content:"";position:absolute;left:2px;top:14px;width:13px;height:13px;background:var(--leaf);-webkit-mask:var(--leafm) center/contain no-repeat;mask:var(--leafm) center/contain no-repeat}
+@media(max-width:860px){#sg-lp .sg-reply{position:static}}
+#sg-lp .sg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+#sg-lp .sg-tab{background:transparent;border:1.5px solid var(--green);color:var(--green);border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px;transition:background .2s,color .2s,transform .2s}
+#sg-lp .sg-tab:hover{background:var(--sage);transform:translateY(-2px)}
+#sg-lp .sg-tab[aria-selected="true"]{background:var(--green);color:#fff}
+#sg-lp .sg-sec--green .sg-tab{border-color:#fff;color:#fff}
+#sg-lp .sg-sec--green .sg-tab:hover{background:rgba(255,255,255,.14)}
+#sg-lp .sg-sec--green .sg-tab[aria-selected="true"]{background:#fff;color:var(--green)}
+#sg-lp.sg-js .sg-panel[hidden]{display:none}
+#sg-lp .sg-panel{animation:sg-suIn .35s ease both}
+@keyframes sg-suIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#sg-lp .sg-panel-card{background:#fff;border-radius:var(--r);padding:clamp(20px,3vw,32px);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:800px){#sg-lp .sg-panel-card{grid-template-columns:1fr}}
+#sg-lp .sg-panel-card h3{font-size:1.55rem;margin-bottom:10px}
+#sg-lp .sg-panel-card p{color:var(--muted)}
+#sg-lp .sg-steps-path{display:grid;gap:10px;counter-reset:st}
+#sg-lp .sg-steps-path li{counter-increment:st;background:var(--lav);border-radius:16px;padding:13px 16px 13px 54px;position:relative;font-weight:600;font-size:.98rem;transition:transform .25s,background .25s;margin-right:calc((4 - var(--i,1))*7%)}
+#sg-lp .sg-steps-path li::before{content:counter(st);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:800}
+#sg-lp .sg-steps-path li:hover{transform:translateX(6px);background:var(--lav2)}
+#sg-lp .sg-steps-path li:last-child{background:var(--sage)}
+#sg-lp .sg-steps-path li:last-child::before{background:var(--leaf)}
+#sg-lp .sg-approve{font-size:.8rem;margin-top:14px}
+#sg-lp .sg-acc{display:grid;gap:10px}
+#sg-lp .sg-acc details{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+#sg-lp .sg-acc details:hover{border-color:var(--purple)}
+#sg-lp .sg-acc details[open]{border-color:var(--purple);box-shadow:0 14px 34px -26px rgba(102,69,160,.8)}
+#sg-lp .sg-acc summary{list-style:none;cursor:pointer;padding:17px 52px 17px 20px;font-weight:700;font-size:1.06rem;position:relative;color:var(--green)}
+#sg-lp .sg-acc summary::-webkit-details-marker{display:none}
+#sg-lp .sg-acc summary::after{content:"";position:absolute;right:18px;top:50%;width:22px;height:22px;margin-top:-11px;background:var(--purple);-webkit-mask:var(--rays) center/contain no-repeat;mask:var(--rays) center/contain no-repeat;transition:transform .35s}
+#sg-lp .sg-acc details[open] summary::after{transform:rotate(45deg) scale(1.15)}
+#sg-lp .sg-acc summary:hover{background:var(--lav)}
+#sg-lp .sg-acc .sg-in{padding:0 20px 20px;color:var(--muted)}
+#sg-lp .sg-acc .sg-in p+p{margin-top:10px}
+#sg-lp .sg-plans{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#sg-lp .sg-plan{background:var(--sage);color:var(--green);font-weight:700;border-radius:999px;padding:8px 14px;font-size:.93rem;border:1.5px solid transparent;transition:border-color .2s,transform .2s}
+#sg-lp .sg-plan:hover{border-color:var(--leaf);transform:translateY(-2px)}
+#sg-lp .sg-why-photo{position:relative}
+#sg-lp .sg-why-photo .sg-photo{aspect-ratio:4/4.4;border-radius:var(--r) 42% var(--r) var(--r)/var(--r) 30% var(--r) var(--r)}
+#sg-lp .sg-why-photo .sg-script{position:absolute;right:8px;bottom:-14px;background:#fff;padding:10px 16px;border-radius:14px;box-shadow:0 12px 30px -18px rgba(45,49,66,.55)}
+#sg-lp .sg-founder .sg-photo{aspect-ratio:4/4.8;max-width:400px;border-radius:48% 48% var(--r) var(--r)/36% 36% var(--r) var(--r)}
+#sg-lp .sg-founder h2{margin-bottom:4px}
+#sg-lp .sg-founder .sg-role{font-weight:700;color:var(--purple);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin-bottom:16px;display:block}
+#sg-lp .sg-founder p+p{margin-top:12px}
+#sg-lp .sg-values{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#sg-lp .sg-values li{border:1.5px solid var(--leaf);color:var(--green);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;transition:background .2s,color .2s}
+#sg-lp .sg-values li:hover{background:var(--leaf);color:#fff}
+#sg-lp .sg-quote{text-align:center}
+#sg-lp .sg-quote blockquote{margin:0 auto;max-width:26ch;font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.45rem);line-height:1.22;color:#fff}
+#sg-lp .sg-quote blockquote.sg-long{max-width:34ch}
+#sg-lp .sg-quote cite{display:block;margin-top:18px;font-style:normal;font-weight:700;letter-spacing:.04em;color:#E7DDF7}
+#sg-lp .sg-quote .sg-rays{width:74px;margin:0 auto 18px;color:#E7DDF7}
+#sg-lp .sg-proc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:p}
+@media(max-width:900px){#sg-lp .sg-proc{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#sg-lp .sg-proc{grid-template-columns:1fr}}
+#sg-lp .sg-proc li{counter-increment:p;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+#sg-lp .sg-proc li:hover{transform:translateY(-6px);border-color:var(--purple);box-shadow:0 20px 40px -28px rgba(102,69,160,.9)}
+#sg-lp .sg-proc li::before{content:counter(p);font-family:var(--serif);font-size:2.2rem;color:var(--purple);display:block;line-height:1;margin-bottom:10px}
+#sg-lp .sg-proc h3{font-size:1.2rem;margin-bottom:6px}
+#sg-lp .sg-proc p{font-size:.95rem;color:var(--muted)}
+#sg-lp .sg-sec--green .sg-proc li{color:var(--ink)}
+#sg-lp .sg-sec--green .sg-proc h3{color:var(--green)}
+#sg-lp .sg-worries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){#sg-lp .sg-worries{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#sg-lp .sg-worries{grid-template-columns:1fr}}
+#sg-lp .sg-worry{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:22px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:190px;transition:transform .25s,border-color .25s,background .25s;width:100%}
+#sg-lp .sg-worry:hover{transform:translateY(-5px) rotate(-.6deg);border-color:var(--purple)}
+#sg-lp .sg-worry .sg-q{font-family:var(--serif);font-size:1.28rem;color:var(--green);line-height:1.2}
+#sg-lp .sg-worry .sg-hint{font-size:.84rem;font-weight:700;color:var(--purple);margin-top:auto}
+#sg-lp .sg-worry .sg-a{color:var(--ink);font-size:.97rem}
+#sg-lp.sg-js .sg-worry .sg-a{display:none}
+#sg-lp.sg-js .sg-worry[aria-expanded="true"]{background:var(--sage);border-color:var(--leaf)}
+#sg-lp.sg-js .sg-worry[aria-expanded="true"] .sg-a{display:block;animation:sg-suIn .3s both}
+#sg-lp.sg-js .sg-worry[aria-expanded="true"] .sg-hint{display:none}
+#sg-lp .sg-ask{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:6px;box-shadow:0 18px 44px -30px rgba(45,49,66,.45)}
+#sg-lp .sg-ask .sg-lbl{margin-bottom:10px}
+#sg-lp .sg-answer{background:var(--sage);border-radius:16px;padding:16px 18px;margin-top:14px}
+#sg-lp .sg-answer p{margin-bottom:12px}
+#sg-lp .sg-answer .sg-by{font-size:.84rem;color:var(--muted);margin-bottom:12px}
+#sg-lp .sg-checkin h2{font-family:var(--sans);font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:0;margin-bottom:12px;line-height:1.3}
+#sg-lp .sg-result{background:var(--sage);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+#sg-lp .sg-result h3{font-size:1.25rem;margin-bottom:6px}
+#sg-lp .sg-result ul{margin-top:8px}
+#sg-lp .sg-result li{padding-left:22px;position:relative;font-size:.95rem;margin-top:5px}
+#sg-lp .sg-result li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;background:var(--leaf);-webkit-mask:var(--leafm) center/contain no-repeat;mask:var(--leafm) center/contain no-repeat}
+#sg-lp .sg-visit-card{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+#sg-lp .sg-visit-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+#sg-lp .sg-visit-card dt{font-weight:800;color:var(--green)}
+#sg-lp .sg-visit-card dd{margin:0}
+#sg-lp .sg-areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#sg-lp .sg-slot{border:2px dashed #d9c76a;background:#fffbe6;border-radius:var(--r);padding:22px;color:#4a3f08}
+#sg-lp .sg-faq{max-width:820px}
+#sg-lp .sg-close .sg-two{align-items:start}
+#sg-lp .sg-close .sg-card{color:var(--ink)}
+#sg-lp .sg-close .sg-card h3{color:var(--green)}
+#sg-lp .sg-close ul.sg-after{margin-top:22px;display:grid;gap:12px}
+#sg-lp .sg-close ul.sg-after li{display:flex;gap:12px;align-items:flex-start}
+#sg-lp .sg-close ul.sg-after b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-size:.9rem}
+#sg-lp .sg-bigtel{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);color:#fff;text-decoration:none;display:inline-block;margin:10px 0 4px}
+#sg-lp .sg-bigtel:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#sg-lp .sg-pin{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;transition:transform .3s;box-shadow:0 -10px 30px -20px rgba(45,49,66,.5)}
+#sg-lp .sg-pin .sg-btn{flex:1;padding:12px 10px;min-height:48px;font-size:.98rem}
+#sg-lp .sg-pin.sg-hide{transform:translateY(110%)}
+@media(max-width:760px){#sg-lp .sg-pin{display:flex}}
+#sg-lp.sg-js .sg-rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+#sg-lp.sg-js .sg-rv.sg-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html:has(#sg-lp){scroll-behavior:auto}#sg-lp *,#sg-lp *::before,#sg-lp *::after{animation:none!important;transition:none!important}#sg-lp.sg-js .sg-rv{opacity:1;transform:none}}
+@media(max-width:560px){#sg-lp .sg-hero--formfirst .sg-form .sg-note{display:none}#sg-lp .sg-hero--formfirst .sg-who{margin-bottom:10px;padding:8px 10px}}
+#sg-lp{--blush:#e4c9db;--blush-lt:#f3e6ee;--blush-d:#b77fa6;--sageb:#b3d1b3;--mist:#eef3eb;--leafg:#2f6a37;--leafg-d:#25562c;--ease:cubic-bezier(.2,.7,.2,1)}
+#sg-lp .sg-sec--blush{background:var(--blush-lt)}
+#sg-lp .sg-sec--mist{background:var(--mist)}
+#sg-lp h4{margin:0;font-family:var(--sans)}
+#sg-lp .sg-sec-h{font-size:clamp(2rem,4.4vw,3.15rem)}
+#sg-lp .sg-board .sg-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#sg-lp .sg-board .sg-chip.sg-sign{background:var(--mist);border:0;border-radius:34px;padding:14px 14px 14px 22px;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;color:var(--ink);transition:background .3s,transform .25s var(--ease),box-shadow .3s}
+#sg-lp .sg-sign .sg-ico{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--purple);display:grid;place-items:center;transition:transform .35s var(--ease),background .3s,color .3s}
+#sg-lp .sg-board .sg-chip.sg-sign:hover{transform:translateY(-3px);box-shadow:0 12px 26px -16px rgba(47,106,55,.55);background:var(--mist)}
+#sg-lp .sg-board .sg-chip.sg-sign[aria-pressed="true"]{background:var(--blush);color:var(--ink)}
+#sg-lp .sg-board .sg-chip.sg-sign[aria-pressed="true"]::before{content:none}
+#sg-lp .sg-sign[aria-pressed="true"] .sg-ico{transform:rotate(45deg);background:var(--purple);color:#fff}
+#sg-lp .sg-sec--mist .sg-board .sg-chip.sg-sign,#sg-lp .sg-sec--sage .sg-board .sg-chip.sg-sign{background:#fff}
+#sg-lp .sg-reply{background:var(--blush-lt);border:0;border-radius:28px;padding:28px}
+#sg-lp .sg-reply::after{content:"";position:absolute;right:-14px;top:-14px;width:58px;height:58px;background:var(--sageb);border-radius:0 100% 0 100%;transition:transform .5s var(--ease)}
+#sg-lp .sg-reply:hover::after{transform:rotate(18deg)}
+#sg-lp .sg-reply li{border-top:1px dashed rgba(130,91,191,.35)}
+#sg-lp .sg-reply li b{display:block;color:var(--ink)}
+#sg-lp .sg-reply li span{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:2px}
+#sg-lp .sg-reply p{color:var(--ink)}
+@media(max-width:560px){#sg-lp .sg-board .sg-chips{grid-template-columns:1fr}}
+#sg-lp .sg-tabs-grid{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+#sg-lp .sg-tabs-grid .sg-tabs{display:grid;gap:10px;margin:0}
+#sg-lp .sg-tabs-grid .sg-tab{background:#fff;border:0;border-radius:18px;padding:20px 22px;font-size:1.12rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;transition:background .25s,color .25s,transform .25s var(--ease)}
+#sg-lp .sg-tabs-grid .sg-tab:hover{transform:translateX(6px);background:#fff}
+#sg-lp .sg-tabs-grid .sg-tab[aria-selected="true"]{background:var(--purple);color:#fff;transform:none}
+#sg-lp .sg-tab .sg-lf{flex:none;color:var(--sageb);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s var(--ease)}
+#sg-lp .sg-tab[aria-selected="true"] .sg-lf{opacity:1;transform:none}
+#sg-lp .sg-panel-card{border:0;border-radius:32px;padding:clamp(24px,4vw,44px)}
+#sg-lp .sg-panel-card h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+#sg-lp .sg-panel-card h4{margin:22px 0 12px;font-size:.95rem;font-weight:700;color:var(--purple-d)}
+#sg-lp .sg-pills{display:flex;flex-wrap:wrap;gap:8px}
+#sg-lp .sg-pills li{background:var(--blush-lt);border-radius:999px;padding:9px 16px;font-size:.93rem;font-weight:600;transition:background .2s,transform .2s var(--ease)}
+#sg-lp .sg-pills li:hover{background:var(--blush);transform:translateY(-2px)}
+#sg-lp .sg-panel-card .sg-photo{aspect-ratio:4/3.6;border-radius:999px 999px 28px 28px;background:var(--blush)}
+@media(max-width:900px){#sg-lp .sg-tabs-grid{grid-template-columns:1fr;gap:18px}#sg-lp .sg-tabs-grid .sg-tabs{grid-template-columns:1fr 1fr}#sg-lp .sg-tabs-grid .sg-tab{font-size:.98rem;padding:14px 14px;min-height:56px}#sg-lp .sg-tabs-grid .sg-tab:hover{transform:none}}
+#sg-lp .sg-ins{background:var(--leafg);color:#fff;border-radius:36px;padding:clamp(26px,5vw,60px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,52px);align-items:start;position:relative;overflow:hidden}
+#sg-lp .sg-ins h2{color:#fff;max-width:none}
+#sg-lp .sg-ins .sg-eyebrow{color:var(--sageb)}
+#sg-lp .sg-ins-l{position:relative;z-index:1}
+#sg-lp .sg-ins-lede{font-size:1.1rem;max-width:44ch}
+#sg-lp .sg-ins-net{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+#sg-lp .sg-ins-net span{background:#fff;color:var(--ink);padding:13px 22px;border-radius:999px;font-weight:700}
+#sg-lp.sg-js .sg-ins-net,#sg-lp.sg-js .sg-ins-fine{display:none}
+#sg-lp:not(.sg-js) .sg-ins-pick{display:none}
+#sg-lp .sg-ins-q{font-weight:700;margin:22px 0 12px}
+#sg-lp .sg-ins-plans{display:flex;flex-wrap:wrap;gap:10px}
+#sg-lp .sg-ins-plan{background:#fff;color:var(--ink);border:0;padding:14px 22px;border-radius:999px;font-weight:700;min-height:50px;transition:background .25s,transform .25s var(--ease),box-shadow .25s,color .25s}
+#sg-lp .sg-ins-plan:hover{background:var(--blush);color:var(--ink);transform:translateY(-3px)}
+#sg-lp .sg-ins-plan[data-ins-kind="medicaid"],#sg-lp .sg-ins-plan[data-ins-kind="other"]{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
+#sg-lp .sg-ins-plan[data-ins-kind="medicaid"]:hover,#sg-lp .sg-ins-plan[data-ins-kind="other"]:hover{background:rgba(255,255,255,.16);color:#fff}
+#sg-lp .sg-ins-plan[aria-pressed="true"],#sg-lp .sg-ins-plan[aria-pressed="true"]:hover{background:var(--blush);color:var(--ink);box-shadow:0 0 0 3px #fff}
+#sg-lp .sg-ins-plan[aria-pressed="true"]::before{content:"✓ ";font-weight:800}
+#sg-lp .sg-ins-reply{background:rgba(255,255,255,.13);border-radius:20px;padding:18px 20px;margin-top:16px;animation:sg-suIn .3s both}
+#sg-lp .sg-ins-reply[hidden],#sg-lp .sg-ins-reply p[hidden]{display:none}
+#sg-lp .sg-ins-reply p{margin-bottom:14px}
+#sg-lp .sg-ins-fine{margin-top:18px;font-size:.92rem;opacity:.9}
+#sg-lp .sg-ins-r{background:#fff;color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,32px);position:relative;z-index:1}
+#sg-lp .sg-ins-r h3{font-size:1.5rem;margin-bottom:18px}
+#sg-lp .sg-ins-steps{display:grid;gap:16px}
+#sg-lp .sg-ins-steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+#sg-lp .sg-ins-steps b{width:40px;height:40px;border-radius:50%;background:var(--mist);color:var(--leafg);display:grid;place-items:center;font-weight:800;transition:background .25s,color .25s,transform .25s var(--ease)}
+#sg-lp .sg-ins-steps li:hover b{background:var(--leafg);color:#fff;transform:scale(1.08)}
+#sg-lp .sg-ins-steps strong{display:block}
+#sg-lp .sg-ins-steps span{color:var(--muted);font-size:.95rem;display:block}
+#sg-lp .sg-ins-leaf{position:absolute;right:-40px;bottom:-60px;width:220px;color:var(--sageb);opacity:.2;pointer-events:none}
+#sg-lp .sg-ins .sg-btn--white{color:var(--leafg)}
+#sg-lp .sg-ins :focus-visible{outline-color:#fff}
+#sg-lp .sg-ins .sg-ins-r :focus-visible{outline-color:var(--purple)}
+@media(max-width:860px){#sg-lp .sg-ins{grid-template-columns:1fr;border-radius:28px}}
+#sg-lp .sg-center-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(40px,5vw,60px)}
+#sg-lp .sg-center-top .sg-head{margin:0}
+#sg-lp .sg-pols{position:relative;aspect-ratio:1/.74;margin-bottom:34px}
+#sg-lp .sg-pol{position:absolute;margin:0;background:#fff;padding:10px 10px 0;border-radius:6px;box-shadow:0 18px 40px -22px rgba(45,49,66,.6);width:44%;transition:transform .4s var(--ease)}
+#sg-lp .sg-pol img{aspect-ratio:1/1;object-fit:cover;width:100%;border-radius:3px}
+#sg-lp .sg-pol figcaption{font-family:var(--script);font-size:clamp(1.05rem,1.9vw,1.4rem);text-align:center;color:var(--purple-d);padding:6px 0 10px;line-height:1.1}
+#sg-lp .sg-pol::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(179,209,179,.9);transform:rotate(-3deg);border-radius:2px}
+#sg-lp .sg-pol.sg-p0{left:0;top:16%;transform:rotate(-6deg);z-index:1}
+#sg-lp .sg-pol.sg-p1{left:28%;top:0;transform:rotate(3deg);z-index:2}
+#sg-lp .sg-pol.sg-p2{right:0;top:22%;transform:rotate(7deg);z-index:1}
+#sg-lp .sg-pol.sg-p2::before{background:rgba(228,201,219,.95)}
+#sg-lp .sg-pol:hover{transform:rotate(0) scale(1.07);z-index:5}
+#sg-lp .sg-pols-note{position:absolute;left:2%;bottom:-30px}
+#sg-lp .sg-reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#sg-lp .sg-reason{background:#fff;border-radius:28px;padding:24px;transition:transform .3s var(--ease),box-shadow .3s}
+#sg-lp .sg-reason:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 22px 40px -28px rgba(95,62,152,.7)}
+#sg-lp .sg-r-ico{width:66px;height:66px;border-radius:999px 999px 18px 18px;display:grid;place-items:center;margin-bottom:14px;color:var(--purple);background:var(--blush-lt);transition:transform .4s var(--ease)}
+#sg-lp .sg-r-ico svg{width:38px;height:38px}
+#sg-lp .sg-reason.sg-r1 .sg-r-ico{background:var(--mist);color:var(--leafg)}
+#sg-lp .sg-reason.sg-r2 .sg-r-ico{background:var(--lav2);color:var(--purple-d)}
+#sg-lp .sg-reason:hover .sg-r-ico{transform:rotate(-10deg) scale(1.1)}
+#sg-lp .sg-reason h3{font-size:1.32rem;margin-bottom:6px}
+#sg-lp .sg-reason p{color:var(--muted);font-size:.98rem}
+@media(max-width:900px){#sg-lp .sg-center-top{grid-template-columns:1fr}#sg-lp .sg-reasons{grid-template-columns:1fr 1fr}#sg-lp .sg-pols{max-width:520px;width:100%;margin-left:auto;margin-right:auto}}
+@media(max-width:560px){#sg-lp .sg-reasons{grid-template-columns:1fr}#sg-lp .sg-reason{display:grid;grid-template-columns:66px 1fr;column-gap:16px;padding:20px}#sg-lp .sg-reason .sg-r-ico{grid-row:1/3;margin:0}#sg-lp .sg-pols{aspect-ratio:auto;margin-bottom:0}#sg-lp .sg-pols::before{content:"";display:block;padding-top:80%}#sg-lp .sg-pols-note{bottom:auto;top:calc(80vw - 60px);font-size:1.4rem}}
+#sg-lp .sg-daybox{background:#fff;border-radius:36px;padding:clamp(24px,4vw,44px);margin-top:clamp(18px,3vw,28px)}
+#sg-lp .sg-daybox-h{text-align:center;margin-bottom:30px}
+#sg-lp .sg-daybox-h .sg-script{display:block;margin:0 auto 8px}
+#sg-lp .sg-daybox-h h3{font-size:clamp(1.5rem,3vw,2.05rem)}
+#sg-lp .sg-daybox-h p{color:var(--muted);margin-top:6px}
+#sg-lp .sg-day{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+#sg-lp .sg-day::before{content:"";position:absolute;left:11%;right:11%;top:42px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M0 12c15-12 45-12 60 0s45 12 60 0' fill='none' stroke='%23825BBF' stroke-width='2.5' stroke-dasharray='2 9' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/120px 24px;opacity:.75}
+#sg-lp .sg-stop{text-align:center;padding:0 10px;position:relative}
+#sg-lp .sg-stop-art{width:96px;height:96px;margin:0 auto 14px;border-radius:999px 999px 24px 24px;display:grid;place-items:center;position:relative;background:var(--blush);color:var(--purple);transition:transform .35s var(--ease)}
+#sg-lp .sg-stop-art svg{width:46px;height:46px}
+#sg-lp .sg-stop-art i{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:var(--purple);color:#fff;font-style:normal;font-weight:800;font-size:.9rem;display:grid;place-items:center;border:3px solid #fff}
+#sg-lp .sg-stop.sg-s1 .sg-stop-art{background:var(--mist);color:var(--leafg)}
+#sg-lp .sg-stop.sg-s2 .sg-stop-art{background:var(--lav2);color:var(--purple-d)}
+#sg-lp .sg-stop.sg-s3 .sg-stop-art{background:var(--sageb);color:var(--leafg-d)}
+#sg-lp .sg-stop:nth-child(even) .sg-stop-art{margin-top:20px}
+#sg-lp .sg-stop:hover .sg-stop-art{transform:translateY(-6px) rotate(-6deg)}
+#sg-lp .sg-stop h3{font-size:1.18rem;margin-bottom:4px}
+#sg-lp .sg-stop p{font-size:.93rem;color:var(--muted)}
+@media(max-width:760px){#sg-lp .sg-day{grid-template-columns:1fr;gap:20px}#sg-lp .sg-day::before{display:none}#sg-lp .sg-stop{display:grid;grid-template-columns:76px 1fr;column-gap:16px;text-align:left;padding:0;align-items:center}#sg-lp .sg-stop-art,#sg-lp .sg-stop:nth-child(even) .sg-stop-art{width:74px;height:74px;margin:0;grid-row:1/3}#sg-lp .sg-stop-art svg{width:36px;height:36px}#sg-lp .sg-stop h3{align-self:end}#sg-lp .sg-stop p{align-self:start}}
+#sg-lp .sg-promise{margin-top:clamp(18px,3vw,28px);background:var(--blush);border-radius:32px;padding:clamp(26px,4.5vw,56px);display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,44px);align-items:center}
+#sg-lp .sg-promise-leaf{width:clamp(90px,12vw,150px);height:auto;transition:transform .5s var(--ease)}
+#sg-lp .sg-promise:hover .sg-promise-leaf{transform:translateY(-6px) rotate(-6deg)}
+#sg-lp .sg-promise p{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.28;color:var(--ink);max-width:34ch}
+@media(max-width:640px){#sg-lp .sg-promise{grid-template-columns:1fr}}
+#sg-lp .sg-team-art{aspect-ratio:1/1;border-radius:50% 50% 32px 32px;background:var(--blush);overflow:hidden;display:grid;place-items:end center;max-width:500px;width:100%;margin:0 auto}
+#sg-lp .sg-team-art svg{width:88%;height:auto;display:block}
+#sg-lp .sg-fig-a,#sg-lp .sg-fig-b{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s var(--ease)}
+#sg-lp .sg-team-art:hover .sg-fig-a{transform:rotate(-3deg)}
+#sg-lp .sg-team-art:hover .sg-fig-b{transform:translateY(-10px)}
+#sg-lp .sg-leafcard{margin-top:28px;background:var(--mist);border-radius:28px;padding:28px 30px;position:relative;transition:transform .3s var(--ease)}
+#sg-lp .sg-sec--mist .sg-leafcard,#sg-lp .sg-sec--paper .sg-leafcard{background:var(--mist)}
+#sg-lp .sg-leafcard:hover{transform:translateY(-4px)}
+#sg-lp .sg-leafcard::after{content:"";position:absolute;right:-14px;top:-14px;width:58px;height:58px;background:var(--sageb);border-radius:0 100% 0 100%;transition:transform .5s var(--ease)}
+#sg-lp .sg-leafcard:hover::after{transform:rotate(18deg)}
+#sg-lp .sg-leafcard h3{font-size:1.5rem;margin-bottom:8px}
+@media(max-width:860px){#sg-lp .sg-team-art{max-width:340px}}
+#sg-lp .sg-vine{margin-top:34px;max-width:600px}
+#sg-lp .sg-vine li{position:relative;display:grid;grid-template-columns:60px 1fr;gap:22px;padding-bottom:38px}
+#sg-lp .sg-vine li:last-child{padding-bottom:0}
+#sg-lp .sg-vine li:not(:last-child)::after{content:"";position:absolute;left:28px;top:30px;bottom:-30px;width:4px;background:var(--leafg);transform-origin:top;transition:transform .7s var(--ease)}
+#sg-lp .sg-vine .sg-node{width:60px;height:60px;border-radius:50%;background:#fff;border:4px solid var(--leafg);display:grid;place-items:center;font-weight:800;font-size:1.2rem;position:relative;z-index:1;transition:background .3s,color .3s,transform .3s var(--ease)}
+#sg-lp .sg-vine li:hover .sg-node{background:var(--leafg);color:#fff;transform:scale(1.06)}
+#sg-lp .sg-vine li:last-child .sg-node{background:var(--purple);border-color:var(--purple);color:#fff}
+#sg-lp .sg-vine h3{font-size:1.42rem;margin:12px 0 6px}
+#sg-lp .sg-vine p{color:var(--muted)}
+#sg-lp .sg-vleaf{position:absolute;left:33px;top:60px;width:28px;height:19px;background:var(--sageb);border-radius:0 100% 0 100%;transform:rotate(-20deg);transform-origin:left center;transition:transform .5s var(--ease) .4s;z-index:2}
+#sg-lp.sg-js .sg-rv .sg-vine li:not(:last-child)::after{transform:scaleY(0)}
+#sg-lp.sg-js .sg-rv .sg-vleaf{transform:rotate(-20deg) scale(0)}
+#sg-lp.sg-js .sg-rv.sg-in .sg-vine li:not(:last-child)::after{transform:scaleY(1);transition-delay:.3s}
+#sg-lp.sg-js .sg-rv.sg-in .sg-vleaf{transform:rotate(-20deg) scale(1);transition-delay:.7s}
+#sg-lp.sg-js .sg-rv.sg-in .sg-vine li:nth-child(2)::after{transition-delay:.65s}
+#sg-lp.sg-js .sg-rv.sg-in .sg-vine li:nth-child(2) .sg-vleaf{transition-delay:1.05s}
+#sg-lp.sg-js .sg-rv.sg-in .sg-vine li:nth-child(3)::after{transition-delay:1s}
+#sg-lp.sg-js .sg-rv.sg-in .sg-vine li:nth-child(3) .sg-vleaf{transition-delay:1.4s}
+#sg-lp .sg-arch{position:relative;aspect-ratio:5/6;max-width:440px;margin:0 auto;width:100%}
+#sg-lp .sg-arch-frame{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--blush)}
+#sg-lp .sg-arch-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .6s}
+#sg-lp .sg-arch:hover .sg-arch-frame img{transform:scale(1.05)}
+#sg-lp .sg-arch-badge{position:absolute;left:-24px;bottom:56px;background:var(--leafg);color:#fff;border-radius:20px;padding:16px 20px;font-weight:700;line-height:1.3;max-width:220px}
+#sg-lp .sg-arch-badge span{display:block;font-weight:400;font-size:.9rem;opacity:.92}
+#sg-lp .sg-arch-badge::before{content:"";position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:#7bd389;animation:sg-suPing 2.4s ease-out infinite}
+@keyframes sg-suPing{0%{box-shadow:0 0 0 0 rgba(123,211,137,.6)}70%,100%{box-shadow:0 0 0 14px rgba(123,211,137,0)}}
+@media(max-width:860px){#sg-lp .sg-arch{max-width:320px}#sg-lp .sg-arch-badge{left:-6px;bottom:20px}}
+#sg-lp .sg-faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,64px);align-items:start}
+#sg-lp .sg-faq-grid .sg-head{margin:0}
+#sg-lp .sg-faq{max-width:none}
+#sg-lp .sg-faq details{border:0;border-radius:20px;transition:box-shadow .3s,transform .25s var(--ease)}
+#sg-lp .sg-faq details:hover{transform:translateX(4px)}
+#sg-lp .sg-faq details[open]{box-shadow:inset 5px 0 0 var(--purple)}
+#sg-lp .sg-faq summary{color:var(--ink);padding-top:20px;padding-bottom:20px}
+@media(max-width:860px){#sg-lp .sg-faq-grid{grid-template-columns:1fr}#sg-lp .sg-faq details:hover{transform:none}}
+#sg-lp .sg-foot{background:var(--purple);color:#fff;padding:56px 0 120px;font-size:.98rem}
+#sg-lp .sg-foot .sg-wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;align-items:start}
+#sg-lp .sg-foot-chip{display:inline-block;background:#fff;border-radius:22px;padding:10px 14px;margin-bottom:16px;transition:transform .3s var(--ease)}
+#sg-lp .sg-foot-chip:hover{transform:rotate(-2deg) scale(1.03)}
+#sg-lp .sg-foot-chip img{height:84px;width:auto}
+#sg-lp .sg-foot-tag{font-family:var(--serif);font-size:1.5rem;line-height:1.2;max-width:14ch}
+#sg-lp .sg-foot h4{font-size:.85rem;opacity:.8;margin-bottom:10px;font-weight:700;letter-spacing:.04em}
+#sg-lp .sg-foot p+p{margin-top:8px}
+#sg-lp .sg-foot .sg-tel{background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3))}
+#sg-lp .sg-foot :focus-visible{outline-color:#fff}
+@media(min-width:761px){#sg-lp .sg-foot{padding-bottom:56px}}
+@media(max-width:860px){#sg-lp .sg-foot .sg-wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#sg-lp .sg-foot .sg-wrap{grid-template-columns:1fr}}
+#sg-lp .sg-pol img{height:auto}
+#sg-lp .sg-ins-help{margin-top:18px;font-size:.98rem;opacity:.95;max-width:44ch}
+#sg-lp .sg-panel-card .sg-photo{border-radius:50% 50% 28px 28px/55% 55% 28px 28px}
+#sg-lp .sg-arch-frame{border-radius:50% 50% 28px 28px/41.7% 41.7% 28px 28px}
+#sg-lp .sg-stop-art{border-radius:50% 50% 22px 22px/50% 50% 22px 22px}
+#sg-lp .sg-r-ico{border-radius:50% 50% 16px 16px/50% 50% 16px 16px}
+#sg-lp .sg-pol{width:46%}
+#sg-lp .sg-pol.sg-p1{left:27%}
+#sg-lp .sg-arch-badge::before{right:14px;top:-9px}
+#sg-lp .sg-pols{aspect-ratio:1/1.08}
+#sg-lp .sg-pol{width:45%}
+#sg-lp .sg-pol.sg-p0{left:0;top:0;transform:rotate(-5deg);z-index:1}
+#sg-lp .sg-pol.sg-p1{left:auto;right:1%;top:5%;transform:rotate(4deg);z-index:2}
+#sg-lp .sg-pol.sg-p2{left:5%;right:auto;top:50%;transform:rotate(3deg);z-index:2}
+#sg-lp .sg-pol.sg-p3{right:0;top:54%;transform:rotate(-4deg);z-index:1}
+#sg-lp .sg-pol.sg-p3::before{background:rgba(130,91,192,.35)}
+#sg-lp .sg-pol:hover{transform:rotate(0) scale(1.07);z-index:5}
+@media(max-width:560px){#sg-lp .sg-pols::before{padding-top:112%}}
+#sg-lp .sg-visit-photo{display:block;width:100%;height:auto;border-radius:calc(var(--r) - 8px);margin-bottom:20px}
+/* --- Squarespace fit. This block only exists on this page, so these rules only apply here. --- */
+/* 1. Hide the Squarespace site header, menu, cart icon and footer. The page brings its own bar (logo, phone, Book a consultation) and footer. */
+#header,.header-announcement-bar-wrapper,#footer-sections,#floatingCart{display:none!important}
+/* 2. Let the page run edge to edge inside the Squarespace section that holds this Code Block. */
+body:not(.sqs-edit-mode-active) .page-section:has(#sg-lp){padding:0!important;min-height:0!important;overflow:visible!important}
+body:not(.sqs-edit-mode-active) .page-section:has(#sg-lp) .section-border,body:not(.sqs-edit-mode-active) .page-section:has(#sg-lp) .section-background{display:none!important}
+body:not(.sqs-edit-mode-active) .page-section:has(#sg-lp) .content-wrapper{padding:0!important;margin:0!important;max-width:none!important;width:100%!important;min-height:0!important;display:block!important}
+body:not(.sqs-edit-mode-active) .page-section:has(#sg-lp) .content{width:100%!important;max-width:none!important}
+body:not(.sqs-edit-mode-active) .fluid-engine:has(#sg-lp){display:block!important;overflow:visible!important}
+body:not(.sqs-edit-mode-active) .page-section:has(#sg-lp) :is(.fe-block,.sqs-layout,.sqs-row,.row,.col,.sqs-block,.sqs-block-content,.sqs-code-container):has(#sg-lp){display:block!important;padding:0!important;margin:0!important;width:100%!important;max-width:none!important;float:none!important;position:static!important;transform:none!important}
+#sg-lp section,#sg-lp .sg-card{scroll-margin-top:84px}
+/* 3. The landing page bar on phones: Call and Book stay in view at the top. */
+#sg-lp .sg-t-short{display:none}
+@media(max-width:760px){
+#sg-lp .sg-top .sg-wrap{gap:8px}
+#sg-lp .sg-top .sg-btn{display:inline-flex;padding:8px 15px;min-height:42px;font-size:.92rem}
+#sg-lp .sg-top .sg-btn::after{display:none}
+#sg-lp .sg-top .sg-tel{display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border:2px solid var(--green);border-radius:999px;background:none;color:var(--green);font-size:.92rem}
+#sg-lp .sg-top .sg-t-long{display:none}
+#sg-lp .sg-top .sg-t-short{display:inline}
+}
+@media(max-width:400px){#sg-lp .sg-top .sg-logo b{display:none}}
+/* 4. Surge's HubSpot form sits inside the designed form card. */
+#sg-lp .sg-hs{min-height:260px;margin-top:4px}
+#sg-lp .sg-hs.sg-hs-ready,#sg-lp .sg-hs.sg-hs-missing{min-height:0}
+#sg-lp .sg-hs iframe{width:100%!important;display:block;border:0}
+#sg-lp .sg-hs-fallback{background:var(--lav);border-radius:14px;padding:16px;font-size:.95rem}
+#sg-lp .sg-hs-fallback p+*{margin-top:10px}
+#sg-lp .sg-hs-fallback .sg-btn{margin-bottom:10px}
+#sg-lp .sg-close .sg-hs-fallback{color:var(--ink)}
+/* 5. A photo that fails to load steps aside so no broken picture shows. */
+#sg-lp .sg-noimg{display:none!important}
+/* 6. Squarespace hides all text for up to 3 seconds while the site's Adobe fonts load. This page uses its own fonts, so its text shows right away. */
+html.wf-loading #sg-lp,html.wf-loading #sg-lp *{animation:none}
+</style>
+<div id="sg-lp" data-sg-page="aba-therapy">
+<header class="sg-top"><div class="sg-wrap">
+<span class="sg-logo"><img src="data:image/webp;base64,UklGRlwOAABXRUJQVlA4WAoAAAAQAAAAgwAAYAAAQUxQSL8HAAABoIZt2yE3e2Y3xsa2nRSpbQS1bdu2bdu2jaA242Q3thp8zfuj2XmfeWfa729ETACI33uZIfz9w9Od/wHCVK7/AKFK53+AEKXLP0BH1b9AiMr1L6Kpj6Z0QTLcXUOCwm8bIIUqnZG65vpJUGBuTyyVC9K185wEceeuyJCUzjgBOSEgxaFZfkwt/6SQJMOPa3FCkExj5oA0T0myQumYgtM/zUWi7NJGooQoUTTvHeIkCnZH6KCkoNTNaQZSXTevOTPbn2khaG7ozFq3AzoY8nvHMTomOyHYJo0AxHGlLVmrV7QYA3pneiKEZ7ogjEm0RGhcNAWYH1ISgmESMxvBeZwBne6rNUBv+fWsBnvcjjQvBFj6QY8OtXVWEJ3msR82IELjyAcGCL4ZYUycuiOnG1fcCkTpn7mBo+MuX5Iz4JrRHagbFM4BkfYu600HnT6ZMWDUWZ/K/NMFTbHAyuwAOk1nGQOI3IEYGxCtzp1oIyqRDilpCSJ2TtoiCYHZi0HUISWDJcA48q6+uGB+di3RyTapPEDkWlfeWoit66+uIHrHmPViC+4PEhjURGzoNhvrY4RM1kES2qnz1NlDmypE0OjDBz+MLhk33dmrdyS9khBS+nGqCWPcmPzj1oBa63FaL8Y0ZxQQ9RF1mDI/nDVBDsj66ws3KliSbyC8lU0ZavDxa0MQsIvyZW2GZhLKODdWuJGZJ6xBUI9bmWNkrATn05ATcjbM9uZNkYHAWvMKjlgycphQF9dnoubLn82BwbYxH5oy4aSiI6tY6Jd51gGYtDmeN12bgbAqhMdywRTbcqZoAKPcmPzr9sJNIojx5oIFPm4LDNe5UF+4uRipdoJxMmBaxgk3FuOLQjDpbfsfwjXur2MZhzAJpF1bm6ODdXRKJzq5NichoQ/vX947p7uvAT93FdUs4Cu3ajJs/YkbD9doS8dK8mdVwes9XS14wKAKiqsG6mT+E87HV5A/v5hKx6Jq/vwvdnOwOphdzuuuLVRv2P1SPlH/SiEd03gQQgpONlIDvX6oK9psBNUqhr36Tfg+15OOXvwIKT7gXR1YT3qcWvwr+8eOBlCtvFMUobwsE06/0dzgmlOD9YQLKqEgJG2SVjUAGq4NmgSYQvVuRysJ7VoQWNFwyevsVy3bvMmOXNZcIZDpZypCLrhXxz88htD3F8Sw9cb3Wc/n19cGMGi84kXe1x2hFkJwxxDIt6ZUGjNLCH1hAJ5hq80fc6IX19EGtfp15kVkJh/u7YQGAzBIZhcKnR0EM0IXyajt9h+pT+bU1ANKLd+x11Sp10a5y3FskzFIQV9eugcI6izA9XuTfG+qvwbguvQ7kpzQCQfWo5DiHjx0DxHUDHck8+5eIKhFO0ekwFwUkt1cDbeO4G4Bid2BQ2LdqxtZiZPuLTUuiTjklt4fTXIJ7gKQ3GG/cchSALD+RHCjTaRH4yRSSUuQ7SG4OfVBgu3e4JCXhh3LcSqHg1jlZrU7D5o0bUSXYEME8I/FIdsiCO5CoJbZtxs4YfLoPq1dtISxOhFbXEkIIZXFHzbXp4M6cTjYK+Q0JgMvppYTQsjvssxnIwUx+kD4Fh1woYIa75gpnyMDym5vCe+5gsA0XoTEh1GB3TlGsgYCpe76CsI73U0YxxR+pLALFegsKWPhXT2g1D5EKLdxwsByCpIRRAXQI024Mw5Au5RQZgeCwLY/KchlLTpoHCtQ1RodoG1aQrMCBO9RQVERggC1EgSpWs4BrcYlQvnKXDhuAwU5jQFNs4XYLQPq4BKKjHrAoN5pigQLDBjxG++REdDPIfxLuwOTxmf5FdZB0TiJlhYAiOf45QwCRvWWFfMpa4MCPulYswBR6wmv102B3RY3ytSRXjiwEumzOYbiG4/Y2WbAslajlY9+KJWxr/cveOiM45aBUjUREGVr902/9CE+8efLI4NtgXkNSxcXW32AYad0UeAISrorxvALOgBG9o7WeiDqbTNwelRiXABE32fuIInWjwJQ3DMxJiNonB0FIues/IKcNQGGntHC0H6NUN4SYeAlTQBzv1quuiLxnHk7MSc3I2JlIFwaiQGXETJ96ZyjAyxGXk7Izst4u6ODDntWq9KJ2twV9Z8GYOxESLKn0jo/qfsPorbycShroV8J74vDrpoibEJIsKJatn92BeFbvsuaJfmMYkK5a8UZQ7pdCEn2NLPuTi4nlC992dFYS6grIvIv2FOdR0j35CefmxOVQqhjgpmRLSqn2m7juTCqOYVGBEJpI14Op874m/f8RRXbgBmAzt8orhoDQOiTza687FIQyEAeeiOiFuoCwPhyflUnnIBl2405PMq2K+BPy+WR6xx5tCdqq/jsUSPr8+hqQ6i2bxKf9wM1gHH/NZ+KfhNSmXupI6h3W9SCh+ec6WMH9uwWHhYaFh7epUefoeNmLOilRnN2JxmodV37o7SKkPLMKwNNQISKOj2HDunsLQfRmzXtO2xQiJsM/n/KtfUVZla2Di6ubh5eXt7e3l6e7q7ODnZWZoa6mpx0aZs5+dRpP2D8/DU7j1y4+zT6/edvMXGJKUpVWnpGRmZGRnqqMjkxPub7pzcR96+c2LN2/rj+oXW97Y1kEmES1H3yujNPPyvzywjr5XmJb+8cWTW2vauO2NwiSoj40+dzwgEAVlA4IHYGAABwIgCdASqEAGEAPmEmkEU/oiGZKj2h+AYEsjbZsKqRJTZU04OIAyAxwDEAIUdsP/LGf0mw1Xehkto+Z8723txqQVb39H36H9FXpfeYX9pfVu9I3oAf0L/kek77HPoAfqr6cnsW/2z/o/uT7UOavfzb8Veo5uHgXvq5dQP+Mbwj+typLVzz5pQs1v0AyozoRQecc8T36siTyXFiKeQCp6iq5Rx8IPqKagxL6963ah6FAf/jqC5ixAQ9HrTSWbL3s8kVfiGtlDVNRxKndghPwujaT3fjAjRB71okcXln0jbvJgu3HX5r/QHuVQJZMthtWDO1QbVE2AxLxBY3y+CHqQV2DGoLZMNvB7HgnpMNKkZqOQ8M7ND8Ush4DDapAAD+3+gHrnOb8HR+smdhHg/2tSkQlZxBf2pI58gPQcYOR9xbLrILOEf/+8JjUzDene9bqzTHgQQIjrbMU3QbABuST5Zpc3ByPr/XnlyQdofoKlRVyeKb793Zt5LtjTXn5VEfJdnmi47xMdBTlh6CADIPldJTbkvW6xnTyyZLdfjFcknebHTtsCMVnzR7EEEZYLYRhCieCzeL+HSYOSSCD3xkMB9M//7pn/HM/Bhyr4YgJxN9QK3fCnXJWd0vVPyf4FKLBoeWUNSGkT4IcY3//6dAAR67Wpu95xgNo3Fdl0z4MUtLuX1+h+jISxk27lhEcEHEeP6yQT+bTr9XFkecJiJ8NmwwDA+0MexzPdMbiwzmbesasl9pRoi+Zyv/gswFPaeNJiyKlSeldV1obtj2D4ygvsyhzubqrJ5UwUS6unSvJqIcJiD+Z5M+ho8h+5v2m+DbSH25UqiXnSoA2M/9vaOXNvLesoVMzJK6kW8UxqVhSSpUJnKxxtscIjxjrggf7L1j/zfdho4vYcoeL9kU/t1a+xpeifXWvM0KEtUYeHOfoUEX7qgjl/+TXI4YpLC7la9/DhR84/DNQ6zQMlvcPUzDdLkRepqinJBO1OSgHx4DqK4oTjMyngQ/iBZOZS15PGjyDvqP8/n/B+wlVxeN//783Y2jZ/hbL0Vm9V/a5cHIqGdUFseLuBSX1uehKC5gA7cxm0uOO7iDBvrFsBDcgYfbAeb8h2LXkHl3Owvc73JCUuQe1epmqI2UDjrZDYFygd+mzW616nk+o9BYlKRhPfF9t+QnxLuqBrp6clLiLKoCQmL5GwAlqu33+CF3jylZ2h8lxvZ4U2kw/bLzTgneaHfIJmRX2QGaePPVKhcYedbSH7ZQT1oFtYknB7KDZkEZpWPyKoSYlQ3PIMU9zG4See0NmlFhwbErjcE9KycyUzk0TNxyXfuxMPCShKi97kU3r2Zj7xoSVbOz96oCRmvLPQgk1U4lneKAKUWqVPbVVtG61GguhLgN+Sw6VSXOMT+p/uVVXdZGpxVj7ctDB4aJfbzYVtwDuntUsdx/Gyicuz2KsCkUEF1p35//+gFjikcn92W//zZWnX+Z7Ff3fwz+a6i67SUtYz/8U9sa83V6hGtCe0t1DpRbb9aztqTUywKa8YnXeMF90kGdvXl7FfQsovDXmquBC9Uwz3wX/3V37FC0w1fOIMrXeunXtaJ1rMGwu3NtcorCnEs2i9APza3ZR5a0+d8cM/WU7S4xxvnaPbL+ZVOc9yN2nV0YPuOCH3pFFxnGhb6Si7kpJbPEIbd4XKT9uaSj8ZlMv0aSmFgit8RMHraMpbDBkQJ6aAnXhWRz+Oxva74WkWoD8FfrSHAsOxvMVrHhnmbK9hnQAPn0X9Aqc2VFtxM5/nYiXfyhGzLOLXuzpks3fdcW3tUprYWUr8jhozc+zsV5lGg63hpgGC8RH8o240PM4zeObs1Ywz17UDS3IHzjZZPiJCMn3TpKF4hCiOik9cP44/R7eR8K83bO/B38Mi+cP8r/PNPJUpTh1+hKBJILO8tbkpXQ1KwqVC48TrHapnz340OzfU1nYQxNUq0jQ+bQV/eYar/Yr6ySARHJ2tx3PimlwS60SSO0b7JEWsvDdwDLhrWihJzYLPZkItPZa8JwM/4pQUXtHrXmU9QLEDru99jDW57uNwbbouhGfM2z6kN8ldfZS3/U4B1CTJhQR98jXLKujE0YfM4A1RxshHZwPJAdoEHowkXcP0znbg3l/3uRztVx2H1iqr4r0DgAtDN2KuR7cchliUBF9UtYFri/wMZfHZ38ikGXzwy+ciFQd/6oAAAA" alt="" width="240" height="176"><b>SURGE ABA</b></span>
+<span class="sg-open" data-open><span class="sg-dot"></span><span data-open-text>Mon to Fri 8 AM to 6 PM, Sat 8 AM to 12 PM</span></span>
+<a class="sg-tel" href="tel:+18322963131" aria-label="Call 832-296-3131"><span class="sg-t-long">832-296-3131</span><span class="sg-t-short">Call</span></a>
+<a class="sg-btn" href="#su-start"><span class="sg-t-long">Book a consultation</span><span class="sg-t-short">Book</span></a>
+</div></header><div class="sg-main"><section class="sg-hero sg-hero--formfirst"><div class="sg-wrap">
+<div class="sg-h-intro"><span class="sg-eyebrow">ABA therapy · Stafford, TX</span>
+<h1>ABA Therapy in Stafford, TX, With Openings Now</h1>
+<p class="sg-lede">Surge ABA is a BCBA-owned ABA therapy center for children ages 2 to 13. Families come to us from Sugar Land and across Houston, and there is no waitlist.</p></div>
+<div class="sg-h-extra"><div class="sg-cta-row"><a class="sg-btn sg-btn--ghost" href="tel:+18322963131">Call 832-296-3131</a><span class="sg-or" data-open style="display:inline-flex;gap:7px;align-items:center"><span class="sg-dot"></span><span data-open-text></span></span></div>
+<ul class="sg-ticks"><li>In network: Cigna, Blue Cross Blue Shield, Aetna</li><li>Owned by a BCBA</li><li>One-to-one, at our center</li></ul></div>
+<div class="sg-h-form"><div class="sg-card sg-form" data-form id="sg-top-form">
+<h3>Book a consultation</h3><p class="sg-note">Send us a few details. We call you back to talk about your child.</p><div class="sg-who"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/founder.webp" alt="" width="46" height="46"><span><b>Shukri Mohamoud, M.Ed., BCBA, LBA</b>Founder and owner. Her team calls you back.</span></div>
+<div class="sg-picked" data-picked aria-live="polite"></div>
+<div class="sg-hs" data-hs><div class="hs-form-frame" data-region="na2" data-form-id="0821b739-15f3-4ff9-97d6-db26ca5570b0" data-portal-id="248059121"></div>
+<div class="sg-hs-fallback" data-hs-fallback hidden><p>The form is taking a while to load.</p><a class="sg-btn sg-btn--block" data-hs-jump href="#su-start">Try the other form</a><p>You can also call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a> or email <a class="sg-tel" href="mailto:info@surgeaba.com">info@surgeaba.com</a>.</p></div></div>
+<noscript><p>To get started, call 832-296-3131 or email info@surgeaba.com.</p></noscript>
+<p class="sg-fine">No commitment. A member of the Surge ABA team calls you back. Please leave out medical details here.</p>
+</div></div>
+</div></section><div class="sg-strip" aria-label="At a glance"><div class="sg-wrap"><ul>
+<li>BCBA-owned center</li><li>Children ages 2 to 13</li><li>In network with Cigna, Blue Cross Blue Shield and Aetna</li><li>Openings now, no waitlist</li>
+</ul></div></div><section class="sg-sec" id="su-signs"><div class="sg-wrap">
+<div class="sg-head sg-rv"><span class="sg-eyebrow">Start here</span><h2 class="sg-sec-h">Is ABA therapy right for your child?</h2><p class="sg-sec-sub">Every child is different. These are some of the reasons parents first reach out to us. Tap anything that sounds like your days. Your list stays with you on this page, ready for your first call.</p></div>
+<div class="sg-board sg-rv">
+<div class="sg-chips" role="group" aria-label="What sounds familiar"><button type="button" class="sg-chip sg-sign" data-concern="Few words, or none yet" data-desc="Your child isn&#x27;t talking much yet and gets their needs met by pulling your hand, pointing, or crying. ABA can help them find a way to communicate that works for them." aria-pressed="false"><span>Few words, or none yet</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="Big reactions to change" data-desc="Leaving the park or turning off a screen can turn into a meltdown that takes a long time to come down from. We work on making transitions easier for your child." aria-pressed="false"><span>Big reactions to change</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="Hard time playing with others" data-desc="Your child mostly plays alone, struggles with taking turns, or wants to join in but isn&#x27;t sure how. Social skills can be practiced in small, comfortable steps." aria-pressed="false"><span>Hard time playing with others</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="Hitting, biting, or running off" data-desc="When behaviors make outings stressful or unsafe, we look for what&#x27;s driving them and teach your child safer ways to ask for what they need." aria-pressed="false"><span>Hitting, biting, or running off</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="Daily routines are a struggle" data-desc="Getting dressed, brushing teeth, mealtimes, and toilet training haven&#x27;t clicked yet. We break routines into small steps your child can learn." aria-pressed="false"><span>Daily routines are a struggle</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="A new autism diagnosis" data-desc="Your child was recently diagnosed and you&#x27;re not sure where to begin. We&#x27;ll explain what ABA looks like and help you take the first step." aria-pressed="false"><span>A new autism diagnosis</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="Notes home from school" data-desc="Teachers or daycare staff have mentioned trouble following group routines or staying regulated during the day. Skills we build at the center can carry into the classroom." aria-pressed="false"><span>Notes home from school</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="Routines that can&#x27;t bend" data-desc="Needing things done one specific way is starting to limit where your family can go or what your child can try. We help kids build flexibility at their own pace." aria-pressed="false"><span>Routines that can&#x27;t bend</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><button type="button" class="sg-chip sg-sign" data-concern="You just want guidance" data-desc="Maybe nothing on this list fits perfectly, and you still have a feeling your child could use more support. That&#x27;s reason enough to call. We&#x27;re happy to talk it through." aria-pressed="false"><span>You just want guidance</span><span class="sg-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button></div>
+<div class="sg-reply" data-reply aria-live="polite" data-empty-h="Tap what sounds familiar." data-empty-p="There are no wrong answers. Many parents tap three or four.">
+<h3 data-reply-h>Tap what sounds familiar.</h3><p data-reply-p>There are no wrong answers. Many parents tap three or four.</p><ul data-reply-list></ul>
+<a class="sg-btn sg-btn--block" href="#su-start">Talk with our team</a>
+<p class="sg-fine">This list is a conversation starter. It is not a diagnosis.</p></div>
+</div></div></section><section class="sg-sec sg-sec--paper" id="sg-why"><div class="sg-wrap"><div class="sg-two sg-two--top">
+<div class="sg-rv">
+<span class="sg-eyebrow">Why families choose Surge ABA</span><h2 class="sg-sec-h">Care your family can afford, from people who know your child</h2>
+<div class="sg-acc" data-acc style="margin-top:22px">
+<details open><summary>Affordable, because we are in network</summary><div class="sg-in"><p>Surge ABA is in network with these plans:</p>
+<div class="sg-plans"><span class="sg-plan">Cigna</span><span class="sg-plan">Blue Cross Blue Shield</span><span class="sg-plan">Aetna</span></div>
+<p>We check your benefits before your child starts, so you know what to expect. <a class="sg-tel" href="#su-insurance">See how insurance works here</a></p></div></details>
+<details><summary>Owned by a BCBA</summary><div class="sg-in"><p>Founder Shukri Mohamoud is a Board Certified Behavior Analyst. The person who owns the center is trained to design your child's care, and she built it around families.</p></div></details>
+<details><summary>Openings now, with no waitlist</summary><div class="sg-in"><p>Your child can start once your benefits are checked and the assessment is done.</p></div></details>
+<details><summary>A cozy center made for kids</summary><div class="sg-in"><p>Sessions happen at our center in Stafford, a warm space set up for play and learning.</p></div></details>
+<details><summary>Experienced therapists, supervised by a BCBA</summary><div class="sg-in"><p>Every therapist works under a BCBA's supervision, and your child's plan is individualized from the first assessment.</p></div></details>
+<details><summary>You are part of the team</summary><div class="sg-in"><p>Parent training is part of care here. We teach you the same strategies we use in sessions, so progress carries over at home.</p></div></details>
+</div>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Book a consultation</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div>
+</div>
+<div class="sg-why-photo sg-rv"><div class="sg-photo"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/parent-hug.webp" alt="A mother and her young son hugging and smiling" loading="lazy" width="1000" height="666"></div><span class="sg-script">Small steps, big futures</span></div>
+</div></div></section><section class="sg-sec sg-ins-sec" id="su-insurance"><div class="sg-wrap">
+<div class="sg-ins sg-rv">
+<div class="sg-ins-l">
+<span class="sg-eyebrow">Insurance</span><h2 class="sg-sec-h">Insurance we accept</h2>
+<p class="sg-ins-lede">We're in network with three major plans, and we check your benefits for you before your child starts.</p>
+<div class="sg-ins-net" aria-label="In-network plans"><span>Cigna</span><span>Blue Cross Blue Shield</span><span>Aetna</span></div>
+<div class="sg-ins-pick" data-ins>
+<p class="sg-ins-q" id="sg-ins-q">Which plan do you have? Tap it to see where you stand.</p>
+<div class="sg-ins-plans" role="group" aria-labelledby="sg-ins-q"><button type="button" class="sg-ins-plan" data-ins-plan="Cigna" data-ins-kind="in" aria-pressed="false">Cigna</button><button type="button" class="sg-ins-plan" data-ins-plan="Blue Cross Blue Shield" data-ins-kind="in" aria-pressed="false">Blue Cross Blue Shield</button><button type="button" class="sg-ins-plan" data-ins-plan="Aetna" data-ins-kind="in" aria-pressed="false">Aetna</button><button type="button" class="sg-ins-plan" data-ins-plan="Medicaid" data-ins-kind="medicaid" aria-pressed="false">Medicaid</button><button type="button" class="sg-ins-plan" data-ins-plan="Another plan, or not sure" data-ins-kind="other" aria-pressed="false">Another plan, or not sure</button></div>
+<div class="sg-ins-reply" data-ins-reply aria-live="polite" hidden>
+<p data-ins-for="in"><b>Good news.</b> Surge ABA is in network with <span data-ins-name></span>. Send the short form and we will check your benefits before your child starts.</p>
+<p data-ins-for="medicaid">Surge ABA is not in network with Medicaid yet. It is coming soon. Call or send the form and ask to join our waiting list, and we will let you know when we're in network.</p>
+<p data-ins-for="other">Send the form or call with your plan name. We will look into it and tell you what your options are.</p>
+<a class="sg-btn sg-btn--white" href="#su-start">Check my benefits</a>
+</div></div>
+<p class="sg-ins-fine">Medicaid is coming soon. Ask to join our waiting list.</p>
+<p class="sg-ins-help">Not sure what your plan covers? That is what the benefits check is for, and it costs you nothing to ask.</p>
+</div>
+<div class="sg-ins-r">
+<h3>We handle the insurance calls</h3>
+<ol class="sg-ins-steps">
+<li><b>1</b><div><strong>You tell us your plan</strong><span>On your first call we take down your insurance details.</span></div></li>
+<li><b>2</b><div><strong>We contact your insurance</strong><span>You don't have to sit on hold. We do that part.</span></div></li>
+<li><b>3</b><div><strong>We explain your coverage in plain terms</strong><span>You hear what is covered and what to expect before anything goes on the calendar.</span></div></li>
+</ol>
+</div>
+<svg class="sg-ins-leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95C5 40 40 5 95 5c0 55-35 90-90 90Z" fill="currentColor"/></svg>
+</div></div></section><section class="sg-sec sg-center sg-sec--blush" id="sg-center"><div class="sg-wrap">
+<div class="sg-center-top">
+<div class="sg-head sg-rv"><span class="sg-eyebrow">At the center</span><h2 class="sg-sec-h">What a center gives your child</h2>
+<p class="sg-sec-sub">A lot of ABA therapy happens in the living room. Our center in Stafford adds what home can't: other kids to play with, in a space set up for learning.</p>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Come see the center</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div></div>
+<div class="sg-pols sg-rv"><figure class="sg-pol sg-p0"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/real-circle.webp" alt="A room at Surge ABA with a circle time wall chart, an alphabet rug with bright floor cushions, and small tables with crayons" loading="lazy" width="720" height="720"><figcaption>Circle time</figcaption></figure><figure class="sg-pol sg-p1"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/real-gym.webp" alt="A room at Surge ABA with a climbing dome, a small trampoline, stepping stones and jungle animals on the walls" loading="lazy" width="720" height="720"><figcaption>Room to climb and jump</figcaption></figure><figure class="sg-pol sg-p2"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/real-sensory.webp" alt="The sensory room at Surge ABA with a pod swing, a play tent, a ball pit and a smiling sun on the wall" loading="lazy" width="720" height="720"><figcaption>Swing, tent and ball pit</figcaption></figure><figure class="sg-pol sg-p3"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/real-lights.webp" alt="The sensory room at Surge ABA with the lights turned down to a purple glow and stars projected on the walls" loading="lazy" width="720" height="720"><figcaption>Lights down, stars out</figcaption></figure></div>
+</div>
+<ul class="sg-reasons sg-rv"><li class="sg-reason sg-r0"><span class="sg-r-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6" fill="currentColor"/><path d="M6 23c6 0 9 3 11 7 2-4 5-7 11-7 0 8-4 11-8 14v6h-6v-6c-4-3-8-6-8-14Z" fill="currentColor"/><circle cx="35" cy="22" r="4.5" fill="var(--leafg)"/><path d="M27 28c4 0 6 2 8 5 2-3 4-5 8-5 0 6-3 8-6 10v5h-4v-5c-3-2-6-4-6-10Z" fill="var(--leafg)"/></svg></span><h3>Friends to play with</h3><p>Social time with peers is part of center life, so sharing, taking turns and joining a game get practiced with real kids.</p></li><li class="sg-reason sg-r1"><span class="sg-r-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="16" height="16" rx="3" fill="currentColor"/><rect x="26" y="26" width="16" height="16" rx="3" fill="var(--leafg)"/><rect x="16" y="8" width="16" height="16" rx="3" fill="var(--blush-d)"/></svg></span><h3>A space built for play</h3><p>A climbing dome, a trampoline, a swing and a ball pit are set up and waiting, so sessions feel like play.</p></li><li class="sg-reason sg-r2"><span class="sg-r-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="8" fill="currentColor"/><path d="M8 42c0-10 7-16 16-16s16 6 16 16Z" fill="currentColor"/><path d="M19 34l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>A whole team close by</h3><p>A dedicated clinical team is on site, and every therapist is supervised by a BCBA who knows your child's plan.</p></li><li class="sg-reason sg-r0"><span class="sg-r-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-7 5-12 12-12s12 5 12 12v20a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="currentColor"/><rect x="17" y="24" width="14" height="10" rx="3" fill="#fff"/><path d="M20 6c0-3 8-3 8 0" fill="none" stroke="var(--leafg)" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Practice for school</h3><p>A structured learning space builds school-readiness skills, like following a routine in a new place.</p></li><li class="sg-reason sg-r1"><span class="sg-r-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 24 8l18 16v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z" fill="currentColor"/><path d="M24 36c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9Z" fill="#fff"/></svg></span><h3>Home stays home</h3><p>Home stays your child's place to rest, and you don't have to host sessions.</p></li><li class="sg-reason sg-r2"><span class="sg-r-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="currentColor"/><path d="M24 13v11l7 5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>A few hours back for you</h3><p>While your child is with us, you get time for work, errands or a breather.</p></li></ul>
+<div class="sg-daybox sg-rv">
+<div class="sg-daybox-h"><span class="sg-script">A visit, start to finish</span><h3>What a visit looks like</h3><p>Sessions are one to one, with friends nearby.</p></div>
+<ol class="sg-day"><li class="sg-stop sg-s0"><span class="sg-stop-art"><i>1</i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 42V16a12 12 0 0 1 24 0v26Z" fill="currentColor"/><circle cx="30" cy="28" r="2.4" fill="#fff"/></svg></span><h3>Hello at the door</h3><p>Your child is greeted by their therapist and settles in.</p></li><li class="sg-stop sg-s1"><span class="sg-stop-art"><i>2</i><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="16" height="16" rx="3" fill="currentColor"/><rect x="26" y="26" width="16" height="16" rx="3" fill="var(--leafg)"/><rect x="16" y="8" width="16" height="16" rx="3" fill="var(--blush-d)"/></svg></span><h3>Play and learning</h3><p>One-to-one time built around what your child enjoys.</p></li><li class="sg-stop sg-s2"><span class="sg-stop-art"><i>3</i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 5.6 11.6 12.7 1.7-9.2 8.9 2.3 12.6L24 33.7 12.6 39.8l2.3-12.6-9.2-8.9 12.7-1.7Z" fill="currentColor"/></svg></span><h3>Practice on goals</h3><p>Small steps toward the goals your BCBA set with you.</p></li><li class="sg-stop sg-s3"><span class="sg-stop-art"><i>4</i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="currentColor"/><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.500M34.600 34.600l3.500 3.500M9.900 38.100l3.500-3.500M34.600 13.400l3.500-3.500"/></g></svg></span><h3>Pick-up and an update</h3><p>You hear how the day went and what to try at home.</p></li></ol>
+</div>
+<div class="sg-promise sg-rv">
+<svg class="sg-promise-leaf" viewBox="0 0 200 200" aria-hidden="true"><path d="M46 154C46 88 90 40 162 38c2 70-44 116-116 116Z" fill="#2f6a37"/><path d="M46 154 30 170" stroke="#2f6a37" stroke-width="7" stroke-linecap="round"/><path d="M52 148C84 118 116 84 150 50" stroke="#1f4d26" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<div><p>We want every parent who walks through our door to feel heard and supported, and to leave knowing their child is in good hands.</p>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Get started</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div></div>
+</div>
+</div></section><section class="sg-sec sg-sec--mist" id="sg-skills"><div class="sg-wrap">
+<div class="sg-head sg-rv"><span class="sg-eyebrow">What we work on</span><h2 class="sg-sec-h">Skills that make home life feel lighter</h2><p class="sg-sec-sub">After your child's assessment, their BCBA builds goals around what matters most to your family. Most plans include some mix of these areas.</p></div>
+<div class="sg-tabs-grid sg-rv" data-tabs><div class="sg-tabs" role="tablist" aria-label="Skill areas" aria-orientation="vertical"><button class="sg-tab" role="tab" id="sg-skills-t0" aria-controls="sg-skills-p0" aria-selected="true"><span>Communication</span><svg class="sg-lf" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13C1 6 6 1 19 1 19 8 13 13 1 13Z" fill="currentColor"/></svg></button><button class="sg-tab" role="tab" id="sg-skills-t1" aria-controls="sg-skills-p1" aria-selected="false"><span>Social skills</span><svg class="sg-lf" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13C1 6 6 1 19 1 19 8 13 13 1 13Z" fill="currentColor"/></svg></button><button class="sg-tab" role="tab" id="sg-skills-t2" aria-controls="sg-skills-p2" aria-selected="false"><span>Everyday routines</span><svg class="sg-lf" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13C1 6 6 1 19 1 19 8 13 13 1 13Z" fill="currentColor"/></svg></button><button class="sg-tab" role="tab" id="sg-skills-t3" aria-controls="sg-skills-p3" aria-selected="false"><span>Challenging behaviors</span><svg class="sg-lf" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13C1 6 6 1 19 1 19 8 13 13 1 13Z" fill="currentColor"/></svg></button></div><div class="sg-panels"><div class="sg-panel" role="tabpanel" id="sg-skills-p0" aria-labelledby="sg-skills-t0"><div class="sg-panel-card">
+<div><h3>Communication</h3><p>We help your child tell you what they want and what they need, using spoken words, signs, pictures, or a speech device. Whatever works best for your child is the right place to start.</p><h4>What progress can look like</h4><ul class="sg-pills"><li>Asking for a snack or a break</li><li>Saying no in a safe way</li><li>Getting a grown-up's attention</li></ul>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Get started</a></div></div>
+<div class="sg-photo"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/play-blocks.webp" alt="A therapist and a young girl building with wooden blocks on the floor" loading="lazy" width="1000" height="667"></div></div></div><div class="sg-panel" role="tabpanel" id="sg-skills-p1" aria-labelledby="sg-skills-t1"><div class="sg-panel-card">
+<div><h3>Social skills</h3><p>We practice the small moments that help kids connect with siblings, classmates, and the people who love them, at a pace your child is comfortable with.</p><h4>What progress can look like</h4><ul class="sg-pills"><li>Taking turns with a toy</li><li>Greeting a friend</li><li>Joining a game at the playground</li><li>Sharing space with a sibling</li></ul>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Get started</a></div></div>
+<div class="sg-photo"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/kids-play.webp" alt="Two children playing with colorful blocks on a green rug" loading="lazy" width="1000" height="667"></div></div></div><div class="sg-panel" role="tabpanel" id="sg-skills-p2" aria-labelledby="sg-skills-t2"><div class="sg-panel-card">
+<div><h3>Everyday routines</h3><p>Self-help skills give kids more independence and give parents a little more breathing room. We break routines into small steps and practice them until they stick.</p><h4>What progress can look like</h4><ul class="sg-pills"><li>Getting dressed</li><li>Washing hands</li><li>Sitting for a meal</li><li>Toilet training</li></ul>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Get started</a></div></div>
+<div class="sg-photo"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/child-toys.webp" alt="A young child choosing toys from a low shelf" loading="lazy" width="1000" height="667"></div></div></div><div class="sg-panel" role="tabpanel" id="sg-skills-p3" aria-labelledby="sg-skills-t3"><div class="sg-panel-card">
+<div><h3>Challenging behaviors</h3><p>Every behavior is telling us something. We figure out what your child is trying to communicate and teach a safer way to get there, so hard moments become fewer and easier to handle.</p><h4>What progress can look like</h4><ul class="sg-pills"><li>Smoother transitions</li><li>Safer ways to ask for help</li></ul>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Get started</a></div></div>
+<div class="sg-photo"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/parent-window.webp" alt="A mother holding her smiling son close at home" loading="lazy" width="1000" height="667"></div></div></div></div></div>
+</div></section><section class="sg-sec sg-founder sg-sec--lav" id="sg-founder"><div class="sg-wrap"><div class="sg-two">
+<div class="sg-rv"><div class="sg-photo"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/founder.webp" alt="Shukri Mohamoud, founder and owner of Surge ABA" loading="lazy" width="420" height="505"></div></div>
+<div class="sg-rv"><span class="sg-eyebrow">Founder's story</span><h2 class="sg-sec-h">Meet Shukri, the BCBA who founded Surge ABA</h2>
+<span class="sg-role">Shukri Mohamoud, M.Ed., BCBA, LBA · Founder and owner</span>
+<p>Shukri started in ABA after a bachelor's degree in Psychology, then earned her master's in Education and became a Board Certified Behavior Analyst. She has spent nearly a decade working with children, families and clinical teams.</p>
+<p>Along the way she saw that families needed ABA services that were more family-centered. She wanted parents to feel heard and involved, as part of the team.</p>
+<p>So she opened a center where treatment is individualized and each child gets the time and encouragement they need to grow.</p>
+<ul class="sg-values" aria-label="Our values"><li>Individualized care</li><li>Family-centered care</li><li>Compassion</li><li>Meaningful progress</li><li>Integrity</li></ul>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Talk with our team</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div>
+</div></div></div></section><section class="sg-sec sg-sec--purple sg-quote"><div class="sg-wrap sg-rv"><svg class="sg-rays" viewBox="0 0 200 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><line x1="39.4" y1="87.1" x2="10.0" y2="80.9"/><line x1="47.1" y1="67.6" x2="21.6" y2="51.9"/><line x1="61.0" y1="51.8" x2="42.1" y2="28.5"/><line x1="79.3" y1="41.6" x2="69.3" y2="13.3"/><line x1="100.0" y1="38.0" x2="100.0" y2="8.0"/><line x1="120.7" y1="41.6" x2="130.7" y2="13.3"/><line x1="139.0" y1="51.8" x2="157.9" y2="28.5"/><line x1="152.9" y1="67.6" x2="178.4" y2="51.9"/><line x1="160.6" y1="87.1" x2="190.0" y2="80.9"/></svg>
+<blockquote class="sg-long">I opened Surge ABA because I wanted to create a place where children can grow at their own pace, families feel supported throughout the journey, and progress is celebrated.</blockquote>
+<cite>Shukri Mohamoud, M.Ed., BCBA, LBA</cite></div></section><section class="sg-sec sg-team-sec" id="sg-parents"><div class="sg-wrap"><div class="sg-two">
+<div class="sg-team-art sg-rv" aria-hidden="true"><svg viewBox="0 0 400 300">
+<ellipse cx="200" cy="286" rx="170" ry="12" fill="#825bc0" opacity=".9"/>
+<g class="sg-fig-a"><circle cx="150" cy="70" r="34" fill="#825bc0"/><path d="M84 118c38 0 58 22 66 44 8-22 28-44 66-44 0 46-20 70-40 86-12 10-14 30-12 76h-28c2-46 0-66-12-76-20-16-40-40-40-86Z" fill="#825bc0"/></g>
+<g class="sg-fig-b"><circle cx="282" cy="148" r="22" fill="#2f6a37"/><path d="M240 180c26 0 36 14 42 28 6-14 16-28 42-28 0 30-14 46-26 56-8 6-9 20-8 44h-16c1-24 0-38-8-44-12-10-26-26-26-56Z" fill="#2f6a37"/></g>
+</svg></div>
+<div class="sg-rv"><span class="sg-eyebrow">Parent training</span><h2 class="sg-sec-h">You're part of the team</h2>
+<p class="sg-sec-sub">ABA works best when the skills your child learns at the center show up at home too. In parent training, your child's BCBA shows you the strategies we use, practices them with you, and helps you shape them around your family's routines.</p>
+<p class="sg-sec-sub" style="margin-top:14px">Bring your questions and the hard moments from your week. We'll work through them together, and we'll celebrate the progress with you when it comes.</p>
+<div class="sg-leafcard"><h3>Support for you, too</h3><p>Parent training is part of how we work with every family. You'll learn the same strategies your child practices with us, so progress keeps going after pickup.</p></div>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Ask about parent training</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div></div>
+</div></div></section><section class="sg-sec sg-sec--mist" id="sg-steps"><div class="sg-wrap"><div class="sg-two sg-two--top">
+<div class="sg-rv"><span class="sg-eyebrow">How it works</span><h2 class="sg-sec-h">From first call to first session</h2>
+<ol class="sg-vine">
+<li><span class="sg-node" aria-hidden="true">1</span><span class="sg-vleaf" aria-hidden="true"></span><div><h3>Say hello</h3><p>Call or fill out our form. We'll listen to what's going on with your child and answer your questions.</p></div></li>
+<li><span class="sg-node" aria-hidden="true">2</span><span class="sg-vleaf" aria-hidden="true"></span><div><h3>We check your benefits</h3><p>We contact your insurance for you and explain your coverage in plain terms.</p></div></li>
+<li><span class="sg-node" aria-hidden="true">3</span><span class="sg-vleaf" aria-hidden="true"></span><div><h3>Meet your BCBA</h3><p>Your child spends time with a BCBA for their assessment, and you talk through the goals that matter most to your family.</p></div></li>
+<li><span class="sg-node" aria-hidden="true">4</span><div><h3>Start growing</h3><p>We create a plan made for your child and put sessions on the calendar.</p></div></li>
+</ol><div class="sg-cta-line"><a class="sg-btn" href="#su-start">Book a consultation</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div></div>
+<div class="sg-arch sg-rv"><div class="sg-arch-frame"><img src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/real-lobby.webp" alt="The front desk at Surge ABA, with the Surge ABA logo on the wall behind it" loading="lazy" width="1000" height="1251"></div>
+<p class="sg-arch-badge">Openings now<span>No waitlist, so your child can start sooner.</span></p></div>
+</div></div></section><section class="sg-sec sg-sec--lav" id="sg-visit"><div class="sg-wrap"><div class="sg-two sg-two--top">
+<div class="sg-rv"><span class="sg-eyebrow">Find us</span><h2 class="sg-sec-h">ABA therapy near Sugar Land and Houston</h2>
+<p class="sg-sec-sub">Our center is in Stafford, a short drive for families across the southwest Houston area.</p>
+<div class="sg-areas" aria-label="Areas we serve"><span class="sg-plan">Stafford</span><span class="sg-plan">Sugar Land</span><span class="sg-plan">Houston</span></div>
+<div class="sg-cta-line"><a class="sg-btn" href="#su-start">Book a consultation</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div></div>
+<div class="sg-visit-card sg-rv"><img class="sg-visit-photo" src="https://demo-site-git-lp-dec17-surge-sq-laurenrabin2-5486s-projects.vercel.app/c/surge-8t4kq2/assets/real-front.webp" alt="The front entrance of Surge ABA at Suite 601, with the Surge ABA sign above the door" loading="lazy" width="1000" height="750"><dl>
+<dt>Center</dt><dd>4732 Sugar Grove Blvd, Suite 601<br>Stafford, TX 77477<br><a class="sg-tel" href="https://www.google.com/maps/search/?api=1&amp;query=4732+Sugar+Grove+Blvd+Suite+601+Stafford+TX+77477" target="_blank" rel="noopener">Get directions</a></dd>
+<dt>Hours</dt><dd>Monday to Friday, 8 AM to 6 PM<br>Saturday, 8 AM to 12 PM<br><span data-open style="display:inline-flex;gap:7px;align-items:center;font-weight:700;margin-top:4px"><span class="sg-dot"></span><span data-open-text></span></span></dd>
+<dt>Phone</dt><dd><a class="sg-tel" href="tel:+18322963131">832-296-3131</a></dd>
+<dt>Email</dt><dd><a class="sg-tel" href="mailto:info@surgeaba.com">info@surgeaba.com</a></dd>
+</dl></div>
+</div></div></section><section class="sg-sec sg-sec--mist" id="sg-faq"><div class="sg-wrap"><div class="sg-faq-grid">
+<div class="sg-head sg-rv"><span class="sg-eyebrow">Answers before you call</span><h2 class="sg-sec-h">Good questions to ask</h2><p class="sg-sec-sub">If yours isn't here, call us. We're happy to talk it through.</p><div class="sg-cta-line"><a class="sg-btn" href="#su-start">Book a consultation</a>
+<span class="sg-or">or call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a></span></div></div>
+<div class="sg-acc sg-faq sg-rv" data-acc><details><summary>What ages do you work with?</summary><div class="sg-in"><p>Children ages 2 to 13, from toddlers through school age.</p></div></details><details><summary>Does my child need a diagnosis to start?</summary><div class="sg-in"><p>Most insurance plans ask for an autism diagnosis before they cover ABA therapy. If your child does not have one yet, call us and we will help you plan next steps.</p></div></details><details><summary>Which insurance do you take?</summary><div class="sg-in"><p>We are in network with Cigna, Blue Cross Blue Shield and Aetna, and we check your benefits before your child starts. We are not in network with Medicaid yet. It is coming soon, and you can ask to join our waiting list.</p></div></details><details><summary>Is there a waitlist?</summary><div class="sg-in"><p>No. We have openings now and are accepting new clients.</p></div></details><details><summary>Where do sessions take place?</summary><div class="sg-in"><p>At our center: 4732 Sugar Grove Blvd, Suite 601, Stafford, TX 77477. Your child has a consistent, comfortable space to learn. We also offer in-home ABA therapy, and you can ask about it when you call.</p></div></details><details><summary>How many hours a week is typical?</summary><div class="sg-in"><p>It depends on your child. Your BCBA recommends a schedule after the assessment and goes over it with you.</p></div></details><details><summary>Do you offer speech or occupational therapy?</summary><div class="sg-in"><p>No. We offer ABA therapy and parent training, and we are glad to work alongside your child's other therapists.</p></div></details><details><summary>How are parents involved?</summary><div class="sg-in"><p>Parent training is part of care. We teach you the strategies we use in sessions so you can use them at home.</p></div></details><details><summary>What happens after I send the form?</summary><div class="sg-in"><p>Someone from our team calls you, answers your questions and starts your benefits check.</p></div></details></div></div></div></section><section class="sg-sec sg-sec--green sg-close" id="su-start"><div class="sg-wrap"><div class="sg-two">
+<div class="sg-rv"><span class="sg-eyebrow">Openings now</span><h2 class="sg-sec-h">Ready when you are</h2><p class="sg-sec-sub">Send the form or call. Either way you talk with a person at our center.</p>
+<a class="sg-bigtel" href="tel:+18322963131">832-296-3131</a>
+<p data-open style="display:flex;gap:8px;align-items:center;font-weight:600"><span class="sg-dot"></span><span data-open-text></span></p>
+<ul class="sg-after"><li><b>1</b><span>We call you back and answer your questions.</span></li><li><b>2</b><span>We check your insurance benefits for you.</span></li><li><b>3</b><span>Your child meets the BCBA for an assessment.</span></li></ul></div>
+<div class="sg-rv"><div class="sg-card sg-form" data-form id="sg-start-form">
+<h3>Book a consultation</h3><p class="sg-note">We call you back to talk about your child.</p>
+<div class="sg-picked" data-picked aria-live="polite"></div>
+<div class="sg-hs" data-hs><div class="hs-form-frame" data-region="na2" data-form-id="0821b739-15f3-4ff9-97d6-db26ca5570b0" data-portal-id="248059121"></div>
+<div class="sg-hs-fallback" data-hs-fallback hidden><p>The form is taking a while to load.</p><a class="sg-btn sg-btn--block" data-hs-jump href="#su-start">Try the other form</a><p>You can also call <a class="sg-tel" href="tel:+18322963131">832-296-3131</a> or email <a class="sg-tel" href="mailto:info@surgeaba.com">info@surgeaba.com</a>.</p></div></div>
+<noscript><p>To get started, call 832-296-3131 or email info@surgeaba.com.</p></noscript>
+<p class="sg-fine">No commitment. A member of the Surge ABA team calls you back. Please leave out medical details here.</p>
+</div>
+</div></div></section></div><footer class="sg-foot"><div class="sg-wrap">
+<div class="sg-foot-brand"><span class="sg-foot-chip"><img src="https://images.squarespace-cdn.com/content/v1/6670e8b88b794c1dc7a451c5/8ff847d3-2bf6-4c52-8f6b-742654ef890d/surge+aba+logo+-+transparent.png?format=300w" alt="Surge ABA" width="120" height="120" loading="lazy"></span><p class="sg-foot-tag">Growing potential. Creating change.</p></div>
+<div><h4>Visit</h4><p>4732 Sugar Grove Blvd, Suite 601<br>Stafford, TX 77477</p><p><a class="sg-tel" href="tel:+18322963131">832-296-3131</a></p></div>
+<div><h4>Hours</h4><p>Monday to Friday, 8 AM to 6 PM<br>Saturday, 8 AM to 12 PM</p></div>
+<div><h4>Insurance</h4><p>In network with Cigna, Blue Cross Blue Shield and Aetna. Medicaid coming soon.</p></div>
+</div></footer>
+<div class="sg-pin"><a class="sg-btn sg-btn--ghost" href="tel:+18322963131">Call 832-296-3131</a><a class="sg-btn" href="#su-start">Get started</a></div>
+</div>
+<script>
+/* Surge ABA landing page on Squarespace: page behavior. The form is Surge's own HubSpot form (loaded by HubSpot's script below this one). */
+(function () {
+  var d = document, root = d.getElementById('sg-lp');
+  if (!root || root.getAttribute('data-sg-ready')) return;
+  root.setAttribute('data-sg-ready', '1');
+  root.classList.add('sg-js');
+  var $ = function (s, c) { return (c || root).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---- what the visitor tapped ---- */
+  var state = { concerns: [], insurance: '' }, canFill = false;
+  function summary() {
+    var parts = [];
+    if (state.concerns.length) parts.push('On my mind: ' + state.concerns.join(', '));
+    if (state.insurance) parts.push('Insurance: ' + state.insurance);
+    return parts;
+  }
+  function sync() {
+    var parts = summary();
+    $$('[data-picked]').forEach(function (el) {
+      el.classList.toggle('sg-on', parts.length > 0);
+      el.innerHTML = parts.length ? '<b>' + (canFill ? 'Added to your message:' : 'Your list for the call:') + '</b> ' + parts.map(esc).join('. ') + '.' : '';
+    });
+    $$('[data-concern]').forEach(function (b) { b.setAttribute('aria-pressed', String(state.concerns.indexOf(b.getAttribute('data-concern')) > -1)); });
+    $$('[data-ins-plan]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ins-plan') === state.insurance)); });
+    fill();
+  }
+
+  /* concerns board (multi choice) with a live reply */
+  var reply = $('[data-reply]');
+  $$('[data-concern]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-concern'), i = state.concerns.indexOf(v);
+      if (i > -1) state.concerns.splice(i, 1); else state.concerns.push(v);
+      sync();
+      if (!reply) return;
+      var n = state.concerns.length;
+      var h = $('[data-reply-h]', reply), list = $('[data-reply-list]', reply), p = $('[data-reply-p]', reply);
+      if (!n) {
+        h.textContent = reply.getAttribute('data-empty-h');
+        p.textContent = reply.getAttribute('data-empty-p');
+        list.innerHTML = '';
+      } else {
+        h.textContent = n === 1 ? 'That is something we work on.' : 'Those are things we work on.';
+        p.textContent = 'Your BCBA starts with an assessment, then sets goals around what matters most at home. Your list so far:';
+        list.innerHTML = state.concerns.map(function (c) {
+          var src = $$('[data-concern]').filter(function (x) { return x.getAttribute('data-concern') === c; })[0];
+          var t = src ? src.getAttribute('data-desc') : '';
+          return '<li><b>' + esc(c) + '</b>' + (t ? '<span>' + esc(t) + '</span>' : '') + '</li>';
+        }).join('');
+      }
+    });
+  });
+
+  /* tabs */
+  $$('[data-tabs]').forEach(function (box) {
+    var tabs = $$('[role="tab"]', box), panels = $$('[role="tabpanel"]', box);
+    function pick(i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach(function (p, j) { p.hidden = i !== j; });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+    pick(0);
+  });
+
+  /* accordions: one open at a time inside a group */
+  $$('[data-acc]').forEach(function (g) {
+    var ds = $$('details', g);
+    ds.forEach(function (x) {
+      x.addEventListener('toggle', function () { if (x.open) ds.forEach(function (o) { if (o !== x) o.open = false; }); });
+    });
+  });
+
+  /* insurance: tap your plan, see where you stand */
+  $$('[data-ins]').forEach(function (box) {
+    var out = $('[data-ins-reply]', box);
+    $$('[data-ins-plan]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-ins-plan'), kind = b.getAttribute('data-ins-kind');
+        if (state.insurance === v) { state.insurance = ''; out.hidden = true; sync(); return; }
+        state.insurance = v;
+        $$('[data-ins-for]', out).forEach(function (p) { p.hidden = p.getAttribute('data-ins-for') !== kind; });
+        $$('[data-ins-name]', out).forEach(function (n) { n.textContent = v; });
+        out.hidden = false;
+        sync();
+      });
+    });
+  });
+
+  /* ---- HubSpot form ----
+     The form itself, its notifications, its redirect and its tracking all live in HubSpot and are untouched.
+     Two small helpers only:
+     1. If HubSpot renders the form where this page can reach it, the visitor's taps are added to the form's
+        message box (never over something they typed). If the page cannot reach it, nothing is filled and the
+        list simply shows above the form.
+     2. If a form has not appeared after 10 seconds, that card shows the phone number and a way to the other form. */
+  var typed = false, last = '';
+  function formDoc(box) {
+    var f = box.querySelector('iframe');
+    if (f) { try { var doc = f.contentDocument; if (doc && doc.querySelector('textarea')) return doc; } catch (e) {} return null; }
+    return box.querySelector('textarea') ? box : null;
+  }
+  function setVal(el, v) {
+    var w = el.ownerDocument.defaultView || window;
+    var desc = Object.getOwnPropertyDescriptor(w.HTMLTextAreaElement.prototype, 'value');
+    if (desc && desc.set) desc.set.call(el, v); else el.value = v;
+    el.dispatchEvent(new w.Event('input', { bubbles: true }));
+    el.dispatchEvent(new w.Event('change', { bubbles: true }));
+  }
+  function fill() {
+    var want = summary().join('. '); if (want) want += '.';
+    var any = false;
+    $$('[data-hs]').forEach(function (box) {
+      var doc = formDoc(box); if (!doc) return;
+      var ta = doc.querySelector('textarea'); if (!ta) return;
+      any = true;
+      if (!ta.getAttribute('data-sg-hooked')) {
+        ta.setAttribute('data-sg-hooked', '1');
+        ta.addEventListener('input', function (e) { if (e.isTrusted) typed = true; });
+      }
+      if (typed) return;
+      if (ta.value !== want && (ta.value === last || ta.value === '')) setVal(ta, want);
+    });
+    last = want;
+    if (any !== canFill) { canFill = any; sync(); }
+  }
+  function loaded(box) { return !!box.querySelector('iframe,form'); }
+  var hsBoxes = $$('[data-hs]');
+  if (hsBoxes.length) {
+    var ticks = 0, timer = setInterval(function () {
+      ticks++;
+      fill();
+      hsBoxes.forEach(function (box) { if (loaded(box)) box.classList.add('sg-hs-ready'); });
+      if (ticks === 20) {
+        var ok = hsBoxes.filter(loaded);
+        hsBoxes.forEach(function (box) {
+          if (loaded(box)) return;
+          var fb = $('[data-hs-fallback]', box); if (!fb) return;
+          var jump = $('[data-hs-jump]', fb);
+          if (jump) { if (ok.length) jump.setAttribute('href', '#' + ok[0].closest('[data-form]').id); else jump.hidden = true; }
+          fb.hidden = false;
+          box.classList.add('sg-hs-missing');
+        });
+      }
+      if (ticks > 240) clearInterval(timer);
+    }, 500);
+  }
+
+  /* open now, from the posted hours (Central time) */
+  (function () {
+    var els = $$('[data-open]');
+    if (!els.length) return;
+    var txt = 'Mon to Fri 8 AM to 6 PM, Sat 8 AM to 12 PM', open = false;
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+      var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+      var m = (Number(o.hour) % 24) * 60 + Number(o.minute), day = o.weekday;
+      if (day === 'Sat') { open = m >= 480 && m < 720; txt = open ? 'Open now until 12 PM' : 'Closed now. Opens Monday at 8 AM'; }
+      else if (day === 'Sun') { txt = 'Closed today. Opens Monday at 8 AM'; }
+      else {
+        open = m >= 480 && m < 1080;
+        txt = open ? 'Open now until 6 PM' : (m < 480 ? 'Opens today at 8 AM' : (day === 'Fri' ? 'Closed now. Opens Saturday at 8 AM' : 'Closed now. Opens tomorrow at 8 AM'));
+      }
+    } catch (e) {}
+    els.forEach(function (el) { el.classList.toggle('sg-is-open', open); var t = el.querySelector('[data-open-text]'); if (t) t.textContent = txt; });
+  })();
+
+  /* reveal on scroll */
+  var rv = $$('.sg-rv');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('sg-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('sg-in'); });
+
+  /* pinned phone bar steps aside while a form is on screen */
+  var pin = $('.sg-pin');
+  if (pin && 'IntersectionObserver' in window) {
+    var seen = new Set();
+    var fo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      pin.classList.toggle('sg-hide', seen.size > 0);
+    }, { threshold: 0.15 });
+    $$('[data-form]').forEach(function (f) { fo.observe(f); });
+  }
+  /* ---- Tracking helpers ----
+     Nothing below changes what Google Ads records today. Both labels are empty, so no conversion is sent.
+     To count form submits or phone taps as Google Ads conversions, put the conversion label between the quotes.
+     The site already defines a "Click to call" conversion: AW-18574144687/ZDNTCJDM6L4dEK_p65hF (nothing calls it yet). */
+  var TRACK = { formAdsSendTo: '', callAdsSendTo: '' };
+  function ads(sendTo) { if (sendTo && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: sendTo }); }
+  // HubSpot's documented event for forms made in its current editor
+  window.addEventListener('hs-form-event:on-submission:success', function () {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'surge_lp_form_submit', lp_page: root.getAttribute('data-sg-page') });
+    ads(TRACK.formAdsSendTo);
+  });
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) ads(TRACK.callAdsSendTo);
+  });
+
+  /* a photo that fails to load steps aside */
+  $$('img').forEach(function (img) {
+    function gone() { var box = img.closest('figure,.sg-photo,.sg-arch-frame') || img; box.classList.add('sg-noimg'); }
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') gone();
+    img.addEventListener('error', gone);
+  });
+  sync();
+})();
+</script>
+<script src="https://js-na2.hsforms.net/forms/embed/248059121.js" defer></script>

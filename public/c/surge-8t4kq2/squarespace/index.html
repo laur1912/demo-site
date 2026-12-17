@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Surge ABA landing pages: Squarespace install guide</title>
+<style>
+:root{--cream:#FBF7EF;--ink:#1F2A37;--blue:#2F5D8A;--blue-soft:#E4EEF7;--green:#3F7D5C;--green-soft:#E3F1E8;--line:#DDD6C8;--purple:#6B4FA0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{width:min(960px,100% - 36px);margin:0 auto}header{background:#fff;border-bottom:1px solid var(--line);padding:26px 0 20px}
+.kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:700;margin:0 0 6px}
+h1{font-size:clamp(1.6rem,3.4vw,2.1rem);line-height:1.15;margin:0 0 .4em}h2{font-size:1.3rem;margin:2em 0 .5em;color:var(--blue)}h3{font-size:1.08rem;margin:0}
+p{margin:0 0 .9em}code{background:#F1ECE1;border-radius:5px;padding:.08em .35em;font-size:.9em;word-break:break-word}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}.sub{margin:2px 0 0;font-size:.9rem;color:#4B5563}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.btn{font:inherit;font-size:.92rem;font-weight:600;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:.45em 1em;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--blue);color:#fff}.btn.ok{background:var(--green);border-color:var(--green);color:#fff}
+dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:8px 0 0;font-size:.92rem}dt{font-weight:700}dd{margin:0}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}ol.steps>li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px 58px;margin:0 0 10px}
+ol.steps>li:before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center}
+ol.steps b.t{display:block;margin-bottom:2px}ol.steps p:last-child{margin-bottom:0}
+.box{border-radius:14px;padding:14px 16px;margin:0 0 12px}.box.green{background:var(--green-soft)}.box.blue{background:var(--blue-soft)}
+ul.check{list-style:none;padding:0;margin:0}ul.check li{padding:6px 0 6px 28px;position:relative;border-bottom:1px dashed var(--line)}ul.check li:before{content:"";position:absolute;left:2px;top:11px;width:14px;height:14px;border:2px solid var(--green);border-radius:4px}
+pre{background:#1F2A37;color:#F3F4F6;border-radius:12px;padding:12px 14px;overflow:auto;font-size:.84rem;white-space:pre-wrap;word-break:break-word}
+footer{margin:36px 0 60px;font-size:.85rem;color:#6B7280}
+</style></head><body>
+<header><div class="wrap"><p class="kicker">Surge ABA · Squarespace hand-off</p>
+<h1>Surge ABA landing pages: Squarespace install guide</h1>
+<p>The approved design with the form at the top, packaged for surgeaba.com. Each page is one piece of code for one Squarespace Code Block. The code hides the Squarespace menu, cart icon and footer on that page only and shows the landing page bar instead: logo, phone number and a Book a consultation button that stay at the top, plus a Call and Get started bar at the bottom on phones.</p></div></header>
+<main class="wrap">
+<h2>The two pages</h2>
+<article class="card"><h3>1. ABA Therapy</h3><p class="sub">Replaces the page the ads point to today: <code>surgeaba.com/hello-aba-therapy</code></p>
+<div class="row"><button class="btn primary" data-copy-file="code/aba-therapy.txt">Copy page code</button><a class="btn" href="code/aba-therapy.txt" target="_blank">Open the code as text</a><a class="btn" href="../quick-start" target="_blank">See the approved design</a></div>
+<dl><dt>SEO title</dt><dd>ABA Therapy in Stafford, TX | Surge ABA</dd><dt>SEO description</dt><dd>BCBA-owned ABA therapy center in Stafford, TX for children ages 2 to 13. Openings now. In network with Cigna, Blue Cross Blue Shield and Aetna.</dd></dl></article>
+<article class="card"><h3>2. Parent Coaching</h3><p class="sub">Replaces the page the ads point to today: <code>surgeaba.com/hello-parent-coaching</code>. Same design, with the copy from the current Parent Coaching page.</p>
+<div class="row"><button class="btn primary" data-copy-file="code/parent-coaching.txt">Copy page code</button><a class="btn" href="code/parent-coaching.txt" target="_blank">Open the code as text</a></div>
+<dl><dt>SEO title</dt><dd>Parent Coaching in Stafford, TX | Surge ABA</dd><dt>SEO description</dt><dd>Parent coaching led by a BCBA at a BCBA-owned center in Stafford, TX, for parents of autistic kids ages 2 to 13. Openings now. In network with Cigna, Blue Cross Blue Shield and Aetna.</dd></dl></article>
+
+<h2>Install and swap (per page)</h2>
+<ol class="steps">
+<li><b class="t">Make a new page, do not edit the live one</b><p>Pages, Not Linked, add a blank page. Name it "ABA Therapy landing page (Dec 2026)" and give it a temporary URL: <code>/hello-aba-therapy-new</code> (or <code>/hello-parent-coaching-new</code>).</p></li>
+<li><b class="t">One empty section, one Code Block</b><p>Edit the page, add a blank section, delete anything Squarespace put in it, then Add block, Code. Set Mode to HTML, leave Display Source off, clear the sample text, and paste the page code (use Copy page code so nothing is cut off). The code starts with <code>&lt;!-- Surge ABA landing page</code> and ends with <code>&lt;/script&gt;</code>. Save.</p></li>
+<li><b class="t">SEO fields</b><p>Page settings, SEO: paste the title and description above. Match the current live page's setting for hiding the page from search results.</p></li>
+<li><b class="t">Check where the Google tag lives</b><p>Open the current live page's settings, Advanced, Page Header Code Injection. If the Google tag (<code>gtag/js?id=GTM-5TDR7MTC</code>) and the <code>gtag_report_conversion</code> script are in that box, copy only those two scripts into the new page's Page Header Code Injection. If they are in the site-wide Code Injection instead, nothing to do. Do not copy the old "SURGE ABA | 00 GLOBAL STYLES" block. The new code does not need it.</p></li>
+<li><b class="t">Test the temporary URL logged out</b><p>Squarespace turns scripts off while you are logged in, so use a private window. Run the test list below.</p></li>
+<li><b class="t">Swap the URLs</b><p>Change the current live page's URL slug to <code>/hello-aba-therapy-old</code> (it stays under Not Linked as the backup). Then change the new page's slug to <code>/hello-aba-therapy</code>. The ad URL never changes, so nothing is needed in Google Ads. Load the live URL in a private window to confirm.</p></li>
+</ol>
+<div class="box green"><p><b>To undo:</b> swap the two slugs back. The old page is untouched.</p></div>
+
+<h2>Test list (private window, once per page)</h2>
+<div class="card"><ul class="check">
+<li>The Squarespace menu, cart icon and footer are gone. The Surge bar with the phone number and Book a consultation button stays at the top while you scroll.</li>
+<li>The page runs edge to edge with no white margins and no gap above the bar.</li>
+<li>The HubSpot form shows in the top card and again in the green section at the bottom.</li>
+<li>All photos load (center rooms, founder, lobby, storefront).</li>
+<li>Tapping cards under "Is ABA therapy right for your child?" builds the list on the right. Tapping an insurance plan shows an answer.</li>
+<li>Book a consultation buttons jump to the bottom form. Phone links start a call on a phone.</li>
+<li>On a phone, Call and Book show in the top bar, and the Call and Get started bar sits at the bottom of the screen.</li>
+<li><code>surgeaba.com/hello-aba-therapy#su-signs</code> still jumps to the "right for your child" section (a sitelink uses it).</li>
+</ul></div>
+
+<h2>Good to know</h2>
+<div class="card">
+<p><b>The form is Surge's existing HubSpot form</b> (the same one on the current pages), inside the designed card. Its fields, notifications and what happens after submit are set in HubSpot and are unchanged. To use a different form, change the two <code>data-form-id</code> values in the code.</p>
+<p><b>Photos</b> load from the LMR demo site. The logo loads from Surge's own Squarespace library. If a photo ever fails to load, its frame hides itself so no broken picture shows.</p>
+<p><b>Tracking</b> is unchanged by default. Near the top of the script there is one settings line, <code>var TRACK = {...}</code>, that can count form submits and phone taps as Google Ads conversions once the conversion labels are filled in.</p>
+<p><b>Editing copy later:</b> the text is plain HTML between <code>&lt;div id="sg-lp"</code> and the first <code>&lt;script&gt;</code>.</p>
+</div>
+<footer>Prepared by LMR. Squarespace 7.1.</footer>
+</main>
+<script>
+(function(){function done(b,t){var o=b.textContent;b.textContent=t;b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1800)}
+function fb(text,b){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(b,'Copied')}catch(e){done(b,'Copy failed, open as text')}ta.remove()}
+var cache={};Array.prototype.forEach.call(document.querySelectorAll('[data-copy-file]'),function(b){var f=b.dataset.copyFile;fetch(f).then(function(r){return r.text()}).then(function(t){cache[f]=t});
+b.addEventListener('click',function(){var t=cache[f];if(!t){done(b,'Still loading, try again');return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(b,'Copied')},function(){fb(t,b)});else fb(t,b)})})})();
+</script></body></html>
