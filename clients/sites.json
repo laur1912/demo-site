@@ -20,6 +20,16 @@
       "index": false,
       "approvedBy": "Lauren Parker and Jade Rasmussen (account director), Dec 15, 2026",
       "liveSince": "pending"
+    },
+    {
+      "slug": "truehaven",
+      "host": "start.truehaventherapy.com",
+      "client": "True Haven Therapy",
+      "googleTagId": "AW-18074216963",
+      "hubspotPortalId": "247901814",
+      "index": false,
+      "approvedBy": "pending: staged Dec 17, 2026. Needs Lauren Parker or Jade Rasmussen (account director) before merge",
+      "liveSince": "pending"
     }
   ]
 }
