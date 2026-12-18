@@ -6,20 +6,25 @@
   var slots = [].slice.call(document.querySelectorAll('.hs-slot'));
   if (!slots.length) return;
   var isLive = location.hostname === cfg.host;
-  var wantReal = isLive || /[?&]form=live(&|$)/.test(location.search);
 
-  if (!wantReal) {
-    // Previews and local copies never load the real form, so nothing can be sent by accident.
+  // The real HubSpot form loads everywhere, previews included, so a preview shows what a visitor gets.
+  // Outside the live hostname a short note warns that a test sent from it is a real contact.
+  // Add ?form=off to a preview address to look at a page without loading the form.
+  if (/[?&]form=off(&|$)/.test(location.search)) {
     slots.forEach(function (s) {
       var frame = s.querySelector('.hs-form-frame'); if (frame) frame.hidden = true;
       var n = document.createElement('div'); n.className = 'hs-note';
-      var sep = location.search ? '&' : '?';
-      n.innerHTML = '<b>Preview: sending is switched off</b>The HubSpot form shows here on ' + cfg.host +
-        '. <a href="' + location.pathname + location.search + sep + 'form=live' + location.hash + '">Load the real form on this preview</a>' +
-        ' (a test sent from it creates a real contact in HubSpot).';
+      n.innerHTML = '<b>Form switched off for this view</b>Remove form=off from the address to load the HubSpot form.';
       s.appendChild(n);
     });
     return;
+  }
+  if (!isLive) {
+    slots.forEach(function (s) {
+      var n = document.createElement('p'); n.className = 'hs-preview';
+      n.textContent = 'Preview link: this is the real form. A test sent from here creates a real contact in HubSpot.';
+      s.insertBefore(n, s.firstChild);
+    });
   }
 
   // What the visitor tapped on the page, as one line of text.
@@ -62,7 +67,7 @@
     // If no redirect is set on the form yet, send them there from here so the lead still counts.
     var url = '';
     try { url = window.HubSpotFormsV4.getFormFromEvent(event).getRedirectUrl() || ''; } catch (e) {}
-    if (!url) setTimeout(function () { location.href = 'thank-you'; }, 600);
+    if (!url) setTimeout(function () { location.href = isLive ? 'thank-you' : 'thank-you.html'; }, 600);
   });
 
   var s = document.createElement('script');

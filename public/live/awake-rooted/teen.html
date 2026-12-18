@@ -11,32 +11,7 @@
 <link rel="preconnect" href="https://static.wixstatic.com">
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="assets/lp.css">
-<script>
-(function () {
-  var LIVE_HOST = "start.awakeandrootedwellness.com"; // must equal "host" in clients/sites.json
-  var GOOGLE_TAG_ID = "AW-XXXXXXXXXX";      // the client's Google Ads tag id (LMR's standard)
-  var GTM_ID = "";                          // only if this client uses Tag Manager instead: "GTM-XXXXXXX"
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  var hasTag = /^(AW|G|GT)-/.test(GOOGLE_TAG_ID) && !/X{4}/.test(GOOGLE_TAG_ID);
-  var hasGtm = /^GTM-/.test(GTM_ID) && !/X{4}/.test(GTM_ID);
-  if (location.hostname !== LIVE_HOST || (!hasTag && !hasGtm)) {
-    window.lmrTracking = "off: this is not the live hostname, or no tag id is filled in";
-    return;
-  }
-  window.lmrTracking = "on";
-  function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
-  if (hasTag) {
-    load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_TAG_ID);
-    gtag("js", new Date());
-    gtag("config", GOOGLE_TAG_ID);
-  }
-  if (hasGtm) {
-    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-    load("https://www.googletagmanager.com/gtm.js?id=" + GTM_ID);
-  }
-})();
-</script>
+<script src="assets/tracking.js"></script>
 <style>
 .hero{background:linear-gradient(180deg,#e4f1f9 0%,var(--cream) 100%);padding:44px 0 58px;position:relative;overflow:hidden}
 .hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
@@ -355,8 +330,8 @@
 <script>
 (function () {
   var LIVE_HOST = "start.awakeandrootedwellness.com"; // same value as in tracking-head.html
-  var HS_TRACKING_SRC = "PASTE-SRC-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
-  var HS_SCRIPT_ID = "PASTE-ID-FROM-THE-CLIENTS-HUBSPOT-EMBED-CODE";
+  var HS_TRACKING_SRC = "//js-na2.hs-scripts.com/248391617.js";
+  var HS_SCRIPT_ID = "hs-script-loader";
   if (location.hostname !== LIVE_HOST || /^PASTE-/.test(HS_TRACKING_SRC)) return;
   var s = document.createElement("script");
   s.async = true; s.defer = true; s.type = "text/javascript";
