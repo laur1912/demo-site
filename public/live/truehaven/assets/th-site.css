@@ -1,0 +1,106 @@
+/* True Haven landing pages: page shell only. Every section keeps its own styles, unchanged. */
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body { background: #efede3; overflow-x: hidden; }
+
+/* One wrapper per former Wix embed. --th-h is the height Wix gave that embed on desktop. */
+.th-sec { position: relative; min-height: var(--th-h); --th-h: auto; overflow-x: clip; } /* each Wix frame clipped what stuck out sideways */
+.th-sec--form { min-height: 0; }
+.th-sec--inset { box-sizing: border-box; padding: 8px; } /* embeds that kept the frame's default 8px body margin */
+@media (max-width: calc(751px - 1px)) { .th-sec { --th-h: auto !important; } }
+
+/* ---------- site header (static version of the Wix header) ----------
+   Measured on the live site: 148px tall, background rgba(239,237,227,0.9), logo 201x95 in the centre,
+   square amber buttons (rgb(175,103,25)) 40px tall, menu items 47px tall.
+   The live menu uses Gurmukhi MN, a licensed font that cannot be copied here; Lora stands in. */
+.th-head { --ink: #0c2d2b; --amber: rgb(175,103,25); --amber-deep: #8f5413; --cream: #efede3; --line: rgba(12,45,43,0.14);
+  background: rgba(239,237,227,0.9); color: var(--ink); font-family: 'Lora', Georgia, serif; position: relative; z-index: 50; }
+.th-head *, .th-foot * { box-sizing: border-box; }
+.th-head__in { max-width: 1410px; margin: 0 auto; height: 148px; padding: 10px 20px 43px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0; }
+.th-head__side { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.th-head__side--l { justify-content: flex-end; }
+.th-head__side--r { justify-content: flex-start; gap: 23px; }
+.th-head__logo { display: block; flex: 0 0 auto; margin: 0; color: var(--ink); font-size: 20px; text-decoration: none; }
+.th-head__logo img { display: block; width: 201px; height: 95px; object-fit: cover; }
+.th-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: 16px; line-height: 1;
+  color: rgb(245,244,238); background: rgb(175,103,25); min-width: 147px; padding: 0 20px; border-radius: 0; text-decoration: none; white-space: nowrap; transition: background 0.2s ease; }
+.th-btn:hover { background: #8f5413; }
+.th-ico { width: 13px; height: 13px; flex: 0 0 auto; fill: currentColor; }
+.th-ico--phone { margin-right: 9px; }
+.th-ico--arrow { margin-left: 9px; width: 11px; height: 11px; transform: rotate(-135deg); }
+.th-nav { flex: 0 1 auto; }
+.th-nav ul { list-style: none; margin: 0; padding: 0; }
+.th-nav > ul { display: flex; align-items: center; gap: 8px; }
+.th-nav--l > ul { justify-content: flex-end; }
+.th-nav--r > ul { justify-content: flex-start; }
+.th-nav__item { position: relative; display: flex; align-items: center; }
+.th-nav__link { display: flex; align-items: center; height: 47px; padding: 10px; font-size: 20px; letter-spacing: 0.03em; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; transition: color 0.2s ease; }
+.th-nav__link:hover, .th-nav__item:hover > .th-nav__link { color: var(--amber); }
+.th-nav__more { display: none; }
+.th-nav__sub, .th-nav__sub2 { position: absolute; min-width: 250px; background: var(--cream); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(12,45,43,0.12);
+  padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s; z-index: 60; }
+.th-nav__sub { top: 100%; left: 0; }
+.th-nav__sub2 { top: -9px; left: 100%; }
+.th-nav__item:hover > .th-nav__sub, .th-nav__item:focus-within > .th-nav__sub,
+.th-nav__has2:hover > .th-nav__sub2, .th-nav__has2:focus-within > .th-nav__sub2 { opacity: 1; visibility: visible; transform: none; }
+.th-nav__sub li { position: relative; }
+.th-nav__sub a { display: block; padding: 9px 18px; font-size: 16px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.th-nav__sub a:hover { color: var(--amber); background: rgba(12,45,43,0.04); }
+.th-head__burger { display: none; }
+
+@media (max-width: 1399px) {
+  .th-head__in { padding: 10px 16px 43px; }
+  .th-head__side, .th-head__side--r { gap: 6px; }
+  .th-nav > ul { gap: 0; }
+  .th-nav__link { padding: 10px 7px; font-size: 16px; letter-spacing: 0; }
+  .th-btn { min-width: 0; padding: 0 14px; font-size: 15px; }
+  .th-head__logo img { width: 170px; height: 80px; }
+}
+@media (max-width: 1120px) {
+  .th-head__in { height: auto; min-height: 84px; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .th-head__side { display: contents; }
+  .th-head__logo { order: 1; }
+  .th-head__logo img { width: 135px; height: 64px; }
+  .th-head__call { order: 2; margin-left: auto; }
+  .th-head__burger { order: 3; display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 10px; background: none; border: 0; cursor: pointer; }
+  .th-head__burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .th-head.is-open .th-head__burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .th-head.is-open .th-head__burger span:nth-child(2) { opacity: 0; }
+  .th-head.is-open .th-head__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .th-nav, .th-head__portal { display: none; flex: 1 1 100%; }
+  .th-nav--l { order: 4; } .th-nav--r { order: 5; } .th-head__portal { order: 6; }
+  .th-head.is-open .th-nav { display: block; }
+  .th-head.is-open .th-head__portal { display: flex; margin: 8px 0 10px; }
+  .th-nav > ul { display: block; }
+  .th-nav__item { flex-wrap: wrap; border-top: 1px solid var(--line); }
+  .th-nav__link { flex: 1 1 auto; height: auto; padding: 14px 4px; font-size: 17px; }
+  .th-nav__more { display: block; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; position: relative; }
+  .th-nav__more::before { content: ""; position: absolute; left: 16px; top: 15px; width: 9px; height: 9px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform 0.2s ease; }
+  .th-nav__item.is-open > .th-nav__more::before { transform: translateY(4px) rotate(225deg); }
+  .th-nav__sub, .th-nav__sub2 { position: static; display: none; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; min-width: 0; flex: 1 1 100%; padding: 0 0 8px 12px; background: none; }
+  .th-nav__item.is-open > .th-nav__sub, .th-nav__item.is-open .th-nav__sub2 { display: block; }
+  .th-nav__sub a { white-space: normal; padding: 9px 6px; }
+}
+@media (max-width: 400px) { .th-head__call { padding: 0 12px; font-size: 14px; } .th-head__logo img { width: 118px; height: 56px; } }
+
+/* ---------- site footer (static version of the Wix footer) ----------
+   Measured on the live site: 352px tall, background rgb(238,236,226), sage buttons, headings 20px bold rgb(161,168,163),
+   text 14px rgb(144,150,139) with 1.4px letter spacing. Live fonts are Gurmukhi MN and Made Mirage (licensed); Lora stands in. */
+.th-foot { box-sizing: border-box; background: rgb(238,236,226); color: rgb(144,150,139); font-family: 'Lora', Georgia, serif; text-align: center; padding: 40px 24px 40px; min-height: 352px; }
+.th-foot a { color: inherit; text-decoration: none; }
+.th-foot a:hover { color: #0c2d2b; }
+.th-foot__in { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px 36px; align-items: start; }
+.th-foot__h { font-size: 20px; font-weight: 700; line-height: normal; margin: 0 0 16px; color: rgb(161,168,163); }
+.th-foot__p { font-size: 14px; line-height: 22.4px; letter-spacing: 1.4px; margin: 0 0 4px; }
+.th-foot__p b { font-weight: 700; }
+.th-foot__col--btns { display: flex; flex-direction: column; align-items: center; gap: 29px; }
+.th-btn--foot { min-width: 160px; padding: 0 20px; font-size: 14px; font-weight: 700; }
+/* live footer buttons: sage grey rgb(183,192,186), white text, square corners */
+.th-foot a.th-btn--foot { background: rgb(183,192,186); color: #fff; }
+.th-foot a.th-btn--foot:hover { background: #a3aea7; color: #fff; }
+.th-foot__soc { list-style: none; margin: 40px 0 47px; padding: 0; display: flex; justify-content: center; gap: 14px; }
+.th-foot__soc img { display: block; width: 35px; height: 35px; object-fit: cover; }
+.th-foot__legal { font-size: 14px; color: rgb(162,169,164); margin: 0; }
+.th-foot__legal a { text-decoration: underline; }
+@media (max-width: 900px) { .th-foot__in { grid-template-columns: 1fr; } .th-foot { padding-bottom: 40px; } }
+

@@ -31,6 +31,16 @@
       "index": false,
       "approvedBy": "Lauren Parker, Dec 17, 2026 (go-live request). Client approval: Ian Bonner approved the pages, relayed by Shannen Carter (account director) in Slack, Dec 2026",
       "liveSince": "pending"
+    },
+    {
+      "slug": "truehaven",
+      "host": "start.truehaventherapy.com",
+      "client": "True Haven Therapy",
+      "googleTagId": "AW-18074216963",
+      "hubspotPortalId": "247901814",
+      "index": false,
+      "approvedBy": "pending: staged Dec 18, 2026. Needs Lauren Parker or the account director before merge",
+      "liveSince": "pending"
     }
   ]
 }
