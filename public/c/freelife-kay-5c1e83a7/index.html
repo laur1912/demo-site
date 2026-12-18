@@ -22,22 +22,31 @@ button{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px
 <p class="note">"Go live on the freelife landing pages, get their subdomain set up. Swap out the LP URLs in google. Then she also needs to move the gay man ad group into its own campaign."</p>
 <p><b>Why we are doing this.</b> The new pages answer the insurance and online questions on every page and put the form one tap away. That should raise Quality Score and bring the cost per lead down. Gay Men's Therapy has the lowest cost per lead in the account (about $99, against $234 for Queer Women), but it shares one budget with the costlier ad groups. In its own campaign it gets its own $100 a day. Ian approved the pages and the budget plan.</p></div>
 
-<div class="status"><b>Do not start until both of these are true.</b>
+<div class="status"><b>Do not start until this is true.</b>
 <ol><li>The pages load at <code>start.freelifebh.com</code>. They need one DNS record from the client first. Lauren or Shannen will tell you when it is in.</li>
-<li>One test lead has gone through a page, landed on <code>start.freelifebh.com/thank-you</code>, and shown up in Freelife's HubSpot. Lauren or Shannen will confirm.</li></ol></div>
+</ol>
+<p style="margin:8px 0 0">The HubSpot form redirect is now your step too. It is step 2 below, done in the same sitting as the URL swap.</p></div>
 
 <div class="card"><h2><span class="num">1</span>Old address to new address</h2>
 <div class="tablewrap"><table><tr><th>Ad group</th><th>Ads point here today</th><th>Change the final URL to</th></tr><tr><td><b>Queer Women</b></td><td><code>www.freelifebh.com/hello-therapy-for-queer-women</code></td><td><code>start.freelifebh.com/therapy-for-queer-women</code><br><a href="https://demo-site-git-live-freelife-4bd1ad-laurenrabin2-5486s-projects.vercel.app/live/freelife/therapy-for-queer-women.html" target="_blank" rel="noopener">see the page (preview copy)</a></td></tr><tr><td><b>LGBTQ+</b></td><td><code>www.freelifebh.com/hello-lgbtq-therapy</code></td><td><code>start.freelifebh.com/lgbtq-therapy</code><br><a href="https://demo-site-git-live-freelife-4bd1ad-laurenrabin2-5486s-projects.vercel.app/live/freelife/lgbtq-therapy.html" target="_blank" rel="noopener">see the page (preview copy)</a></td></tr><tr><td><b>FND</b></td><td><code>www.freelifebh.com/start-functional-neurological-disorder-therapy</code></td><td><code>start.freelifebh.com/fnd-therapy</code><br><a href="https://demo-site-git-live-freelife-4bd1ad-laurenrabin2-5486s-projects.vercel.app/live/freelife/fnd-therapy.html" target="_blank" rel="noopener">see the page (preview copy)</a></td></tr><tr><td><b>Gay Men&#x27;s Therapy</b></td><td><code>www.freelifebh.com/hello-therapy-for-gay-men</code></td><td><code>start.freelifebh.com/therapy-for-gay-men</code><br><a href="https://demo-site-git-live-freelife-4bd1ad-laurenrabin2-5486s-projects.vercel.app/live/freelife/therapy-for-gay-men.html" target="_blank" rel="noopener">see the page (preview copy)</a></td></tr><tr><td><b>Kink</b></td><td><code>www.freelifebh.com/hello-kink-positive-therapy</code></td><td><code>start.freelifebh.com/kink-positive-therapy</code><br><a href="https://demo-site-git-live-freelife-4bd1ad-laurenrabin2-5486s-projects.vercel.app/live/freelife/kink-positive-therapy.html" target="_blank" rel="noopener">see the page (preview copy)</a></td></tr></table></div>
 <p style="margin:12px 0 0;font-size:14.5px">The preview copies look the same as the live pages. On a preview the form shows but sending is switched off.</p></div>
 
-<div class="card"><h2><span class="num">2</span>The Gay Men campaign</h2>
+<div class="card"><h2><span class="num">2</span>Change the form redirect in HubSpot</h2>
+<p>Do this right before the URL swap, in the same sitting. Today the form sends people to the thank-you page on <code>www.freelifebh.com</code>. Leads from the new pages have to land on the thank-you page on the subdomain, or the tracking breaks.</p>
+<ol><li>In Freelife's HubSpot, open the form named <b>Lead Form</b> (Marketing, Forms).</li>
+<li>Find the setting for what happens after a visitor submits the form. It is set to redirect to <code>https://www.freelifebh.com/thank-you</code>.</li>
+<li>Change the redirect to <code>https://start.freelifebh.com/thank-you</code> and publish the form.</li>
+<li>Send one test lead from <code>start.freelifebh.com/therapy-for-gay-men</code>. Put "TEST from LMR, please ignore" in the message. Confirm you land on <code>start.freelifebh.com/thank-you</code> and that the lead shows in HubSpot. If you land anywhere else, stop and tell Lauren.</li></ol>
+<p style="font-size:14.5px">This setting applies everywhere the Lead Form is used, so a lead from a form on the main site will also land on the new thank-you page. That page sends the same Google Ads conversion, so those leads still count.</p></div>
+
+<div class="card"><h2><span class="num">3</span>The Gay Men campaign</h2>
 <ol><li>New campaign <b>LMR Search - Gay Men</b>, a copy of LMR Search - Phase 2 #2 with only the Gay Men's Therapy ad group in it. Same settings and same conversion goals as the original.</li>
 <li>Budget <b>$100.00 a day</b> for the new campaign.</li>
 <li>LMR Search - Phase 2 #2 goes from $262.50 to <b>$187.50 a day</b>. Together that is $287.50, which is $75 moved over plus $25 new. Ian agreed to this.</li>
 <li>Pause Gay Men's Therapy in the old campaign last, once the new one is on and its ad is not disapproved.</li></ol>
 <p style="font-size:14.5px">The new campaign will relearn for a week or two. That is expected.</p></div>
 
-<div class="card"><h2><span class="num">3</span>Let Claude in Chrome do it</h2>
+<div class="card"><h2><span class="num">4</span>Let Claude in Chrome do it</h2>
 <p>Open Google Ads in Chrome, open Claude in Chrome, press the button and paste. It checks the pages first, writes down how leads are counted, swaps the five URLs, builds the campaign and gives you a report. Read the report and paste it into your task.</p>
 <button id="copy" type="button">Copy the prompt</button> <span id="copied" class="pill" hidden>Copied</span>
 <pre id="prompt">You are working in Google Ads for Freelife Behavioral Health, account 613-223-4517. You are carrying out two approved changes: pointing the ads at the new landing pages, and moving the Gay Men&#x27;s Therapy ad group into its own campaign with its own budget. The client (Ian Bonner) approved the pages and the budget plan in December 2026.
@@ -97,7 +106,7 @@ Then open Assets for this campaign. If any sitelink points at one of the five cu
 ## Report
 List what you did in each part, what was already done, what you skipped and why, the conversion details from Step 1, and the settings you wrote down in Part B step 1.</pre></div>
 
-<div class="card"><h2><span class="num">4</span>After it runs</h2>
+<div class="card"><h2><span class="num">5</span>After it runs</h2>
 <ol><li>Check the report for anything skipped. A skipped item means something on screen did not match, so ask Lauren before fixing it by hand.</li>
 <li>Look at what the report says under "how leads are counted". It should say "Submit Lead Form (2)" is a website event on tag AW-10942685163. The new thank-you page on <code>start.freelifebh.com</code> sends that same event, so leads from the new pages count the same way as before. If the report says anything different, tell Lauren the same day.</li>
 <li>For the next week, watch that both campaigns are spending and that form leads still show in Google Ads and in HubSpot.</li></ol></div>
