@@ -25,6 +25,9 @@ body { background: #efede3; overflow-x: hidden; }
 .th-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: 16px; line-height: 1;
   color: rgb(245,244,238); background: rgb(175,103,25); min-width: 147px; padding: 0 20px; border-radius: 0; text-decoration: none; white-space: nowrap; transition: background 0.2s ease; }
 .th-btn:hover { background: #8f5413; }
+.th-ico { width: 13px; height: 13px; flex: 0 0 auto; fill: currentColor; }
+.th-ico--phone { margin-right: 9px; }
+.th-ico--arrow { margin-left: 9px; width: 11px; height: 11px; transform: rotate(-135deg); }
 .th-nav { flex: 0 1 auto; }
 .th-nav ul { list-style: none; margin: 0; padding: 0; }
 .th-nav > ul { display: flex; align-items: center; gap: 8px; }
@@ -81,7 +84,7 @@ body { background: #efede3; overflow-x: hidden; }
 @media (max-width: 400px) { .th-head__call { padding: 0 12px; font-size: 14px; } .th-head__logo img { width: 118px; height: 56px; } }
 
 /* ---------- site footer (static version of the Wix footer) ----------
-   Measured on the live site: 352px tall, background rgb(238,236,226), headings 20px bold rgb(161,168,163),
+   Measured on the live site: 352px tall, background rgb(238,236,226), sage buttons, headings 20px bold rgb(161,168,163),
    text 14px rgb(144,150,139) with 1.4px letter spacing. Live fonts are Gurmukhi MN and Made Mirage (licensed); Lora stands in. */
 .th-foot { box-sizing: border-box; background: rgb(238,236,226); color: rgb(144,150,139); font-family: 'Lora', Georgia, serif; text-align: center; padding: 40px 24px 40px; min-height: 352px; }
 .th-foot a { color: inherit; text-decoration: none; }
@@ -92,7 +95,9 @@ body { background: #efede3; overflow-x: hidden; }
 .th-foot__p b { font-weight: 700; }
 .th-foot__col--btns { display: flex; flex-direction: column; align-items: center; gap: 29px; }
 .th-btn--foot { min-width: 160px; padding: 0 20px; font-size: 14px; font-weight: 700; }
-.th-foot a.th-btn--foot, .th-foot a.th-btn--foot:hover { color: rgb(245,244,238); }
+/* live footer buttons: sage grey rgb(183,192,186), white text, square corners */
+.th-foot a.th-btn--foot { background: rgb(183,192,186); color: #fff; }
+.th-foot a.th-btn--foot:hover { background: #a3aea7; color: #fff; }
 .th-foot__soc { list-style: none; margin: 40px 0 47px; padding: 0; display: flex; justify-content: center; gap: 14px; }
 .th-foot__soc img { display: block; width: 35px; height: 35px; object-fit: cover; }
 .th-foot__legal { font-size: 14px; color: rgb(162,169,164); margin: 0; }
