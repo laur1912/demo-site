@@ -1,0 +1,56 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #efede3; }
+  .tht-form {
+    --terracotta: #c56d20; --terracotta-deep: #af6719; --cream: #efede3;
+    --sage: #b7c0ba; --forest: #455d59; --ink: #0c2d2b;
+    font-family: 'Karla', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    padding: 72px 24px 88px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .tht-form * { box-sizing: border-box; }
+  .tht-form__inner { max-width: 760px; margin: 0 auto; position: relative; isolation: isolate; }
+  .tht-form__head { text-align: center; margin-bottom: 32px; }
+  .tht-form__title { font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin: 0 0 12px; }
+  .tht-form__sub { font-size: 17px; line-height: 1.6; color: var(--forest); margin: 0 auto; max-width: 540px; }
+
+  .tht-form__card {
+    position: relative;
+    background: #fff; border-radius: 12px; padding: 36px;
+    border-top: 4px solid var(--terracotta);
+    box-shadow: 0 14px 44px rgba(12,45,43,0.09), 0 2px 6px rgba(197,109,32,0.05);
+    min-height: 420px; /* holds space while HubSpot loads */
+  }
+  .tht-form__card::before {
+    content: ""; position: absolute; inset: -70px -110px; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 45% at 30% 30%, rgba(197,109,32,0.16), transparent 70%),
+      radial-gradient(ellipse 50% 50% at 75% 70%, rgba(183,192,186,0.45), transparent 70%);
+    filter: blur(28px);
+  }
+  .tht-form__card .hs-form-frame { width: 100%; }
+  .tht-form__fine { text-align: center; font-size: 13px; color: var(--forest); margin: 20px 0 0; }
+
+  @media (max-width: 600px) {
+    .tht-form { padding: 52px 16px 60px; }
+    .tht-form__card { padding: 24px 18px; }
+  }
+</style>
+
+<section class="tht-form" id="request-appointment">
+  <div class="tht-form__inner">
+    <div class="tht-form__head">
+      <h2 class="tht-form__title">Request an appointment</h2>
+      <p class="tht-form__sub">Tell us a little about what you're looking for. A real person will follow up to get you matched.</p>
+    </div>
+    <div class="tht-form__card">
+      <script src="https://js-na2.hsforms.net/forms/embed/247901814.js" defer></script>
+      <div class="hs-form-frame" data-region="na2" data-form-id="b6eab54e-28a9-4983-b638-39e83b09d420" data-portal-id="247901814"></div>
+      <p class="tht-form__fine">No commitment. We'll reach out to answer questions and find the right fit.</p>
+    </div>
+  </div>
+</section>
