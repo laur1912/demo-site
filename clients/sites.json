@@ -20,6 +20,17 @@
       "index": false,
       "approvedBy": "Lauren Parker and Jade Rasmussen (account director), Dec 15, 2026",
       "liveSince": "pending"
+    },
+    {
+      "slug": "freelife",
+      "host": "start.freelifebh.com",
+      "client": "Freelife Behavioral Health",
+      "googleTagId": "AW-10942685163",
+      "gtmId": "GTM-TLWQM4T",
+      "hubspotPortalId": "48258846",
+      "index": false,
+      "approvedBy": "Lauren Parker, Dec 17, 2026 (go-live request). Client approval: Ian Bonner approved the pages, relayed by Shannen Carter (account director) in Slack, Dec 2026",
+      "liveSince": "pending"
     }
   ]
 }
