@@ -342,3 +342,4 @@ html:not(.js) .why__photo{aspect-ratio:auto}
 .hs-note{border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--mute);background:var(--tint)}
 .hs-note b{display:block;color:var(--deep);margin-bottom:4px}
 .hs-note a{font-weight:800}
+.hs-preview{font-size:13px;color:var(--mute);background:var(--tint);border-radius:8px;padding:8px 10px;margin:0 0 10px}

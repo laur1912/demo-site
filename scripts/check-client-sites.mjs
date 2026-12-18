@@ -63,6 +63,27 @@ for (const site of sites) {
 
   const files = walk(dir);
   const fileSet = new Set(files);
+
+  // A client can keep its tracking in one shared file, assets/tracking.js, instead of a snippet per page.
+  let sharedTracking = false;
+  if (fileSet.has("assets/tracking.js")) {
+    sharedTracking = true;
+    const js = readFileSync(join(dir, "assets", "tracking.js"), "utf8");
+    const tw = `public/live/${site.slug}/assets/tracking.js`;
+    const host = js.match(/LIVE_HOST\s*=\s*["']([^"']+)["']/)?.[1];
+    if (host !== site.host) err(`${tw}: LIVE_HOST is "${host}" but sites.json says "${site.host}". Tracking would stay switched off on the live pages.`);
+    const ga4 = js.match(/GA4_ID\s*=\s*["']([^"']*)["']/)?.[1] ?? "";
+    const wantGa4 = String(site.ga4Id ?? "").trim();
+    if (ga4 && !/^G-[A-Z0-9]+$/.test(ga4)) err(`${tw}: GA4_ID "${ga4}" does not look like a Google Analytics measurement id (G-...).`);
+    if (ga4 !== wantGa4) err(`${tw}: GA4_ID is "${ga4}" but sites.json has "ga4Id": "${wantGa4}" for "${site.slug}". They must match.`);
+    const sendTo = js.match(/ADS_SEND_TO\s*=\s*["']([^"']*)["']/)?.[1] ?? "";
+    if (!sendTo) warn(`${tw}: the Google Ads conversion (ADS_SEND_TO) is not filled in yet, so Google Ads is not counting leads from these pages.`);
+    else if (!/^AW-[A-Za-z0-9]+\/[A-Za-z0-9_-]+$/.test(sendTo)) err(`${tw}: ADS_SEND_TO "${sendTo}" should look like AW-123456789/AbCdEfGhIjKl (copy 'send_to' from the event snippet in Google Ads).`);
+    else if (sendTo.split("/")[0] !== gTag) err(`${tw}: the conversion is for ${sendTo.split("/")[0]} but sites.json says this client's Google tag is "${gTag}". Put the same AW- id in "googleTagId".`);
+    for (const file of files.filter((f) => f.endsWith(".html"))) {
+      if (!readFileSync(join(dir, file), "utf8").includes('src="assets/tracking.js"')) err(`public/live/${site.slug}/${file}: does not load assets/tracking.js, so this page is not tracked.`);
+    }
+  }
   for (const file of files.filter((f) => f.endsWith(".html"))) {
     const where = `public/live/${site.slug}/${file}`;
     if (file.includes("/")) err(`${where}: page files must sit directly in public/live/${site.slug}/ (anxiety.html, not anxiety/index.html), so links work on the hostname and on previews.`);
@@ -82,7 +103,7 @@ for (const site of sites) {
     const tagIds = [...html.matchAll(/GOOGLE_TAG_ID\s*=\s*["']([^"']*)["']/g)].map((m) => m[1]).filter((v) => v && !/X{4}/.test(v));
     const gtmIds = [...html.matchAll(/GTM_ID\s*=\s*["']([^"']*)["']/g)].map((m) => m[1]).filter((v) => v && !/X{4}/.test(v));
     const sendTos = [...html.matchAll(/CONVERSION_SEND_TO\s*=\s*["']([^"']*)["']/g)].map((m) => m[1]).filter((v) => v && !/X{4}/.test(v));
-    if (/LIVE_HOST\s*=/.test(html) && !tagIds.length && !gtmIds.length) warn(`${where}: no Google Ads tag id (or Tag Manager id) is filled in, so tracking is off.`);
+    if (/LIVE_HOST\s*=/.test(html) && !tagIds.length && !gtmIds.length && !sharedTracking) warn(`${where}: no Google Ads tag id (or Tag Manager id) is filled in, so tracking is off.`);
     if (tagIds.length && gtmIds.length) warn(`${where}: both a Google Ads tag id and a Tag Manager id are filled in. Use one, or conversions can count twice.`);
     for (const id of tagIds) {
       if (!/^(AW|G|GT)-[A-Za-z0-9]+$/.test(id)) err(`${where}: GOOGLE_TAG_ID "${id}" does not look like a Google tag id (for Google Ads it starts with AW-).`);
