@@ -160,7 +160,7 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
 <script>
 (function () {
   var CONVERSION_SEND_TO = "AW-354142152/DXl2CNCX19UZEMiP76gB"; // "Form Submission Thank You Page (2024)" in LMR's Google Ads (715-547-9703)
-  var ALSO_SEND_TO = "AW-354142152/h5qECOXlz74CEMiP76gB";      // "Submit lead form - contact form". marketinglmr.com/thank-you/ fires both, so this page does too. Empty string turns it off.
+  var ALSO_SEND_TO = "";      // off. marketinglmr.com/thank-you/ also sends AW-354142152/h5qECOXlz74CEMiP76gB, an action that no longer exists in Google Ads (checked Dec 18, 2026).
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: "lp_form_submit", page_path: location.pathname });
   if (window.lmrTracking !== "on" || /X{4}/.test(CONVERSION_SEND_TO)) return;
