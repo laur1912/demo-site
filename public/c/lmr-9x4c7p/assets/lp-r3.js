@@ -24,8 +24,15 @@
     if ((el = t.closest('a[href="#start"]'))) return track('cta_click', secOf(el) + ': ' + el.textContent.trim());
     if ((el = t.closest('a[href="#plan"], a[href="#results"]'))) return track('jump_link', el.getAttribute('href'));
   });
+  $$('.incl').forEach(function (li) {
+    var seen = false;
+    function open() { if (!seen) { seen = true; track('included_line', $('.inc-t', li).textContent.trim()); } }
+    li.addEventListener('click', function () { li.classList.toggle('open'); open(); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.classList.toggle('open'); open(); } });
+    li.addEventListener('mouseenter', open);
+  });
   $$('details').forEach(function (dt) {
-    dt.addEventListener('toggle', function () { if (dt.open) track(dt.classList.contains('inc') ? 'included_line' : secOf(dt) === 'faq' ? 'faq_open' : 'accordion_open', $('summary', dt).textContent.trim()); });
+    dt.addEventListener('toggle', function () { if (dt.open) track(secOf(dt) === 'faq' ? 'faq_open' : 'accordion_open', $('summary', dt).textContent.trim()); });
   });
 
   /* Sound familiar: ticking a wide row opens its fix beside it, updates the line above and lights the call bar. */
