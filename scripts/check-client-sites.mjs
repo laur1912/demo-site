@@ -42,7 +42,10 @@ for (const site of sites) {
   const tag = `sites.json entry "${site.slug ?? "?"}"`;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(site.slug ?? "")) err(`${tag}: slug must be lowercase letters, numbers and hyphens.`);
   if (!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(site.host ?? "")) err(`${tag}: host "${site.host}" must be a bare lowercase hostname such as start.clientdomain.com (no https://, no slash).`);
-  if (LMR.test(site.host ?? "")) err(`${tag}: host "${site.host}" is an LMR or Vercel hostname. Use the client's own subdomain.`);
+  // LMR's own landing pages are the one case where the client's own subdomain is an LMR hostname.
+  // The entry must say "lmrOwn": true, and the host must be a single-label subdomain other than demos.
+  const lmrOwnOk = site.lmrOwn === true && /^[a-z0-9-]+\.marketinglmr\.com$/.test(site.host ?? "") && !/^(demos|www|start)\./.test(site.host ?? "");
+  if (LMR.test(site.host ?? "") && !lmrOwnOk) err(`${tag}: host "${site.host}" is an LMR or Vercel hostname. Use the client's own subdomain.`);
   if (seenSlug.has(site.slug)) err(`${tag}: slug is used twice.`);
   if (seenHost.has(site.host)) err(`${tag}: host "${site.host}" is used twice.`);
   seenSlug.add(site.slug);
