@@ -49,4 +49,28 @@
     rows.forEach(function (r) { $('input', r).addEventListener('change', function () { upd(true); if ($('input', r).checked) track('checklist_tick', $('input', r).getAttribute('data-short')); }); });
     upd(false);
   }
+
+  /* Senior-led accounts: the faces fan out from behind the big circle as the block scrolls up the screen,
+     and tuck back in when scrolling the other way. */
+  var fans = $$('[data-fan]');
+  if (fans.length && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var fanTick = false, fanSent = false;
+    function fanUpd() {
+      fanTick = false;
+      var vh = window.innerHeight || d.documentElement.clientHeight;
+      fans.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var from = vh * 0.8, to = vh * 0.26; /* top of the block: starts near the bottom edge, done about a third of the way down */
+        if (r.height > vh * 0.6) to = Math.max(vh - r.height - 40, vh * 0.12); /* short screens: finish while the whole block is in view */
+        var p = (from - r.top) / (from - to);
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        el.style.setProperty('--p', p.toFixed(3));
+        if (p === 1 && !fanSent) { fanSent = true; track('team_fan_open', 'Senior-led accounts'); }
+      });
+    }
+    function fanReq() { if (!fanTick) { fanTick = true; window.requestAnimationFrame(fanUpd); } }
+    window.addEventListener('scroll', fanReq, { passive: true });
+    window.addEventListener('resize', fanReq);
+    fanUpd();
+  }
 })();

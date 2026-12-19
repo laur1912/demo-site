@@ -167,14 +167,14 @@
 /* strategy call */
 .call3head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
 .r3 .btn.big{padding:20px 38px;font-size:14px;box-shadow:0 14px 34px rgba(191,230,210,.22)}
-.csteps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.csteps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
 .csteps::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--sk) 0 8px,transparent 8px 16px);opacity:.6}
 .csteps li{position:relative}
 .csteps .n{width:56px;height:56px;border-radius:50%;background:var(--mi);color:var(--n);display:grid;place-items:center;font:400 26px/1 var(--serif);margin-bottom:16px;position:relative;transition:transform .25s}
 .csteps li:hover .n{transform:scale(1.1) rotate(-6deg)}
 .csteps h4{font:400 21px/1.25 var(--serif);color:#fff;margin:0 0 8px}
 .csteps p{font-size:14.5px;color:#C9D4E2;margin:0}
-@media(max-width:860px){.csteps{grid-template-columns:1fr 1fr}.csteps::before{display:none}}
+@media(max-width:860px){.csteps{grid-template-columns:1fr}.csteps::before{display:none}}
 @media(max-width:520px){.csteps{grid-template-columns:1fr}}
 
 /* what agencies get wrong */
@@ -232,3 +232,14 @@
 .nt .q{width:36%;color:var(--sl);font-style:italic}
 .nt .w{width:18%;font-weight:600;color:var(--n)}
 .wrongs .good .ok{color:var(--mi)}.wrongs .bad .x{color:#9a5a50}
+
+/* Senior-led accounts: one big circle, with the Account Directors fanning out from behind it as the page scrolls.
+   --p runs 0 to 1 and is set by lp-r3.js. Without scripts, or with reduced motion, it stays at 1 (fully fanned out). */
+.fan{position:relative;width:100%;max-width:480px;aspect-ratio:1;margin:0 auto;container-type:inline-size;--p:1}
+.fan .seal{position:absolute;left:50%;top:50%;z-index:2;width:54cqw;height:54cqw;border-radius:50%;background:var(--mint);display:grid;place-items:center;text-align:center;font:400 8.2cqw/1.1 var(--serif);color:var(--navy-d);padding:5cqw;transform:translate(-50%,-50%) rotate(-6deg);box-shadow:0 18px 40px rgba(46,58,89,.16)}
+.fan .face{--q:clamp(0,calc((var(--p) - var(--d,0))/.64),1);position:absolute;left:50%;top:50%;z-index:1;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;padding:1.3cqw;background:var(--ring,#9AC9D6);box-shadow:0 22px 46px rgba(46,58,89,.18);transform:translate(calc(var(--x)*var(--q)),calc(var(--y)*var(--q))) rotate(calc((1 - var(--q))*var(--r))) scale(calc(.5 + .5*var(--q)));transition:transform .28s ease-out,scale .3s ease}
+.fan .face:hover{scale:1.05}
+.fan .face img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block}
+.fan .who{position:absolute;left:50%;bottom:-2.4cqw;transform:translateX(-50%);background:#fff;color:var(--navy-d);font:500 13px/1 var(--sans);padding:6px 11px;border-radius:99px;box-shadow:0 6px 16px rgba(46,58,89,.16);white-space:nowrap;opacity:clamp(0,calc((var(--q) - .75)*4),1);transition:opacity .25s ease}
+@media(max-width:860px){.fan{max-width:380px}.fan .who{font-size:12px;padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){.fan .face,.fan .who{transition:none}}
