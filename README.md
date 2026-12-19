@@ -24,6 +24,7 @@ The routing is built in `clients/routing.ts` and used by `next.config.ts`. It us
 - **Production changes need approval.** Anything under `public/live/`, `clients/` or `next.config.ts` changes only through a pull request that Lauren or the account director approves and merges. Never commit those paths straight to `main`.
 - **Drafts never go in `public/live/`.** Build them under `public/c/<client>-<random>/` on a branch (see `/mnt/project-files/prompts/landing-page-prompt.md`). They are invisible on the client's subdomain by design.
 - **Never send anything to a client automatically.** Claude drafts, a person sends.
+- **LMR's own landing pages** are the one live folder on an LMR hostname: `public/live/lmr/` on `hello.marketinglmr.com`. Its entry in `clients/sites.json` has `"lmrOwn": true`, which is the only way the build check accepts a `marketinglmr.com` host. `start.marketinglmr.com` belongs to the proposal app and `demos.marketinglmr.com` to the gallery, so neither can be used. The form id for these pages is one line in `public/live/lmr/assets/lmr-config.js`.
 - Merging to `main` deploys every client at once. The build check below is what keeps one client's mistake from breaking another's page.
 
 ## Layout of a live folder

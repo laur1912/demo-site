@@ -42,6 +42,17 @@
       "index": false,
       "approvedBy": "Lauren Parker, Dec 18, 2026 (merged PR 9)",
       "liveSince": "Dec 18, 2026"
+    },
+    {
+      "slug": "lmr",
+      "host": "hello.marketinglmr.com",
+      "client": "LMR Digital Marketing (our own Google Ads landing pages)",
+      "lmrOwn": true,
+      "googleTagId": "AW-354142152",
+      "hubspotPortalId": "40014661",
+      "index": false,
+      "approvedBy": "Lauren Parker, Dec 18, 2026 (go-live request in the Night Shift 12/18 doc)",
+      "liveSince": "pending"
     }
   ]
 }
