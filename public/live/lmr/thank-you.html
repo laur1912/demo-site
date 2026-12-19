@@ -157,6 +157,10 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
 })();
 </script>
 <script src="assets/lmr-config.js"></script>
+<style>
+/* HubSpot's site-wide pop-up form comes with the tracking code. It covered the form button on these pages, and the form is the one thing to do here, so it stays hidden. */
+.leadinModal,[id^="leadinModal"],.leadin-preview-wrapper{display:none!important}
+</style>
 <script>
 (function () {
   var CONVERSION_SEND_TO = "AW-354142152/DXl2CNCX19UZEMiP76gB"; // "Form Submission Thank You Page (2024)" in LMR's Google Ads (715-547-9703)
@@ -164,9 +168,11 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: "lp_form_submit", page_path: location.pathname });
   if (window.lmrTracking !== "on" || /X{4}/.test(CONVERSION_SEND_TO)) return;
-  // Once per visit, so a refresh or a return from the calendar does not count a second lead.
+  // One conversion per form submit. HubSpot adds ?submissionGuid=... when it redirects here, so a refresh of the
+  // same submit does not count twice, and an earlier look at this page can never use up a real lead's conversion.
+  var guid = (location.search.match(/[?&]submissionGuid=([^&]+)/) || [])[1] || "direct";
   var seen = false;
-  try { seen = sessionStorage.getItem("lmr_lp_lead") === "1"; sessionStorage.setItem("lmr_lp_lead", "1"); } catch (e) {}
+  try { seen = sessionStorage.getItem("lmr_lp_lead") === guid; sessionStorage.setItem("lmr_lp_lead", guid); } catch (e) {}
   if (seen) return;
   gtag("event", "conversion", { send_to: CONVERSION_SEND_TO });
   if (ALSO_SEND_TO) gtag("event", "conversion", { send_to: ALSO_SEND_TO });
@@ -190,7 +196,7 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
       <div class="lmrty-intro">
         <p class="lmr-eyebrow">Step two</p>
         <h1>Schedule A Consult</h1>
-        <p class="lmrty-sub">Got your info. Now pick a time to meet with Tori and see what your marketing could actually look like.</p>
+        <p class="lmrty-sub">Got your info. Now pick a time to meet with Tori and see what your marketing could look like.</p>
         <div class="lmrty-tori">
           <img src="assets/img/5-1-1-e93390.webp" alt="Tori Gilmore, Account Director at LMR Digital Marketing" width="320" height="320" fetchpriority="high">
           <div>
@@ -202,16 +208,16 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
       </div>
       <div class="lmrty-more">
         <ul class="lmrty-why">
-          <li><span><strong>A presentation built for your practice</strong>Tori comes prepared with a custom marketing presentation for your practice, not a generic pitch deck.</span></li><li><span><strong>A real plan, not vague ideas</strong>What to do first, which channels make sense for your goals, and what results to expect.</span></li><li><span><strong>Straight answers</strong>Ask anything about budget, timelines, SEO, ads, or what’s not working right now.</span></li><li><span><strong>30 minutes, well spent</strong>No hard sell and no long-term contract to sign. You keep the plan whatever you decide.</span></li>
+          <li><span><strong>Strategies picked for your practice</strong>You tell us about your practice in detail, and we present the strategies that make the most sense for it.</span></li><li><span><strong>Case studies and real examples</strong>We show how each strategy has worked for practices like yours.</span></li><li><span><strong>A custom forecast</strong>A forecast with a real ROI graph, your goals and a timeline.</span></li><li><span><strong>30 minutes, well spent</strong>No hard sell and no long-term contract to sign. You keep the plan whatever you decide.</span></li>
         </ul>
-        <p class="lmrty-promise">This isn’t a call to qualify you. It’s 30 minutes of Tori showing you exactly how we’d grow your practice.</p>
+        <p class="lmrty-promise">Thirty minutes with Tori on how we would grow your practice, with time for every question.</p>
       </div>
       <div class="lmrty-cal" id="lmrty-cal">
         <div class="lmrty-cal-h"><strong>Pick a time that works</strong><span>30 min · Free</span></div>
         <div class="calendly-inline-widget" data-url="https://calendly.com/start-marketingbylmr/30min" style="min-width:320px;height:700px;"></div>
         <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
         <noscript><p style="padding:16px"><a href="https://calendly.com/start-marketingbylmr/30min">Open the calendar</a></p></noscript>
-        <div class="lmrty-booked" role="status"><strong>You’re booked. See you soon!</strong>Check your inbox for the calendar invite. Tori will start building your presentation before the call.</div>
+        <div class="lmrty-booked" role="status"><strong>You’re booked. See you soon!</strong>Check your inbox for the calendar invite.</div>
       </div>
     </div>
   </div>
@@ -222,7 +228,7 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
       <p class="lmr-eyebrow">What to expect</p>
       <h2>Why this call is worth 30 minutes</h2>
       <ol class="lmrty2-flow">
-        <li><small>Before</small><h3>We do our homework</h3><p>Tori uses what you shared in the form to prepare a presentation built around your practice, your services, and your goals.</p></li><li><small>During</small><h3>You see the plan</h3><p>Tori walks you through what she’d do first, why, and what it would take, then answers every question you have.</p></li><li><small>After</small><h3>You decide</h3><p>If it’s a fit, we start building. If not, you still walk away with a clearer plan for your marketing. Either way, no pressure.</p></li>
+        <li><small>Before</small><h3>Bring your questions</h3><p>Come with an idea of what you want to grow, like a service, a location, or your caseloads. There is nothing to prepare.</p></li><li><small>During</small><h3>You see the plan</h3><p>Tori walks you through what she’d do first, why, and what it would take, then answers every question you have.</p></li><li><small>After</small><h3>You decide</h3><p>If it’s a fit, we start building. If it isn’t, you still walk away with a clearer plan for your marketing.</p></li>
       </ol>
       <div class="lmrty2-low">
         <div>
@@ -241,6 +247,15 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
     </div>
   </div>
 </div>
+<div class="lmr-bleed"><div class="lmr-band lmrty3"><div class="lmr-wrap">
+  <p class="lmr-eyebrow">While you wait</p>
+  <h2>See the work before the call</h2>
+  <div class="lmrty3-grid">
+    <a class="lmrty3-card c0" href="https://marketinglmr.com/empowered-case-study/" target="_blank" rel="noopener"><small>Case study</small><h3>Empowered Therapy</h3><p>How a solo therapist grew into a group practice with search and ads working together.</p><span>Read the case study</span></a>
+    <a class="lmrty3-card c1" href="https://marketinglmr.com/portfolio/" target="_blank" rel="noopener"><small>Portfolio</small><h3>Websites and results</h3><p>Sites we have built and results our clients like to share.</p><span>Open the portfolio</span></a>
+    <a class="lmrty3-card c2" href="https://marketinglmr.com/the-state-of-mental-health-marketing-free-report-2026/" target="_blank" rel="noopener"><small>Free report</small><h3>The State of Mental Health Marketing 2026</h3><p>Our data on what is working for practices this year.</p><span>Get the report</span></a>
+  </div>
+</div></div></div>
 </main>
 <footer><div class="wrap">
   <div><img src="assets/logo-cream.webp" alt="LMR Digital Marketing" width="315" height="119" loading="lazy">
