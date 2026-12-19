@@ -115,6 +115,7 @@
       toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role','status');
       document.body.appendChild(toastEl);
     }
+    if (msg.length > 56) msg = 'Added to your request';
     toastEl.innerHTML = '<span>' + esc(msg) + '</span><a href="#start" data-go>Finish request</a>';
     toastEl.classList.add('on');
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('on'); }, 3600);
