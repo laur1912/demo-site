@@ -73,4 +73,26 @@
     window.addEventListener('resize', fanReq);
     fanUpd();
   }
+
+  /* 2026 data: the bars grow as the chart scrolls up the screen, and shrink again when scrolling back. */
+  var grows = $$('[data-grow]');
+  if (grows.length && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var growTick = false, growSent = false;
+    function growUpd() {
+      growTick = false;
+      var vh = window.innerHeight || d.documentElement.clientHeight;
+      grows.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var from = vh * 0.98, to = vh * 0.62; /* bottom edge of the chart: starts as it enters the screen, full height before it reaches the middle */
+        var g = (from - r.bottom) / (from - to);
+        g = g < 0 ? 0 : g > 1 ? 1 : g;
+        el.style.setProperty('--g', g.toFixed(3));
+        if (g === 1 && !growSent) { growSent = true; track('data_bars_grown', '2026 data'); }
+      });
+    }
+    function growReq() { if (!growTick) { growTick = true; window.requestAnimationFrame(growUpd); } }
+    window.addEventListener('scroll', growReq, { passive: true });
+    window.addEventListener('resize', growReq);
+    growUpd();
+  }
 })();
