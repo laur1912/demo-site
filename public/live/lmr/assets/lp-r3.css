@@ -22,6 +22,10 @@
 .p3-pick .chips{margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .p3-lab{font:700 12.5px/1.2 var(--sans);letter-spacing:1.6px;text-transform:uppercase;color:var(--n);display:flex;align-items:center;gap:10px}
 .p3-lab::after{content:"→";font-size:18px;letter-spacing:0;color:var(--pl)}
+/* When the priority chips do not fit beside the label they drop to their own line. lp-r3.js adds .wrapped then, so the
+   row becomes a rounded box with the label on top, in place of a pill with a second line squeezed into it. */
+.p3-pick.wrapped{border-radius:22px;padding:16px 20px 18px;flex-direction:column;align-items:flex-start;gap:12px}
+.p3-pick.wrapped .p3-lab::after{content:"↓"}
 .p3-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:stretch}
 .p3-road{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
 .p3-road li{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:0 0 30px;position:relative}

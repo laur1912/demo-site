@@ -50,6 +50,27 @@
     upd(false);
   }
 
+  /* "Start here" row: if the chips cannot sit on one line beside the label, switch the row to its stacked look.
+     Measured on load, after fonts arrive and on resize, so it holds for any chip wording and any screen width. */
+  var picks = $$('.p3-pick');
+  if (picks.length) {
+    function pickUpd() {
+      picks.forEach(function (el) {
+        el.classList.remove('wrapped');
+        var lab = $('.p3-lab', el), chips = $$('.chip', el);
+        if (!lab || !chips.length || !el.offsetParent) return;
+        var top = chips[0].offsetTop, oneRow = chips.every(function (c) { return Math.abs(c.offsetTop - top) < 4; });
+        var beside = chips[0].getBoundingClientRect().top < lab.getBoundingClientRect().bottom;
+        if (!(oneRow && beside)) el.classList.add('wrapped');
+      });
+    }
+    window.LMRpickFit = pickUpd;
+    pickUpd();
+    window.addEventListener('resize', pickUpd);
+    window.addEventListener('load', pickUpd);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(pickUpd);
+  }
+
   /* Senior-led accounts: the faces fan out from behind the big circle as the block scrolls up the screen,
      and tuck back in when scrolling the other way. */
   var fans = $$('[data-fan]');
