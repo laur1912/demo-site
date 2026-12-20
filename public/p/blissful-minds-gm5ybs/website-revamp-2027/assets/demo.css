@@ -1,0 +1,6 @@
+/* Demo only. Removed at handoff. */
+.lmr-preview{position:relative;z-index:500;background:#14232b;color:#fff;font:500 13px/1.4 'Roboto',system-ui,sans-serif;text-align:center;padding:7px 14px}
+.lmr-preview a{color:#f1c7b9}
+.lmr-flag{background:#f7e2d9;color:#5b3326;font:500 14px/1.45 'Roboto',system-ui,sans-serif;text-align:center;padding:10px 16px;border-bottom:1px solid #e6c3b5}
+.lmr-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2000;background:#003e51;color:#fff;font:500 14px/1.4 'Roboto',system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:min(560px,92vw);opacity:0;transition:opacity .2s;pointer-events:none}
+.lmr-toast.is-on{opacity:1}
