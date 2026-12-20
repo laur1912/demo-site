@@ -1,0 +1,308 @@
+/* ---- design module 01 ---- */
+@font-face{font-family:'Tro Jost';font-style:normal;font-weight:300;font-display:swap;src:url(/c/tro-k7m2q9xa/assets/fonts/jost-300.woff2) format('woff2')}
+@font-face{font-family:'Tro Jost';font-style:normal;font-weight:400;font-display:swap;src:url(/c/tro-k7m2q9xa/assets/fonts/jost-400.woff2) format('woff2')}
+@font-face{font-family:'Tro Jost';font-style:normal;font-weight:500;font-display:swap;src:url(/c/tro-k7m2q9xa/assets/fonts/jost-500.woff2) format('woff2')}
+@font-face{font-family:'Tro Karla';font-style:normal;font-weight:400;font-display:swap;src:url(/c/tro-k7m2q9xa/assets/fonts/karla-400.woff2) format('woff2')}
+@font-face{font-family:'Tro Karla';font-style:normal;font-weight:500;font-display:swap;src:url(/c/tro-k7m2q9xa/assets/fonts/karla-500.woff2) format('woff2')}
+@font-face{font-family:'Tro Karla';font-style:normal;font-weight:600;font-display:swap;src:url(/c/tro-k7m2q9xa/assets/fonts/karla-600.woff2) format('woff2')}
+:root{
+  --troc-sand:#EFE7DC; --troc-sand-lt:#F8F4EE; --troc-dawn:#E7C9B5; --troc-wing:#D3E6E0;
+  --troc-verd:#437A74; --troc-copper:#A5603B; --troc-lake:#1E3A40; --troc-lake-2:#2E5A57;
+  --troc-head:'Tro Jost','Jost','Futura','Century Gothic',system-ui,sans-serif; --troc-body:'Tro Karla','Karla','Helvetica Neue',Arial,sans-serif;
+}
+/* Divi / theme resets, scoped */
+.troc-scope,.troc-scope *{box-sizing:border-box}
+.troc-scope{font-family:var(--troc-body);color:var(--troc-lake);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.troc-scope p{padding-bottom:0!important;margin:0 0 18px;font-size:inherit;line-height:inherit}
+.troc-scope h1,.troc-scope h2,.troc-scope h3,.troc-scope h4{padding-bottom:0!important;font-family:var(--troc-head)!important;color:inherit;letter-spacing:-0.01em}
+.troc-scope ul,.troc-scope ol{list-style:none!important;padding:0!important;margin:0;line-height:inherit!important}
+.troc-scope a{text-decoration:none}
+.troc-scope img{max-width:100%;display:block}
+.troc-scope button{font-family:var(--troc-body);text-transform:none;letter-spacing:normal;box-shadow:none}
+.troc-scope blockquote{border:0;margin:0;padding:0;font-style:normal}
+/* shared */
+.troc-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.troc-section{padding:110px 0}
+.troc-eyebrow{font-family:var(--troc-body)!important;font-size:13px!important;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--troc-copper)!important;margin:0 0 14px!important}
+.troc-h2{font-weight:400!important;font-size:clamp(34px,4vw,50px)!important;line-height:1.12!important;margin:0 0 20px!important}
+.troc-h2 em{font-style:normal;color:var(--troc-verd)}
+.troc-btn{display:inline-block;font-family:var(--troc-body)!important;font-weight:600!important;font-size:16px!important;line-height:1.3!important;padding:16px 28px!important;border:1px solid transparent!important;border-radius:999px!important;text-decoration:none!important;transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.troc-btn--lake{background:var(--troc-lake)!important;color:#fff!important}
+.troc-btn--lake:hover{background:var(--troc-lake-2)!important;color:#fff!important}
+.troc-btn--dawn{background:var(--troc-dawn)!important;color:var(--troc-lake)!important}
+.troc-btn--dawn:hover{background:#F1DACB!important}
+.troc-btn--line{border-color:var(--troc-lake)!important;color:var(--troc-lake)!important;background:transparent!important}
+.troc-btn--line:hover{background:var(--troc-lake)!important;color:#fff!important}
+.troc-btn::after{display:none!important}
+
+/* NAV - free the floating nav from Divi's wrappers (section/row/column/module)
+   so it isn't clipped and leaves no white strip above the hero */
+.troc-nav{position:absolute;top:0;left:0;right:0;z-index:100}
+.troc-nav__inner{display:flex;align-items:center;justify-content:space-between;padding:24px 40px;max-width:1320px;margin:0 auto;position:relative}
+.troc-nav .troc-logo{display:block;line-height:0;flex:0 0 auto}
+.troc-scope .troc-nav__logo{height:60px!important;width:auto!important;max-width:240px!important}
+.troc-menu{display:flex;align-items:center;gap:30px}
+.troc-menu a{color:var(--troc-lake)!important;font-size:16px}
+.troc-menu a:hover{color:var(--troc-copper)!important}
+.troc-menu a.troc-btn{padding:12px 24px!important;color:#fff!important;background:var(--troc-lake)!important;line-height:1.3!important}
+.troc-menu a.troc-btn:hover,.troc-menu a.troc-btn:focus{color:#fff!important;background:var(--troc-lake-2)!important}
+.troc-burger{display:none;background:none!important;border:0!important;padding:0!important;color:var(--troc-lake);width:44px;height:44px;cursor:pointer}
+@media (max-width:980px){
+  .troc-menu{display:none;position:absolute;top:88px;left:16px;right:16px;flex-direction:column;align-items:flex-start;gap:18px;background:var(--troc-sand-lt);padding:26px;box-shadow:0 20px 40px rgba(30,58,64,.12)}
+  .troc-menu.is-open{display:flex}
+  .troc-burger{display:block}
+}
+@media (max-width:640px){
+  .troc-scope{font-size:17px}
+  .troc-wrap{padding:0 22px}
+  .troc-section{padding:80px 0}
+  .troc-nav__inner{padding:20px 22px}
+  .troc-scope .troc-nav__logo{height:48px!important}
+}
+/* ---- design module 02 ---- */
+.troc-hero{background:var(--troc-sand-lt);position:relative;overflow:hidden}
+.troc-hero__inner{max-width:1320px;margin:0 auto;padding:150px 40px 100px;display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
+.troc-hero h1{font-weight:300!important;font-size:clamp(42px,5vw,72px)!important;line-height:1.06!important;margin:0 0 24px!important;color:var(--troc-lake)!important}
+.troc-hero h1 span{color:var(--troc-verd)}
+.troc-scope .troc-hero__lead{font-size:clamp(19px,1.5vw,22px);line-height:1.5;max-width:640px;margin:0 0 22px}
+.troc-hero__trust{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 36px!important}
+.troc-hero__trust li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500}
+.troc-scope .troc-hero__trust img{width:26px!important;height:auto!important}
+.troc-hero__ctas{display:flex;flex-wrap:wrap;gap:14px}
+.troc-hero__ask{border-top:1px solid #DDD0C0;margin-top:44px;padding-top:28px}
+.troc-scope .troc-hero__ask-label{font-size:16px;font-weight:600;margin:0 0 16px}
+.troc-hero__chips{display:flex;flex-wrap:wrap;gap:10px}
+.troc-scope .troc-hero__chip{display:inline-block;border:1px solid #CDBFAF;border-radius:999px;padding:11px 22px;font-size:16px;color:var(--troc-lake)!important;background:transparent;transition:background .2s,border-color .2s,color .2s}
+.troc-scope .troc-hero__chip:hover,.troc-scope .troc-hero__chip:focus{background:var(--troc-lake);border-color:var(--troc-lake);color:#fff!important}
+.troc-hero__media{position:relative;justify-self:end;width:100%;max-width:520px}
+.troc-hero__media::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:var(--troc-wing);top:-4%;right:-12%;z-index:0}
+.troc-scope .troc-hero__photo{position:relative;z-index:1;width:100%!important;aspect-ratio:4/5;object-fit:cover;border-radius:50%}
+.troc-hero__badge{position:absolute;z-index:2;left:-36px;bottom:24px;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E6DCCF;border-radius:999px;padding:10px 26px 10px 10px;box-shadow:0 16px 36px rgba(30,58,64,.1)}
+.troc-scope .troc-hero__badge img{width:64px!important;height:64px!important;border-radius:50%;object-fit:cover;object-position:center top}
+.troc-hero__badge-name{display:block;font-family:var(--troc-head);font-size:20px;line-height:1.2}
+.troc-hero__badge-role{display:block;font-size:14.5px;color:#4C6368}
+@media (max-width:980px){
+  .troc-hero__inner{grid-template-columns:1fr;gap:56px;padding:130px 32px 80px}
+  .troc-hero__media{justify-self:center;max-width:440px}
+  .troc-hero__badge{left:0}
+}
+@media (max-width:640px){
+  .troc-hero__inner{padding:120px 22px 70px}
+  .troc-hero__badge{padding:8px 18px 8px 8px}
+  .troc-scope .troc-hero__badge img{width:52px!important;height:52px!important}
+  .troc-hero__badge-name{font-size:18px}
+}
+/* ---- design module 03 ---- */
+.troc-check{background:#E3EEEA}
+.troc-check__grid{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start}
+.troc-check__intro{position:sticky;top:40px}
+.troc-check .troc-h2{font-size:clamp(36px,4.2vw,54px)!important;line-height:1.1!important;margin:0 0 22px!important}
+.troc-scope .troc-check__lead{font-size:19px;margin:0 0 26px}
+.troc-scope .troc-check__hint{font-size:16px;color:var(--troc-lake-2);margin:0;display:flex;align-items:center;gap:8px}
+.troc-check__hint svg{flex:0 0 18px}
+.troc-check__list{display:grid}
+.troc-scope .troc-check__item{width:100%;display:flex;align-items:center;gap:22px;text-align:left;background:transparent!important;border:0!important;border-bottom:1px solid rgba(30,58,64,.14)!important;border-radius:16px!important;padding:24px 20px!important;margin:0!important;cursor:pointer;color:var(--troc-lake)!important;transition:background .25s}
+.troc-scope .troc-check__item:hover{background:rgba(248,244,238,.6)!important}
+.troc-scope .troc-check__item[aria-pressed="true"]{background:var(--troc-sand-lt)!important;border-bottom-color:transparent!important}
+.troc-check__icon{flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;position:relative}
+.troc-scope .troc-check__icon img{width:52px!important;height:auto!important;transition:transform .35s ease}
+.troc-check__item[aria-pressed="true"] .troc-check__icon img{transform:rotate(-12deg) scale(1.08)}
+.troc-check__tick{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--troc-verd);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
+.troc-check__item[aria-pressed="true"] .troc-check__tick{opacity:1;transform:scale(1)}
+.troc-check__text{font-family:var(--troc-head);font-weight:400;font-size:clamp(22px,2.1vw,29px);line-height:1.2;letter-spacing:-0.01em}
+.troc-check__card{margin-top:32px;background:var(--troc-sand-lt);border-radius:28px;padding:30px 36px;transition:background .3s,color .3s}
+.troc-check__card.is-active{background:var(--troc-lake);color:var(--troc-sand)}
+.troc-scope .troc-check__card-title{font-family:var(--troc-head);font-weight:400;font-size:24px;line-height:1.3;margin:0}
+@media (max-width:980px){
+  .troc-check__grid{grid-template-columns:1fr;gap:36px}
+  .troc-check__intro{position:static}
+}
+@media (max-width:640px){
+  .troc-scope .troc-check__item{gap:16px;padding:20px 12px!important}
+  .troc-check__icon{flex-basis:44px;width:44px;height:44px}
+  .troc-scope .troc-check__icon img{width:42px!important}
+  .troc-check__card{padding:26px 24px;border-radius:22px}
+}
+/* ---- design module 04 ---- */
+.troc-about{background:#E7C9B5}
+.troc-about__grid{display:grid;grid-template-columns:420px 1fr;gap:80px;align-items:stretch}
+.troc-about__photo{position:relative;min-height:100%}
+.troc-about__photo img{width:100%;height:100%!important;object-fit:cover;object-position:center top;border-radius:220px 220px 28px 28px}
+.troc-about__copy{padding:12px 0}
+.troc-scope .troc-quote{font-family:var(--troc-head);font-weight:400;font-size:26px;line-height:1.4;margin:8px 0 30px;padding:0 0 0 22px!important;border-left:2px solid var(--troc-copper)!important;color:var(--troc-lake)}
+.troc-creds{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px!important}
+.troc-creds li{border:1px solid rgba(30,58,64,.3);background:rgba(248,244,238,.55);border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:500}
+@media (max-width:980px){
+  .troc-about__grid{grid-template-columns:1fr;gap:44px}
+  .troc-about__photo{max-width:380px}
+  .troc-about__photo img{height:auto!important;aspect-ratio:4/5}
+}
+/* ---- design module 05 ---- */
+.troc-spec{background:#E3EEEA}
+.troc-spec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:52px}
+.troc-scope .troc-spec__head p.troc-spec__intro{max-width:440px;margin:0}
+.troc-spec__grid{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start}
+.troc-spec__tabs{display:grid;gap:6px}
+.troc-scope .troc-spec__tab{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;background:transparent!important;border:0!important;border-radius:22px!important;padding:24px 32px!important;margin:0!important;cursor:pointer;color:var(--troc-lake)!important;font-family:var(--troc-head)!important;font-weight:400!important;font-size:clamp(21px,1.9vw,27px)!important;line-height:1.2!important;letter-spacing:-0.01em!important;transition:background .25s}
+.troc-scope .troc-spec__tab:hover{background:rgba(248,244,238,.55)!important}
+.troc-scope .troc-spec__tab[aria-selected="true"]{background:var(--troc-sand-lt)!important;box-shadow:0 10px 30px rgba(30,58,64,.06)!important}
+.troc-spec__dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(30,58,64,.45);transition:all .25s}
+.troc-spec__tab[aria-selected="true"] .troc-spec__dot{background:var(--troc-copper);border-color:var(--troc-copper)}
+.troc-spec__panel{display:none;background:var(--troc-sand-lt);border-radius:28px 110px 28px 28px;padding:52px 56px 50px}
+.troc-spec__panel.is-open{display:block;animation:trocFade .35s ease}
+@keyframes trocFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.troc-spec__panel h3{font-weight:400!important;font-size:clamp(30px,2.8vw,40px)!important;line-height:1.15!important;margin:0 0 14px!important;color:var(--troc-lake)!important}
+.troc-scope .troc-spec__panel p{font-size:17px;margin:0 0 22px}
+.troc-spec__list{display:grid;gap:14px;margin:0 0 30px!important}
+.troc-spec__list li{display:flex;align-items:center;gap:14px;font-size:17px}
+.troc-scope .troc-spec__list img{width:32px!important;height:auto!important;flex:0 0 32px}
+.troc-spec__link{color:var(--troc-lake)!important;font-weight:600;border-bottom:2px solid var(--troc-copper);padding-bottom:3px}
+.troc-spec__link:hover{color:var(--troc-copper)!important}
+.troc-spec__who{margin-top:64px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.troc-scope .troc-spec__who-label{font-weight:600;font-size:18px;margin:0 8px 0 0}
+.troc-spec__who span.troc-spec__pill{background:var(--troc-sand-lt);border:1px solid #D9CEC0;border-radius:999px;padding:10px 20px;font-size:17px}
+@media (max-width:980px){
+  .troc-spec__head{flex-direction:column;align-items:flex-start;gap:12px}
+  .troc-spec__grid{grid-template-columns:1fr;gap:0}
+  .troc-spec__panels{display:none}
+  .troc-spec__panel{border-radius:22px;padding:32px 26px;margin:6px 0 10px}
+  .troc-scope .troc-spec__tab{padding:20px 22px!important}
+}
+@media (max-width:640px){
+  .troc-spec__who{margin-top:48px}
+  .troc-scope .troc-spec__who-label{width:100%;margin:0 0 4px}
+  .troc-spec__who span.troc-spec__pill{font-size:15.5px;padding:9px 16px}
+}
+/* ---- design module 06 ---- */
+.troc-why{background:var(--troc-sand-lt)}
+/* definition */
+.troc-why__def{text-align:center;max-width:980px;margin:0 auto}
+.troc-why__def .troc-eyebrow{text-align:center}
+.troc-scope .troc-why__word{font-family:var(--troc-head);font-weight:500;font-size:clamp(96px,12vw,170px);line-height:.9;letter-spacing:-0.03em;color:var(--troc-lake);margin:6px 0 14px}
+.troc-scope .troc-why__means{font-size:18px;color:var(--troc-lake-2);margin:0 0 26px}
+.troc-why__means i{font-style:italic;color:var(--troc-verd)}
+.troc-why__def h2{font-weight:400!important;font-size:clamp(32px,3.9vw,52px)!important;line-height:1.12!important;margin:0 0 16px!important;color:var(--troc-lake)!important}
+.troc-scope .troc-why__lead{font-size:19px;max-width:760px;margin:0 auto}
+/* screen-reader only */
+.troc-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* reframe cards */
+.troc-flips{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:52px 0 0}
+.troc-scope .troc-flip{position:relative;display:block;width:100%;min-height:270px;padding:0!important;margin:0!important;border:0!important;background:transparent!important;cursor:pointer;perspective:1200px;text-align:left;border-radius:28px!important}
+.troc-flip__inner{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.troc-flip.is-flipped .troc-flip__inner{transform:rotateY(180deg)}
+.troc-flip__face{position:absolute;inset:0;border-radius:28px;padding:34px 36px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.troc-flip__front{background:var(--troc-wing);color:var(--troc-lake)}
+.troc-flip__back{background:var(--troc-lake);color:var(--troc-sand);transform:rotateY(180deg)}
+.troc-flip__text{font-family:var(--troc-head);font-size:clamp(22px,1.9vw,27px);line-height:1.25;letter-spacing:-0.01em}
+.troc-flip__hint{font-family:var(--troc-body);font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.troc-flip__front .troc-flip__hint{color:var(--troc-lake-2)}
+.troc-flip__back .troc-flip__hint{color:var(--troc-dawn)}
+.troc-flip:focus-visible{outline:2px solid var(--troc-copper)!important;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){
+  .troc-flip__inner{transition:none}
+}
+/* not just talk */
+.troc-why__top{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin:110px 0 56px}
+.troc-scope .troc-why__top img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:28px 28px 120px 28px}
+.troc-why__top p:last-child{margin-bottom:0}
+.troc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.troc-card{background:#fff;padding:34px 30px;border-radius:22px;border:1px solid #EDE5DA}
+.troc-card__icon{width:52px;height:52px;border-radius:50%;background:var(--troc-wing);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.troc-card h3{font-weight:400!important;font-size:23px!important;line-height:1.25!important;margin:0 0 10px!important}
+.troc-scope .troc-card p{margin:0;font-size:16.5px}
+@media (max-width:980px){
+  .troc-flips{grid-template-columns:1fr;gap:16px}
+  .troc-scope .troc-flip{min-height:200px}
+  .troc-why__top{grid-template-columns:1fr;gap:44px;margin-top:90px}
+  .troc-cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .troc-cards{grid-template-columns:1fr}
+  .troc-flip__face{padding:28px 26px}
+}
+/* ---- design module 07 ---- */
+.troc-pay{background:var(--troc-sand-lt)}
+.troc-pay__box{background:var(--troc-dawn);border-radius:28px 120px 28px 28px;padding:64px;display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+.troc-pay__box>div:first-child p{margin:0}
+.troc-pay__list{display:grid;gap:18px}
+.troc-pay__list li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.troc-pay__list svg{width:36px;height:36px}
+.troc-pay__list b{font-family:var(--troc-head);font-weight:500;font-size:19px;display:block}
+.troc-pay__list span{font-size:16px}
+@media (max-width:980px){
+  .troc-pay__box{grid-template-columns:1fr;gap:36px;padding:48px 32px}
+}
+/* ---- design module 08 ---- */
+.troc-start{background:var(--troc-sand-lt)}
+.troc-start .troc-h2{margin:0 0 64px!important}
+.troc-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin:0 0 64px!important}
+.troc-step__num{display:block;font-family:var(--troc-head);font-weight:400;font-size:clamp(56px,5vw,76px);line-height:1;color:var(--troc-copper);margin-bottom:36px}
+.troc-step h3{font-weight:400!important;font-size:clamp(24px,2vw,29px)!important;line-height:1.2!important;margin:0 0 12px!important;color:var(--troc-lake)!important}
+.troc-scope .troc-step p{margin:0;font-size:18px;line-height:1.7}
+@media (max-width:980px){
+  .troc-steps{grid-template-columns:1fr;gap:40px}
+  .troc-step{display:grid;grid-template-columns:64px 1fr;gap:0 20px}
+  .troc-step__num{grid-row:span 2;margin:0;font-size:56px}
+}
+@media (max-width:640px){
+  .troc-start .troc-h2{margin-bottom:44px!important}
+  .troc-step{grid-template-columns:52px 1fr}
+  .troc-step__num{font-size:48px}
+}
+/* ---- design module 09 ---- */
+.troc-faq{background:var(--troc-sand)}
+.troc-faq .troc-h2{margin:0 0 48px!important}
+.troc-faq__list{display:grid;gap:16px}
+.troc-faq__item{background:var(--troc-sand-lt);border:1px solid #DED2C2;border-radius:22px;transition:border-color .25s,box-shadow .25s}
+.troc-faq__item.is-open{border-color:#CDBFAF;box-shadow:0 12px 30px rgba(30,58,64,.06)}
+.troc-scope .troc-faq__q{margin:0!important;font-size:inherit!important;line-height:inherit!important}
+.troc-scope .troc-faq__q button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left;background:transparent!important;border:0!important;border-radius:22px!important;padding:26px 32px!important;margin:0!important;cursor:pointer;color:var(--troc-lake)!important;font-family:var(--troc-head)!important;font-weight:400!important;font-size:clamp(20px,1.8vw,26px)!important;line-height:1.25!important;letter-spacing:-0.01em!important}
+.troc-scope .troc-faq__q button:focus-visible{outline:2px solid var(--troc-copper);outline-offset:2px}
+.troc-faq__icon{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--troc-verd);position:relative;transition:transform .3s,background .3s}
+.troc-faq__icon::before,.troc-faq__icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
+.troc-faq__icon::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .3s}
+.troc-faq__item.is-open .troc-faq__icon{background:var(--troc-lake);transform:rotate(180deg)}
+.troc-faq__item.is-open .troc-faq__icon::after{opacity:0}
+.troc-faq__a{padding:0 32px 30px;max-width:900px}
+.troc-scope .troc-faq__a p{margin:0 0 16px;font-size:17.5px}
+.troc-scope .troc-faq__a p:last-child{margin-bottom:0}
+.troc-faq__states{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px;margin:6px 0 22px!important;font-size:16px}
+.troc-faq__states li{position:relative;padding-left:16px}
+.troc-faq__states li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--troc-copper)}
+.troc-scope .troc-faq__note{background:#E3EEEA;border-radius:16px;padding:16px 20px;font-size:16.5px!important}
+@media (max-width:980px){.troc-faq__states{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .troc-scope .troc-faq__q button{padding:22px 22px!important}
+  .troc-faq__a{padding:0 22px 24px}
+  .troc-faq__states{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+}
+/* ---- design module 10 ---- */
+.troc-cta{--troc-cta-overlay:rgba(30,58,64,.8);color:#fff;text-align:center;padding:140px 0;
+  background:linear-gradient(var(--troc-cta-overlay),var(--troc-cta-overlay)),url('/c/tro-k7m2q9xa/assets/daisies.webp') center/cover no-repeat}
+.troc-scope .troc-cta__icon{width:72px!important;height:auto!important;margin:0 auto 26px!important}
+.troc-cta h2{font-weight:400!important;font-size:clamp(38px,5vw,64px)!important;line-height:1.1!important;margin:0 0 20px!important;color:#fff!important}
+.troc-cta h2 span{color:var(--troc-dawn)}
+.troc-scope .troc-cta__sub{max-width:580px;margin:0 auto 36px;font-size:19px;color:#EDE6DC}
+@media (max-width:640px){
+  .troc-cta{padding:100px 0}
+  .troc-scope .troc-cta__icon{width:60px!important}
+}
+/* ---- design module 11 ---- */
+.troc-foot{background:var(--troc-lake);color:#D5DFDC;padding:80px 0 32px;font-size:16px}
+.troc-foot__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:48px}
+.troc-foot__brand{display:flex;flex-direction:column;align-items:flex-start}
+.troc-foot__logo{display:block;line-height:0;margin-bottom:22px}
+.troc-scope .troc-foot__logo img{height:64px!important;width:auto!important;max-width:240px!important}
+.troc-scope .troc-foot__tag{font-family:var(--troc-head);font-size:21px;line-height:1.35;color:var(--troc-sand);max-width:320px;letter-spacing:-0.01em;margin-bottom:26px}
+.troc-foot h4{font-family:var(--troc-body)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--troc-dawn)!important;margin:6px 0 18px!important;line-height:1.4!important}
+.troc-foot__col ul{display:grid;gap:10px}
+.troc-foot__col a{color:var(--troc-sand)!important;transition:color .2s}
+.troc-foot__col a:hover,.troc-foot__col a:focus{color:var(--troc-dawn)!important}
+.troc-foot__bottom{border-top:1px solid rgba(211,230,224,.18);margin-top:60px;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#AFC2BE}
+.troc-foot__bottom a{color:var(--troc-dawn)!important;font-weight:600}
+@media (max-width:980px){.troc-foot__grid{grid-template-columns:1fr 1fr;gap:40px}}
+@media (max-width:640px){
+  .troc-foot{padding:64px 0 28px}
+  .troc-foot__grid{grid-template-columns:1fr;gap:34px}
+  .troc-scope .troc-foot__logo img{height:54px!important}
+}

@@ -1,0 +1,206 @@
+/* Tro Counseling ad landing pages: additions on top of the design modules (design.css).
+   Same palette, fonts, radii and button styles as the design. */
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--troc-sand-lt);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.troc-scope a:focus-visible,.troc-scope button:focus-visible,.troc-scope input:focus-visible,.troc-scope select:focus-visible,.troc-scope textarea:focus-visible{outline:2px solid var(--troc-copper)!important;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--troc-lake);color:#fff;padding:10px 16px;z-index:200}.skip:focus{left:12px;top:12px}
+
+/* top bar: logo, phone, one button. No site menu. */
+.lp-bar{position:sticky;top:0;z-index:100;background:rgba(248,244,238,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid #E6DCCF}
+.lp-bar__in{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 40px}
+.lp-bar__logo img{height:46px;width:auto;display:block;transition:transform .25s}
+.lp-bar__logo:hover img{transform:translateY(-1px)}
+.lp-bar__right{display:flex;align-items:center;gap:22px}
+.lp-phone{display:inline-flex;align-items:center;gap:9px;color:var(--troc-lake)!important;font-weight:600;font-size:17px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.lp-phone:hover{color:var(--troc-copper)!important;border-bottom-color:var(--troc-copper)}
+.lp-phone svg{width:20px;height:20px;flex:0 0 20px}
+.lp-phone small{display:block;font-weight:500;font-size:12.5px;color:#4C6368;line-height:1.1}
+.lp-bar .troc-btn{padding:12px 22px!important}
+@media (max-width:760px){.lp-bar__in{padding:10px 18px}.lp-bar__logo img{height:38px}.lp-bar .troc-btn{display:none}.lp-phone small{display:none}.lp-phone{font-size:16px}}
+
+/* pinned call + start bar on phones */
+.lp-pin{display:none}
+@media (max-width:760px){
+ .lp-pin{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:120;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--troc-sand-lt);border-top:1px solid #DDD0C0;box-shadow:0 -10px 30px rgba(30,58,64,.08)}
+ .lp-pin a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 10px;font-weight:600;font-size:16px;text-align:center}
+ .lp-pin .lp-pin__call{border:1px solid var(--troc-lake);color:var(--troc-lake)!important}
+ .lp-pin .lp-pin__go{background:var(--troc-lake);color:#fff!important}
+ body{padding-bottom:78px}
+}
+
+/* hero adjustments: the design hero sits under a sticky bar instead of a floating menu */
+.troc-hero__inner{padding-top:72px}
+@media (max-width:980px){.troc-hero__inner{padding-top:48px}}
+@media (max-width:640px){.troc-hero__inner{padding-top:36px;padding-bottom:56px}}
+.troc-hero h1{font-size:clamp(38px,4.6vw,64px)!important}
+.lp-kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--troc-copper);margin:0 0 16px!important}
+.lp-kicker img{width:30px;height:auto}
+.lp-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 30px!important}
+.lp-facts li{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500}
+.lp-facts img{width:24px!important;height:auto}
+.lp-call-line{margin:16px 0 0!important;font-size:16px}
+.lp-call-line a{color:var(--troc-lake)!important;font-weight:600;border-bottom:2px solid var(--troc-copper)}
+.lp-call-line a:hover{color:var(--troc-copper)!important}
+.troc-hero__chip{cursor:pointer;font-family:var(--troc-body)}
+.troc-scope button.troc-hero__chip{background:transparent}
+.troc-scope .troc-hero__chip[aria-pressed="true"]{background:var(--troc-lake);border-color:var(--troc-lake);color:#fff!important}
+.lp-chip-note{font-size:15px;margin:14px 0 0!important;color:#2E5A57;min-height:1.5em}
+
+/* confirm tag (reviewed with the client before launch) */
+.lp-confirm{display:inline-block;background:#FFF1B8;color:#5A4500;border:1px solid #E9D27A;border-radius:6px;font:600 12.5px/1.4 var(--troc-body);letter-spacing:.02em;padding:2px 8px;margin:0 4px;vertical-align:middle;white-space:normal}
+
+/* forms */
+.lp-form{background:#fff;border:1px solid #E6DCCF;border-radius:28px;padding:34px 34px 30px;box-shadow:0 20px 50px rgba(30,58,64,.08)}
+.lp-form h3{font-weight:400!important;font-size:28px!important;line-height:1.2!important;margin:0 0 6px!important}
+.lp-form__sub{font-size:16px;margin:0 0 20px!important;color:#2E5A57}
+.lp-field{display:grid;gap:6px;margin:0 0 14px}
+.lp-field label{font-weight:600;font-size:15px}
+.lp-field label span{font-weight:400;color:#4C6368}
+.lp-field input,.lp-field select,.lp-field textarea{width:100%;font:16px/1.4 var(--troc-body);color:var(--troc-lake);background:var(--troc-sand-lt);border:1px solid #D8CBBB;border-radius:14px;padding:13px 15px;transition:border-color .2s,background .2s}
+.lp-field input:hover,.lp-field select:hover,.lp-field textarea:hover{border-color:var(--troc-verd)}
+.lp-field input:focus,.lp-field select:focus,.lp-field textarea:focus{background:#fff;border-color:var(--troc-lake)}
+.lp-field textarea{min-height:92px;resize:vertical}
+.lp-help{font-size:14px;color:#4C6368;margin:0!important}
+.lp-two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:520px){.lp-two{grid-template-columns:1fr}.lp-form{padding:26px 20px 22px;border-radius:22px}}
+.lp-time{font-size:14.5px;margin:4px 0 10px!important;color:#2E5A57;display:flex;align-items:center;gap:8px}
+.lp-form .troc-btn{width:100%;text-align:center}
+.lp-or{font-size:15.5px;margin:14px 0 0!important;text-align:center}
+.lp-or a{color:var(--troc-lake)!important;font-weight:600;border-bottom:2px solid var(--troc-copper)}
+.lp-or a:hover{color:var(--troc-copper)!important}
+.lp-reply{font-size:14.5px;margin:12px 0 0!important;text-align:center;color:#4C6368}
+.lp-picked{display:none;background:#E3EEEA;border-radius:14px;padding:10px 14px;font-size:14.5px;margin:0 0 14px}
+.lp-picked.is-on{display:block}
+.lp-err{color:#8A2E12;font-size:14px;margin:4px 0 0!important;display:none}
+.lp-field.is-bad .lp-err{display:block}.lp-field.is-bad input{border-color:#B5532E}
+
+/* stepped form with progress bar (idea C) */
+.lp-steps__bar{height:8px;background:#EDE5DA;border-radius:99px;overflow:hidden;margin:0 0 8px}
+.lp-steps__bar i{display:block;height:100%;width:25%;background:var(--troc-verd);border-radius:99px;transition:width .35s}
+.lp-steps__count{font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--troc-copper);margin:0 0 12px!important}
+.lp-step{display:none}.lp-step.is-on{display:block;animation:trocFade .3s ease}
+.lp-step__q{font-family:var(--troc-head);font-size:24px;line-height:1.25;margin:0 0 14px!important}
+.lp-opts{display:grid;gap:10px;margin:0 0 14px}
+.troc-scope .lp-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--troc-sand-lt)!important;border:1px solid #D8CBBB!important;border-radius:16px!important;padding:14px 16px!important;font-size:16.5px!important;color:var(--troc-lake)!important;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.troc-scope .lp-opt:hover{border-color:var(--troc-verd)!important;transform:translateX(2px)}
+.troc-scope .lp-opt[aria-pressed="true"]{background:var(--troc-lake)!important;color:#fff!important;border-color:var(--troc-lake)!important}
+.lp-opt i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;opacity:.6}
+.lp-opt[aria-pressed="true"] i{background:var(--troc-dawn);opacity:1}
+.lp-answer{border-radius:16px;padding:14px 16px;font-size:15.5px;margin:0 0 14px;display:none}
+.lp-answer.is-yes{display:block;background:#E3EEEA}
+.lp-answer.is-no{display:block;background:#F4E6DC}
+.lp-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:6px}
+.troc-scope .lp-back{background:none!important;border:0!important;color:var(--troc-lake)!important;font-weight:600;cursor:pointer;padding:8px 4px!important;border-bottom:2px solid transparent!important}
+.troc-scope .lp-back:hover{border-bottom-color:var(--troc-copper)!important}
+.lp-nav .troc-btn{width:auto}
+
+/* hero with form (ideas B and C) */
+.lp-hero-form .troc-hero__inner{grid-template-columns:1.1fr .9fr;align-items:start}
+.lp-hero-form .lp-form{border-radius:200px 200px 28px 28px;padding-top:70px;position:relative}
+.lp-hero-form .lp-form::before{content:"";position:absolute;top:22px;left:50%;width:44px;height:36px;margin-left:-22px;background:url(/c/tro-k7m2q9xa/assets/fly-copper.webp) center/contain no-repeat}
+@media (max-width:980px){.lp-hero-form .troc-hero__inner{grid-template-columns:1fr}.lp-hero-form .lp-form{border-radius:120px 120px 24px 24px}}
+.lp-portrait{display:flex;align-items:center;gap:14px;margin:28px 0 0}
+.lp-portrait img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center top}
+.lp-portrait b{display:block;font-family:var(--troc-head);font-weight:400;font-size:20px;line-height:1.2}
+.lp-portrait span{font-size:15px;color:#4C6368}
+
+/* CTA rows between sections */
+.lp-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
+.lp-cta-row .lp-phone{font-size:16.5px}
+
+/* service detail: timeline */
+.lp-detail{background:var(--troc-sand-lt)}
+.lp-detail__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.lp-tl{display:grid;gap:12px;counter-reset:tl}
+.troc-scope .lp-tl__step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;width:100%;text-align:left;background:#fff!important;border:1px solid #EDE5DA!important;border-radius:22px!important;padding:20px 22px!important;cursor:pointer;color:var(--troc-lake)!important;transition:border-color .25s,box-shadow .25s,transform .25s}
+.troc-scope .lp-tl__step:hover{border-color:#CDBFAF!important;transform:translateY(-2px);box-shadow:0 12px 28px rgba(30,58,64,.07)}
+.troc-scope .lp-tl__step[aria-expanded="true"]{background:var(--troc-lake)!important;color:var(--troc-sand)!important;border-color:var(--troc-lake)!important}
+.lp-tl__num{font-family:var(--troc-head);font-size:38px;line-height:1;color:var(--troc-copper)}
+.lp-tl__step[aria-expanded="true"] .lp-tl__num{color:var(--troc-dawn)}
+.lp-tl__t{font-family:var(--troc-head);font-size:22px;line-height:1.25;display:block}
+.lp-tl__when{display:block;font-size:14.5px;font-weight:600;margin-top:2px;opacity:.85}
+.lp-tl__more{display:none;font-size:16px;line-height:1.6;margin-top:10px}
+.lp-tl__step[aria-expanded="true"] .lp-tl__more{display:block}
+.lp-leave{background:var(--troc-wing);border-radius:28px 28px 110px 28px;padding:40px 42px}
+.lp-leave h3{font-weight:400!important;font-size:28px!important;margin:0 0 16px!important}
+.lp-leave .troc-spec__list li{align-items:flex-start}
+.lp-note{background:var(--troc-sand-lt);border-radius:16px;padding:16px 20px;font-size:16px;margin-top:22px}
+.lp-note b{font-family:var(--troc-head);font-weight:500}
+@media (max-width:980px){.lp-detail__grid{grid-template-columns:1fr;gap:40px}.lp-leave{padding:32px 26px;border-radius:22px 22px 70px 22px}}
+
+/* reframe pick button (idea B) */
+.lp-flip-pick{display:flex;justify-content:center;margin-top:28px}
+.lp-flip-wrap{display:grid;gap:10px}
+.troc-scope .lp-mine{justify-self:start;background:transparent!important;border:1px solid #CDBFAF!important;border-radius:999px!important;padding:9px 18px!important;font-size:15px!important;font-weight:600;color:var(--troc-lake)!important;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.troc-scope .lp-mine:hover{border-color:var(--troc-lake)!important}
+.troc-scope .lp-mine[aria-pressed="true"]{background:var(--troc-copper)!important;border-color:var(--troc-copper)!important;color:#fff!important}
+
+/* rhythm / fee tool */
+.lp-fee{margin-top:26px;background:rgba(248,244,238,.7);border-radius:20px;padding:22px 24px}
+.lp-fee__opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.troc-scope .lp-fee__opts button{border:1px solid rgba(30,58,64,.35)!important;background:transparent!important;border-radius:999px!important;padding:9px 18px!important;font-size:15.5px!important;font-weight:600;color:var(--troc-lake)!important;cursor:pointer;transition:background .2s,color .2s}
+.troc-scope .lp-fee__opts button:hover{background:rgba(30,58,64,.08)!important}
+.troc-scope .lp-fee__opts button[aria-pressed="true"]{background:var(--troc-lake)!important;color:#fff!important}
+.lp-fee__out{font-family:var(--troc-head);font-size:24px;line-height:1.3;margin:0!important}
+.lp-fee__small{font-size:14.5px;margin:6px 0 0!important}
+.lp-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.lp-split div{background:rgba(248,244,238,.7);border-radius:18px;padding:18px 20px}
+.lp-split b{display:block;font-family:var(--troc-head);font-weight:400;font-size:34px;line-height:1.1}
+.lp-split span{font-size:15px}
+
+/* closing form section */
+.lp-close{background:var(--troc-lake);color:var(--troc-sand);position:relative;overflow:hidden}
+.lp-close::after{content:"";position:absolute;right:-60px;top:-40px;width:360px;height:290px;background:url(/c/tro-k7m2q9xa/assets/fly-linen.webp) center/contain no-repeat;opacity:.07;transform:rotate(-14deg);pointer-events:none}
+.lp-close__grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.lp-close .troc-h2{color:#fff!important}.lp-close .troc-h2 em{color:var(--troc-dawn)}
+.lp-close .troc-eyebrow{color:var(--troc-dawn)!important}
+.lp-close p{color:#E4ECE9}
+.lp-close .lp-phone{color:#fff!important;font-size:22px}.lp-close .lp-phone:hover{color:var(--troc-dawn)!important;border-bottom-color:var(--troc-dawn)}
+.lp-close .lp-form{color:var(--troc-lake)}
+.lp-close ul.lp-ticks{display:grid;gap:10px;margin:22px 0 26px!important}
+.lp-ticks li{display:flex;gap:12px;align-items:flex-start}
+.lp-ticks svg{flex:0 0 26px;margin-top:2px}
+@media (max-width:980px){.lp-close__grid{grid-template-columns:1fr;gap:40px}}
+
+/* crisis line */
+.lp-crisis{background:#E3EEEA;font-size:15.5px;text-align:center;padding:16px 22px}
+.lp-crisis a{color:var(--troc-lake)!important;font-weight:600;border-bottom:2px solid var(--troc-copper)}
+
+/* cards hover */
+.troc-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.troc-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(30,58,64,.08);border-color:#DDD0C0}
+.troc-spec__pill{transition:background .2s,border-color .2s}
+.troc-spec__pill:hover{background:#fff!important;border-color:#CDBFAF!important}
+.troc-about__photo img,.troc-why__top img{transition:transform .5s}
+.troc-about__photo:hover img,.troc-why__top:hover img{transform:scale(1.015)}
+.troc-faq__item:hover{border-color:#CDBFAF}
+.troc-btn{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.troc-btn:hover{transform:translateY(-1px)}
+
+/* fade in sections when scripts run; content stays visible without scripts */
+.js .lp-reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .lp-reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .lp-reveal{opacity:1;transform:none}}
+
+/* footer tweaks */
+.troc-foot__logo img{height:64px}
+.troc-foot__col li{color:var(--troc-sand)}
+
+/* small screens */
+@media (max-width:640px){.troc-hero h1{font-size:36px!important}.troc-check__text{font-size:21px}}
+.lp-close .lp-form p{color:var(--troc-lake)}
+.lp-close .lp-form .lp-help,.lp-close .lp-form .lp-reply{color:#4C6368}
+.lp-close .lp-form .lp-form__sub,.lp-close .lp-form .lp-time{color:#2E5A57}
+.troc-scope .lp-crisis{margin:0}
+.lp-note a{color:var(--troc-lake)!important;font-weight:600;border-bottom:2px solid var(--troc-copper)}
+.troc-foot__grid.lp-foot3{grid-template-columns:1.5fr 1fr 1.1fr}
+@media (max-width:980px){.troc-foot__grid.lp-foot3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.troc-foot__grid.lp-foot3{grid-template-columns:1fr}}
+.troc-foot__col a{overflow-wrap:anywhere}
+.lp-hero-form .lp-form{border-radius:150px 150px 28px 28px;padding-top:84px}
+.lp-hero-form .lp-form::before{top:30px}
+@media (max-width:980px){.lp-hero-form .lp-form{border-radius:110px 110px 22px 22px;padding-top:78px}}
+@media (max-width:520px){.lp-hero-form .lp-form{border-radius:90px 90px 22px 22px;padding-top:72px}}
+.lp-pin{transition:transform .25s}.lp-pin.is-hidden{transform:translateY(110%)}
+@media (max-width:980px){.troc-start .troc-steps[style]{grid-template-columns:1fr!important}}
