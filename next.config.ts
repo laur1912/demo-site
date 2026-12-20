@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       afterFiles: [
         { source: "/c/liben-5d1139949d35", destination: "/c/liben-5d1139949d35/index.html" },
         { source: "/c/liben-5d1139949d35/:v/:page", destination: "/c/liben-5d1139949d35/:v/:page/index.html" },
+        // Team guides: static HTML in public/guides/<name>/, served at /guides/<name>. See README.md.
+        { source: "/guides/:name([a-z0-9-]+)", destination: "/guides/:name/index.html" },
         // Live client folders viewed by path on a preview: /live/<slug>/anxiety -> anxiety.html
         { source: "/live/:slug/:page([^/.]+)", destination: "/live/:slug/:page.html" },
       ],

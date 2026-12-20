@@ -7,7 +7,21 @@ LMR's demo site, plus live client landing pages on client subdomains. One GitHub
 | Demo gallery and sample pages | `app/`, `lib/gallery.ts` | demos.marketinglmr.com |
 | Client demos and draft rounds | `public/c/<client>-<random>/` and `public/p/<client>-<random>/` | demos.marketinglmr.com or a branch preview link |
 | **Live client pages** | `public/live/<slug>/` | the client's own subdomain, for example `start.clientdomain.com` |
+| Team guides | `public/guides/<name>/` | demos.marketinglmr.com/guides/<name> |
 | The hostname map | `clients/sites.json` | nobody (config) |
+
+## Team guides
+
+Internal how-to pages for the LMR team live in `public/guides/<name>/` and are served at `https://demos.marketinglmr.com/guides/<name>`. They are plain HTML, always `noindex`, not listed in the gallery and not reachable from any client subdomain.
+
+| Guide | Address | Files |
+| --- | --- | --- |
+| Landing pages on a client subdomain | https://demos.marketinglmr.com/guides/landing-pages | `public/guides/landing-pages/` |
+
+- A guide names roles ("you", "the Account Director"), never the teammate it was first written for, so anyone can pick it up.
+- Images use the full path (`/guides/<name>/img/...`) because the address has no trailing slash.
+- Screenshots have account names, client names and ids blurred before they are committed.
+- The task app links to the landing page guide from one constant (`LANDING_PAGE_GUIDE_URL` in `lmr-tasks/src/landingPageGuide.js`). If the address changes, change it there too.
 
 ## How a client subdomain works
 
