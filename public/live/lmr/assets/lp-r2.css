@@ -305,7 +305,8 @@ h2{color:var(--slate)}
 .tag.mint{border-color:transparent}
 .card,.result,.road li,.steps li,.nots li,.fixes li{border-radius:22px}
 .card.lift:hover,.result:hover{box-shadow:0 18px 40px rgba(46,58,89,.14)}
-.panel{border:1px solid var(--navy-d);border-radius:22px;box-shadow:0 20px 60px rgba(6,24,38,.10)}
+/* A white card always sets its own text color. Without this, a card inside a dark hero (navy, slate) inherited the hero's near-white text. */
+.panel{border:1px solid var(--navy-d);border-radius:22px;box-shadow:0 20px 60px rgba(6,24,38,.10);color:var(--body)}
 .panel h3{color:var(--plum);font-size:26px}
 .steplabel{color:var(--plum)}
 .progress i{background:var(--navy-d)}
