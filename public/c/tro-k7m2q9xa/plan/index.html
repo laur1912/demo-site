@@ -66,6 +66,7 @@ nav.links a.lp{margin-left:auto;color:var(--copper)}
 .tile span{font-size:14.5px;color:var(--mute)}
 /* launch cards */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.three.three--2{grid-template-columns:repeat(2,1fr)}
 .lc .n{font-weight:600;color:var(--copper);font-size:14.5px}
 .lc h3{margin:2px 0 8px}
 .lc .cpl{font-family:var(--h);font-size:30px;line-height:1.1}
@@ -99,7 +100,7 @@ footer{background:var(--spruce);color:#DCE6E3;padding:34px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
 footer img{height:46px;width:auto}
 footer b{font-family:var(--h);font-weight:400;font-size:20px;color:#fff}
-@media (max-width:980px){.hero__grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.three,.two{grid-template-columns:1fr}}
+@media (max-width:980px){.hero__grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.three,.three.three--2,.two{grid-template-columns:1fr}}
 @media (max-width:620px){.big{grid-template-columns:1fr;gap:12px}.tiles{grid-template-columns:1fr}
  table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:4px 14px}td::before{content:attr(data-l);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);font-weight:600}
  .split{flex-direction:column}}
@@ -123,25 +124,25 @@ footer b{font-family:var(--h);font-weight:400;font-size:20px;color:#fff}
   <div>
    <img class="hero__logo" src="/c/tro-k7m2q9xa/assets/logo-linen.webp" alt="Tro Counseling" width="700" height="269">
    <h1>Google Ads ad group plan</h1>
-   <p class="sum">Start with three Search ad groups built around adult ADHD and anxiety. At $1,500 a month, expect about $85 to $125 a lead and roughly 12 to 17 leads a month. Couples therapy and your practice name come next, and generic online therapy, insurance and medication searches stay off Google Ads.</p>
+   <p class="sum">Start with two Search ad groups built around adult ADHD. At $1,000 a month, expect about $75 to $110 a lead and roughly 9 to 13 leads a month. Therapy for anxiety is the first group to add, and its page is already built. Generic online therapy, insurance and medication searches stay off Google Ads.</p>
    <div class="big">
-    <div><b>3</b><span>launch ad groups</span></div>
-    <div><b>$85 to $125</b><span>expected cost a lead</span></div>
-    <div><b>12 to 17</b><span>leads a month</span></div>
+    <div><b>2</b><span>launch ad groups</span></div>
+    <div><b>$75 to $110</b><span>expected cost a lead</span></div>
+    <div><b>9 to 13</b><span>leads a month</span></div>
    </div>
-   <div class="chips"><span>Google Ads, Search</span><span>$1,500 a month, modeled</span><span>LMR Google Ads data, pulled Nov 18, 2026</span><span>Prepared by LMR Digital Marketing</span></div>
+   <div class="chips"><span>Google Ads, Search</span><span>$1,000 a month, modeled</span><span>LMR Google Ads data, pulled Nov 18, 2026</span><span>Prepared by LMR Digital Marketing</span></div>
   </div>
-  <div class="chart" role="img" aria-label="Expected cost a lead by ad group: Adult ADHD evaluations $60 to $105, Therapy for adult ADHD $90 to $110, Therapy for anxiety $105 to $155. Blended launch range $85 to $125.">
+  <div class="chart" role="img" aria-label="Expected cost a lead by ad group: Adult ADHD evaluations $60 to $105, Therapy for adult ADHD $90 to $110. Therapy for anxiety, first to add, $105 to $155. Blended launch range $75 to $110.">
    <h2>Expected cost a lead by ad group</h2>
-   <p>Each bar is the starting range for one launch group.</p>
+   <p>Each bar is the starting range for one ad group. The faded bar is the first group to add.</p>
    <div class="rows">
-    <span class="band-blend" style="left:37.5%;width:33.33%"></span>
+    <span class="band-blend" style="left:29.17%;width:29.17%"></span>
     <div class="row"><span>Adult ADHD evaluations</span><b>$60 to $105</b></div><div class="track"><i style="left:16.67%;width:37.5%"></i></div>
     <div class="row"><span>Therapy for adult ADHD</span><b>$90 to $110</b></div><div class="track"><i style="left:41.67%;width:16.67%"></i></div>
-    <div class="row"><span>Therapy for anxiety</span><b>$105 to $155</b></div><div class="track"><i style="left:54.17%;width:41.67%"></i></div>
+    <div class="row"><span>Therapy for anxiety (first to add)</span><b>$105 to $155</b></div><div class="track"><i style="left:54.17%;width:41.67%;opacity:.4"></i></div>
     <div class="axis"><span>$40</span><span>$70</span><span>$100</span><span>$130</span><span>$160</span></div>
    </div>
-   <p class="legend"><i></i>Blended launch range, $85 to $125 a lead</p>
+   <p class="legend"><i></i>Blended launch range, $75 to $110 a lead</p>
   </div>
  </div>
 </header>
@@ -154,15 +155,15 @@ footer b{font-family:var(--h);font-weight:400;font-size:20px;color:#fff}
   <div class="card tile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg><b>PSYPACT states</b><span>Ads start in the states where your authority to practice is current. <span class="confirm">Confirm</span></span></div>
   <div class="card tile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><b>Self-pay</b><span>No insurance plans. A free consultation comes first.</span></div>
   <div class="card tile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><b>Adults with ADHD and anxiety</b><span>Many are women in medicine and busy moms.</span></div>
-  <div class="card tile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>$1,500 a month</b><span>Modeled on Option 2 of your December forecast.</span></div>
+  <div class="card tile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>$1,000 a month</b><span>Modeled on Option 1 of your December forecast.</span></div>
  </div>
  <p class="lead">This plan was built from your website, what you shared with us at kickoff, your December ads forecast and LMR’s own Google Ads results across the therapy practices we manage. Your forecast looked at the whole first year, with costs settling near $75 a lead by month five; this plan sets a starting range for each ad group, and your own account’s numbers will replace these ranges as they come in.</p>
 </div></section>
 
 <section class="band band--sand" id="launch"><div class="wrap">
- <h2>Three ad groups that fit the budget</h2>
- <p class="lead">Each one matches a service you offer today, has its own page on your site and sits at or under $120 a lead in our data. All three assume you are taking new evaluation and therapy clients. <span class="confirm">Confirm</span></p>
- <div class="three">
+ <h2>Two ad groups that fit the budget</h2>
+ <p class="lead">Each one matches a service you offer today, has its own page on your site and sits at or under $110 a lead in our data. Both assume you are taking new evaluation and therapy clients. <span class="confirm">Confirm</span></p>
+ <div class="three three--2">
   <article class="card lc"><p class="n">Ad group 1</p><h3>Adult ADHD evaluations</h3><p class="cpl">$60 to $105<small>expected cost a lead</small></p>
    <h4>Starting keywords</h4><div class="kw"><span>[adult adhd evaluation]</span><span>[adhd assessment for adults]</span><span>[online adhd evaluation]</span></div>
    <h4>Landing page</h4><p>Your Adult ADHD Evaluations page, rebuilt as an ad landing page with the $850 fee and the free consultation up front. <a href="/c/tro-k7m2q9xa/index.html#pages">See the draft</a></p>
@@ -173,30 +174,25 @@ footer b{font-family:var(--h);font-weight:400;font-size:20px;color:#fff}
    <h4>Landing page</h4><p>Your Therapy for Adult ADHD page, as an ad landing page. <a href="/c/tro-k7m2q9xa/index.html#pages">See the draft</a></p>
    <h4>What our data shows</h4><ul><li>ADHD groups average about $92 a lead across 22 practices we manage.</li><li>About 5% of clicks become leads, at roughly $4.55 a click.</li></ul>
    <p class="leave"><b>Leave out:</b> ADHD medication searches. You do not prescribe, and Google restricts drug names in ads.</p></article>
-  <article class="card lc"><p class="n">Ad group 3</p><h3>Therapy for anxiety</h3><p class="cpl">$105 to $155<small>expected cost a lead</small></p>
-   <h4>Starting keywords</h4><div class="kw"><span>[anxiety therapist]</span><span>[therapy for anxiety]</span><span>[online anxiety therapy]</span></div>
-   <h4>Landing page</h4><p>Your Therapy for Anxiety page, as an ad landing page. <a href="/c/tro-k7m2q9xa/index.html#pages">See the draft</a></p>
-   <h4>What our data shows</h4><ul><li>Anxiety groups average about $106 a lead across 29 practices we manage.</li><li>The typical practice pays closer to $152, and fewer clicks become leads (about 3.9%).</li></ul>
-   <p class="why"><b>Why the range is wide:</b> a handful of strong accounts pull the average down. Anxiety is half of what you are known for, so it launches with a tight keyword list and we watch it closely in the first months.</p>
-   <p class="leave"><b>Leave out:</b> CBT-led wording, which sits with modality groups at about $156 a lead, and urgent panic or crisis searches.</p></article>
  </div>
 </div></section>
 
 <section class="band" id="outcome"><div class="wrap">
- <h2>About 12 to 17 leads a month to start</h2>
- <p class="lead">At $1,500 a month and about $85 to $125 a lead, expect roughly 12 to 17 leads a month. For the first 60 to 90 days, while Google learns which searches turn into inquiries, expect the lower end. These are starting ranges, and your own results will replace them.</p>
- <p class="lead">$1,500 can feed up to four ad groups at about $350 each. We start with three so each gets about $500 a month and learns faster, and we keep the fourth slot for couples therapy.</p>
- <div class="split" role="img" aria-label="Illustration: the $1,500 budget shared in three equal parts"><div><b>ADHD evaluations</b>about $500</div><div><b>ADHD therapy</b>about $500</div><div><b>Anxiety therapy</b>about $500</div></div>
+ <h2>About 9 to 13 leads a month to start</h2>
+ <p class="lead">At $1,000 a month and about $75 to $110 a lead, expect roughly 9 to 13 leads a month. For the first 60 to 90 days, while Google learns which searches turn into inquiries, expect the lower end. These are starting ranges, and your own results will replace them.</p>
+ <p class="lead">Split three ways, $1,000 leaves about $330 for each ad group, which gives Google little to learn from. We start with two so each gets about $500 a month. Therapy for anxiety is added when the budget grows or the ADHD groups are steady.</p>
+ <div class="split" role="img" aria-label="Illustration: the $1,000 budget shared in two equal parts"><div><b>ADHD evaluations</b>about $500</div><div><b>ADHD therapy</b>about $500</div></div>
  <p class="small">Illustration only. We’ll set the budget split together before launch.</p>
 </div></section>
 
 <section class="band band--sand" id="phase2"><div class="wrap">
- <h2>Four ad groups to add once launch is working</h2>
+ <h2>Five ad groups to add once launch is working</h2>
  <p class="lead">Each fits your practice but needs something first: more budget, a page of its own, or proof from the launch groups.</p>
  <table>
   <thead><tr><th>Ad group</th><th>Our data</th><th>Expect</th><th>Note</th></tr></thead>
   <tbody>
-   <tr><td data-l="Ad group">Couples therapy for ADHD partners</td><td data-l="Our data">Couples and marriage groups: about $75 a lead across 32 practices</td><td data-l="Expect">$75 to $90</td><td data-l="Note">The fourth slot, once budget allows. Your couples page should speak to relationships where one or both partners have ADHD.</td></tr>
+   <tr><td data-l="Ad group">Therapy for anxiety</td><td data-l="Our data">Anxiety groups: about $106 a lead across 29 practices, closer to $152 at the typical practice</td><td data-l="Expect">$105 to $155</td><td data-l="Note">First to add. Its landing page is already built. It starts with a tight keyword list: [anxiety therapist], [therapy for anxiety], [online anxiety therapy].</td></tr>
+   <tr><td data-l="Ad group">Couples therapy for ADHD partners</td><td data-l="Our data">Couples and marriage groups: about $75 a lead across 32 practices</td><td data-l="Expect">$75 to $90</td><td data-l="Note">Next after anxiety, once budget allows. Your couples page should speak to relationships where one or both partners have ADHD.</td></tr>
    <tr><td data-l="Ad group">Your practice name</td><td data-l="Our data">Brand groups: about $19 a lead across 5 practices</td><td data-l="Expect">$15 to $40</td><td data-l="Note">A small exact-match test if directories or other practices start bidding on “Tro Counseling”.</td></tr>
    <tr><td data-l="Ad group">Adult therapy for stress and time management</td><td data-l="Our data">Individual and adult therapy groups: about $82 a lead across 30 practices</td><td data-l="Expect">$80 to $95</td><td data-l="Note">A broader group for busy professionals and moms. Needs its own landing page first.</td></tr>
    <tr><td data-l="Ad group">State-by-state groups</td><td data-l="Our data">Location groups: about $70 a lead, from two practices (thin sample)</td><td data-l="Expect">$70 to $105</td><td data-l="Note">Split out a state only after your search terms show steady demand there.</td></tr>
@@ -220,9 +216,9 @@ footer b{font-family:var(--h);font-weight:400;font-size:20px;color:#fff}
  <h2>What has to be in place before the first click</h2>
  <div class="two">
   <article class="card fix"><span class="tag tag--before">Before launch</span><h3>States and plans</h3><ul><li>Show ads only to people located in PSYPACT states where your authority to practice is current. <span class="confirm">Confirm</span></li><li>The compact reached 44 participating jurisdictions this fall. We target that current list, and your site should match it.</li><li>Location targeting is set to people in those states, not people searching about them.</li><li>No plan names in ads. Insurance plan names go in as negative keywords.</li></ul></article>
-  <article class="card fix"><span class="tag tag--before">Before launch</span><h3>Conversion tracking</h3><ul><li>We count three actions: a consultation booked, a phone number tapped, an email link clicked.</li><li>Your current site builder limits the tracking code we can add, so the ad landing pages will live on a subdomain of trocounseling.com until your new site is ready. We need domain access from you to set that up.</li><li>We need to know which scheduling tool sits behind your booking button so a booked consultation is counted. <span class="confirm">Confirm</span></li></ul></article>
-  <article class="card fix"><span class="tag tag--before">Before launch</span><h3>Landing pages</h3><ul><li>Three pages, one for each launch group, so the page matches the search.</li><li>Each one says telehealth only, self-pay, licensed psychologist, and leads to the free consultation.</li><li>The evaluation page keeps the $850 fee and the two-session format.</li><li>Therapy pages show the session fee. <span class="confirm">Confirm</span></li><li>Drafts of all three are ready to review: <a href="/c/tro-k7m2q9xa/index.html" style="color:var(--spruce);font-weight:600">see your landing pages</a>.</li></ul></article>
-  <article class="card fix"><span class="tag tag--before">Before launch</span><h3>Site fixes</h3><ul><li>Remove Denver and Colorado Springs from every page.</li><li>Update “40 PSYPACT states” to the current list.</li><li>Add a short crisis note to every page: call or text 988, or call 911 in an emergency.</li><li>Say plainly that sessions are self-pay.</li><li>Add short descriptions under each title on the Specialties page.</li><li>The “Book a Consultation Now” button opens the same page and we could not see a scheduler there. <span class="confirm">Confirm</span></li></ul></article>
+  <article class="card fix"><span class="tag tag--before">Before launch</span><h3>Conversion tracking</h3><ul><li>We count three actions: a consultation booked, a phone number tapped, an email link clicked.</li><li>Your current site builder limits the tracking code we can add, so the ad landing pages will live on a subdomain of trocounseling.com until your new site is ready. We need domain access from you to set that up.</li><li>Consultations are booked through your Google Calendar appointment schedule, which now sits on each landing page. The booking happens inside Google’s calendar window, so before launch we confirm how a finished booking gets counted.</li></ul></article>
+  <article class="card fix"><span class="tag tag--before">Before launch</span><h3>Landing pages</h3><ul><li>One page for each launch group, so the page matches the search. The anxiety page is ready for when that group is added.</li><li>Each one says telehealth only, self-pay, licensed psychologist, and leads to the free consultation.</li><li>The evaluation page keeps the $850 fee and the two-session format.</li><li>Therapy pages show the session fee. <span class="confirm">Confirm</span></li><li>Drafts of all three are ready to review: <a href="/c/tro-k7m2q9xa/index.html" style="color:var(--spruce);font-weight:600">see your landing pages</a>.</li></ul></article>
+  <article class="card fix"><span class="tag tag--before">Before launch</span><h3>Site fixes</h3><ul><li>Remove Denver and Colorado Springs from every page.</li><li>Update “40 PSYPACT states” to the current list.</li><li>Add a short crisis note to every page: call or text 988, or call 911 in an emergency.</li><li>Say plainly that sessions are self-pay.</li><li>Add short descriptions under each title on the Specialties page.</li><li>Point the “Book a Consultation Now” button on your site to the same Google Calendar schedule.</li></ul></article>
   <article class="card fix" style="grid-column:1/-1"><h3>Ad copy in your voice</h3><ul><li>Acceptance first and action oriented: working with how your brain works, with tools you use between sessions.</li><li>Speak to goals rather than a condition the reader might have. Google does not allow ads that imply they know someone’s health, and health topics cannot be used for remarketing or audience targeting, so this plan runs on search keywords only.</li><li>Lead with what sets you apart: a licensed psychologist (Psy.D.), fully online, free consultation.</li><li>No medication names.</li></ul><p class="sample">Ready to feel confident and proud of who you are?<small>Sample line, from your own About page</small></p></article>
  </div>
 </div></section>

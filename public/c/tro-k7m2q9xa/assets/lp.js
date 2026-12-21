@@ -1,4 +1,4 @@
-/* Tro Counseling ad landing pages. Demo build: forms send nothing and nothing is tracked. */
+/* Tro Counseling ad landing pages. Demo build: bookings go through Google Calendar appointment scheduling; nothing else is sent or tracked. */
 (function(){
   var d=document; d.documentElement.classList.add('js');
   function $all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
@@ -148,7 +148,7 @@
   if(pin&&'IntersectionObserver' in window){
     var seen=new Set();
     var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);});pin.classList.toggle('is-hidden',seen.size>0);});
-    $all('form.lp-form').forEach(function(f){po.observe(f);});
+    $all('.lp-form').forEach(function(f){po.observe(f);});
   }
   refresh();
 })();

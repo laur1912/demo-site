@@ -204,3 +204,10 @@ body{margin:0;background:var(--troc-sand-lt);overflow-x:clip}
 @media (max-width:520px){.lp-hero-form .lp-form{border-radius:90px 90px 22px 22px;padding-top:72px}}
 .lp-pin{transition:transform .25s}.lp-pin.is-hidden{transform:translateY(110%)}
 @media (max-width:980px){.troc-start .troc-steps[style]{grid-template-columns:1fr!important}}
+
+/* booking: Google Calendar appointment schedule embedded where the forms were */
+.lp-sched__frame{margin:18px 0 8px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #E6DCCF}
+.lp-sched__frame iframe{display:block;width:100%;height:600px;border:0}
+.lp-hero-form .lp-sched{padding-left:22px;padding-right:22px}
+.lp-steps .lp-sched__frame{margin-top:10px}
+@media (max-width:520px){.lp-sched.lp-form{padding-left:12px;padding-right:12px}.lp-sched__frame{border-radius:12px}.lp-sched__frame iframe{height:640px}}
