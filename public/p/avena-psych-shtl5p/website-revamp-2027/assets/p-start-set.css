@@ -189,3 +189,4 @@
 .lps-pink{display:block}
 @media (max-width:1000px) and (min-width:641px){.lps-team.round li{width:calc((100% - 52px)/3)}.lps-team.round .bio{padding:16px;font-size:14.5px}}
 @media (max-width:640px){.lps-side .pic{height:170px;margin-bottom:22px}.lps-side .pic img{object-position:46% 22%}.lps-bar .g .av-media:not(.pop){aspect-ratio:16/9;border-radius:28px 110px 28px 28px}}
+.is-dark .lps-help p{color:var(--dark-ink-2)}

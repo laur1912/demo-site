@@ -29,7 +29,7 @@ db.addEventListener('click',function(){ds(dp.hidden);});dp.addEventListener('cli
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){shut();if(mob&&mob.classList.contains('is-open')){mobSet(false);bg.focus();}if(dock&&!dp.hidden)ds(false);}});
 /* Video with a pause control */
 all('[data-video]').forEach(function(w){var v=w.querySelector('video'),b=w.querySelector('button');function p(){b.setAttribute('aria-label',v.paused?'Play background video':'Pause background video');b.classList.toggle('is-paused',v.paused);}
-if(R)v.pause();b.addEventListener('click',function(){v.paused?v.play():v.pause();});v.addEventListener('play',p);v.addEventListener('pause',p);p();});
+if(R)v.pause();b.addEventListener('click',function(){if(v.paused){var q=v.play();q&&q.catch(function(){});}else v.pause();});v.addEventListener('play',p);v.addEventListener('pause',p);p();});
 /* Services explorer */
 all('[data-svc]').forEach(function(w){var bs=all('.av-svc-item',w),cs=all('.av-svc-card',w),fs=all('.av-chip',w);
 function pick(k){bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k);});cs.forEach(function(c){c.hidden=c.dataset.k!==k;});}

@@ -646,3 +646,4 @@ body{margin:0}
 .av-media.pp{max-width:460px;width:100%;margin:0 auto}.av-media.pp img{object-position:50% 18%}
 .av-media.pp.soft{aspect-ratio:1}
 .av-footer.lp .av-footer-grid{gap:36px}
+.av-ins-chip.is-private[aria-pressed="true"]{background:var(--brand);color:#fff}
