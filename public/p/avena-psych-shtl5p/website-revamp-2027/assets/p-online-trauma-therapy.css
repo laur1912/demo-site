@@ -1,0 +1,21 @@
+/* Page only: online-trauma-therapy */
+.ott-work{background:var(--surface);border-radius:34px;padding:clamp(10px,2vw,26px) clamp(22px,3.4vw,52px)}
+.ott-work .av-ticks li{padding:20px 0 20px 46px;font:400 clamp(18px,1.45vw,21px)/1.4 var(--display)}
+.ott-work .av-ticks li::before{top:21px}
+.ott-work .av-ticks li:last-child{border-bottom:0}
+.ott-steps{list-style:none;margin:0;padding:0;position:relative}
+.ott-steps::before{content:"";position:absolute;left:23px;top:14px;bottom:60px;width:2px;background:var(--line)}
+.ott-steps li{position:relative;padding:0 0 32px 76px}
+.ott-steps li:last-child{padding-bottom:0}
+.ott-steps .n{position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font:400 21px/1 var(--display)}
+.ott-steps p{margin:8px 0 0;color:var(--ink-2);font-size:17.5px;max-width:56ch}
+.ott-fit{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:var(--surface)}
+.ott-fit>div{padding:clamp(26px,3.2vw,48px)}
+.ott-fit>div+div{background:var(--brand)}
+.ott-fit>div+div h3,.ott-fit>div+div li{color:#fff}
+.ott-fit ul{margin:18px 0 0;padding:0;list-style:none}
+.ott-fit li{padding:13px 0;border-top:1px solid var(--line);font-size:17px}
+.ott-fit>div+div li{border-color:rgba(255,255,255,.22)}
+@media (max-width:760px){.ott-fit{grid-template-columns:1fr}}
+.ott-lead{font:400 clamp(21px,1.9vw,28px)/1.45 var(--display);margin:0;max-width:30ch;color:var(--ink)}
+.ott-right img{object-position:82% 50%}

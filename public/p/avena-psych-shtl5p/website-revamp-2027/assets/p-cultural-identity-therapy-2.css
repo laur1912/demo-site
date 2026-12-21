@@ -1,0 +1,29 @@
+.ci-pair{position:relative;padding:0 0 90px 0}
+.ci-pair .one{aspect-ratio:4/3;width:86%}
+.ci-pair .two{position:absolute;right:0;bottom:0;width:56%;aspect-ratio:4/3;border-radius:28px;overflow:hidden;border:9px solid var(--surface)}
+.ci-pair .two img{width:100%;height:100%;object-fit:cover}
+.ci-layers{display:grid;gap:12px;max-width:1040px;margin:0 auto}
+.ci-layers .av-turn{display:grid;grid-template-columns:1fr auto;column-gap:28px;align-items:center;padding:24px 32px;border-radius:22px}
+.ci-layers .av-turn b{font-size:clamp(18.5px,1.65vw,23px);line-height:1.35}
+.ci-layers .av-turn .more{grid-column:1/-1;order:3;font-size:17.5px}
+.ci-layers .av-turn .more>span{max-width:66ch}
+.ci-layers .av-turn .hint{margin:0;white-space:nowrap;order:2}
+.ci-toll{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,80px);align-items:start}
+.ci-toll p{font-size:18px;margin:0 0 16px}
+.ci-toll figure{border-radius:32px;overflow:hidden;margin:0;aspect-ratio:4/3.6}.ci-toll img{width:100%;height:100%;object-fit:cover}
+.ci-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.ci-line li{position:relative;padding:44px 26px 0 0}
+.ci-line li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--accent)}
+.ci-line li::after{content:"";position:absolute;left:28px;right:10px;top:14px;height:2px;background:#dfbfd4}
+.ci-line li:last-child::after{display:none}
+.ci-line p{color:var(--ink-2);margin:10px 0 0;font-size:17px}
+.ci-find{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-bottom:clamp(34px,4vw,56px);align-items:start}
+@media (max-width:900px){.ci-toll,.ci-find{grid-template-columns:1fr}.ci-line{grid-template-columns:1fr;gap:26px}.ci-line li{padding:0 0 0 38px}.ci-line li::after{left:8px;right:auto;top:32px;bottom:-22px;width:2px;height:auto}}
+@media (max-width:560px){.ci-layers .av-turn{grid-template-columns:1fr;padding:22px}.ci-layers .av-turn .hint{order:4;margin-top:10px}.ci-pair{padding-bottom:60px}}
+.av-phero .av-h1,main .av-h2,main .av-h3{text-wrap:balance}
+.is-sky .av-card.c-sky{background:#fff}
+main .av-textlink[href^="tel:"]{white-space:nowrap}
+.av-toc{padding-bottom:clamp(26px,3vw,44px)}
+.is-white .av-bigq p{color:var(--accent-ink)!important}
+.is-sky .c-sky .av-ico{background:var(--bg-2)}
+.ci-layers .av-turn b{text-wrap:balance}

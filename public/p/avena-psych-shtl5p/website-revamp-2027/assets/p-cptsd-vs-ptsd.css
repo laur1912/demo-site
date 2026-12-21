@@ -1,0 +1,11 @@
+/* Page only: cptsd-vs-ptsd */
+.cvp-t td:last-child{background:var(--bg-2)}
+.cvp-t th[scope=row]{width:22%}
+@media (max-width:640px){.cvp-t td:last-child{background:none}.cvp-t th[scope=row]{width:auto;font-size:18px}}
+.av-article .av-tabs [role=tabpanel] ul{margin:0}
+.cvp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.cvp-two>div{border-radius:24px;padding:26px;background:var(--bg-2)}
+.cvp-two>div+div{background:var(--accent-soft)}
+.cvp-two h3{margin:0 0 8px!important}.cvp-two p{margin:0;color:var(--ink-2)}
+@media (max-width:560px){.cvp-two{grid-template-columns:1fr}}
+.av-article .body .av-ticks{padding-left:0;gap:0}

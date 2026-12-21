@@ -1,0 +1,27 @@
+/* Weird physical symptoms: worry loop, symptom columns, red-flag panel */
+.wp-hero img{object-position:46% 50%}
+.wp-help{background:var(--accent-soft);border-radius:32px;padding:clamp(26px,3vw,44px)}
+.wp-help ul{list-style:none;margin:18px 0 0;padding:0}
+.wp-help li{display:flex;gap:14px;padding:14px 0;border-top:1px solid #e6cfdf}
+.wp-help svg{flex:none;color:var(--accent-ink);margin-top:2px}
+.wp-help h3{margin:0;font:700 17.5px/1.4 var(--text)}
+.wp-loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wp-loop li{position:relative;background:var(--bg-2);border-radius:26px;padding:24px;min-height:150px}
+.wp-loop b{display:block;font:400 23px/1.2 var(--display);margin-bottom:8px}
+.wp-loop li:nth-child(3){order:4;background:var(--accent-soft)}.wp-loop li:nth-child(4){order:3;background:var(--accent-soft)}
+.wp-loop li::after{position:absolute;top:22px;right:22px;color:var(--accent-ink);font-size:26px;line-height:1;font-weight:700}
+.wp-loop li:nth-child(1)::after{content:"\2192"}.wp-loop li:nth-child(2)::after{content:"\2193"}.wp-loop li:nth-child(3)::after{content:"\2190"}.wp-loop li:nth-child(4)::after{content:"\2191"}
+.wp-cols{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:clamp(24px,3.4vw,52px)}
+.wp-cols h3{margin:0 0 16px;padding-top:18px;border-top:2px solid #f2c6e2}
+.wp-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wp-cols li{padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff!important;font-weight:600;font-size:15.5px}
+.wp-calm{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wp-calm li{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px 22px}
+.wp-calm .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);font:400 21px/1 var(--display)}
+.wp-calm h3{margin:0;font:700 17.5px/1.45 var(--text)}
+.wp-911{background:var(--brand);color:#fff;border-radius:28px;padding:clamp(24px,3vw,40px)}
+.wp-911 p{margin:0;font-size:19px;font-weight:600;color:#fff!important;line-height:1.55}
+.wp-911 a{color:#fff!important}
+.wp-src{list-style:none;margin:10px 0 0;padding:0;font-size:15.5px}.wp-src li{padding:5px 0}
+@media (max-width:860px){.wp-cols{grid-template-columns:1fr}}
+@media (max-width:520px){.wp-loop li{padding:18px 16px}.wp-loop li p{font-size:15.5px!important}.wp-loop b{font-size:20px;padding-right:26px}.wp-loop li::after{top:17px;right:14px;font-size:22px}}

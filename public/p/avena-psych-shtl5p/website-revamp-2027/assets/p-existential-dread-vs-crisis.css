@@ -1,0 +1,19 @@
+/* Existential Dread vs Crisis: comparison picker, numbered coping steps */
+.dvc-pick{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,76px);align-items:center}
+.dvc-pick .av-tabs [role=tabpanel]{min-height:210px}
+.dvc-pick .av-h2+p{color:var(--ink-2);font-size:18px;margin:16px 0 0}
+.dvc-by{background:var(--bg);border-radius:22px;padding:20px 24px;margin:0 0 30px!important;font-size:16.5px!important}
+.dvc-key{border-radius:28px;background:var(--accent-soft);padding:clamp(22px,2.6vw,36px);margin:0 0 10px}
+.av-article .body .dvc-key h2{margin:0 0 10px;font-size:clamp(23px,2vw,29px)}
+.av-article .body .dvc-key ul{padding:0;margin:0;gap:0}.av-article .body .dvc-key li{font-size:17px;line-height:1.5;color:var(--ink);border-color:#e6cfdf}
+.av-article .body .dvc-key li::before{background-color:#fff}.av-article .body .dvc-key li:last-child{border:0}
+.av-article .body .dvc-tr{list-style:none;padding:0;gap:0;border-top:1px solid var(--line)}
+.av-article .body .dvc-tr li{display:grid;grid-template-columns:210px 1fr;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17.5px;line-height:1.6}
+.dvc-tr strong{color:var(--ink)}
+.av-article .body .dvc-n{display:flex;gap:16px;align-items:baseline;margin-top:44px}
+.dvc-n span{flex:none;font-size:1.5em;line-height:1;color:var(--accent-ink)}
+.dvc-about{display:grid;grid-template-columns:.7fr 1.3fr;gap:20px clamp(28px,5vw,80px);padding-bottom:clamp(40px,5vw,70px);margin-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--line)}
+@media (max-width:900px){.dvc-pick,.dvc-about{grid-template-columns:1fr}}
+@media (max-width:640px){.av-article .body .dvc-tr li{grid-template-columns:1fr}}
+.av-h1,.av-h2,.av-h3,.av-article .body h2{text-wrap:balance}
+.av-article .body ul.av-ticks{padding:0;gap:0}

@@ -1,0 +1,19 @@
+.av-phero.solo .g .av-h1{text-wrap:balance;font-size:clamp(34px,4.4vw,62px)}
+.ffd-why{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:26px 0}
+.ffd-why>div{border-top:3px solid var(--accent);padding:18px 0 26px}
+.av-article .body .ffd-why h3{margin:0 0 8px}
+.ffd-why p,.ffd-steps p{margin:0;font-size:17.5px;line-height:1.65;color:#3b445f}
+.av-article .body .av-ticks{padding:0;gap:0}
+.av-article .body .av-ticks li{padding-left:42px}
+.ffd-steps{margin:22px 0;display:grid;gap:10px}
+.ffd-steps details{border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+.ffd-steps details[open]{background:var(--bg-2);border-color:transparent}
+.ffd-steps summary{display:grid;grid-template-columns:44px 1fr 26px;gap:14px;align-items:center;padding:16px 22px;cursor:pointer;list-style:none}
+.ffd-steps summary::-webkit-details-marker{display:none}
+.ffd-steps summary::after{content:"+";font-size:28px;line-height:1;color:var(--accent-ink);text-align:center}
+.ffd-steps details[open] summary::after{content:"\2212"}
+.ffd-steps summary span{font:400 34px/1 var(--display);color:var(--accent-ink)}
+.av-article .body .ffd-steps h3{margin:0}
+.ffd-steps p{padding:0 22px 22px 80px}
+.ffd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:600px){.ffd-why{grid-template-columns:1fr}.ffd-steps summary{padding:14px 16px;grid-template-columns:30px 1fr 22px}.ffd-steps p{padding:0 16px 18px}}

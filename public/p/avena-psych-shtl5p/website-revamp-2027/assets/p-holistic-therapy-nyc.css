@@ -1,0 +1,22 @@
+.av-phero .hl-long{font-size:.86em!important;line-height:1.05!important}
+.hl-whole{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(44px,5vw,72px)}
+.hl-ring{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.hl-ring::before{content:"";position:absolute;inset:13%;border-radius:50%;border:2px dashed #d9b8cd}
+.av-tabs .hl-ring[role=tablist]{display:block;margin:0 auto}
+.hl-ring .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(20px,2vw,28px)/1.2 var(--display);text-align:center;width:42%}
+.av-tabs .hl-ring [role=tab]{position:absolute;width:29%;aspect-ratio:1;border-radius:50%;padding:6px;font-size:clamp(13.5px,1.15vw,16.5px);line-height:1.2;transform:translate(-50%,-50%);display:grid;place-items:center;text-align:center}
+.hl-ring [role=tab]:nth-of-type(1){left:50%;top:14%}.hl-ring [role=tab]:nth-of-type(2){left:85%;top:39%}.hl-ring [role=tab]:nth-of-type(3){left:71%;top:80%}.hl-ring [role=tab]:nth-of-type(4){left:29%;top:80%}.hl-ring [role=tab]:nth-of-type(5){left:15%;top:39%}
+.hl-help{list-style:none;margin:0;padding:0}
+.hl-help li{border-top:1px solid #e2c6d9}.hl-help li:last-child{border-bottom:1px solid #e2c6d9}
+.av-sec .hl-help a:not(.av-btn){display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 4px;text-decoration:none;font:400 clamp(20px,1.8vw,26px)/1.25 var(--display);color:var(--ink)}
+.hl-help a:hover{color:var(--accent-ink)!important}.hl-help svg{color:var(--accent-ink);flex:none}
+.hl-photo{border-radius:32px;overflow:hidden;margin:0;aspect-ratio:21/9}.hl-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hl-mv{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,5vw,80px);align-items:start}
+@media (max-width:860px){.hl-whole,.hl-mv{grid-template-columns:1fr}.hl-photo{aspect-ratio:4/3}}
+.av-phero .av-h1,main .av-h2,main .av-h3{text-wrap:balance}
+.is-sky .av-card.c-sky{background:#fff}
+main .av-textlink[href^="tel:"]{white-space:nowrap}
+.av-toc{padding-bottom:clamp(26px,3vw,44px)}
+.av-sec li .hl-x,.av-sec .hl-help li a:not(.av-btn):not(.av-linkcard){text-decoration:none;color:var(--ink);font-weight:400}
+.is-sky .c-sky .av-ico{background:var(--bg-2)}
+.hl-ring .core{text-wrap:balance}

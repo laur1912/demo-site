@@ -1,0 +1,17 @@
+/* Perfectionism: overlapping photo, checklist-style roots, two-column compare */
+.pd-pen img{object-position:20% 50%}
+.pd-note{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,3vw,40px)}
+.pd-roots{list-style:none;margin:0;padding:0}
+.pd-roots li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px 40px;padding:26px 0;border-bottom:1px solid #c8dcec;align-items:baseline}
+.pd-roots li:first-child{border-top:1px solid #c8dcec}
+.pd-roots h3{margin:0;font:400 clamp(21px,2vw,28px)/1.25 var(--display)}
+.pd-roots p{margin:0;font-size:17.5px;color:var(--ink-2)}
+.pd-vs{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;border:1px solid var(--line)}
+.pd-vs>div{padding:clamp(26px,3.4vw,50px)}
+.pd-vs>div:first-child{background:var(--qa-1)}.pd-vs>div:last-child{background:var(--qa-3)}
+.pd-vs p{margin:12px 0 0;color:#3d4663;font-size:17.5px}
+.pd-vs .k{font:700 13px/1.3 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 10px}
+.pd-flat{aspect-ratio:auto;border-radius:32px;overflow:hidden;margin:0}
+.pd-flat img{width:100%;height:auto;display:block}
+@media (max-width:760px){.pd-roots li,.pd-vs{grid-template-columns:1fr}}
+.pd-risk li::before{background:#f2c6e2!important;width:9px!important;height:9px!important;top:22px!important;left:8px!important}

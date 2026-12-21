@@ -1,0 +1,20 @@
+/* Depression Therapy New York: numbered lines, week-by-week track, cost rows */
+.dny-lines{list-style:none;margin:0;padding:0;counter-reset:n}
+.dny-lines li{counter-increment:n;display:grid;grid-template-columns:54px 1fr;gap:18px;align-items:baseline;padding:22px 0;border-bottom:1px solid #c5d6e8;font:400 clamp(19px,1.6vw,24px)/1.38 var(--display)}
+.dny-lines li:first-child{padding-top:0}.dny-lines li:last-child{border-bottom:0}
+.dny-lines li::before{content:counter(n);font-size:34px;line-height:1;color:var(--accent-ink)}
+.dny-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;position:relative}
+.dny-track::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,255,255,.28)}
+.dny-track li{position:relative;padding-top:46px}
+.dny-track li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#f2a9d6;border:6px solid var(--dark);box-shadow:0 0 0 2px #f2a9d6}
+.dny-track p{margin:10px 0 0;font-size:17px}
+.dny-pay{margin:0;border-top:2px solid var(--brand)}
+.dny-pay div{display:grid;grid-template-columns:240px 1fr;gap:10px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+.dny-pay dt{font:400 23px/1.25 var(--display)}.dny-pay dd{margin:0;color:var(--ink-2);font-size:17.5px;max-width:62ch}
+.dny-kinds{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px;margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+.dny-kinds p{margin:8px 0 0;color:var(--ink-2);font-size:17px}
+@media (max-width:900px){.dny-track{grid-template-columns:1fr;gap:26px}.dny-track::before{left:11px;right:auto;top:0;bottom:30px;width:2px;height:auto}.dny-track li{padding:0 0 0 46px}.dny-pay div,.dny-kinds{grid-template-columns:1fr}.dny-lines li{grid-template-columns:36px 1fr;gap:12px}}
+.av-h1,.av-h2,.av-h3,.av-article .body h2{text-wrap:balance}
+.av-toc{padding-bottom:clamp(34px,3.6vw,54px)}
+.av-phero .av-h1{font-size:clamp(34px,4.1vw,60px)}
+@media (max-width:900px){.dny-kinds{gap:26px}}

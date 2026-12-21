@@ -1,0 +1,10 @@
+/* Anxiety therapist in NYC: hero crop and the ruled "what we work on" list */
+.at-face img{object-position:62% 50%}
+.at-rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--brand)}
+.at-rows li{display:grid;grid-template-columns:46px 1fr;gap:6px 22px;padding:24px 0;border-bottom:1px solid var(--line)}
+.at-rows .n{font:400 30px/1.1 var(--display);color:var(--accent-ink)}
+.at-rows p{grid-column:2;margin:4px 0 0;color:var(--ink-2);font-size:17px}
+.at-rows .av-h3{margin:2px 0 0}
+.at-wide{aspect-ratio:16/8;border-radius:32px;overflow:hidden;margin:0 0 clamp(30px,4vw,54px)}
+.at-wide img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+@media (max-width:640px){.at-rows li{grid-template-columns:34px 1fr;gap:4px 12px}.at-rows .n{font-size:24px}.at-wide{aspect-ratio:4/3}}

@@ -1,0 +1,1 @@
+(function(){document.querySelectorAll('.av-article .side a').forEach(function(a){a.addEventListener('click',function(){var t=document.querySelector(a.getAttribute('href'));if(t&&t.hidden){var b=document.querySelector('.r10-bar .av-chip[data-f="all"]');if(b)b.click();}});});})();

@@ -1,0 +1,17 @@
+/* Page only: emotional-alienation */
+.eal-h{max-width:1080px}.av-phero .eal-h .av-h1{font-size:clamp(32px,4.2vw,60px);max-width:22ch}
+.av-phero.rose{padding-bottom:clamp(120px,15vw,230px)}
+.eal-wide{position:relative;z-index:1;margin:calc(-1*clamp(80px,11vw,170px)) 0 0;aspect-ratio:21/8;border-radius:36px;overflow:hidden}
+.eal-wide img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+@media (max-width:700px){.eal-wide{aspect-ratio:4/3;border-radius:26px}}
+.eal-a{margin-top:-34px}.eal-a .av-wrap{max-width:1040px}
+.av-article .body>p.eal-first{font:400 clamp(25px,2.6vw,36px)/1.3 var(--display);color:var(--ink)}
+.eal-pair{display:grid;gap:0;margin:clamp(36px,4vw,54px) 0;border-left:3px solid var(--accent);padding-left:clamp(20px,2.6vw,36px)}
+.eal-pair h2{margin-top:0!important}.eal-pair>div+div{margin-top:34px}
+.eal-pair p{margin:0;font-size:18.5px;line-height:1.72;color:#3b445f}
+.eal-ex{background:var(--accent-soft);border-radius:28px;padding:clamp(24px,3vw,42px);margin:0 0 26px}
+.eal-ex p{margin:0;font-size:19px;line-height:1.7;color:var(--ink)}
+.av-article .body .eal-steps{list-style:none;padding:0;gap:12px}
+.eal-steps li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+.av-article .body>p.eal-end{font:400 clamp(22px,2vw,28px)/1.5 var(--display);color:var(--ink);margin-top:40px}
+.av-article .body .av-ticks{padding-left:0;gap:0}

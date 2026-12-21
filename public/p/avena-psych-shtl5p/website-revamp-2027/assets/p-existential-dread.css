@@ -1,0 +1,20 @@
+/* Existential Dread: definition card, wave, speech bubbles */
+.exd-def{background:var(--bg);border-radius:32px;padding:clamp(28px,3.6vw,54px)}
+.exd-def dl{margin:0}.exd-def dt{font:400 clamp(31px,3.6vw,50px)/1.12 var(--display)}
+.exd-def dt span{display:block;font:italic 600 16px/1.4 var(--text);color:var(--accent-ink);margin-top:10px}
+.exd-def dd{margin:20px 0 0;font-size:19px;line-height:1.6;color:var(--ink-2)}
+.exd-def .also{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.exd-ask{list-style:none;margin:0;padding:0}
+.exd-ask li{font:400 clamp(22px,2.1vw,30px)/1.35 var(--display);padding:17px 0;border-bottom:1px solid var(--line)}
+.exd-wave{display:block;width:100%;height:auto;margin:10px 0 30px}
+.exd-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(30px,5vw,80px)}
+.exd-cols p{margin:0;color:var(--ink-2);font-size:17.5px}.exd-cols a{color:var(--brand)}
+.exd-talk{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.exd-talk li{border-radius:26px;padding:20px 26px;font-size:18px;line-height:1.5;max-width:88%;background:#fff;color:var(--ink)!important;border-bottom-left-radius:6px}
+.exd-talk li:nth-child(even){margin-left:auto;background:#f2c6e2;border-radius:26px 26px 6px 26px}
+.exd-quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:20px 0 0;padding:0}
+.exd-quad li{background:#fff;border-radius:18px;padding:18px 20px;font-weight:700}
+@media (max-width:760px){.exd-cols{grid-template-columns:1fr}.exd-talk li{max-width:96%;padding:18px 20px}}
+@media (max-width:420px){.exd-quad{grid-template-columns:1fr}}
+.av-h1,.av-h2,.av-h3,.av-article .body h2{text-wrap:balance}
+.av-toc{padding-bottom:clamp(34px,3.6vw,54px)}
