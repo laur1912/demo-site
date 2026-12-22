@@ -29,15 +29,13 @@
 .hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
 @media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:24px}}
 .tree{width:100%;max-width:520px;height:auto;margin-top:18px}
-.tree .fig{fill:#c5d9e8;transition:fill .25s,transform .25s;transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
-.tree .fig:hover{fill:#9fc3dc}
+.tree .fig{fill:#c5d9e8;transition:fill .25s,transform .25s;transform-box:fill-box;transform-origin:50% 100%}
 .tree .fig.on{transform:scale(1.06)}
 .tree .fig.on{fill:var(--sky)}
 .tree .fig.on.g{fill:var(--accent)}
 .under{box-shadow:var(--shadow)}
 .under .dn{border-left:8px solid var(--accent)}
 .tree text{font:700 15px "Nunito Sans",sans-serif;fill:var(--mute)}
-.who-out{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:14.5px;margin:2px 0 12px;min-height:44px}
 .helps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 @media (max-width:900px){.helps{grid-template-columns:1fr 1fr}}@media (max-width:560px){.helps{grid-template-columns:1fr}}
 .helps .card h3{font-size:19px}
@@ -70,7 +68,7 @@
   <ul class="facts facts--light">
    <li>Licensed therapist (LCPC in MD, LPC in VA)</li><li>Evening and weekend times</li><li>Medicaid and major insurance plans</li><li>Free consultation</li>
   </ul>
-  <svg class="tree" viewBox="0 0 520 282" role="img" aria-label="A family drawn as figures above a soil line, with roots underneath. Figures light up as you choose who would join. You can also tap a figure.">
+  <svg class="tree" viewBox="0 0 520 282" role="img" aria-label="A family drawn as figures above a soil line, with roots underneath.">
    <path d="M0 170h520" stroke="#f79315" stroke-width="2"/>
    <g fill="none" stroke="#013763" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M260 170c0 30-60 40-150 60"/><path d="M260 170c0 40-20 60-50 80"/><path d="M260 170v80"/><path d="M260 170c0 40 20 60 50 80"/><path d="M260 170c0 30 60 40 150 60"/></g>
    <g id="figs">
@@ -84,21 +82,10 @@
    <text x="260" y="274" text-anchor="middle">What's underneath: history, stress, change</text>
   </svg>
  </div>
- <div class="form" id="family" aria-label="Free family consultation request" role="group" data-lp-answers>
-  <h3>Who would join family sessions?</h3>
-  <p class="sub">Tap everyone who might take part. You can change it later.</p>
-  <div class="chips" id="whoChips" style="margin-bottom:12px">
-   <button type="button" class="chip" aria-pressed="false" data-k="parent">Me (parent or caregiver)</button>
-   <button type="button" class="chip" aria-pressed="false" data-k="coparent">Partner or co-parent</button>
-   <button type="button" class="chip" aria-pressed="false" data-k="teen">A teen</button>
-   <button type="button" class="chip" aria-pressed="false" data-k="child">A child (6 to 12)</button>
-   <button type="button" class="chip" aria-pressed="false" data-k="grand">Grandparent</button>
-   <button type="button" class="chip" aria-pressed="false" data-k="other">Someone else at home</button>
-  </div>
-  <div class="who-out" id="whoOut" role="status">Pick who would join to see who the first session could include.</div>
-  <label class="field"><span>What is the family working through? (optional)</span>
-   <select id="topic"><option value="">Choose one</option><option>Arguing or tension at home</option><option>A teen or child pulling away</option><option>Divorce, separation or a blended family</option><option>Grief or a big change</option><option>A parent's stress or health</option><option>Something else</option></select></label>
-  <div class="hs-slot"><div class="hs-form-frame" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
+ <div class="form" id="family" aria-label="Free family consultation request" role="group">
+  <h3>Request a free family consultation</h3>
+  <p class="sub">Our goal is to respond within one business day, if not the same day.</p>
+  <div class="hs-slot"><div class="hs-form-html" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
   <p class="fine">Only you, the adult reaching out, needs to be on the first call.</p>
  </div>
 </div></section>
@@ -250,7 +237,7 @@
  <div class="form" aria-label="Request a free family consultation" role="group">
   <h3>Request a free family consultation</h3>
   <p class="sub">Leave your name and number. Our goal is to respond within one business day, if not the same day.</p>
-  <div class="hs-slot"><div class="hs-form-frame" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
+  <div class="hs-slot"><div class="hs-form-html" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
  </div>
 </div></section>
 </main>
@@ -274,18 +261,6 @@
 })();
 </script>
 <script src="assets/live.js"></script>
-<script>
-(function(){
- const g=document.getElementById('whoChips'),out=document.getElementById('whoOut');
- document.querySelectorAll('#figs .fig').forEach(f=>f.addEventListener('click',()=>{const c=g.querySelector('.chip[data-k="'+f.dataset.k+'"]');if(c)c.click();}));
- g.addEventListener('chips',()=>{
-  const on=[...g.querySelectorAll('.chip[aria-pressed="true"]')];
-  const keys=on.map(b=>b.dataset.k);
-  document.querySelectorAll('#figs .fig').forEach(f=>f.classList.toggle('on',keys.includes(f.dataset.k)));
-  out.textContent=on.length?('First family session could include: '+on.map(b=>b.textContent.replace(' (parent or caregiver)','')).join(', ')+'.'):'Pick who would join to see who the first session could include.';
- });
-})();
-</script>
 <script>
 (function () {
   var LIVE_HOST = "start.awakeandrootedwellness.com"; // same value as in tracking-head.html

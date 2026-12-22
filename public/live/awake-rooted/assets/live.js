@@ -1,6 +1,7 @@
 // Live form loader for Awake & Rooted landing pages.
 // Reads window.lpForm (set on each page). The HubSpot form itself is the embed
-// from the client's HubSpot: a <div class="hs-form-frame"> plus HubSpot's script.
+// from the client's HubSpot: a <div class="hs-form-html"> plus HubSpot's developer script,
+// which draws the form as part of the page so lp.css can style it.
 (function () {
   var cfg = window.lpForm; if (!cfg) return;
   var slots = [].slice.call(document.querySelectorAll('.hs-slot'));
@@ -12,7 +13,7 @@
   // Add ?form=off to a preview address to look at a page without loading the form.
   if (/[?&]form=off(&|$)/.test(location.search)) {
     slots.forEach(function (s) {
-      var frame = s.querySelector('.hs-form-frame'); if (frame) frame.hidden = true;
+      var frame = s.querySelector('.hs-form-html'); if (frame) frame.hidden = true;
       var n = document.createElement('div'); n.className = 'hs-note';
       n.innerHTML = '<b>Form switched off for this view</b>Remove form=off from the address to load the HubSpot form.';
       s.appendChild(n);
@@ -73,7 +74,7 @@
   });
 
   var s = document.createElement('script');
-  s.src = 'https://js-' + cfg.region + '.hsforms.net/forms/embed/' + cfg.portalId + '.js';
+  s.src = 'https://js-' + cfg.region + '.hsforms.net/forms/embed/developer/' + cfg.portalId + '.js';
   s.defer = true;
   s.onerror = fallback;
   document.head.appendChild(s);
@@ -81,7 +82,7 @@
   // If the form has not drawn after a while (blocked script, network), show another way to reach the team.
   function fallback() {
     slots.forEach(function (sl) {
-      var frame = sl.querySelector('.hs-form-frame');
+      var frame = sl.querySelector('.hs-form-html');
       if (sl.querySelector('.hs-note') || (frame && frame.childElementCount)) return;
       var n = document.createElement('div'); n.className = 'hs-note';
       n.innerHTML = '<b>The form is taking a while to load.</b>You can call <a href="tel:+14435712279">443-571-2279</a> or email ' +

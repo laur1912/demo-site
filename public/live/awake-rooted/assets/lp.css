@@ -343,3 +343,32 @@ html:not(.js) .why__photo{aspect-ratio:auto}
 .hs-note b{display:block;color:var(--deep);margin-bottom:4px}
 .hs-note a{font-weight:800}
 .hs-preview{font-size:13px;color:var(--mute);background:var(--tint);border-radius:8px;padding:8px 10px;margin:0 0 10px}
+
+/* ---- Dec 22: short form. HubSpot's own form drawn in the page (developer embed), in the page's look ---- */
+.hs-slot .hsfc-Step .hsfc-Step__Content{padding:0!important}
+.hs-slot .hsfc-Step,.hs-slot .hsfc-Form{background:none!important;border:0!important}
+.hs-slot .hsfc-Row{margin-bottom:11px!important;column-gap:12px!important}
+.hs-slot .hsfc-Row:has(> input[type="hidden"]:only-child){display:none!important}
+.hs-slot .hsfc-Row:first-child:not(:has(input,select,textarea,button)){display:none!important} /* HubSpot's intro line; the card has its own heading */
+.hs-slot .hsfc-RichText,.hs-slot .hsfc-RichText *{font:400 13px/1.4 "Nunito Sans",sans-serif!important;color:var(--mute)!important;margin:0!important}
+.hs-slot .hsfc-FieldLabel,.hs-slot .hsfc-FieldLabel span{font:800 14px/1.3 "Nunito Sans",sans-serif!important;color:var(--deep)!important}
+.hs-slot .hsfc-FieldLabel{margin-bottom:4px!important}
+.hs-slot .hsfc-TextInput,.hs-slot .hsfc-TextareaInput,.hs-slot .hsfc-PhoneInput__FlagAndCaret{font:400 16px/1.3 "Nunito Sans",sans-serif!important;color:var(--ink)!important;background:#fff!important;border:1.5px solid #cbbfa8!important;padding:10px 12px!important}
+.hs-slot .hsfc-TextInput,.hs-slot .hsfc-TextareaInput{border-radius:10px!important}
+.hs-slot .hsfc-PhoneInput__FlagAndCaret{border-radius:10px 0 0 10px!important;border-right:0!important;padding:10px 8px!important}
+.hs-slot .hsfc-PhoneInput .hsfc-TextInput{border-radius:0 10px 10px 0!important}
+.hs-slot .hsfc-DropdownOptions__Search .hsfc-TextInput{border-radius:10px!important}
+.hs-slot .hsfc-TextInput:focus,.hs-slot .hsfc-TextareaInput:focus{border-color:var(--brand)!important;outline:none;box-shadow:0 0 0 3px rgba(1,55,99,.2)!important}
+.hs-slot .hsfc-TextareaInput{display:block;height:62px;min-height:62px}
+.hs-slot .hsfc-ReCaptchaV3__Badge{zoom:.6}
+.hs-slot .hsfc-NavigationRow{margin-top:10px!important}
+.hs-slot .hsfc-NavigationRow__Alerts:empty{display:none}
+.hs-slot .hsfc-NavigationRow__Buttons .hsfc-Button{width:100%;border:0!important;border-radius:999px!important;background:var(--accent)!important;color:var(--deeper)!important;font:800 16px/1 "Nunito Sans",sans-serif!important;padding:15px 24px!important}
+.hs-slot .hsfc-NavigationRow__Buttons .hsfc-Button:hover{background:#ffa733!important}
+/* if HubSpot falls back to its own frame, take back the space it pads on each side */
+.hs-slot .hs-form-frame{margin:-30px -24px}
+@media (max-width:560px){.hs-slot .hsfc-Row{flex-direction:row!important}.hs-slot .hsfc-Row > *{flex:1 1 0;min-width:0}}
+@media (max-width:900px){.hero .tree{display:none}}
+.tool .form{max-width:680px;margin:0 auto}
+.tool--two{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+@media (max-width:900px){.tool--two{grid-template-columns:1fr}}
