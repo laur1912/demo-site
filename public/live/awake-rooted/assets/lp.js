@@ -63,3 +63,23 @@ document.querySelectorAll('[data-why]').forEach(w => {
     figs.forEach(f => f.classList.toggle('on', f.dataset.ph === d.dataset.ph));
   }));
 });
+// ---- Dec 22: step 1, step 2 cards ----
+document.querySelectorAll('[data-steps]').forEach(f => {
+  const steps = [...f.querySelectorAll('.step')], bars = [...f.querySelectorAll('.bar i')];
+  const next = f.querySelector('[data-next]'), back = f.querySelector('[data-back]'), txt = f.querySelector('[data-steptxt]');
+  let i = 0;
+  const go = n => {
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    bars.forEach((b, k) => b.classList.toggle('on', k <= i));
+    back.hidden = i === 0; next.hidden = i === steps.length - 1;
+    txt.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    if (f.getBoundingClientRect().top < 70) f.scrollIntoView();
+    const q = steps[i].querySelector('.q'); if (q) q.focus({ preventScroll: true });
+  };
+  next.addEventListener('click', () => go(i + 1));
+  back.addEventListener('click', () => go(i - 1));
+  f.querySelectorAll('[data-advance]').forEach(g => g.addEventListener('click', e => {
+    if (e.target.closest('.opt')) setTimeout(() => go(i + 1), 180);
+  }));
+});
