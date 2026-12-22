@@ -30,4 +30,5 @@ Source: attachedcounselingservices.com, read on December 22, 2026. The look and 
 ## Differences from Hello Couples Therapy
 - Landing pages have no site menu. The top bar holds the name, the phone number and one button.
 - The couples photos are replaced with individual photos from the practice's own trauma, EMDR and blog pages.
+- Round 2 keeps one photo of Emily on the page and adds three from the practice's own site: a woman in a rust sweater, a hand with a daisy, and an open hand from the Hello Couples Therapy hero.
 - "Self-pay options" replaces the older payment wording in the insurance strip.

@@ -37,7 +37,7 @@ $$('form[data-form]').forEach(f => {
   const steps = $$('fieldset[data-step]', f), fill = $('.bar i', f), count = $('.bar b', f);
   const go = (n, focus) => {
     steps.forEach((s, i) => { s.hidden = i !== n; });
-    if (fill) { fill.style.width = (n + 1) / steps.length * 100 + '%'; count.textContent = `${n + 1} of ${steps.length}`; }
+    if (fill) { fill.style.width = (n + 1) / steps.length * 100 + '%'; count.textContent = !f.dataset.questions ? `${n + 1} of ${steps.length}` : n < +f.dataset.questions ? `Question ${n + 1} of ${f.dataset.questions}` : 'Last step'; }
     if (focus) { const t = $('legend', steps[n]); t.tabIndex = -1; t.focus({ preventScroll: true }); const y = f.getBoundingClientRect().top; if (y < 80 || y > innerHeight * .7) f.scrollIntoView({ block: 'start' }); }
   };
   go(0);

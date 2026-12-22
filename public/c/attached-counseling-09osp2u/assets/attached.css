@@ -126,6 +126,10 @@ details[open]::details-content{height:auto}
 .dark .chip:hover,.pill[open] .chip:hover{background:rgb(246 243 236/.14)}
 .chip[aria-pressed=true],.chip:has(input:checked){background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .pill[open] .chip[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.dark .side .chip:hover{background:rgb(54 48 42/.1)}
+.dark .side .chip[aria-pressed=true],.dark .side .chip:has(input:checked),.side .chip[aria-pressed=true]:hover,.chip:has(input:checked):hover,.dark .side .chip:has(input:checked):hover,.dark .side .chip[aria-pressed=true]:hover,.tile .chip[aria-pressed=true]:hover,.what .chip[aria-pressed=true]:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pills .pill[open] .chip[aria-pressed=true]:hover{background:var(--cream)}
+.dark .pats .chip[aria-selected=true]:hover{background:var(--tan)}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip:has(input:focus-visible){outline:3px solid var(--brown);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
