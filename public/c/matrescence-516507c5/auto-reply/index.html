@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Auto-reply email designs | Matrescence Therapy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Lora:wght@600;700&family=DM+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#45503b;--sage:#a6c8b0;--plum:#904b91;--coral:#f7838d;--cream:#fff4ed;--ink:#2f2a2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Cabin,Arial,sans-serif}
+header{background:var(--olive);color:#fff;padding:40px 20px 34px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:700 clamp(30px,4vw,44px)/1.1 Lora,Georgia,serif;margin:0 0 10px}
+header p{margin:0;max-width:720px;color:#eef0e8}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 8px}
+.bar span{font-weight:700;color:var(--olive)}
+button{font:600 13px DM Sans,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;border:2px solid var(--olive);background:#fff;color:var(--olive);border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--olive);color:#fff}
+button:hover{background:var(--sage);color:var(--olive)}
+button:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.frame{margin:10px 0 36px;padding:20px 0;border:1px solid #eadfd7;border-radius:12px;overflow:hidden;background:#fff;display:flex;justify-content:center}
+iframe{border:0;width:680px;max-width:100%;height:1400px;display:block;transition:width .2s}.desc{margin:4px 0 0;font-size:16px}
+body.phone iframe{width:390px;max-width:100%}
+.qs{background:#fff;border-left:4px solid var(--plum);border-radius:12px;padding:18px 22px;margin:0 0 48px}
+.qs h2{font:700 22px Lora,Georgia,serif;color:var(--plum);margin:0 0 6px}
+.qs ol{margin:0;padding-left:22px}
+@media(prefers-reduced-motion:reduce){iframe{transition:none}}
+</style></head><body>
+<header><div class="wrap"><h1>Your auto-reply email: three designs</h1>
+<p>Three ways the reply to new form contacts could look, built from Caitlin's wording with your colors, fonts and logo. The links and buttons in each one work, so feel free to click through.</p></div></header>
+<main class="wrap">
+<div class="bar"><span>Design:</span><button class="tab" data-o="a" aria-pressed="true">Option A</button><button class="tab" data-o="b" aria-pressed="false">Option B</button><button class="tab" data-o="c" aria-pressed="false">Option C</button></div>
+<p id="desc" class="desc"></p>
+<div class="bar"><span>View as:</span><button id="desk" aria-pressed="true">Desktop</button><button id="phone" aria-pressed="false">Phone</button></div>
+<div class="frame"><iframe id="f" src="option-a.html" title="Email preview"></iframe></div>
+<section class="qs"><h2>Two quick questions</h2><ol>
+<li>Which option do you like best? Mix and match is fine too.</li>
+<li>Which forms should send this reply? If it goes to people who just filled out the new client form, we will swap the "complete our new client form" line for a note that we received their form.</li>
+</ol></section>
+</main>
+<script>{const D={a:'Option A, cards with buttons: each question gets its own block and a clear button.',b:'Option B, personal letter: reads like a note from Caitlin, with simple links.',c:'Option C, quick links first: three tap tiles up top, then hours and answers.'};
+const f=document.getElementById('f'),d=document.getElementById('desk'),p=document.getElementById('phone'),desc=document.getElementById('desc');
+function fit(){try{f.style.height=(f.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}}
+f.addEventListener('load',fit);addEventListener('resize',fit);
+function pick(o){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.o===o));desc.textContent=D[o];f.src='option-'+o+'.html'}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>pick(t.dataset.o)));
+function set(ph){document.body.classList.toggle('phone',ph);d.setAttribute('aria-pressed',!ph);p.setAttribute('aria-pressed',ph);setTimeout(fit,250)}
+d.addEventListener('click',()=>set(false));p.addEventListener('click',()=>set(true));desc.textContent=D.a;}</script>
+</body></html>
