@@ -4,7 +4,7 @@
 (function () {
   var LIVE_HOST = "start.awakeandrootedwellness.com"; // must equal "host" in clients/sites.json
   var GA4_ID = "G-3L573F3H98";                        // the client's Google Analytics property, the same one on their Wix site
-  var ADS_SEND_TO = ""; // TODO GOOGLE ADS (account 215-472-1452 is suspended, Dec 17 2026): paste the lead form conversion's send_to here, like "AW-123456789/AbCdEfGhIjKl". This one line turns on the Google Ads tag on every page and the conversion on thank-you.
+  var ADS_SEND_TO = "AW-18033853250/5BtrCPH2o9IdEMKGm5dD"; // "A&R - LP Form Submit conversion page" in the client's Google Ads. Turns on the Google Ads tag on every page and the conversion on thank-you.
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
@@ -23,10 +23,18 @@
   gtag("config", GA4_ID);
   if (adsId) gtag("config", adsId);
 
-  // The thank-you page is where a form lead is counted. Once per visit, so a refresh does not count twice.
+  // The thank-you page is where a form lead is counted, once per form submit. A submit is recognised by the
+  // submissionGuid HubSpot adds to its redirect, or by the mark live.js leaves when the form is sent. A reload
+  // is not counted again, and an earlier look at this page can never use up a real lead's count.
   if (/\/thank-you(\.html)?\/?$/.test(location.pathname)) {
+    var guid = (location.search.match(/[?&]submissionGuid=([^&]+)/) || [])[1] || "";
     var seen = false;
-    try { seen = sessionStorage.getItem("lp_lead_sent") === "1"; sessionStorage.setItem("lp_lead_sent", "1"); } catch (e) {}
+    try {
+      var mark = sessionStorage.getItem("lp_submit") || "";
+      var counted = JSON.parse(sessionStorage.getItem("lp_counted") || "[]");
+      seen = counted.indexOf(guid || mark || "direct") !== -1;
+      sessionStorage.setItem("lp_counted", JSON.stringify(counted.concat(guid, mark, "direct").filter(Boolean)));
+    } catch (e) {}
     if (!seen) {
       gtag("event", "generate_lead", { form_location: "landing page" }); // Google Analytics lead event
       if (adsOk) gtag("event", "conversion", { send_to: ADS_SEND_TO });  // Google Ads conversion

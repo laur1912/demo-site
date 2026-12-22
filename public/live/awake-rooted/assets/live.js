@@ -63,6 +63,8 @@
   // Listeners are registered before HubSpot's script is added, as HubSpot's docs ask.
   window.addEventListener('hs-form-event:on-ready', carry);
   window.addEventListener('hs-form-event:on-submission:success', function (event) {
+    // Marks this submit so the thank-you page counts it once (see tracking.js).
+    try { sessionStorage.setItem('lp_submit', 'form-' + Date.now()); } catch (e) {}
     // The form's own redirect (set in HubSpot) sends the visitor to the thank-you page.
     // If no redirect is set on the form yet, send them there from here so the lead still counts.
     var url = '';
