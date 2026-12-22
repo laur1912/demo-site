@@ -27,7 +27,8 @@
   });
 
   var s = document.createElement('script');
-  s.src = 'https://js.hsforms.net/forms/embed/' + cfg.portalId + '.js';
+  // HubSpot's developer embed draws the form as part of the page, so fin.css can style it.
+  s.src = 'https://js.hsforms.net/forms/embed/developer/' + cfg.portalId + '.js';
   s.defer = true;
   s.onerror = fallback;
   document.head.appendChild(s);
@@ -35,7 +36,7 @@
   // If the form has not drawn after a while, show another way to reach the practice.
   function fallback() {
     slots.forEach(function (slot) {
-      var frame = slot.querySelector('.hs-form-frame');
+      var frame = slot.querySelector('.hs-form-html');
       if (slot.querySelector('.hs-note') || (frame && frame.childElementCount)) return;
       note(slot, 'hs-note', '<b>The form is taking a while to load.</b>You can call <a href="tel:+12249990591">224-999-0591</a> or email <a href="mailto:connect@matrescence-therapy.com">connect@matrescence-therapy.com</a>.');
     });

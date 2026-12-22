@@ -370,8 +370,29 @@ html.night .after li{color:var(--ink)}
 @media (max-width:640px){.sent select{width:100%;text-overflow:ellipsis}}
 
 /* live form and notes */
-.hs-slot{min-height:300px;margin:0 0 14px}
-.hs-form-frame{width:100%}
+.hs-slot{min-height:300px;margin:0 0 12px;color:var(--ink)}
+.hs-slot .hsfc-Step .hsfc-Step__Content{padding:0!important}
+.hs-slot .hsfc-Step,.hs-slot .hsfc-Form{background:none!important;border:0!important}
+.hs-slot .hsfc-Row{margin-bottom:12px!important;column-gap:14px!important}
+.hs-slot .hsfc-Row:has(> input[type="hidden"]:only-child){display:none!important}
+.hs-slot .hsfc-FieldLabel{margin-bottom:4px!important}
+.hs-slot .hsfc-FieldLabel,.hs-slot .hsfc-FieldLabel span{font:600 14.5px/1.3 'Cabin',sans-serif!important;color:var(--ink)!important}
+.hs-slot .hsfc-TextInput,.hs-slot .hsfc-TextareaInput,.hs-slot .hsfc-PhoneInput__FlagAndCaret{font:400 16px/1.3 'Cabin',sans-serif!important;color:var(--ink)!important;border-color:#cdbccb!important;padding:9px 12px!important}
+.hs-slot .hsfc-TextInput,.hs-slot .hsfc-TextareaInput{border-radius:12px!important}
+.hs-slot .hsfc-PhoneInput__FlagAndCaret{border-radius:12px 0 0 12px!important;padding:9px 8px!important}
+.hs-slot .hsfc-PhoneInput .hsfc-TextInput{border-radius:0 12px 12px 0!important}
+.hs-slot .hsfc-DropdownOptions__Search .hsfc-TextInput{border-radius:12px!important}
+.hs-slot .hsfc-TextInput:focus,.hs-slot .hsfc-TextareaInput:focus{border-color:var(--plum)!important;outline:2px solid var(--plum);outline-offset:1px}
+.hs-slot .hsfc-TextareaInput{height:64px;min-height:64px}
+.hs-slot .hsfc-CheckboxField .hsfc-FieldLabel{margin:2px 0!important}
+.hs-slot .hsfc-ReCaptchaV3__Badge{zoom:.7}
+.hs-slot .hsfc-NavigationRow{margin-top:12px!important}
+.hs-slot .hsfc-NavigationRow__Alerts:empty{display:none}
+.hs-slot .hsfc-NavigationRow__Buttons .hsfc-Button{width:100%;border-radius:999px!important;background:var(--olive-dk)!important;color:#fff!important;font:700 15px/1.2 'DM Sans','Cabin',sans-serif!important;padding:14px 24px!important}
+.hs-slot .hsfc-NavigationRow__Buttons .hsfc-Button:hover{background:var(--plum)!important}
+/* if HubSpot falls back to its own frame, take back the 40px it pads on each side */
+.hs-slot .hs-form-frame{margin:-30px -32px}
+html.night .hs-slot .hsfc-TextInput,html.night .hs-slot .hsfc-TextareaInput,html.night .hs-slot .hsfc-PhoneInput__FlagAndCaret{background:#1f1722!important}
 .hs-preview{background:var(--cream);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 12px}
 .hs-note{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;font-size:15.5px}
 .hs-note b{display:block;margin-bottom:4px}
@@ -383,3 +404,6 @@ html.night .after li{color:var(--ink)}
 .ty h1{font-size:clamp(30px,4.4vw,44px);margin:8px 0 14px}
 .ty ol{padding-left:22px;margin:18px 0 24px}
 .ty li{margin:0 0 10px}
+.hs-slot .hsfc-TextareaInput{display:block}
+html.night .hs-slot .hsfc-PhoneInput__FlagAndCaret__Caret,html.night .hs-slot .hsfc-DropdownInput__Caret{filter:invert(1)}
+@media(max-width:560px){.hs-slot .hsfc-Row:not(:has(.hsfc-EmailField)){flex-direction:row!important}.hs-slot .hsfc-Row > *{flex:1 1 0;min-width:0}.hs-slot .hsfc-Row:has(.hsfc-EmailField) > *{flex:none}.hs-slot .hsfc-Row{gap:12px 14px!important}}
