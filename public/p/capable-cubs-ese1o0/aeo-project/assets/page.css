@@ -46,9 +46,9 @@
 .cub-abahero .cub-answer{background:#fff;text-align:left}
 .cub img.cub-heroimg{width:480px;margin:-200px auto 36px}
 .cub-heroimg+.cub-toc{max-width:680px;margin:0 auto}
-.cub-rule{border:0;border-top:2px solid var(--sky);width:120px;margin:0 0 34px;opacity:1;background:none}
+.cub .cub-rule{border:0;border-top:2px solid var(--sky);width:120px;margin:0 0 34px;opacity:1;background:none}
 .cub-mid .cub-in{text-align:center}
-.cub-mid .cub-rule{margin:44px auto}
+.cub.cub-mid .cub-rule{margin:44px auto}
 .cub .cub-teal{color:var(--teal);font-size:28px;line-height:34px}
 .cub ul.cub-icons{list-style:none;padding:0;margin:26px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px}
 .cub-icons li{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0}
