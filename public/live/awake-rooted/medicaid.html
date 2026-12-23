@@ -71,20 +71,13 @@
   </ul>
   <p class="call">Rather ask a person? Call <a href="tel:+14435712279">443-571-2279</a></p>
  </div>
- <div class="form" id="check" aria-label="Consultation request" role="group">
-  <h3>Have us check your coverage</h3>
-  <p class="sub">We verify your benefits before anything is scheduled.</p>
-  <div class="hs-slot"><div class="hs-form-html" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
-  <p class="fine">Please don't enter a member ID here. We'll ask for it privately on the call.</p>
- </div>
-</div></section>
-
-<section><div class="wrap tool">
- <div class="form" id="plan-check" aria-label="Coverage check" role="group" data-lp-answers>
+ <div class="form steps-form" data-steps id="check" aria-label="Coverage check and consultation request" role="group" data-lp-answers>
+  <div class="bar" aria-hidden="true"><i class="on"></i><i></i></div>
+  <div class="step on">
   <h3>Check your coverage</h3>
   <p class="sub">Two taps, then we confirm it for you before anything is scheduled.</p>
   <p class="lbl">Which plan do you have?</p>
-  <div class="plans" id="plans">
+  <div class="plans" id="plans" data-q="Plan">
    <button type="button" class="plan" aria-pressed="false" data-st="Maryland" data-p="Maryland Medicaid">Maryland Medicaid<small>All HealthChoice plans</small></button>
    <button type="button" class="plan" aria-pressed="false" data-st="Virginia" data-p="Virginia Medicaid">Virginia Medicaid<small>All Medicaid health plans</small></button>
    <button type="button" class="plan" aria-pressed="false" data-st="Maryland,Virginia" data-p="Cigna">Cigna<small>Maryland and Virginia</small></button>
@@ -94,13 +87,21 @@
    <button type="button" class="plan plan--wide" aria-pressed="false" data-st="" data-p="another plan">Another plan or not sure<small>We'll look it up. Self-pay options are available too.</small></button>
   </div>
   <p class="lbl">Where do you live?</p>
-  <div class="chips" data-single id="states" style="margin-bottom:12px">
+  <div class="chips" data-single id="states" data-q="Lives in" style="margin-bottom:12px">
    <button type="button" class="chip" aria-pressed="false">Maryland</button>
    <button type="button" class="chip" aria-pressed="false">Virginia</button>
    <button type="button" class="chip" aria-pressed="false">Another state</button>
   </div>
   <div class="result" id="res" role="status"></div>
-  <a class="btn btn--accent" href="#check">Have us confirm it</a>
+  </div>
+  <div class="step">
+   <p class="q" tabindex="-1">Where should we reach you?</p>
+   <p class="carry" data-carried hidden>We added your answers to the last box. You can change them.</p>
+   <div class="hs-slot"><div class="hs-form-html" data-region="na2" data-form-id="9385a33b-1fbe-44b7-9ed4-86dea947c212" data-portal-id="248391617"></div></div>
+  <p class="fine">Please don't enter a member ID here. We'll ask for it privately on the call.</p>
+  </div>
+  <button type="button" class="btn btn--accent" data-next>Next</button>
+  <div class="nav"><button type="button" class="back" data-back hidden>Back</button><span class="small" data-steptxt role="status">Step 1 of 2</span></div>
  </div>
 </div></section>
 
@@ -244,9 +245,8 @@
     host: LIVE_HOST,
     portalId: "248391617", formId: "9385a33b-1fbe-44b7-9ed4-86dea947c212", region: "na2",
     page: "medicaid",
-    // Optional. Internal name of a hidden HubSpot field that receives what the visitor tapped
-    // on the page, written as HubSpot shows it for the form, for example "0-1/lp_answers".
-    // Empty = taps are not sent.
+    // Optional. The HubSpot field that receives the tapped answers, for example "0-1/message".
+    // Empty = live.js finds the "Anything you'd like us to know" question on the form by itself.
     answersField: ""
   };
 })();

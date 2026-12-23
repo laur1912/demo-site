@@ -28,37 +28,61 @@
     });
   }
 
-  // What the visitor tapped on the page, as one line of text.
+  // What the visitor tapped in step 1, as one line of text: "Who would join: A teen. Working through: Grief".
   function answers() {
-    var box = document.querySelector('[data-lp-answers]'); var parts = [];
-    if (box) {
-      var picked = [].slice.call(box.querySelectorAll('[aria-pressed="true"]')).map(function (b) {
-        return b.getAttribute('data-p') || (b.firstChild && b.firstChild.textContent || b.textContent).trim();
-      });
-      if (picked.length) parts.push(picked.join(', '));
-      var sel = box.querySelector('select'); if (sel && sel.value) parts.push(sel.value);
-      var range = box.querySelector('input[type="range"]');
-      if (range && range.getAttribute('data-touched')) parts.push('Last two weeks, 1 lighter to 5 very heavy: ' + range.value);
-    }
-    var ticks = [].slice.call(document.querySelectorAll('[data-checks][data-carry] input:checked')).map(function (i) {
-      return i.parentElement.textContent.trim();
-    });
-    if (ticks.length) parts.push('Quick check: ' + ticks.join(' | '));
-    return parts.length ? cfg.page + ' page: ' + parts.join('. ') : '';
+    return [].slice.call(document.querySelectorAll('[data-lp-answers] [data-q]')).map(function (g) {
+      var v = '';
+      if (g.tagName === 'SELECT') v = g.value;
+      else if (g.type === 'range') v = g.getAttribute('data-touched') ? g.value : '';
+      else v = [].slice.call(g.querySelectorAll('[aria-pressed="true"]')).map(function (b) {
+        return b.getAttribute('data-p') || b.textContent.trim();
+      }).join(', ');
+      return v && g.getAttribute('data-q') + ': ' + v;
+    }).filter(Boolean).join('. ');
   }
-  function carry() {
-    if (!cfg.answersField || !window.HubSpotFormsV4) return;
+
+  // The HubSpot question that receives the answers: "Anything you'd like us to know before we reach out?".
+  // Found by its label, or as the one question that is not a name, email or phone.
+  function answersField(values) {
+    if (cfg.answersField) return cfg.answersField;
+    var labels = [].slice.call(document.querySelectorAll('.hs-slot label'));
+    for (var i = 0; i < labels.length; i++) {
+      if (!/like us to know/i.test(labels[i].textContent)) continue;
+      var el = labels[i].htmlFor && document.getElementById(labels[i].htmlFor);
+      el = el || (labels[i].parentElement && labels[i].parentElement.querySelector('input,textarea'));
+      if (el && /^\d+-\d+\//.test(el.name)) return el.name;
+    }
+    var rest = values.map(function (v) { return v.name; }).filter(function (n) {
+      return !/\/(firstname|lastname|email|phone|mobilephone|hs_.*)$/.test(n);
+    });
+    return rest.length === 1 ? rest[0] : '';
+  }
+
+  // Writes the answers into that question, where the visitor can see and change them.
+  // Once a visitor has typed there, their own words are left alone.
+  var written = {}, timer;
+  function carry() { clearTimeout(timer); timer = setTimeout(write, 120); }
+  function write() {
+    if (!window.HubSpotFormsV4) return;
     var text = answers();
-    try {
-      window.HubSpotFormsV4.getForms().forEach(function (f) {
-        try { f.setFieldValue(cfg.answersField, text); } catch (e) {}
-      });
-    } catch (e) {}
+    window.HubSpotFormsV4.getForms().forEach(function (f) {
+      Promise.resolve(f.getFormFieldValues()).then(function (values) {
+        var id = f.getInstanceId(), last = written[id] || '', name = answersField(values);
+        if (!name || last === null) return;
+        var now = values.filter(function (v) { return v.name === name; })[0];
+        now = String((now && now.value) || '');
+        if (now !== last) { written[id] = null; return; }
+        if (text === last) return;
+        f.setFieldValue(name, text);
+        written[id] = text;
+        [].slice.call(document.querySelectorAll('[data-carried]')).forEach(function (n) { n.hidden = !text; });
+      }).catch(function () {});
+    });
   }
   var range = document.querySelector('[data-lp-answers] input[type="range"]');
   if (range) range.addEventListener('input', function () { range.setAttribute('data-touched', '1'); });
   ['click', 'change', 'input'].forEach(function (ev) {
-    document.addEventListener(ev, function () { setTimeout(carry, 0); });
+    document.addEventListener(ev, function (e) { if (!e.target.closest || !e.target.closest('.hs-slot')) carry(); });
   });
 
   // Listeners are registered before HubSpot's script is added, as HubSpot's docs ask.
