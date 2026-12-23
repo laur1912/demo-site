@@ -43,7 +43,7 @@
     upd();
   }
   if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var sel='.mwp-head,.mwp-lead > *,.mwp-copy:not(.mwp-lead .mwp-copy),.mwp-photo,.mwp-card,.mwp-stat,.mwp-post,.mwp-row,.mwp-steplist li,.mwp-vs tbody tr,.mwp-fact,.mwp-step,.mwp-pillar,.mwp-bio,.mwp-team:not(.mwp-track) .mwp-tcard,.mwp-quizbox,.mwp-formcard,.mwp-faqgrid .mwp-fi';
+    var sel='.mwp-head,.mwp-olive .mwp-quote,.mwp-lead > *,.mwp-copy:not(.mwp-lead .mwp-copy),.mwp-photo,.mwp-card,.mwp-stat,.mwp-post,.mwp-row,.mwp-steplist li,.mwp-vs tbody tr,.mwp-fact,.mwp-step,.mwp-pillar,.mwp-bio,.mwp-team:not(.mwp-track) .mwp-tcard,.mwp-quizbox,.mwp-formcard,.mwp-faqgrid .mwp-fi';
     var side='.mwp-row,.mwp-steplist li,.mwp-fact';
     var count=function(el){
       var end=parseInt(el.textContent.replace(/,/g,''),10),t0=null;

@@ -87,6 +87,12 @@ html :where(.mwp) :is(h1,h2,h3,h4,p,ul,ol,table,figure){margin:0;padding:0;}
 .mwp-leaf-bg{z-index:-1;width:560px;right:-90px;top:26px;opacity:.13;}
 .mwp-leaf-card{width:260px;right:-16px;bottom:-84px;opacity:.55;}
 .mwp-pull{font-family:'Playfair Display',serif;font-style:italic;font-size:24px !important;line-height:1.45 !important;border-left:4px solid #e08e79;padding-left:22px !important;margin:26px 0 !important;color:#636653;}
+.mwp-quote{margin:30px 0 0;padding:4px 0 4px 24px;border-left:4px solid #e08e79;color:#2f302a;}
+.mwp-quote blockquote{margin:0;padding:0;border:0;}
+.mwp .mwp-quote blockquote p{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.55;margin:0;color:inherit;}
+.mwp-quote figcaption{margin-top:14px;font-weight:600;font-size:15px;}
+.mwp-olive .mwp-quote{color:#fffbef;max-width:860px;margin:44px auto 0;}
+@media (max-width:600px){.mwp .mwp-quote blockquote p{font-size:19px;}.mwp-quote{padding-left:18px;}}
 .mwp-olive .mwp-pull{color:#fffbef;}
 .mwp-sage .mwp-pull,.mwp-green .mwp-pull{color:#2f302a;}
 .mwp-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;}
