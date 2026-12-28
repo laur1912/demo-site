@@ -1,0 +1,26 @@
+/* Round 2 pages, on top of yv.css */
+#yv-ot .yv-top .yv-btn,#yv-ot .yv-hero .yv-btn{white-space:nowrap}
+.is-ot #yv-ot .yv-team{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
+.is-ot #yv-ot .yv-photo{height:320px}
+/* availability page */
+.is-av #yv-ot .yv-h1{font-size:clamp(50px,6.4vw,82px)}
+.is-av #yv-ot .yv-hero .yv-arch img{object-position:50% 30%}
+#yv-ot .yv-times{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:44px}
+#yv-ot .yv-time{border-radius:26px;padding:34px 32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#yv-ot .yv-time h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(38px,4vw,52px);line-height:.95;color:var(--ink)}
+#yv-ot .yv-time .yv-btn{margin-top:auto}
+#yv-ot .yv-time p+.yv-btn{margin-top:14px}
+#yv-ot .yv-tag-top{background:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:800;color:var(--ink)}
+#yv-ot .yv-svc-card .yv-photo{height:300px}
+#yv-ot .yv-svc-card .yv-label{margin:6px 0 0}
+#yv-ot .yv-svc-card .yv-prices{font-size:15px;gap:6px 16px}
+#yv-ot .yv-svc-card .yv-prices dd{text-align:right}
+#yv-ot .yv-svc-card .yv-btn{margin-top:auto;align-self:flex-start}
+#yv-ot .yv-svc-card .yv-svc-gap{height:8px}
+#yv-ot .yv-under{max-width:760px;margin:36px auto 0;text-align:center;font-size:16px;color:#3F3A35}
+#yv-ot .yv-family .yv-btn{margin-top:26px}
+.is-av #yv-ot .yv-pv-list b{flex-basis:150px}
+.is-av #yv-ot .yv-visit{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+#yv-ot .yv-fam-art{flex:0 1 380px;border-radius:22px;border:8px solid #fff;transform:rotate(2deg);overflow:hidden}
+#yv-ot .yv-fam-art img{width:100%;height:380px;object-fit:cover;object-position:50% 30%}
+@media (max-width:760px){#yv-ot .yv-times{grid-template-columns:1fr}#yv-ot .yv-time{padding:28px 22px}.is-av #yv-ot .yv-pv-list b{flex:none}}
