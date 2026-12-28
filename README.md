@@ -5,7 +5,7 @@ LMR's demo site, plus live client landing pages on client subdomains. One GitHub
 | What | Where it lives | Who sees it |
 | --- | --- | --- |
 | Demo gallery and sample pages | `app/`, `lib/gallery.ts` | demos.marketinglmr.com |
-| Client demos and draft rounds | `public/c/<client>-<random>/` and `public/p/<client>-<random>/` | demos.marketinglmr.com or a branch preview link |
+| Client demos and draft rounds | `public/c/<client>-<random>/` and `public/p/<client>-<random>/` | the client's branded address, `<client>-<deliverable>.clients.marketinglmr.com`, tied to the branch in Vercel (or demos.marketinglmr.com once merged) |
 | **Live client pages** | `public/live/<slug>/` | the client's own subdomain, for example `start.clientdomain.com` |
 | Team guides | `public/guides/<name>/` | demos.marketinglmr.com/guides/<name> |
 | The hostname map | `clients/sites.json` | nobody (config) |
