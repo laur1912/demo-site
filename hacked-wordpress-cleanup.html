@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacked WordPress cleanup prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf6f0;--paper:#fff;--ink:#1a2b4a;--soft:#4a5a72;--line:#e8ddd8;--blue:#2f6f8f;--bluebg:#e8f5fa;--green:#2e6e3a;--greenbg:#eaf7f0;--mauve:#8c4d78;--amber:#8a5810;--amberbg:#fbf1df;--display:"Playfair Display",Georgia,serif;--body:Poppins,system-ui,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+header{border-bottom:2px solid var(--mauve);padding-bottom:14px;margin-bottom:24px}
+header p{color:var(--soft);font-size:14px;margin:6px 0 0}
+h1{font:700 clamp(26px,3.4vw,36px)/1.15 var(--display);margin:0}
+h2{font:600 19px/1.25 var(--display);margin:0 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+aside{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+ol,ul{margin:0;padding-left:20px}li{margin:5px 0}.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.g{background:var(--greenbg);border-color:transparent}.b{background:var(--bluebg);border-color:transparent}.a{background:var(--amberbg);border-color:transparent}
+.g h2{color:var(--green)}.b h2{color:var(--blue)}.a h2{color:var(--amber)}
+a{color:var(--blue);font-weight:500}code{font:13px var(--mono);overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14.5px var(--body);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:var(--paper)}
+button.ghost{background:transparent;color:var(--blue)}button:hover{box-shadow:0 4px 12px -6px var(--ink)}
+button:focus-visible,a:focus-visible,.full:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.6 var(--mono)}
+.block{background:var(--bluebg);border-radius:10px;padding:14px;margin-bottom:14px}
+.lbl{font-weight:600;font-size:13px;color:var(--soft);margin-bottom:6px}
+.full{max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px}
+textarea{display:none;width:100%;height:200px;margin-bottom:12px;font:16px var(--mono)}
+#status{font-size:14px;color:var(--green);font-weight:600;min-height:1.6em}
+@media print{.btns,#status{display:none}.cols{display:block}.card{margin-bottom:12px}.full{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<nav style="background:#1a2b4a;border-bottom:3px solid #8c4d78"><a href="/" style="display:inline-flex;align-items:center;min-height:46px;padding:0 max(4vw,16px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none">&larr; All prompts</a></nav>
+<div class="wrap">
+<header><h1>Hacked WordPress cleanup prompt</h1><p>Added Dec 28, 2026. For anyone on the account when a WordPress site shows spam or strange redirects.</p></header>
+<div class="cols">
+<aside>
+<div class="card g"><h2>How to use it</h2><ol><li>Open a new Claude chat with Claude in Chrome turned on.</li><li>Press <b>Copy full prompt</b>, paste it and fill in the website and host.</li><li>Log in to the host and wp-admin yourself when Claude asks. Claude never types passwords.</li><li>Change the passwords Claude lists at the end, then tell it so it can log everyone out.</li></ol></div><div class="card"><h2>What comes back</h2><ul><li>A cleaned site, with a backup made before every change.</li><li>A short summary: what was found, what was removed, how they got in, and your remaining to-dos.</li></ul></div><div class="card b"><h2>Connections</h2><ul><li><b>Claude in Chrome:</b> required.</li><li><b>Web search:</b> helpful for comparing WordPress core files.</li></ul></div><div class="card a"><h2>Good to know</h2><ul><li>Tell the account director before you start. Changes on a live site cannot always be undone, so the backup step is not optional.</li><li>LMR may move sites off WordPress over the next year. Ask Lauren before you plan a rebuild.</li></ul></div>
+</aside>
+<main class="card">
+<div class="bar"><h2 style="margin:0">The prompt</h2><div class="btns"><button id="all">Copy full prompt</button><button id="blk" class="ghost">Copy fill-in block only</button></div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<textarea id="fb" aria-label="Prompt text to copy by hand" readonly></textarea>
+<div class="block"><div class="lbl">Fill this in first</div><pre id="block"></pre></div>
+<div class="full" tabindex="0" role="region" aria-label="Full prompt text"><div class="lbl">Full prompt</div><pre id="full"></pre></div>
+</main>
+</div></div>
+<script>
+{
+const PROMPT="Website and host: see the block above. This site was likely hacked. Take over my Chrome browser, find the infection, and clean it up. I'll log in to things myself whenever you need me to; you can't type passwords.\n\n```\nWEBSITE: <url>\nHOST: <WP Engine / Bluehost / other>\n```\n\nHow I want you to work:\n- Keep every message short and straight to the point. One step at a time when you need me to do something.\n- Do the work yourself in the browser wherever you can. Only hand me steps you can't do (logging in, setting passwords).\n- Make a backup before deleting or changing anything (WP Engine: Backups > Create backup; Bluehost: export the database). Before any SQL delete or update, copy the affected rows into a wp_zz_cleanup_backup_* table.\n\n1. Outside check\n- Load the homepage and key landing pages both normally and with a random ?cb= parameter.\n- Look for hidden spam (casino, pokies, phone-tracker links) and off-screen blocks (position:absolute; left:-9999px, top:-9999px, overflow:hidden; height:1px).\n\n2. Find the files\n- WP Engine: use phpMyAdmin from the portal. For files, use WP File Manager in wp-admin if it's installed, otherwise walk me through SFTP (port 2222).\n- Bluehost: use cPanel's file API (execute/Fileman/list_files and get_file_content) from the cPanel tab.\n- Inventory every file.\n- Compare every WordPress core file (root, wp-admin, wp-includes) against the official copy of the same version from GitHub (raw.githubusercontent.com/WordPress/WordPress/<version>/...). Any extra or changed file is suspect.\n- Scan plugins, themes, mu-plugins and uploads for:\n  - obfuscation: goto labels, \\x or octal escape strings, eval/base64/gzinflate, php://filter\n  - web shells and file managers\n  - code that hides plugins (all_plugins) or users\n  - code that creates admins or application passwords\n  - PHP hidden inside .jpg, .png, .ico, .txt, .gz or .emp files\n  - lookalike filenames with 0 in place of o (c0mments, cust0m)\n  - files whose date doesn't match the rest of their plugin or theme\n  - injected code appended to the end of the theme's functions.php\n  - fake plugins: \"UpdraftPlus Support\", wordpresslic, wp-security-helper, wpueditors\n  - fake mu-plugins: sucuri-app-core, rewrite-init, wp-cache-helper\n\n3. Check the database\n- Admin users: look for unknown ones, emails at @example.com, .local or .invalid domains, blank or backdated signup dates, and IDs out of sequence.\n- Application passwords (names like auto-job, auto-bootstrap, content-sync).\n- Session logins from datacenter IPs (Contabo, OVH, M247 and similar).\n- Hidden spam blocks in posts and pages, including revisions.\n- Malware stored in options (odd _transient_feed_* entries, sample_cre, wpeditor_*, smc_*).\n- Header Footer Code Manager snippets, Divi integration code, wp-cron hooks.\n\n4. Clean up, in this order\n- Delete \"restorer\" files first (mu-plugins, persistence code), then backdoors and fake plugins, then strip injected code from legitimate files.\n- Then remove fake admins, API keys and malware options, and strip spam blocks out of pages.\n- Remove WP File Manager when done; it's a common way in.\n\n5. Finish\n- Clear every cache: WP Engine \"Clear all caches\" (includes object cache), WP-Optimize > Purge, and the Bluehost cache.\n- Re-run the outside check.\n- Tell me which passwords to change (especially any account the attacker used, and LMR's shared admin login on every client site).\n- After I change them, delete all session_tokens to log everyone out.\n- Give me a short summary: what was found, what was removed, how they got in, and my remaining to-dos.";
+const BLOCK="WEBSITE: <url>\nHOST: <WP Engine / Bluehost / other>";
+const $=i=>document.getElementById(i),st=$('status'),fb=$('fb');
+const copy=(text,label)=>{
+ const ok=()=>{fb.style.display='none';st.textContent=label+' copied.';setTimeout(()=>st.textContent='',2500)};
+ const no=()=>{fb.style.display='block';fb.value=text;fb.focus();fb.select();st.textContent='Copy was blocked here. The text is selected below, press Ctrl or Cmd + C.'};
+ try{navigator.clipboard.writeText(text).then(ok,no)}catch(e){no()}
+};
+$('block').textContent=BLOCK;$('full').textContent=PROMPT;
+$('all').onclick=()=>copy(PROMPT,'Full prompt');
+$('blk').onclick=()=>copy(BLOCK,'Fill-in block');
+}
+</script>
+</body>
+</html>
