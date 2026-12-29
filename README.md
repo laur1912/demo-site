@@ -17,10 +17,15 @@ Internal how-to pages for the LMR team live in `public/guides/<name>/` and are s
 | Guide | Address | Files |
 | --- | --- | --- |
 | Landing pages on a client subdomain | https://demos.marketinglmr.com/guides/landing-pages | `public/guides/landing-pages/` |
+| New team guides (index of the three below) | https://demos.marketinglmr.com/guides/whats-new | `public/guides/whats-new/` |
+| Landing page tools in the task app (brief + assignments) | https://demos.marketinglmr.com/guides/landing-page-tools | `public/guides/landing-page-tools/` |
+| SEO page assignments | https://demos.marketinglmr.com/guides/seo-page-assignments | `public/guides/seo-page-assignments/` |
+| Dashboard: AI Visibility and SEO tabs | https://demos.marketinglmr.com/guides/dashboard-tabs | `public/guides/dashboard-tabs/` |
 
 - A guide names roles ("you", "the Account Director"), never the teammate it was first written for, so anyone can pick it up.
 - Images use the full path (`/guides/<name>/img/...`) because the address has no trailing slash.
 - Screenshots have account names, client names and ids blurred before they are committed.
+- The four Dec 29 guides are built by `night-shift/2026-12-28-night/guides/src/build.py` in the project files (it also builds the claude.ai copies). Edit the source there and copy `vercel/` here, or edit the HTML here and port the change back.
 - The task app links to the landing page guide from one constant (`LANDING_PAGE_GUIDE_URL` in `lmr-tasks/src/landingPageGuide.js`). If the address changes, change it there too.
 
 ## How a client subdomain works
