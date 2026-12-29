@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client visual plan prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf6f0;--paper:#fff;--ink:#1a2b4a;--soft:#4a5a72;--line:#e8ddd8;--blue:#2f6f8f;--bluebg:#e8f5fa;--green:#2e6e3a;--greenbg:#eaf7f0;--mauve:#8c4d78;--amber:#8a5810;--amberbg:#fbf1df;--display:"Playfair Display",Georgia,serif;--body:Poppins,system-ui,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+header{border-bottom:2px solid var(--mauve);padding-bottom:14px;margin-bottom:24px}
+header p{color:var(--soft);font-size:14px;margin:6px 0 0}
+h1{font:700 clamp(26px,3.4vw,36px)/1.15 var(--display);margin:0}
+h2{font:600 19px/1.25 var(--display);margin:0 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+aside{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+ol,ul{margin:0;padding-left:20px}li{margin:5px 0}.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.g{background:var(--greenbg);border-color:transparent}.b{background:var(--bluebg);border-color:transparent}.a{background:var(--amberbg);border-color:transparent}
+.g h2{color:var(--green)}.b h2{color:var(--blue)}.a h2{color:var(--amber)}
+a{color:var(--blue);font-weight:500}code{font:13px var(--mono);overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14.5px var(--body);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:var(--paper)}
+button.ghost{background:transparent;color:var(--blue)}button:hover{box-shadow:0 4px 12px -6px var(--ink)}
+button:focus-visible,a:focus-visible,.full:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.6 var(--mono)}
+.block{background:var(--bluebg);border-radius:10px;padding:14px;margin-bottom:14px}
+.lbl{font-weight:600;font-size:13px;color:var(--soft);margin-bottom:6px}
+.full{max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px}
+textarea{display:none;width:100%;height:200px;margin-bottom:12px;font:16px var(--mono)}
+#status{font-size:14px;color:var(--green);font-weight:600;min-height:1.6em}
+@media print{.btns,#status{display:none}.cols{display:block}.card{margin-bottom:12px}.full{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<nav style="background:#1a2b4a;border-bottom:3px solid #8c4d78"><a href="/" style="display:inline-flex;align-items:center;min-height:46px;padding:0 max(4vw,16px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none">&larr; All prompts</a></nav>
+<div class="wrap">
+<header><h1>Client visual plan prompt</h1><p>Added Dec 28, 2026. For account directors, after the first 90 days or for any multi-month project. Untested on the team yet.</p></header>
+<div class="cols">
+<aside>
+<div class="card g"><h2>How to use it</h2><ol><li>Start a new Claude chat with Vercel connected. One client and one project per chat.</li><li>Press <b>Copy full prompt</b>, paste it, and fill in the inputs block.</li><li>Name your sources: the strategy, audit or meeting notes the plan comes from. Claude reads them first.</li><li>Check the internal tracker, then the client page, before you send the client link.</li></ol></div><div class="card"><h2>What comes back</h2><ul><li>A <b>client page</b> on a branded clients.marketinglmr.com link, in the client's colors: roadmap, each channel start to finish, week by week, and what we need from them.</li><li>An <b>internal tracker</b> artifact in LMR colors with the same plan, checkboxes and status that save between visits.</li><li>In the chat: what you assumed, what Claude could not verify, and the next client ask.</li></ul></div><div class="card b"><h2>Connections</h2><ul><li><b>Vercel:</b> required for the client link.</li><li><b>Google Drive, HubSpot, Ahrefs or Google Ads:</b> only when the plan uses their numbers.</li><li><b>Supabase</b> with access to the task app: helpful for client details.</li></ul></div><div class="card a"><h2>Good to know</h2><ul><li>It is a map and a timeline. If it starts to look like a form or settings screen, ask Claude to rebuild it as a timeline.</li><li>Changes go to the same link, so the client never gets a new address.</li><li>Pairs well with the thinking prompts: red team the plan before you build the page.</li></ul></div>
+</aside>
+<main class="card">
+<div class="bar"><h2 style="margin:0">The prompt</h2><div class="btns"><button id="all">Copy full prompt</button><button id="blk" class="ghost">Copy fill-in block only</button></div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<textarea id="fb" aria-label="Prompt text to copy by hand" readonly></textarea>
+<div class="block"><div class="lbl">Fill this in first</div><pre id="block"></pre></div>
+<div class="full" tabindex="0" role="region" aria-label="Full prompt text"><div class="lbl">Full prompt</div><pre id="full"></pre></div>
+</main>
+</div></div>
+<script>
+{
+const PROMPT="# Client visual plan\n\nTurns a project brief into two deliverables:\n\n1. **Client page** on LMR's branded client address (Vercel), in the client's own brand colors, read-only.\n2. **Internal tracker** as a Claude artifact in LMR colors, with the same plan plus checkboxes, stop status and add-a-task, saved between visits.\n\nIt is a marketing map and timeline. It is not an app, a form or a settings screen. If a section starts to look like a set of controls or decisions, rebuild it as a timeline.\n\n## Inputs (the person pastes or answers these)\n\n```\nCLIENT: (practice name, website)\nPROJECT: (what we are doing and why, in a sentence or two)\nKEY DATES: (fixed milestones, e.g. approval by Jan 8, launch Jan 29)\nHORIZON: (how far the plan runs: 6 weeks, a quarter, 12 months)\nWORKSTREAMS: (channels or tracks involved: website, SEO, ads, email, social, referral, tracking, hiring...)\nOWNERS: (LMR roles and client contacts; AD name if an AD owns the account)\nWHAT WE NEED FROM THE CLIENT: (known asks, or \"figure it out\")\nEXTRA PAGES: (optional pages that go on the same link, e.g. palette options, mockups, budget options)\nSOURCES: (docs, artifacts, chats, accounts to pull from)\nCLIENT COLORS: (hex codes, or \"pull from their site\")\n```\n\nIf something blocks the work, ask. Otherwise make the call and flag it in the reply.\n\n## Step 1: Gather before building\n\n- Search past chats for the client and project (conversation_search with the practice name and project words), and read the artifacts and docs named in SOURCES. Trust the person's newest direction over older notes.\n- Check connected accounts only when the plan depends on their numbers (Ads, HubSpot, Search Console, Ahrefs). Never state figures from memory.\n- Get the client's colors from the input or their live site. Never guess hex codes. If the colors can't be confirmed, ask.\n- Do research only if the brief asks for it, and cite it on the page in plain language.\n\n## Step 2: Write the plan as data first\n\nKeep one data file (Python or JSON) that both pages are built from, so the two never drift apart:\n\n- **Phases** (2 to 4): name, date range, 3 or 4 bullets, ending milestone.\n- **Routes**: one row per workstream with 4 stops that line up with the phases (e.g. Decide / Build / Launch / After launch). Each stop is a short outcome, not a task.\n- **Tasks**: id, phase, workstream, task, owner (LMR / Client / Together), due date, short note.\n- **Client asks**: every task owned by the client or by both, sorted by date.\n\nPlan beyond launch. For a horizon longer than 3 months, group later tasks by month or quarter instead of by week.\n\n## Step 3: Page layout (both versions)\n\nIn this order:\n\n1. **Page switch hero** (only when there are extra pages). Put a band at the very top with big cards, one per page: number, title, one line, then \"You are here\" or \"Open\". Once the hero scrolls away, a slim pinned bar with the same buttons appears. Keep page switching separate from in-page section links; small pills mixed with section links read as clunky.\n2. **Headline that is the timeline**, e.g. \"Brand approved January 8. New website live January 29. Then SEO and ads.\" Follow it with one line of context and \"Prepared by LMR Digital Marketing, <month year>\".\n3. **Roadmap**: phase cards in brand colors.\n4. **Each channel, start to finish**: route rows read left to right, with stops joined by arrows. They stack on phones.\n5. **Week by week** (or month by month): cards per period with tasks, owner and due date. Milestone periods get an accent top border.\n6. **What we need from your team**: date, ask, owner.\n7. Footer in the client's dark brand color.\n\nInternal version only: stop status cycles To do / In progress / Done, period tasks get checkboxes, and each period gets an add-task box. Save state with the artifact's database capability (call describe_capabilities first). Internal links to source docs and chats go here, never on the client page.\n\n## Step 4: Design and copy rules\n\n- Client page: the client's palette and a matching serif/sans pair, with a light ground. Internal page: LMR colors (cream, blues, green, purple as accent only).\n- Every text color meets WCAG 4.5:1 on its background. Check it in code.\n- Copy follows LMR's copy rules: no em dashes; no \"not X, it's Y\"; no stacked threes as a habit; no \"actually\", \"quietly\", \"here's what\" or \"so often\"; no scare-quoted inner monologue. Use plain language a practice owner can skim.\n- Render the data with a little JavaScript instead of repeating markup. Pages stay small, and later edits stay cheap.\n- Render-check with headless Chromium at desktop and 390px wide, with no horizontal scroll and no console errors. Screenshot the hero, a route row and a week card.\n\n## Step 5: Publish\n\n**Client page.** Use LMR's branded client address:\n- Use one Vercel project per deliverable, named `<client>-<deliverable>` (under 60 characters), in LMR's Vercel team. If the name is taken, ask first.\n- Put the pages under `<6 random lowercase letters/digits>/` (index.html, plus extra pages and any shared nav.js), with nothing at the top level. Add a `vercel.json` with `\"trailingSlash\": true` and an `X-Robots-Tag: noindex, nofollow` header. Also add a robots noindex meta tag to every page.\n- Deploy to production with create_deployment (framework null, files inline as utf-8). On redeploys, send unchanged files as `sha` + `size` instead of their contents. The uids from list_deployment_files are the SHA-1s.\n- Add `<client>-<deliverable>.clients.marketinglmr.com` with add_project_domain. DNS is already set up.\n- Confirm the link opens signed out. Give only the branded link, never a vercel.app address.\n- Later changes go to the same project and page code, so the link never changes.\n\n**Internal tracker.** Publish as an artifact (hand-built HTML with the database capability). Link it to the client page in the internal header only.\n\n## Step 6: Reply\n\nLead with the client link. Then, in a few lines: what is on each page, the internal tracker card, anything you assumed or could not verify, and the next client ask with its date.\n\n## When the person asks for changes\n\nEdit the data file, rebuild both pages, render-check again and redeploy to the same project. Update the internal artifact in place. Never leave the two versions out of sync.";
+const BLOCK="CLIENT: (practice name, website)\nPROJECT: (what we are doing and why, in a sentence or two)\nKEY DATES: (fixed milestones, e.g. approval by Jan 8, launch Jan 29)\nHORIZON: (how far the plan runs: 6 weeks, a quarter, 12 months)\nWORKSTREAMS: (channels or tracks involved: website, SEO, ads, email, social, referral, tracking, hiring...)\nOWNERS: (LMR roles and client contacts; AD name if an AD owns the account)\nWHAT WE NEED FROM THE CLIENT: (known asks, or \"figure it out\")\nEXTRA PAGES: (optional pages that go on the same link, e.g. palette options, mockups, budget options)\nSOURCES: (docs, artifacts, chats, accounts to pull from)\nCLIENT COLORS: (hex codes, or \"pull from their site\")";
+const $=i=>document.getElementById(i),st=$('status'),fb=$('fb');
+const copy=(text,label)=>{
+ const ok=()=>{fb.style.display='none';st.textContent=label+' copied.';setTimeout(()=>st.textContent='',2500)};
+ const no=()=>{fb.style.display='block';fb.value=text;fb.focus();fb.select();st.textContent='Copy was blocked here. The text is selected below, press Ctrl or Cmd + C.'};
+ try{navigator.clipboard.writeText(text).then(ok,no)}catch(e){no()}
+};
+$('block').textContent=BLOCK;$('full').textContent=PROMPT;
+$('all').onclick=()=>copy(PROMPT,'Full prompt');
+$('blk').onclick=()=>copy(BLOCK,'Fill-in block');
+}
+</script>
+</body>
+</html>

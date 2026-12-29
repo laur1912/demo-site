@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results review deck prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf6f0;--paper:#fff;--ink:#1a2b4a;--soft:#4a5a72;--line:#e8ddd8;--blue:#2f6f8f;--bluebg:#e8f5fa;--green:#2e6e3a;--greenbg:#eaf7f0;--mauve:#8c4d78;--amber:#8a5810;--amberbg:#fbf1df;--display:"Playfair Display",Georgia,serif;--body:Poppins,system-ui,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+header{border-bottom:2px solid var(--mauve);padding-bottom:14px;margin-bottom:24px}
+header p{color:var(--soft);font-size:14px;margin:6px 0 0}
+h1{font:700 clamp(26px,3.4vw,36px)/1.15 var(--display);margin:0}
+h2{font:600 19px/1.25 var(--display);margin:0 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+aside{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+ol,ul{margin:0;padding-left:20px}li{margin:5px 0}.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.g{background:var(--greenbg);border-color:transparent}.b{background:var(--bluebg);border-color:transparent}.a{background:var(--amberbg);border-color:transparent}
+.g h2{color:var(--green)}.b h2{color:var(--blue)}.a h2{color:var(--amber)}
+a{color:var(--blue);font-weight:500}code{font:13px var(--mono);overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14.5px var(--body);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:var(--paper)}
+button.ghost{background:transparent;color:var(--blue)}button:hover{box-shadow:0 4px 12px -6px var(--ink)}
+button:focus-visible,a:focus-visible,.full:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.6 var(--mono)}
+.block{background:var(--bluebg);border-radius:10px;padding:14px;margin-bottom:14px}
+.lbl{font-weight:600;font-size:13px;color:var(--soft);margin-bottom:6px}
+.full{max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px}
+textarea{display:none;width:100%;height:200px;margin-bottom:12px;font:16px var(--mono)}
+#status{font-size:14px;color:var(--green);font-weight:600;min-height:1.6em}
+@media print{.btns,#status{display:none}.cols{display:block}.card{margin-bottom:12px}.full{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<nav style="background:#1a2b4a;border-bottom:3px solid #8c4d78"><a href="/" style="display:inline-flex;align-items:center;min-height:46px;padding:0 max(4vw,16px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none">&larr; All prompts</a></nav>
+<div class="wrap">
+<header><h1>Results review deck prompt</h1><p>Added Dec 28, 2026. Draft adapted from HubSpot's free Campaign Deck Builder skill for LMR. For quarterly or yearly client reviews. Untested.</p></header>
+<div class="cols">
+<aside>
+<div class="card g"><h2>How to use it</h2><ol><li>Gather the results for the period and the goals you agreed on.</li><li>Press <b>Copy full prompt</b>, paste it into a new Claude chat and fill in the block.</li><li>Read the story Claude sends first and change it until it is right, then say "build it".</li><li>Go through the number check table before the client sees the deck.</li></ol></div><div class="card"><h2>What comes back</h2><ul><li>First, the story and the slide list, for you only.</li><li>Then the deck in the client's colors, as a client link, PowerPoint or PDF.</li><li>A number check table, a talk track for each slide and open questions.</li></ul></div><div class="card b"><h2>Connections</h2><ul><li><b>Vercel:</b> for a client link.</li><li><b>Google Drive:</b> to open exports.</li><li><b>Supabase:</b> optional, to look up goals and what we did in the task app.</li></ul></div><div class="card a"><h2>Good to know</h2><ul><li>Bad results stay in, with what we are doing about them.</li><li>Nothing internal goes on a slide: fees, margins, other clients or team notes.</li></ul></div>
+</aside>
+<main class="card">
+<div class="bar"><h2 style="margin:0">The prompt</h2><div class="btns"><button id="all">Copy full prompt</button><button id="blk" class="ghost">Copy fill-in block only</button></div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<textarea id="fb" aria-label="Prompt text to copy by hand" readonly></textarea>
+<div class="block"><div class="lbl">Fill this in first</div><pre id="block"></pre></div>
+<div class="full" tabindex="0" role="region" aria-label="Full prompt text"><div class="lbl">Full prompt</div><pre id="full"></pre></div>
+</main>
+</div></div>
+<script>
+{
+const PROMPT="```\nCLIENT (required): <practice name, website>\nPERIOD (required): <for example \"October to December 2026\">\nSERVICES IN THIS REVIEW (required): <Google Ads / SEO / social / email / website, whichever apply>\nRESULTS (required): <attach exports or screenshots: Google Ads, GA4, Search Console, HubSpot, social insights. Or \"look it up\" for what is in the dashboard>\nGOALS WE AGREED ON: <cost-per-lead goal, lead goal, rankings or other targets, with the date they were set>\nWHAT WE DID: <the main changes this period, from the task app or your notes>\nWHO IS IN THE MEETING AND WHAT YOU NEED FROM IT: <for example \"owner only, approve a budget increase\">\nBRAND COLORS AND LOGO: <hex codes and logo file, or \"pull from their site\">\nDELIVER AS: <client link / PowerPoint / PDF. Leave blank for a client link>\n```\n\nTurn this client's results into a short review deck I can present in a meeting. The client is a busy practice owner, not a marketer. The deck should tell one clear story about the period and end with the decision I need from them.\n\nYou are working for LMR Digital Marketing, an agency for therapy and mental health practices. I am the account director or account manager on this client.\n\n## Step 1: The story first, and wait\n\nRead every file and number. Then send me, in the chat only:\n- The story in five to eight sentences: what happened, why, what we changed, and what we recommend next.\n- The five to eight slides you plan, one line each.\n- Any number that looks wrong, is missing or doesn't match between sources.\n\nStop and wait until I say \"build it\". I may change the story first.\n\n## Step 2: Build the deck\n\n- One idea per slide, with a headline that says the point (\"Leads up 18% at a lower cost\"), not a label (\"Leads\").\n- Charts only where a number changes over time or compares two things. Label every chart in plain words, with the period and the source.\n- Use the client's colors and fonts. Every text color meets WCAG 4.5:1 on its background.\n- The last slide is the decision or next step, with what we need from them and by when.\n- Put the full numbers in an appendix slide so the main slides stay light.\n\n## Step 3: Check it before I see it\n\nLook at every slide as an image. Fix text that overflows, charts that are hard to read, and anything that would confuse the client. Then check every number against its source in a table: slide, number, source, matches yes or no.\n\n## Rules\n\n- Never invent or round a number in a way that changes its meaning. If something can't be measured (for example, tracking was broken), the slide says so.\n- Results the client would see as bad stay in the deck, with what we are doing about them.\n- No internal notes, other client names, LMR fees or margins on any slide.\n- Follow LMR's copy rules: no em dashes, no \"actually\", no \"quietly\", no \"not X, it's Y\", no \"here's what\", and no stacked threes as a habit.\n\n## What to send back\n\nThe deck in the format under DELIVER AS, the number check table, a one-minute talk track per slide, and open questions sorted into ones for me and ones for the client.";
+const BLOCK="CLIENT (required): <practice name, website>\nPERIOD (required): <for example \"October to December 2026\">\nSERVICES IN THIS REVIEW (required): <Google Ads / SEO / social / email / website, whichever apply>\nRESULTS (required): <attach exports or screenshots: Google Ads, GA4, Search Console, HubSpot, social insights. Or \"look it up\" for what is in the dashboard>\nGOALS WE AGREED ON: <cost-per-lead goal, lead goal, rankings or other targets, with the date they were set>\nWHAT WE DID: <the main changes this period, from the task app or your notes>\nWHO IS IN THE MEETING AND WHAT YOU NEED FROM IT: <for example \"owner only, approve a budget increase\">\nBRAND COLORS AND LOGO: <hex codes and logo file, or \"pull from their site\">\nDELIVER AS: <client link / PowerPoint / PDF. Leave blank for a client link>";
+const $=i=>document.getElementById(i),st=$('status'),fb=$('fb');
+const copy=(text,label)=>{
+ const ok=()=>{fb.style.display='none';st.textContent=label+' copied.';setTimeout(()=>st.textContent='',2500)};
+ const no=()=>{fb.style.display='block';fb.value=text;fb.focus();fb.select();st.textContent='Copy was blocked here. The text is selected below, press Ctrl or Cmd + C.'};
+ try{navigator.clipboard.writeText(text).then(ok,no)}catch(e){no()}
+};
+$('block').textContent=BLOCK;$('full').textContent=PROMPT;
+$('all').onclick=()=>copy(PROMPT,'Full prompt');
+$('blk').onclick=()=>copy(BLOCK,'Fill-in block');
+}
+</script>
+</body>
+</html>
