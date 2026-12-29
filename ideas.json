@@ -1,0 +1,502 @@
+{
+ "_how_to_add": "Add meeting ideas to 'ideas' with source 'meeting' and the meeting date, and meeting wins to 'wins'. Public site: no client names, private links or internal numbers. Prompt: /add-meeting-ideas",
+ "groups": [
+  "SEO and AI answers",
+  "Google Ads",
+  "Website and brand",
+  "Social and email",
+  "Account"
+ ],
+ "ideas": [
+  {
+   "id": "i1",
+   "group": "SEO and AI answers",
+   "idea": "Page merge plan refresh",
+   "when": "A year of new pages, or two pages ranking for the same search",
+   "prompts": [
+    {
+     "label": "Page merge plan",
+     "href": "/page-merge-plan"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n1",
+   "group": "SEO and AI answers",
+   "idea": "Answer one question in the clinician's words",
+   "when": "People ask the same question before booking, or the practice isn't showing up in AI answers",
+   "prompts": [
+    {
+     "label": "Clinician answer",
+     "href": "/after90-clinician-answer"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n2",
+   "group": "SEO and AI answers",
+   "idea": "Can Google read this page?",
+   "when": "A service page is slipping, or never ranked, and it uses tabs or accordions",
+   "prompts": [
+    {
+     "label": "Crawler check",
+     "href": "/after90-crawler-check"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n3",
+   "group": "SEO and AI answers",
+   "idea": "Pages for exactly who they want",
+   "when": "A self-pay or specialty practice: one page per modality plus neighborhood, or per way to pay",
+   "prompts": [
+    {
+     "label": "AEO grid and blog topics",
+     "href": "/aeo-grid"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i4",
+   "group": "SEO and AI answers",
+   "idea": "Refresh older blogs",
+   "when": "Older posts are losing visits or stuck on page two",
+   "prompts": [
+    {
+     "label": "Refresh older blogs",
+     "href": "/after90-blog-refresh"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n4",
+   "group": "SEO and AI answers",
+   "idea": "A tool on their best blog post",
+   "when": "A post gets steady visits: add a checklist, quiz or score people can use",
+   "prompts": [
+    {
+     "label": "More of what works",
+     "href": "/content-lookalikes"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i5",
+   "group": "SEO and AI answers",
+   "idea": "Google profile tune-up",
+   "when": "Few new reviews, or a new location or service",
+   "prompts": [
+    {
+     "label": "Google Business Profile audit",
+     "href": "/google-business-profile-audit"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n5",
+   "group": "SEO and AI answers",
+   "idea": "Directory listings cleanup",
+   "when": "Their therapist directory profiles are old or don't match the site",
+   "prompts": [],
+   "note": "Prompt to write",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i6",
+   "group": "Google Ads",
+   "idea": "Ad group for a new service",
+   "when": "They add a service or a clinician with a new specialty. The usual way to add ad groups still applies; this is the reminder.",
+   "prompts": [
+    {
+     "label": "Ad group plan",
+     "href": "/ad-group-plan"
+    }
+   ],
+   "note": "",
+   "tag": "reminder",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i7",
+   "group": "Google Ads",
+   "idea": "Own campaign and budget for a priority service",
+   "when": "One service needs money set aside from the rest",
+   "prompts": [
+    {
+     "label": "Ad group plan",
+     "href": "/ad-group-plan"
+    },
+    {
+     "label": "Google Ads forecast",
+     "href": "/google-ads-forecast"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i8",
+   "group": "Google Ads",
+   "idea": "Landing page refresh or test",
+   "when": "Cost per lead is climbing, or the page is over 6 months old",
+   "prompts": [
+    {
+     "label": "Demo landing page",
+     "href": "/demo-landing-page"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n6",
+   "group": "Google Ads",
+   "idea": "A second pair of eyes",
+   "when": "An account is stuck: swap audits with a teammate, at launch and again after 30 days",
+   "prompts": [
+    {
+     "label": "Google Ads audit findings",
+     "href": "/google-ads-audit"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i9",
+   "group": "Google Ads",
+   "idea": "Meta ads",
+   "when": "Strong Instagram, or groups and programs to fill",
+   "prompts": [
+    {
+     "label": "Meta ads plan",
+     "href": "/after90-meta-ads-plan"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n7",
+   "group": "Google Ads",
+   "idea": "Group or program launch",
+   "when": "They start a group, an intensive or a new program: one landing page, a small Meta test and an email",
+   "prompts": [
+    {
+     "label": "Demo landing page",
+     "href": "/demo-landing-page"
+    },
+    {
+     "label": "Meta ads plan",
+     "href": "/after90-meta-ads-plan"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i10",
+   "group": "Google Ads",
+   "idea": "Forecast refresh",
+   "when": "They raise or cut the budget",
+   "prompts": [
+    {
+     "label": "Google Ads forecast",
+     "href": "/google-ads-forecast"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i11",
+   "group": "Website and brand",
+   "idea": "Website revamp",
+   "when": "The design is dated and they approved a new home page",
+   "prompts": [],
+   "note": "Rebuild prompt (website rebuild project)",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i12",
+   "group": "Website and brand",
+   "idea": "Filterable team page",
+   "when": "Six or more clinicians",
+   "prompts": [
+    {
+     "label": "Filterable team page",
+     "href": "/after90-team-page"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i13",
+   "group": "Website and brand",
+   "idea": "Brand kit",
+   "when": "Their staff or vendors keep asking for the logo and colors",
+   "prompts": [
+    {
+     "label": "Brand kit",
+     "href": "/brand-kit"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i14",
+   "group": "Website and brand",
+   "idea": "Hiring page for clinicians",
+   "when": "They are recruiting therapists",
+   "prompts": [
+    {
+     "label": "Clinician hiring page",
+     "href": "/after90-hiring-page"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n8",
+   "group": "Website and brand",
+   "idea": "Referral partner one-pager",
+   "when": "They get referrals from doctors, schools or other therapists",
+   "prompts": [],
+   "note": "Prompt to write",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i15",
+   "group": "Social and email",
+   "idea": "Instagram keyword auto-replies",
+   "when": "Comments asking how to book or what something costs",
+   "prompts": [
+    {
+     "label": "Keyword auto-replies",
+     "href": "/after90-keyword-auto-replies"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n9",
+   "group": "Social and email",
+   "idea": "Lead follow-up emails",
+   "when": "Leads fill in the form and then go quiet",
+   "prompts": [
+    {
+     "label": "Lead follow-up series",
+     "href": "/after90-lead-follow-up"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i17",
+   "group": "Social and email",
+   "idea": "Social strategy refresh",
+   "when": "Engagement flat for two months",
+   "prompts": [
+    {
+     "label": "Social content strategy",
+     "href": "/social-strategy"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n10",
+   "group": "Social and email",
+   "idea": "Hook, number, point of view",
+   "when": "Static posts get less reach than reels: open with a hook, anchor in a real number, take a position",
+   "prompts": [
+    {
+     "label": "Social content strategy",
+     "href": "/social-strategy"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i18",
+   "group": "Social and email",
+   "idea": "Newsletter redesign",
+   "when": "Blurry header images or falling opens",
+   "prompts": [
+    {
+     "label": "Newsletter header and footer",
+     "href": "/newsletter-design"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n11",
+   "group": "Social and email",
+   "idea": "Subject line test log",
+   "when": "Opens are slipping: test two subject lines each send and write down the winner",
+   "prompts": [],
+   "note": "No prompt needed: a running log in their newsletter folder",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i19",
+   "group": "Account",
+   "idea": "One-year review",
+   "when": "Month 12",
+   "prompts": [
+    {
+     "label": "One-year review",
+     "href": "/after90-one-year-review"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "i20",
+   "group": "Account",
+   "idea": "Case study",
+   "when": "Strong numbers and the client says yes",
+   "prompts": [
+    {
+     "label": "Case study",
+     "href": "/after90-case-study"
+    }
+   ],
+   "note": "",
+   "tag": "",
+   "source": "library",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "n12",
+   "group": "Account",
+   "idea": "Results review deck",
+   "when": "Each quarter, when there is a decision to make",
+   "prompts": [
+    {
+     "label": "Results review deck",
+     "href": "/results-review-deck"
+    }
+   ],
+   "note": "",
+   "tag": "new",
+   "source": "library",
+   "date": "2026-12-29"
+  }
+ ],
+ "wins": [],
+ "plays": [
+  {
+   "title": "Check what Google can see",
+   "text": "Tabs, accordions and plugins that load copy later can hide it from search engines. View the source. If the words aren't there, the page is thinner than it looks.",
+   "href": "/after90-crawler-check"
+  },
+  {
+   "title": "Tighten before you spend",
+   "text": "Negative keywords, paused ad groups that don't convert, clean conversion tracking. Two Google Ads turnarounds got more leads for the same money or less.",
+   "href": "/google-ads-audit"
+  },
+  {
+   "title": "Get a second pair of eyes",
+   "text": "Nobody fixed a stuck account alone. One audit at launch and one after 30 days turned a worry about cost into a list.",
+   "href": "/google-ads-audit"
+  },
+  {
+   "title": "Give the page something nobody else has",
+   "text": "A cited study, a clinician's first-hand breakdown, an interactive checklist. The pages that went from nothing to ranking all had one.",
+   "href": "/after90-clinician-answer"
+  },
+  {
+   "title": "Specific beats broad",
+   "text": "One page or ad group per intent: a modality plus a neighborhood, a day in the program, a way to pay.",
+   "href": "/aeo-grid"
+  },
+  {
+   "title": "Let what worked pick what's next",
+   "text": "Keywords modeled on the ones bringing good leads. Blog topics taken from the newsletters people opened.",
+   "href": "/content-lookalikes"
+  },
+  {
+   "title": "Give it a window, and work during it",
+   "text": "New campaigns and rewrites took about 30 days to show. Keep adjusting in that window, then judge.",
+   "href": ""
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the first 90 days: LMR prompt library</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf6f0,#141b29);--paper:light-dark(#fff,#1c2537);--ink:light-dark(#1a2b4a,#eef1f6);--soft:light-dark(#4a5a72,#a9b4c6);--line:light-dark(#e8ddd8,#2d3a52);--blue:light-dark(#2f6f8f,#9ecbd9);--bluebg:light-dark(#dcedf5,#1d3443);--mid:light-dark(#a9cfdf,#3a6880);--green:light-dark(#2e6e3a,#7fc48b);--greenbg:light-dark(#e2f1e6,#1b3324);--mauve:light-dark(#8c4d78,#d4a8c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:#1a2b4a;color:#fff;padding-block:clamp(24px,3.4vw,42px);border-bottom:4px solid #8c4d78}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08}
+header ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;padding:0;font-size:18px;font-weight:500}
+header li{display:flex;align-items:center;gap:10px}
+header b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fdf6f0;color:#1a2b4a}
+.tools{display:flex;flex-wrap:wrap;gap:12px;padding-block:22px 0}
+input{flex:1 1 260px;min-height:46px;font:16px Poppins,sans-serif;padding:8px 16px;border:1px solid var(--soft);border-radius:10px;background:var(--paper);color:var(--ink)}
+.seg{display:flex;gap:6px}
+button{min-height:46px;font:500 16px Poppins,sans-serif;padding:8px 18px;border-radius:10px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+#n:empty{display:none}#n{margin:14px 0 0;color:var(--soft)}
+h2{font-size:28px;line-height:1.2;color:var(--green);margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+h3{font-size:25px;line-height:1.15}
+.why{margin:4px 0 0;color:var(--soft);font-size:16px}
+.get{background:var(--greenbg);border-radius:12px;padding:14px 16px}
+.get b,dt{display:block;font-weight:600;color:var(--green);font-size:15px}
+.get p{margin:2px 0 6px;font-size:19px;line-height:1.35;font-weight:600}
+ul{list-style:none;margin:0;padding:0}ul li{padding-left:26px;position:relative;margin-top:4px}
+ul li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:600}
+dd a{color:var(--blue)}dl{margin:0;display:grid;gap:10px}dd{margin:0}dt{color:var(--blue)}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none}
+.go:hover{text-decoration:underline}
+.hold{margin:0;color:var(--mauve);font-weight:600}
+.end{margin:40px 0 52px;background:var(--bluebg);border-radius:14px;padding:20px 22px}.end h2{margin:0 0 6px;color:var(--ink);font-size:24px}.end li{margin-top:8px}.end a{color:var(--blue)}
+@media print{.tools{display:none}article{break-inside:avoid}}
+.end li{overflow-wrap:anywhere}
+nav.top{background:#1a2b4a;border-bottom:3px solid #8c4d78}nav.top a{display:inline-flex;align-items:center;min-height:46px;padding:0 max(2vw,12px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none}nav.top a.on{color:#bfe6d2}
+header p.lede{max-width:760px;margin:12px 0 0;color:#dfe7f2;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:600;background:var(--greenbg);color:var(--green);margin-right:6px}
+.tag.rem{background:var(--bluebg);color:var(--blue)}.tag.meet{background:light-dark(#f4e8f0,#3a2434);color:var(--mauve)}
+.idea{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.idea h3{font-size:21px;line-height:1.2}.idea p{margin:0}.idea .when{color:var(--soft);font-size:15.5px}
+.idea .pr a{color:var(--blue);font-weight:600}.idea .pr{font-size:15.5px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.keep{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;margin:0;padding:0}
+.keep li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;margin:0}
+.keep li::before{left:14px;top:12px}.keep small{display:block;color:var(--soft);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bluebg);font-size:15px;color:var(--soft)}
+.sub{color:var(--soft);margin:-6px 0 16px;max-width:780px}.sub a,.end a{color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none;margin-top:6px}
+.cta:hover{text-decoration:underline}
+pre.tpl{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.6 Poppins,sans-serif;margin:0}
+.play{background:var(--paper);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px}.play p{margin:4px 0 0}.play a{color:var(--blue)}
+</style></head><body>
+<nav class="top"><div class="in"><a href="/">All prompts</a><a href="/after-90" class=on aria-current=page>After 90 days</a><a href="/ideas-and-wins">Ideas and wins</a></div></nav>
+<header><div class="in"><h1>After the first 90 days</h1><ol><li><b>1</b>Check the standard work is on track</li><li><b>2</b>Bring one fresh idea a month</li><li><b>3</b>Quote the usual turnaround</li></ol></div></header>
+<main class="in"><section><h2>1. Keep up with the standard work first</h2>
+<p class="sub">These already run for every established client. If one has slipped, fix it before pitching anything new. The client page in the task app will show each as a tick or an x.</p>
+<ul class="keep"><li>Weekly update sent<small>Every week</small></li><li>Check-in held on their cadence<small>Weekly or every other week</small></li><li>Blogs and social batches delivered per plan<small>Monthly</small></li><li>AI visibility shown in the meeting<small>Weekly, if they have it</small></li><li>Light check and cost per lead flags looked at<small>Weekly, if they have Google Ads</small></li><li>A fresh idea brought this month<small>Monthly</small></li></ul></section>
+<section><h2>2. Bring one fresh idea a month</h2>
+<p class="sub">Ideas that go past the usual monthly work, each with when to bring it up and the prompt that does it. Not sure which one? Use <a href="/after90-fresh-idea">Pick this month's fresh idea</a>.</p>
+<div class="tools" style="padding-top:0"><input id="q" type="search" placeholder="Search ideas, such as meta or team page" aria-label="Search ideas"></div>
+<div class="chips seg" id="gs" role="group" aria-label="Filter by group"></div>
+<p id="n" role="status"></p><div id="ideas"><p>Loading ideas…</p></div></section>
+<section><h2>3. Turnaround times to quote</h2>
+<p class="sub">What to tell an established client when they ask how fast. Leads or a broken site always come first.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Request</th><th>What we quote</th></tr></thead><tbody><tr><td><b>Reply to a client message</b></td><td>1 business day. Same day if leads or the site are down.</td></tr><tr><td><b>Form or tracking fix</b></td><td>2 business days</td></tr><tr><td><b>Add a clinician or bio</b></td><td>1 week</td></tr><tr><td><b>Website edit or new page</b></td><td>Small edit: 3 business days. New page: 2 weeks.</td></tr><tr><td><b>Landing page</b></td><td>1 week</td></tr><tr><td><b>New ad group or campaign</b></td><td>1 to 2 weeks, plus Google&#x27;s ad review</td></tr><tr><td><b>Audit (SEO, ads or Google profile)</b></td><td>1 week</td></tr><tr><td><b>Report or review</b></td><td>1 week</td></tr><tr><td><b>Blog post</b></td><td>2 weeks from the approved topic</td></tr><tr><td><b>Newsletter</b></td><td>2 weeks before the send date</td></tr><tr><td><b>Social batch</b></td><td>2 weeks; requests join the next batch</td></tr><tr><td><b>Google Business Profile work</b></td><td>1 week</td></tr><tr><td><b>Graphic or design piece</b></td><td>2 weeks</td></tr><tr><td><b>Technical SEO fix</b></td><td>2 to 3 weeks</td></tr><tr><td><b>Website revamp</b></td><td>Quoted per project after the page merge plan</td></tr></tbody></table></div></section>
+<section class="end" style="background:var(--greenbg)"><h2>New ideas come from the team</h2><p style="margin:0">Twice a month everyone brings a win or an idea. They land here, marked with the meeting date. <a href="/ideas-and-wins">Ideas and wins meeting</a></p></section></main>
+<script>{
+const $=i=>document.getElementById(i),m=(a,f)=>a.map(f).join(''),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>fetch('/ideas.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const fmt=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const ideaCard=i=>`<div class="idea"><div>${i.source==='meeting'?`<span class="tag meet">From the ${e(fmt(i.date))} meeting${i.by?', '+e(i.by):''}</span>`:i.tag==='new'?'<span class="tag">New idea</span>':i.tag==='reminder'?'<span class="tag rem">Reminder</span>':''}</div><h3>${e(i.idea)}</h3><p class="when"><b>Bring it up when:</b> ${e(i.when)}</p><p class="pr"><b>Prompt:</b> ${i.prompts&&i.prompts.length?i.prompts.map(p=>`<a href="${e(p.href)}">${e(p.label)}</a>`).join(' then '):e(i.note||'Prompt to write')}</p></div>`;
+let all=[],G=[],g='';
+const draw=()=>{const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+ const hit=all.filter(i=>(!g||i.group===g)&&w.every(x=>JSON.stringify(i).toLowerCase().includes(x)));
+ $('n').textContent=w.length||g?(hit.length?`${hit.length} of ${all.length} ideas`:'Nothing matches. Try a shorter word.'):'';
+ $('ideas').innerHTML=m(G,gr=>{const h=hit.filter(i=>i.group===gr);return h.length?`<h3 style="font-size:24px;margin:22px 0 10px">${e(gr)}</h3><div class="grid sm">${m(h,ideaCard)}</div>`:''})};
+load().then(d=>{G=d.groups;all=[...d.ideas].sort((a,b)=>(b.source==='meeting')-(a.source==='meeting'));
+ $('gs').innerHTML=m(['',...G],x=>`<button data-g="${e(x)}" aria-pressed="${x===g}">${x?e(x):'All'}</button>`);
+ $('gs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;g=b.dataset.g;$('gs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ $('q').addEventListener('input',draw);draw()}).catch(()=>{$('ideas').innerHTML='<p>The ideas list did not load. Refresh the page.</p>'});
+}</script></body></html>
