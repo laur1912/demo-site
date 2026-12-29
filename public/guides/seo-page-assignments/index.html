@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO page assignments: how it works</title>
+<meta name="claude:search" content="A short team guide to assigning SEO page updates and new pages from an SEO audit in the LMR task app, and what the SEO specialist does with the task. Numbered steps with screenshots.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf6f0,#141c2b);--card:light-dark(#fff,#1c2638);--ink:light-dark(#1a2b4a,#eef1f6);--muted:light-dark(#5d6577,#a9b1c2);--line:light-dark(#e6ddd4,#2c3850);--blue:light-dark(#2a6e84,#7cc2d8);--lb:light-dark(#e8f5fa,#1b3340);--green:light-dark(#2e6e3a,#8fd19c);--gb:light-dark(#e8f5eb,#1b3324);--purple:light-dark(#7b5ea8,#b9a2e0);--amber:light-dark(#fff6dc,#3a3218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}h3{font-size:20px}
+a{color:var(--blue)}
+header{background:var(--ink);color:var(--bg);padding:40px 20px 28px}
+header .in,main,nav .in{max-width:1180px;margin:0 auto}
+header p{max-width:720px;color:light-dark(#d9e3ef,#3a4660);margin:12px 0 0}
+header .tag{display:block;color:light-dark(#c9b8ea,#5d4a85);font-size:14px;font-weight:500;margin-bottom:10px}
+.note{font-size:13px;margin-top:16px;color:light-dark(#b9c6d8,#4d5a74)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav.jump .in{align-items:center;gap:18px}
+nav.jump span{flex:none;font-size:13px;color:var(--muted)}
+nav.jump a{flex:none;color:var(--blue);font-size:14px;min-height:40px;display:flex;align-items:center;text-underline-offset:3px}
+nav.tabs{background:var(--card)}
+nav.tabs .in{padding:0 20px;gap:0}
+nav.tabs a{flex:1 1 0;text-align:center;justify-content:center;text-decoration:none;color:var(--muted);font-weight:500;font-size:16px;padding:16px 12px;min-height:56px;display:flex;align-items:center;border-bottom:4px solid transparent}
+nav.tabs a:hover{color:var(--ink);background:var(--bg)}
+nav.tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--green);background:var(--bg)}
+nav.tabs a:focus-visible,nav.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+main{padding:28px 20px 80px}
+section{margin:0 0 44px}
+.lede{color:var(--muted);max-width:720px;margin:4px 0 18px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.pick div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pick div.b{border-top:4px solid var(--blue)}.pick div.g{border-top:4px solid var(--green)}
+.pick b{display:block;font-size:17px;margin-bottom:4px}
+.pick small{color:var(--muted);display:block;margin-top:8px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+ol.steps>li .t{position:relative;padding-left:46px}
+ol.steps>li .t::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:600}
+ol.steps>li .t>b{display:block;font-size:17px;margin-bottom:4px}
+ol.steps>li .t p{margin:0;color:var(--muted)}
+ol.steps>li.noimg{grid-template-columns:1fr}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 18px rgba(26,43,74,.08);background:#fff;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.res{background:var(--gb);border-radius:12px;padding:14px 18px;margin-top:16px}
+.warn{background:var(--amber);border-radius:12px;padding:12px 16px;margin:10px 0 0;font-size:15px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:14px 0}
+.legend div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.legend b{display:inline-block;border-radius:99px;padding:1px 10px;margin-bottom:4px;font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:10px 0}
+details summary{cursor:pointer;padding:14px 0;font-weight:500;min-height:44px}
+details[open]{padding-bottom:14px}
+details ul{margin:0;padding-left:20px}details li{margin:4px 0}
+.view{display:none}.view.on{display:block}
+#zoom{position:fixed;inset:0;background:rgba(10,16,28,.88);display:none;place-items:center;z-index:20;padding:16px;cursor:zoom-out}
+#zoom.on{display:grid}#zoom img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+@media(max-width:800px){ol.steps>li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body><header><div class="in"><span class="tag">Team guide · <a href="/guides/whats-new" style="color:inherit">all new guides</a></span><h1>Assigning SEO pages</h1><p>After an SEO audit, send the page updates and new pages to the SEO team from one form. They get a task with everything they need.</p><p class="note">Screens come from the current app code, run on made-up sample data ("Sample Counseling"). Your clients and numbers will differ.</p></div></header><nav class="jump" aria-label="On this page"><div class="in"><span>Jump to:</span><a href="#sheet">Get the sheet</a><a href="#assign">Assign</a><a href="#do">Do the work</a><a href="#ref">Reference</a></div></nav><main>
+<section id="sheet">
+<h2>First, get the audit sheet</h2>
+<p class="lede">The sheet is the keyword map the client's first SEO audit makes. It holds the Tracker, the new pages and a brief for each page.</p>
+<ol class="steps"><li><div class="t"><b>Open the client's audits</b><p>Task app, <b>SEO Workspace</b>, <b>Clients</b>, pick the client, then the <b>SEO Audits</b> tab.</p></div><figure><img src="/guides/seo-page-assignments/img/aud-list.webp" alt="The SEO Audits tab for a client, with the finished audit" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>Check the audit is finished</b><p>Its status says <b>Ready</b>. No audit yet? <b>New first audit</b> starts one. It runs on its own, so come back when it says Ready.</p></div></li><li><div class="t"><b>Open it, then Outputs &amp; tools</b><p>Click the audit, then the <b>Outputs &amp; tools</b> tab.</p></div><figure><img src="/guides/seo-page-assignments/img/aud-run.webp" alt="An open audit with the Outputs and tools tab" loading="lazy"></figure></li><li><div class="t"><b>Make the sheet if it says Not published yet</b><p>Press <b>Sheet + Doc only</b>. To make the client page too, type a password and press <b>Publish Sheet + Doc + client page</b>.</p></div><figure><img src="/guides/seo-page-assignments/img/aud-unpublished.webp" alt="Client outputs before publishing" loading="lazy"></figure></li><li><div class="t"><b>Copy the sheet link</b><p>Press <b>Keyword map (Sheet)</b>. It opens in Google Sheets: copy the address from the browser bar.</p></div><figure><img src="/guides/seo-page-assignments/img/aud-published.webp" alt="Client outputs after publishing, with the Keyword map (Sheet) button" loading="lazy"></figure></li></ol>
+<div class="res"><b>Result:</b> the sheet link to paste in the form below. Publishing again updates the same sheet, so the link never changes.</div>
+</section>
+
+<section id="assign">
+<h2>Assign the pages</h2>
+<p class="lede">For the Account Director or Account Manager, after the client's SEO audit is reviewed.</p>
+<ol class="steps"><li><div class="t"><b>Open Page assignments</b><p>Task app, <b>SEO Workspace</b>, then the <b>Page assignments</b> tab, then <b>Assign SEO pages</b>.</p></div><figure><img src="/guides/seo-page-assignments/img/seo-tab.webp" alt="SEO Workspace with the Page assignments tab" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>Pick the client and person</b><p>Assign to lists the SEO team first.</p></div></li><li class="noimg"><div class="t"><b>Paste the audit sheet</b><p>The link you copied above, and the date demo links are due.</p></div></li><li><div class="t"><b>Add the pages</b><p>Type in <b>Pages to update</b> and <b>New pages</b>. New pages show suggestions from finished audits.</p></div><figure><img src="/guides/seo-page-assignments/img/seo-suggest.webp" alt="New page suggestions from the audit" loading="lazy"></figure></li><li><div class="t"><b>Check the warning, then Assign</b><p>A yellow note shows when a page may already be in another task, with a link to it. You can still assign it.</p></div><figure><img src="/guides/seo-page-assignments/img/seo-filled.webp" alt="Filled form with the already-in-a-task warning" loading="lazy"></figure></li></ol>
+<div class="res"><b>Result:</b> one task in that person's list, with the sheet, the pages and the prompt block for Prompts 1.2.</div>
+</section>
+
+<section id="do">
+<h2>If the task lands in your list</h2>
+<p class="lede">For the SEO team. The task spells out the same steps.</p>
+<ol class="steps"><li><div class="t"><b>Claim the pages in the sheet</b><p>Put your name next to each page and set it to In Progress.</p></div><figure><img src="/guides/seo-page-assignments/img/seo-task.webp" alt="The SEO pages task with its description" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>Run Prompts 1.2</b><p>Paste the block at the end of the task into Prompts 1.2 from the team guide.</p></div></li><li class="noimg"><div class="t"><b>Hand back the demo links</b><p>Add the index link to the task, set the task to Ready for Review and each page in the sheet to In Review.</p></div></li></ol>
+</section>
+
+<section id="ref">
+<h2>Reference</h2>
+<details><summary>Where the links go</summary><ul>
+<li>Team guide, Prompts 1.2: <a href="https://claude.ai/artifact/7jQNrjS4LpUdzTTdVqAjQ2#prompts">open the prompts tab</a></li>
+<li>All open and past assignments: the list under the Page assignments tab, or the same tab inside a client.</li>
+</ul></details>
+<details><summary>About the audit files</summary><ul>
+<li>They are saved in Google Drive under LMR SEO Audits, then the client's name.</li>
+<li>Anyone with the sheet's link can open and edit it. The Doc stays private until you share it from Drive.</li>
+<li>The audits list shows Sheet and Doc under Outputs once they exist.</li>
+</ul></details>
+<details><summary>What the task is set to</summary><ul>
+<li>SEO, On-Page SEO. Internal approval only.</li>
+<li>Due date: the demo links date you picked.</li>
+</ul></details>
+</section></main><div id="zoom" role="dialog" aria-label="Screenshot, full size"><img alt=""></div>
+<script>{
+const z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.addEventListener('click',e=>{const i=e.target.closest('figure img');if(i){zi.src=i.src;zi.alt=i.alt;z.classList.add('on')}else if(e.target.closest('#zoom'))z.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});
+const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('nav a[data-v]')];
+function show(){if(!views.length)return;const h=location.hash.slice(1);const v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.classList.toggle('on',x===v));links.forEach(a=>a.classList.toggle('on',a.dataset.v===v.id));}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}</script></body></html>

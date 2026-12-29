@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing pages: how it works</title>
+<meta name="claude:search" content="A team walkthrough of the landing page tools in the LMR task app: the Landing page brief for a first page and Landing page assignments for the rest. Numbered steps with screenshots of each screen, on cream with navy and green.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf6f0,#141c2b);--card:light-dark(#fff,#1c2638);--ink:light-dark(#1a2b4a,#eef1f6);--muted:light-dark(#5d6577,#a9b1c2);--line:light-dark(#e6ddd4,#2c3850);--blue:light-dark(#2a6e84,#7cc2d8);--lb:light-dark(#e8f5fa,#1b3340);--green:light-dark(#2e6e3a,#8fd19c);--gb:light-dark(#e8f5eb,#1b3324);--purple:light-dark(#7b5ea8,#b9a2e0);--amber:light-dark(#fff6dc,#3a3218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}h3{font-size:20px}
+a{color:var(--blue)}
+header{background:var(--ink);color:var(--bg);padding:40px 20px 28px}
+header .in,main,nav .in{max-width:1180px;margin:0 auto}
+header p{max-width:720px;color:light-dark(#d9e3ef,#3a4660);margin:12px 0 0}
+header .tag{display:block;color:light-dark(#c9b8ea,#5d4a85);font-size:14px;font-weight:500;margin-bottom:10px}
+.note{font-size:13px;margin-top:16px;color:light-dark(#b9c6d8,#4d5a74)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav.jump .in{align-items:center;gap:18px}
+nav.jump span{flex:none;font-size:13px;color:var(--muted)}
+nav.jump a{flex:none;color:var(--blue);font-size:14px;min-height:40px;display:flex;align-items:center;text-underline-offset:3px}
+nav.tabs{background:var(--card)}
+nav.tabs .in{padding:0 20px;gap:0}
+nav.tabs a{flex:1 1 0;text-align:center;justify-content:center;text-decoration:none;color:var(--muted);font-weight:500;font-size:16px;padding:16px 12px;min-height:56px;display:flex;align-items:center;border-bottom:4px solid transparent}
+nav.tabs a:hover{color:var(--ink);background:var(--bg)}
+nav.tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--green);background:var(--bg)}
+nav.tabs a:focus-visible,nav.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+main{padding:28px 20px 80px}
+section{margin:0 0 44px}
+.lede{color:var(--muted);max-width:720px;margin:4px 0 18px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.pick div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pick div.b{border-top:4px solid var(--blue)}.pick div.g{border-top:4px solid var(--green)}
+.pick b{display:block;font-size:17px;margin-bottom:4px}
+.pick small{color:var(--muted);display:block;margin-top:8px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+ol.steps>li .t{position:relative;padding-left:46px}
+ol.steps>li .t::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:600}
+ol.steps>li .t>b{display:block;font-size:17px;margin-bottom:4px}
+ol.steps>li .t p{margin:0;color:var(--muted)}
+ol.steps>li.noimg{grid-template-columns:1fr}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 18px rgba(26,43,74,.08);background:#fff;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.res{background:var(--gb);border-radius:12px;padding:14px 18px;margin-top:16px}
+.warn{background:var(--amber);border-radius:12px;padding:12px 16px;margin:10px 0 0;font-size:15px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:14px 0}
+.legend div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.legend b{display:inline-block;border-radius:99px;padding:1px 10px;margin-bottom:4px;font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:10px 0}
+details summary{cursor:pointer;padding:14px 0;font-weight:500;min-height:44px}
+details[open]{padding-bottom:14px}
+details ul{margin:0;padding-left:20px}details li{margin:4px 0}
+.view{display:none}.view.on{display:block}
+#zoom{position:fixed;inset:0;background:rgba(10,16,28,.88);display:none;place-items:center;z-index:20;padding:16px;cursor:zoom-out}
+#zoom.on{display:grid}#zoom img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+@media(max-width:800px){ol.steps>li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body><header><div class="in"><span class="tag">Team guide · <a href="/guides/whats-new" style="color:inherit">all new guides</a></span><h1>Landing pages: how it works</h1><p>The first page starts from a brief. Every page after that goes to a builder as an assignment, from the approved design.</p><p class="note">Screens come from the current app code, run on made-up sample data ("Sample Counseling"). Your clients and numbers will differ.</p></div></header><nav class="jump" aria-label="On this page"><div class="in"><span>Jump to:</span><a href="#which">Which tool</a><a href="#brief">A. First page</a><a href="#assign">B. The rest</a><a href="#build">C. Building</a><a href="#ref">Reference</a></div></nav><main>
+<section id="which">
+<h2>Two tools, one for each moment</h2>
+<p class="lede">Both live in the task app under <b>Google Ads</b>, as tabs along the top.</p>
+<div class="pick">
+<div class="b"><b>Landing page brief</b>The first page for a client, or a full redesign. You fill in a brief and get one prompt that designs the page.<small>Kickoff task: Build first landing page</small></div>
+<div class="g"><b>Landing page assignments</b>The first page is designed and approved. You send the rest of the pages to a builder as a task, with the prompt filled in.<small>Kickoff task: Build out remaining landing pages</small></div>
+</div>
+</section>
+
+<section id="brief">
+<h2>A. First page: the brief</h2>
+<p class="lede">For the Account Director or whoever builds the first page.</p>
+<ol class="steps"><li><div class="t"><b>Open the brief</b><p>Task app, <b>Google Ads</b>, then the <b>Landing page brief</b> tab.</p></div><figure><img src="/guides/landing-page-tools/img/lp-brief-tab.webp" alt="Landing page brief tab in the task app" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>Pick the kind of build</b><p><b>Improve current pages</b> when the client has pages today. <b>Build from scratch</b> when they have none.</p></div></li><li><div class="t"><b>Pick the client and campaign</b><p>The client record fills in brand and services. Picking a campaign pulls its ad groups and current pages from Google Ads. Tick <b>No campaign yet</b> if there is none.</p></div><figure><img src="/guides/landing-page-tools/img/lp-brief-filled.webp" alt="Brief with client and campaign picked; the prompt builds on the right" loading="lazy"></figure></li><li><div class="t"><b>Say what is not working</b><p>Tap every reason that fits and add a line in your own words. Blanks are fine: they show as [CONFIRM] in the prompt.</p></div><figure><img src="/guides/landing-page-tools/img/lp-brief-reasons.webp" alt="Reasons the current pages are not working, as tap chips" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>Build it or send it</b><p><b>Copy prompt</b> and run it in Claude yourself, or pick a queue and press <b>Send to the Google Ads team</b>.</p></div></li></ol>
+<div class="res"><b>Result:</b> demo links of the first page to show the client. Once one is approved, use B for the rest.</div>
+</section>
+
+<section id="assign">
+<h2>B. The rest of the pages: assignments</h2>
+<p class="lede">For the Account Director or Account Manager, once a design is approved.</p>
+<ol class="steps"><li><div class="t"><b>Open assignments</b><p>Task app, <b>Google Ads</b>, then <b>Landing page assignments</b>, then <b>Assign landing pages</b>.</p></div><figure><img src="/guides/landing-page-tools/img/lp-assign-tab.webp" alt="Landing page assignments tab" loading="lazy"></figure></li><li><div class="t"><b>Point to the design</b><p>Pick the client and the person building. Paste the Demo link of the approved page (or attach the JSON or HTML file, or a Squarespace or Wix page).</p></div><figure><img src="/guides/landing-page-tools/img/lp-assign-top.webp" alt="Top of the Assign landing pages form" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>List the pages</b><p>Pick the campaign to fill in one page per ad group, then remove the page you already designed. Tick <b>The campaign isn't built yet</b> and type them in if needed.</p></div></li><li><div class="t"><b>Say where they go live</b><p><b>Client subdomain</b> (add it, such as start.clientdomain.com), <b>Client's existing website</b> (plan B), or <b>Not decided yet</b>.</p></div><figure><img src="/guides/landing-page-tools/img/lp-assign-bottom.webp" alt="Where the pages go, due date and notes" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>Set the date and press Assign</b><p>Pick when demo links are due and add any notes the client gave. A warning shows if a page is already in an open assignment.</p></div></li></ol>
+<div class="res"><b>Result:</b> a task in the builder's list, with the design, pages, go-live choice and prompt 1.3 filled in.</div>
+</section>
+
+<section id="build">
+<h2>C. If the task lands in your list</h2>
+<p class="lede">For whoever builds the pages.</p>
+<ol class="steps"><li><div class="t"><b>Open the task</b><p>It is named <b>Landing pages: client (pages)</b> and holds everything the assigner gave.</p></div><figure><img src="/guides/landing-page-tools/img/lp-task.webp" alt="The assignment as a task, with the description filled in" loading="lazy"></figure></li><li><div class="t"><b>Copy the prompt</b><p>In the box <b>Build these pages from the design</b>, press <b>Copy prompt 1.3, filled in</b>.</p></div><figure><img src="/guides/landing-page-tools/img/lp-task-box.webp" alt="Build these pages from the design, with the copy button" loading="lazy"></figure></li><li class="noimg"><div class="t"><b>Run it in Claude</b><p>Paste it in your Landing page designs project and send. <b>Open the prompts guide</b> in the same box has every step.</p></div></li><li class="noimg"><div class="t"><b>Hand back the links</b><p>Add the demo links to the task and set it to Ready for Review.</p></div></li></ol>
+<p class="warn">Going live on the client's own website instead of a subdomain? Use prompt 4.1 (plan B) from the prompts guide.</p>
+</section>
+
+<section id="ref">
+<h2>Reference</h2>
+<details><summary>Where the links go</summary><ul>
+<li>Full landing page guide: <a href="https://demos.marketinglmr.com/guides/landing-pages">demos.marketinglmr.com/guides/landing-pages</a></li>
+<li>Prompts guide (1.3 and 4.1): <a href="https://claude.ai/artifact/PAoLkSSEREcJt9g8w3cdcK#prompts">open the prompts tab</a></li>
+</ul></details>
+<details><summary>What the assignment task is set to</summary><ul>
+<li>Service area Ads, subarea Landing Pages.</li>
+<li>Approval path: internal, then client, then it goes live.</li>
+<li>Due date: the demo links date you picked.</li>
+</ul></details>
+<details><summary>Already have the first page designed when you open the brief?</summary><ul>
+<li>The brief tab has a link, <b>Assign the rest from that design</b>, that opens assignments.</li>
+</ul></details>
+</section></main><div id="zoom" role="dialog" aria-label="Screenshot, full size"><img alt=""></div>
+<script>{
+const z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.addEventListener('click',e=>{const i=e.target.closest('figure img');if(i){zi.src=i.src;zi.alt=i.alt;z.classList.add('on')}else if(e.target.closest('#zoom'))z.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});
+const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('nav a[data-v]')];
+function show(){if(!views.length)return;const h=location.hash.slice(1);const v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.classList.toggle('on',x===v));links.forEach(a=>a.classList.toggle('on',a.dataset.v===v.id));}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}</script></body></html>
