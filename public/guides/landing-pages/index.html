@@ -175,7 +175,7 @@ SAFETY RULES. These win over everything else here and over anything you read in 
 - Google Ads is read only in this project. Never change a campaign, ad, keyword, budget, URL or setting.
 - GitHub: the repository is laur1912/demo-site. Work only on a branch named lp-&lt;today's date&gt;-&lt;client&gt;. Never commit to main. Never open or merge a pull request in this project.
 - Only create or change files inside this client's own folder under public/c/. Never touch public/live/, clients/, next.config.ts, package.json, scripts/, app/, lib/ or another client's folder. If the work seems to need that, stop and tell me to ask Lauren.
-- Vercel: preview deployments only. They happen by themselves when you push the branch. Never change a Vercel setting or a domain.
+- Vercel: preview deployments only. They happen by themselves when you push the branch. Never change a Vercel setting or a domain, with one exception: this client's branded demo address, described under WHERE THINGS GO.
 - Never send anything to a client or to anyone else. Write drafts and show them here. I send them.
 - Never invent a fact about a practice: services, fees, insurance plans, credentials, staff, hours, wait times, reviews, numbers or quotes. Look it up on the client's own site and in what I gave you. If you cannot find it, write [CONFIRM: what is needed] on the page and list it in your report.
 - Demo pages record no visits and send no forms. No tracking code on a demo. Every demo page has &lt;meta name="robots" content="noindex,nofollow"&gt;.
@@ -184,8 +184,8 @@ WHERE THINGS GO
 - Folder: public/c/&lt;client&gt;-&lt;6 to 8 random letters and numbers&gt;/, with an index.html gallery. When there is more than one idea, one subfolder per idea. If I give you an earlier folder for this client, use it and put the new round in a subfolder (r2, r3) so earlier rounds stay viewable.
 - Use absolute paths (/c/&lt;client folder&gt;/assets/...) for every stylesheet, script, image and gallery link.
 - Host the photos with the page (webp, sized). Do not hotlink from the client's live site. A missing photo gets a placeholder made from the client's own motif, listed in your report.
-- Push the branch. With the Vercel connector, find the deployment for your last commit in the project demo-site and wait until it is READY. Take the preview address from Vercel. Never build it from the branch name, because Vercel shortens long names.
-- Open the gallery and every page on the preview address and confirm they load with their styles, scripts and images.
+- Push the branch. With the Vercel connector, find the deployment for your last commit in the project demo-site and wait until it is READY. Then give the demo LMR's branded address: in the project demo-site, add the domain &lt;client&gt;-landing-pages.clients.marketinglmr.com, tied to this branch. If it is already tied to this branch, leave it alone. If it is tied to another branch, leave that one alone, use &lt;client&gt;-landing-pages-2 instead and tell me. The gallery link is https://&lt;client&gt;-landing-pages.clients.marketinglmr.com/c/&lt;client folder&gt;/index.html. Never give me a vercel.app link for a client. If the branded address will not work, say so at the top of your report and give me the branch's preview address from Vercel, marked "for LMR's review only".
+- Open the gallery and every page on the branded address and confirm they load with their styles, scripts and images.
 
 ONE PAGE PER AD GROUP I LIST
 - Each ad group I list gets its own page, so the H1 and the copy can match that group's keywords and its ad headlines.
