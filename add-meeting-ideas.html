@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add ideas and wins from the meeting prompt</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf6f0;--paper:#fff;--ink:#1a2b4a;--soft:#4a5a72;--line:#e8ddd8;--blue:#2f6f8f;--bluebg:#e8f5fa;--green:#2e6e3a;--greenbg:#eaf7f0;--mauve:#8c4d78;--amber:#8a5810;--amberbg:#fbf1df;--display:"Playfair Display",Georgia,serif;--body:Poppins,system-ui,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141b29;--paper:#1c2537;--ink:#eef1f6;--soft:#a9b4c6;--line:#2d3a52;--blue:#9ecbd9;--bluebg:#1d3443;--green:#7fc48b;--greenbg:#1b3324;--mauve:#d4a8c4;--amber:#e8b766;--amberbg:#3a2d17}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+header{border-bottom:2px solid var(--mauve);padding-bottom:14px;margin-bottom:24px}
+header p{color:var(--soft);font-size:14px;margin:6px 0 0}
+h1{font:700 clamp(26px,3.4vw,36px)/1.15 var(--display);margin:0}
+h2{font:600 19px/1.25 var(--display);margin:0 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+aside{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+ol,ul{margin:0;padding-left:20px}li{margin:5px 0}.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.g{background:var(--greenbg);border-color:transparent}.b{background:var(--bluebg);border-color:transparent}.a{background:var(--amberbg);border-color:transparent}
+.g h2{color:var(--green)}.b h2{color:var(--blue)}.a h2{color:var(--amber)}
+a{color:var(--blue);font-weight:500}code{font:13px var(--mono);overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14.5px var(--body);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:var(--paper)}
+button.ghost{background:transparent;color:var(--blue)}button:hover{box-shadow:0 4px 12px -6px var(--ink)}
+button:focus-visible,a:focus-visible,.full:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.6 var(--mono)}
+.block{background:var(--bluebg);border-radius:10px;padding:14px;margin-bottom:14px}
+.lbl{font-weight:600;font-size:13px;color:var(--soft);margin-bottom:6px}
+.full{max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px}
+textarea{display:none;width:100%;height:200px;margin-bottom:12px;font:16px var(--mono)}
+#status{font-size:14px;color:var(--green);font-weight:600;min-height:1.6em}
+@media print{.btns,#status{display:none}.cols{display:block}.card{margin-bottom:12px}.full{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<nav style="background:#1a2b4a;border-bottom:3px solid #8c4d78"><a href="/" style="display:inline-flex;align-items:center;min-height:46px;padding:0 max(4vw,16px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none">&larr; All prompts</a><a href="/after-90" style="display:inline-flex;align-items:center;min-height:46px;padding:0 8px;color:#bfe6d2;font:500 15px Poppins,system-ui,sans-serif;text-decoration:none">After 90 days</a></nav>
+<div class="wrap">
+<header><h1>Add ideas and wins from the meeting prompt</h1><p>Added Dec 29, 2026, for established clients after the first 90 days. Listed on <a href="/after-90">After the first 90 days</a>. New, so look closely at your first result.</p></header>
+<div class="cols">
+<aside><div class="card g"><h2>How to use it</h2><ol><li>After the ideas and wins meeting, paste the prompt and your notes into a new Claude chat with GitHub connected.</li><li>Claude adds each new idea and win to the library and opens a pull request.</li><li>Look at the preview link it sends, then merge it to put them live.</li></ol></div><div class="card"><h2>What comes back</h2><ul><li>Each idea written up in the library's format, with when to bring it up and a prompt link.</li><li>Wins written without client names, ready for the win library.</li><li>A pull request with a preview link.</li></ul></div><div class="card b"><h2>Connections</h2><ul><li><b>GitHub:</b> needed, to add them to the library.</li><li><b>Vercel:</b> optional, to check the preview.</li></ul></div><div class="card a"><h2>Good to know</h2><ul><li>The prompt library is public. Client names and private links stay out of it; they go in the win library.</li><li>If an idea needs a new prompt, Claude says so and drafts one.</li></ul></div></aside>
+<main class="card">
+<div class="bar"><h2 style="margin:0">The prompt</h2><div class="btns"><button id="all">Copy full prompt</button><button id="blk" class="ghost">Copy fill-in block only</button></div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<textarea id="fb" aria-label="Prompt text to copy by hand" readonly></textarea>
+<div class="block"><div class="lbl">Fill this in first</div><pre id="block"></pre></div>
+<div class="full" tabindex="0" role="region" aria-label="Full prompt text"><div class="lbl">Full prompt</div><pre id="full"></pre></div>
+</main>
+</div></div>
+<script>
+{
+const PROMPT="```\nMEETING DATE (required): <for example Jan 14, 2027>\nNOTES (required): <paste your notes, a transcript, or the doc link>\nWHO BROUGHT WHAT: <first names, if you want them credited>\n```\n\nAdd the new ideas and wins from LMR's twice-monthly ideas and wins meeting to the team prompt library.\n\nThe library lives in the GitHub repo laur1912/demo-site, branch claude/prompt-library-site. The ideas are in the file ideas.json, in the \"ideas\" list. Meeting wins go in the \"wins\" list in the same file. Read the file first and match the format of the entries already there.\n\n## How this works\n\n1. From NOTES, pull out each new idea (something to bring to an established client) and each win (a result worth repeating).\n2. For each idea, write: group (one of the groups already in the file), the idea in a few words, when to bring it up, and which prompt does the work (a link to a page on the library, or \"Prompt to write\"). Set \"source\" to \"meeting\" and \"date\" to MEETING DATE. Credit WHO BROUGHT WHAT if given.\n3. For each win, write: the channel, what was going wrong, the move that helped, and the takeaway, with no client name, city or link. Set \"date\" to MEETING DATE.\n4. Skip anything already in the file.\n5. Make a new branch off claude/prompt-library-site, commit the change to ideas.json, and open a pull request into claude/prompt-library-site. Never push to claude/prompt-library-site directly.\n\n## Rules\n\n- The library is public: no client names, no private links, no internal numbers such as revenue or client counts.\n- Follow LMR's copy rules: no em dashes, no \"actually\", no \"quietly\", no \"not X, it's Y\", no \"here's what\", no \"so often\".\n\n## What to send back\n\n1. A table of what you added.\n2. The pull request link and its preview link.\n3. Anything from the notes you left out, and why.\n4. Ideas that need a new prompt, with a first draft of each.\n\nFor the full win write-up with client names and numbers, also give me a version for the team win library (marketinglmr.com/win-library), which is private.";
+const BLOCK="MEETING DATE (required): <for example Jan 14, 2027>\nNOTES (required): <paste your notes, a transcript, or the doc link>\nWHO BROUGHT WHAT: <first names, if you want them credited>";
+const $=i=>document.getElementById(i),st=$('status'),fb=$('fb');
+const copy=(text,label)=>{
+ const ok=()=>{fb.style.display='none';st.textContent=label+' copied.';setTimeout(()=>st.textContent='',2500)};
+ const no=()=>{fb.style.display='block';fb.value=text;fb.focus();fb.select();st.textContent='Copy was blocked here. The text is selected below, press Ctrl or Cmd + C.'};
+ try{navigator.clipboard.writeText(text).then(ok,no)}catch(e){no()}
+};
+$('block').textContent=BLOCK;$('full').textContent=PROMPT;
+$('all').onclick=()=>copy(PROMPT,'Full prompt');
+$('blk').onclick=()=>copy(BLOCK,'Fill-in block');
+}
+</script>
+</body>
+</html>

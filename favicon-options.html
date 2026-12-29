@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon options: LMR prompt library</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf6f0,#141b29);--paper:light-dark(#fff,#1c2537);--ink:light-dark(#1a2b4a,#eef1f6);--soft:light-dark(#4a5a72,#a9b4c6);--line:light-dark(#e8ddd8,#2d3a52);--blue:light-dark(#2f6f8f,#9ecbd9);--bluebg:light-dark(#dcedf5,#1d3443);--mid:light-dark(#a9cfdf,#3a6880);--green:light-dark(#2e6e3a,#7fc48b);--greenbg:light-dark(#e2f1e6,#1b3324);--mauve:light-dark(#8c4d78,#d4a8c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:#1a2b4a;color:#fff;padding-block:clamp(24px,3.4vw,42px);border-bottom:4px solid #8c4d78}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08}
+header ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;padding:0;font-size:18px;font-weight:500}
+header li{display:flex;align-items:center;gap:10px}
+header b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fdf6f0;color:#1a2b4a}
+.tools{display:flex;flex-wrap:wrap;gap:12px;padding-block:22px 0}
+input{flex:1 1 260px;min-height:46px;font:16px Poppins,sans-serif;padding:8px 16px;border:1px solid var(--soft);border-radius:10px;background:var(--paper);color:var(--ink)}
+.seg{display:flex;gap:6px}
+button{min-height:46px;font:500 16px Poppins,sans-serif;padding:8px 18px;border-radius:10px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+#n:empty{display:none}#n{margin:14px 0 0;color:var(--soft)}
+h2{font-size:28px;line-height:1.2;color:var(--green);margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+h3{font-size:25px;line-height:1.15}
+.why{margin:4px 0 0;color:var(--soft);font-size:16px}
+.get{background:var(--greenbg);border-radius:12px;padding:14px 16px}
+.get b,dt{display:block;font-weight:600;color:var(--green);font-size:15px}
+.get p{margin:2px 0 6px;font-size:19px;line-height:1.35;font-weight:600}
+ul{list-style:none;margin:0;padding:0}ul li{padding-left:26px;position:relative;margin-top:4px}
+ul li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:600}
+dd a{color:var(--blue)}dl{margin:0;display:grid;gap:10px}dd{margin:0}dt{color:var(--blue)}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none}
+.go:hover{text-decoration:underline}
+.hold{margin:0;color:var(--mauve);font-weight:600}
+.end{margin:40px 0 52px;background:var(--bluebg);border-radius:14px;padding:20px 22px}.end h2{margin:0 0 6px;color:var(--ink);font-size:24px}.end li{margin-top:8px}.end a{color:var(--blue)}
+@media print{.tools{display:none}article{break-inside:avoid}}
+.end li{overflow-wrap:anywhere}
+nav.top{background:#1a2b4a;border-bottom:3px solid #8c4d78}nav.top a{display:inline-flex;align-items:center;min-height:46px;padding:0 max(2vw,12px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none}nav.top a.on{color:#bfe6d2}
+header p.lede{max-width:760px;margin:12px 0 0;color:#dfe7f2;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:600;background:var(--greenbg);color:var(--green);margin-right:6px}
+.tag.rem{background:var(--bluebg);color:var(--blue)}.tag.meet{background:light-dark(#f4e8f0,#3a2434);color:var(--mauve)}
+.idea{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.idea h3{font-size:21px;line-height:1.2}.idea p{margin:0}.idea .when{color:var(--soft);font-size:15.5px}
+.idea .pr a{color:var(--blue);font-weight:600}.idea .pr{font-size:15.5px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.keep{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;margin:0;padding:0}
+.keep li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;margin:0}
+.keep li::before{left:14px;top:12px}.keep small{display:block;color:var(--soft);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bluebg);font-size:15px;color:var(--soft)}
+.sub{color:var(--soft);margin:-6px 0 16px;max-width:780px}.sub a,.end a{color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none;margin-top:6px}
+.cta:hover{text-decoration:underline}
+pre.tpl{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.6 Poppins,sans-serif;margin:0}
+.play{background:var(--paper);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px}.play p{margin:4px 0 0}.play a{color:var(--blue)}
+</style></head><body>
+<nav class="top"><div class="in"><a href="/">All prompts</a><a href="/after-90">After 90 days</a><a href="/ideas-and-wins">Ideas and wins</a></div></nav>
+<header><div class="in"><h1>Favicon options</h1><p class="lede">Three tab icons in LMR colors, shown large, at tab size (32) and at the smallest size (16).</p></div></header>
+<main class="in"><section><h2>New: three book ideas in LMR colors</h2><p style="color:var(--soft);margin:-6px 0 16px">D is on this preview now, so you can see it in the browser tab.</p><div style="display:grid;gap:18px"><figure style="margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="/favicon-options/d-explainer.png" alt="D. Open book" style="width:100%;height:auto;display:block" width="1200" height="675"></figure><figure style="margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="/favicon-options/e-explainer.png" alt="E. Book with a bookmark" style="width:100%;height:auto;display:block" width="1200" height="675"></figure><figure style="margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="/favicon-options/f-explainer.png" alt="F. Book with a spark" style="width:100%;height:auto;display:block" width="1200" height="675"></figure></div></section><details style="margin-top:24px"><summary style="cursor:pointer;font-weight:600;min-height:44px">Earlier options A, B and C</summary><section><h2>Earlier options</h2><div class="grid sm"><div class="idea"><h3>A. lmr in a navy tile</h3><p style="display:flex;gap:18px;align-items:end;flex-wrap:wrap"><img src="/favicon-options/a-512.png" width="120" height="120" alt=""><img src="/favicon-options/a-32.png" width="32" height="32" alt=""><img src="/favicon-options/a-16.png" width="16" height="16" alt=""></p><p class="when">Matches the LMR name, with a green underline. Busy at the smallest size.</p></div><div class="idea"><h3>B. P with a cursor </h3><p style="display:flex;gap:18px;align-items:end;flex-wrap:wrap"><img src="/favicon-options/b-512.png" width="120" height="120" alt=""><img src="/favicon-options/b-32.png" width="32" height="32" alt=""><img src="/favicon-options/b-16.png" width="16" height="16" alt=""></p><p class="when">P for prompts, plus a green cursor bar. Reads best at 16 pixels.</p></div><div class="idea"><h3>C. Open book</h3><p style="display:flex;gap:18px;align-items:end;flex-wrap:wrap"><img src="/favicon-options/c-512.png" width="120" height="120" alt=""><img src="/favicon-options/c-32.png" width="32" height="32" alt=""><img src="/favicon-options/c-16.png" width="16" height="16" alt=""></p><p class="when">A library, in blue and green with a mauve dot. Softer, and different from the LMR site icon.</p></div></div></section></details></main>
+<script>{
+const $=i=>document.getElementById(i),m=(a,f)=>a.map(f).join(''),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>fetch('/ideas.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const fmt=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const ideaCard=i=>`<div class="idea"><div>${i.source==='meeting'?`<span class="tag meet">From the ${e(fmt(i.date))} meeting${i.by?', '+e(i.by):''}</span>`:i.tag==='new'?'<span class="tag">New idea</span>':i.tag==='reminder'?'<span class="tag rem">Reminder</span>':''}</div><h3>${e(i.idea)}</h3><p class="when"><b>Bring it up when:</b> ${e(i.when)}</p><p class="pr"><b>Prompt:</b> ${i.prompts&&i.prompts.length?i.prompts.map(p=>`<a href="${e(p.href)}">${e(p.label)}</a>`).join(' then '):e(i.note||'Prompt to write')}</p></div>`;
+
+}</script></body></html>

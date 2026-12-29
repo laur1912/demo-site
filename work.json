@@ -1,0 +1,304 @@
+{
+ "_how_to_edit": "Draft for the AD meeting. 'ad' true means it goes to the account director. 'who' is the suggested owner. Things the apps already do are in 'automated' and stay off the main list.",
+ "services": [
+  {
+   "name": "Every client",
+   "key": "acct",
+   "tasks": [
+    {
+     "task": "Bring one fresh idea",
+     "often": "Monthly",
+     "who": "AD",
+     "ad": true,
+     "note": "Use the Fresh ideas tab. Out of the ordinary, even when things are going well."
+    },
+    {
+     "task": "Show AI visibility in the meeting",
+     "often": "Each check-in",
+     "who": "AD",
+     "ad": true,
+     "note": "For clients with AI visibility. Nothing alerts yet when it is skipped."
+    },
+    {
+     "task": "Quote a turnaround and log it as a promise",
+     "often": "When a client asks",
+     "who": "AD",
+     "ad": true,
+     "note": "Once logged, the app checks the promise on its own."
+    },
+    {
+     "task": "Results review deck",
+     "often": "Quarterly, when there is a decision",
+     "who": "AD",
+     "ad": true,
+     "note": ""
+    },
+    {
+     "task": "Flag a client to Lauren and Tori",
+     "often": "When something feels off",
+     "who": "AD",
+     "ad": true,
+     "note": "Optional. The answers save on the client profile."
+    }
+   ]
+  },
+  {
+   "name": "SEO and blogs",
+   "key": "seo",
+   "tasks": [
+    {
+     "task": "Pick next month's blog topics and get the client's OK",
+     "often": "Monthly",
+     "who": "AD",
+     "ad": true,
+     "note": ""
+    },
+    {
+     "task": "Assign the blogs to the copywriter",
+     "often": "Monthly",
+     "who": "AD",
+     "ad": true,
+     "note": ""
+    },
+    {
+     "task": "Write the blogs in the plan",
+     "often": "Monthly",
+     "who": "Copywriter",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Post and optimize the blogs",
+     "often": "Monthly",
+     "who": "AM or AAM",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Page updates from the SEO page plan",
+     "often": "Monthly",
+     "who": "SEO team",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Google Business Profile post and review replies",
+     "often": "Monthly",
+     "who": "SEO team",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Refresh the SEO audit and walk the client through it",
+     "often": "Every 6 months",
+     "who": "SEO team runs it, AD presents",
+     "ad": true,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Google Ads",
+   "key": "gads",
+   "tasks": [
+    {
+     "task": "Talk through ad results and budget with the client",
+     "often": "Monthly",
+     "who": "AD",
+     "ad": true,
+     "note": ""
+    },
+    {
+     "task": "Review landing page results, refresh or test one",
+     "often": "Monthly",
+     "who": "AD",
+     "ad": true,
+     "note": "Landing pages are the AD's part of Google Ads."
+    },
+    {
+     "task": "Check spend pacing against the plan",
+     "often": "Monthly",
+     "who": "Google Ads team",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Refresh ad copy and assets",
+     "often": "Quarterly",
+     "who": "Google Ads team",
+     "ad": false,
+     "note": "The light check does not cover ads, assets or bids."
+    }
+   ]
+  },
+  {
+   "name": "Meta ads",
+   "key": "meta",
+   "tasks": [
+    {
+     "task": "Check spend, leads and cost per lead",
+     "often": "Weekly",
+     "who": "Ads team",
+     "ad": false,
+     "note": "The dashboard has no Meta flags yet."
+    },
+    {
+     "task": "Refresh creatives",
+     "often": "Monthly",
+     "who": "Social team makes, AD approves",
+     "ad": true,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Social",
+   "key": "social",
+   "tasks": [
+    {
+     "task": "Build the month's batch",
+     "often": "Monthly",
+     "who": "Social team",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Internal review of the batch",
+     "often": "Monthly",
+     "who": "Social lead",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Send the batch to the client and collect revisions in one place",
+     "often": "Monthly",
+     "who": "AD",
+     "ad": true,
+     "note": ""
+    },
+    {
+     "task": "Schedule the batch",
+     "often": "Monthly",
+     "who": "Social team",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Comments and DMs",
+     "often": "Weekly",
+     "who": "AM",
+     "ad": false,
+     "note": "A recurring task exists for a few clients only."
+    },
+    {
+     "task": "Look at last month's best posts before the next batch",
+     "often": "Monthly",
+     "who": "Social team",
+     "ad": false,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Newsletters",
+   "key": "news",
+   "tasks": [
+    {
+     "task": "Pick the topic and get the client's OK",
+     "often": "Monthly",
+     "who": "AD",
+     "ad": true,
+     "note": ""
+    },
+    {
+     "task": "Write and design the newsletter",
+     "often": "Monthly",
+     "who": "Copywriter or AM",
+     "ad": false,
+     "note": ""
+    },
+    {
+     "task": "Send it and note the open rate",
+     "often": "Monthly",
+     "who": "AM",
+     "ad": false,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Website",
+   "key": "web",
+   "tasks": [
+    {
+     "task": "Client edit requests, within the turnaround",
+     "often": "When a client asks",
+     "who": "AM",
+     "ad": false,
+     "note": "The AD takes the ask and quotes the time."
+    },
+    {
+     "task": "Test the forms and tracking",
+     "often": "Monthly",
+     "who": "AM",
+     "ad": false,
+     "note": "The monthly maintenance checklist covers updates and backups, not forms."
+    }
+   ]
+  }
+ ],
+ "automated": [
+  {
+   "name": "Check-in reminder",
+   "what": "A task when a client has had no check-in in 14 or 30 days"
+  },
+  {
+   "name": "This week in (first 90 days)",
+   "what": "A weekly task for the AD during onboarding"
+  },
+  {
+   "name": "Google Ads light check",
+   "what": "Every Monday: search terms, negatives, click-through rate, cost per lead, conversion rate"
+  },
+  {
+   "name": "Google Ads flags",
+   "what": "No paid leads in 10 days, cost per lead rising, a campaign over its goal, spend stopped"
+  },
+  {
+   "name": "Google Ads work queue and re-audit follow-ups",
+   "what": "Tasks for the Google Ads team after audits and light checks"
+  },
+  {
+   "name": "Weekly Google Ads update to ADs",
+   "what": "Recurring Friday task for the Google Ads team"
+  },
+  {
+   "name": "Social runway flag",
+   "what": "Posts scheduled only through a near date"
+  },
+  {
+   "name": "SEO keyword flags",
+   "what": "Keyword data getting old, and keywords climbing on a page"
+  },
+  {
+   "name": "Promises and late client tasks",
+   "what": "Promise checks, and client tasks over a week late"
+  },
+  {
+   "name": "6-month account review",
+   "what": "A flag at six months with LMR"
+  },
+  {
+   "name": "Hours budget",
+   "what": "A flag when a client goes over their monthly hours"
+  },
+  {
+   "name": "Monthly website maintenance",
+   "what": "A checklist task that makes itself each month"
+  },
+  {
+   "name": "Day 30, 60 and 90 updates",
+   "what": "Client update emails for approval"
+  }
+ ]
+}
