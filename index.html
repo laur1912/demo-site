@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMR prompt library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf6f0,#141b29);--paper:light-dark(#fff,#1c2537);--ink:light-dark(#1a2b4a,#eef1f6);--soft:light-dark(#4a5a72,#a9b4c6);--line:light-dark(#e8ddd8,#2d3a52);--blue:light-dark(#2f6f8f,#9ecbd9);--bluebg:light-dark(#dcedf5,#1d3443);--mid:light-dark(#a9cfdf,#3a6880);--green:light-dark(#2e6e3a,#7fc48b);--greenbg:light-dark(#e2f1e6,#1b3324);--mauve:light-dark(#8c4d78,#d4a8c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:#1a2b4a;color:#fff;padding-block:clamp(24px,3.4vw,42px);border-bottom:4px solid #8c4d78}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08}
+header ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;padding:0;font-size:18px;font-weight:500}
+header li{display:flex;align-items:center;gap:10px}
+header b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fdf6f0;color:#1a2b4a}
+.tools{display:flex;flex-wrap:wrap;gap:12px;padding-block:22px 0}
+input{flex:1 1 260px;min-height:46px;font:16px Poppins,sans-serif;padding:8px 16px;border:1px solid var(--soft);border-radius:10px;background:var(--paper);color:var(--ink)}
+.seg{display:flex;gap:6px}
+button{min-height:46px;font:500 16px Poppins,sans-serif;padding:8px 18px;border-radius:10px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+#n:empty{display:none}#n{margin:14px 0 0;color:var(--soft)}
+h2{font-size:28px;line-height:1.2;color:var(--green);margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+h3{font-size:25px;line-height:1.15}
+.why{margin:4px 0 0;color:var(--soft);font-size:16px}
+.get{background:var(--greenbg);border-radius:12px;padding:14px 16px}
+.get b,dt{display:block;font-weight:600;color:var(--green);font-size:15px}
+.get p{margin:2px 0 6px;font-size:19px;line-height:1.35;font-weight:600}
+ul{list-style:none;margin:0;padding:0}ul li{padding-left:26px;position:relative;margin-top:4px}
+ul li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:600}
+dd a{color:var(--blue)}dl{margin:0;display:grid;gap:10px}dd{margin:0}dt{color:var(--blue)}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none}
+.go:hover{text-decoration:underline}
+.hold{margin:0;color:var(--mauve);font-weight:600}
+.end{margin:40px 0 52px;background:var(--bluebg);border-radius:14px;padding:20px 22px}.end h2{margin:0 0 6px;color:var(--ink);font-size:24px}.end li{margin-top:8px}.end a{color:var(--blue)}
+@media print{.tools{display:none}article{break-inside:avoid}}
+.end li{overflow-wrap:anywhere}</style></head><body>
+<header><div class="in"><h1>LMR prompt library</h1><ol><li><b>1</b>Pick what you want to make</li><li><b>2</b>Paste the prompt into a new Claude chat</li><li><b>3</b>Fill in the top and send</li></ol></div></header>
+<main class="in">
+<div class="tools"><input id="q" type="search" placeholder="Search, such as week 6 or mood board" aria-label="Search prompts"><div class="seg" role="group" aria-label="Group by"><button id="bs" aria-pressed="true">By service</button><button id="bw" aria-pressed="false">By week</button></div></div>
+<p id="n" role="status"></p><div id="t"></div>
+<section class="end"><h2>Before you send anything to a client</h2><ul><li>Go through the review list at the end of Claude’s reply. A person always checks first.</li><li>Client links look like this: client-deliverable.clients.marketinglmr.com/code. Never send a client a link that ends in vercel.app.</li><li>Most of these prompts are new, so look closely at your first result.</li><li>Turn on Vercel, GitHub, Supabase, Google Drive and Google Sheets in Claude. Each prompt page says which ones it needs.</li></ul></section>
+</main>
+<script>{
+const P={"1UgSAyKUDeH7tFY44xX93g":"/page-merge-plan","JaNeeppZKjENaCmyyzkZQ5":"/seo-roadmap","DYMQukwmva9P4T7iTsn4mp":"/google-business-profile-audit","Qjgmm4jXEPxgYMCovng2q6":"/aeo-grid","H43WJSo3jPksbJ8Xhi7mVL":"/seo-progress","5bFjnK6wEuWhxRxNv2HAts":"/google-ads-audit","AccQxCq583geSaNLgXoMrY":"/demo-landing-page","2p9xwLembVdmMtVYj4BVK2":"/mood-board","WS4KwBhD2VGQtPiAsPDQ8X":"/website-key-pages","NHtA3mBfDhEqTdBwazvaD7":"/brand-kit","UnhpWEWaxZ4bpQhCsbYNYG":"/remaining-website-pages","4DcN54AdXhyDA8AXDAh9ub":"/social-strategy","85LKmqsBehbK577Kntit2E":"/newsletter-design"},U=i=>P[i]||'https://claude.ai/artifact/'+i,S=['SEO and Google','Google Ads','Website and brand','Social and email'],W=['Week 1','Week 2','After the key pages are approved','Weeks 6 and 12'];
+const m=(a,f)=>a.map(f).join('');
+// name, link, service, week, why, client gets, bullets, you also get, bring, who and when, note, extra search words, label if not the client
+const D=[
+['Page merge plan','1UgSAyKUDeH7tFY44xX93g',0,0,'Pages on the same site can compete for the same keywords.','A plan for which pages to combine',['Which pages compete','Which page wins, and why','The steps for going live'],'A short report with the questions you need to decide.','The SEO audit as a Google Sheet, and the landing pages that can’t change.','SEO team, after the SEO audit and before the SEO roadmap','','cannibalization consolidate redirect 301 duplicate','You get, in your SEO sheet'],
+['SEO roadmap','JaNeeppZKjENaCmyyzkZQ5',0,0,'Clients couldn’t follow the audit spreadsheet.','A simple map of what’s changing on their site',['Pages we’re updating','Pages we’re combining','Pages we’re adding or leaving alone'],'What to say in the meeting.','The finished SEO audit sheet and what you want to stress.','Account director, week 1 to 2','','audit reveal'],
+['Google Business Profile audit','DYMQukwmva9P4T7iTsn4mp',0,0,'Nobody was checking the profile itself.','A scorecard for their Google profile',['What’s good, missing or needs work','The fixes that matter most','What we need from them'],'A to-do list the SEO team can paste from.','The profile link and screenshots of it.','Account director, week 1 to 2','','gbp maps'],
+['AEO grid and blog topics','Qjgmm4jXEPxgYMCovng2q6',0,1,'Clients needed an easy way to approve blog topics.','Blog topics they can approve with a click',['Who we’re writing for','The questions those people ask','Approve, Change or Skip on each topic'],'A second prompt that brings back their answers.','The SEO audit sheet and who they most want to reach.','Account director, week 2 to 3','','answer engine optimization'],
+['SEO progress and roadmap','H43WJSo3jPksbJ8Xhi7mVL',0,3,'We promise 6 and 12 week SEO check-ins, and had no template.','A page showing what’s working and what’s next',['Week 6: what we did, what moved, what’s next','Week 12: a short recap, then the plan for the next 6 to 12 months'],'A list of next steps with who should do each.','The first SEO audit, the latest data and what you’ve noticed.','Account director, weeks 6 and 12','','review checkin check-in week 6 week 12'],
+['Ad group plan','MNJNDPBZveqsTdSzJPA6Ed',1,0,'It uses LMR’s own results to choose the right ads.','A plan for which ads to run',['Which ad groups to start with','What each lead should cost, from LMR’s data','What to save for later or skip'],'Questions sorted for you and for the client.','Their website, monthly budget and what you know about them.','Account director, before the forecast and the demo landing page','','portfolio data benchmarks cost per lead keywords'],
+['Google Ads audit findings','5bFjnK6wEuWhxRxNv2HAts',1,0,'The old audit doc was too long for a meeting.','About five clear points instead of a long doc',['Where money is being wasted','What’s working','What we’ll change'],'A talk track, about a minute for each point.','The finished ads audit and what was decided.','Account director or Google Ads team, week 1','','takeover'],
+['Google Ads forecast','B1LUik4mg1AU6Ezf7Hrhak',1,1,'Clients worry when the first months of ads are slow.','A chart of their first six months of Google Ads',['Expected leads each month','Expected cost for each lead','A place to approve the budget and goal'],'A check of the goal against LMR’s own results, plus a second prompt that brings back their approval.',`The monthly budget and a finished ad group plan. No plan yet? <a href="${U('MNJNDPBZveqsTdSzJPA6Ed')}">Make one first</a>.`,'Account director, week 2','','budget ramp not meta'],
+['Demo landing page','AccQxCq583geSaNLgXoMrY',2,0,'This is where the client’s look gets worked out.','Two or three landing pages to choose from',['Real pages they can click through','All on one link','Why we built each one that way'],'A design direction to approve first, then a design rules file to reuse.','The ad group it’s for, what you picture and your design rules.','Account director, week 1','','first landing page lp ads design rules divi'],
+['Mood board','2p9xwLembVdmMtVYj4BVK2',2,0,'Your design ideas deserve a polished link.','Two or three design directions, side by side',['Colors, fonts and images for each','Why each one fits them','A place to say what they like'],'A second prompt that brings back their reactions.','Your own ideas for each direction. Claude won’t make them up.','Designer or account director, week 1 to 2','','design reveal'],
+['Website key pages','WS4KwBhD2VGQtPiAsPDQ8X',2,1,'The main pages set the style for the whole site.','Four website pages they can click through',['About','Team','First service page','Contact'],'The Google title and description for every page.','The approved homepage, SEO sheet and brand persona.','Account director or designer, week 2','','demo site'],
+['Brand kit','NHtA3mBfDhEqTdBwazvaD7',2,1,'Clients need one place to find their brand.','One link with their whole brand on it',['Logo and how to use it','Colors with codes to copy','Fonts, voice and real examples'],'Five points for the reveal meeting.','Final logo files, colors, fonts and brand persona.','Designer or account director, week 2 to 3','','reveal'],
+['Remaining website pages','UnhpWEWaxZ4bpQhCsbYNYG',2,2,'It finishes the site fast, in the style they approved.','The rest of their website, ready to click through',['Matches the approved pages','Built about five pages at a time'],'A list of what’s done and what’s left.','The approved key pages, SEO sheet and brand persona.','Account director or account manager, after the key pages','','demo site'],
+['Social content strategy','4DcN54AdXhyDA8AXDAh9ub',3,0,'It repeats a strategy page that worked well.','A full plan for their social media',['How their social looks today','What to post, with a sample month','How to sound, and what to avoid'],'New bio options, plus a private copy with your review notes.','Recent posts, their monthly package and your own ideas.','Account director or social lead, week 1 to 2','','instagram facebook audit'],
+['Newsletter header and footer','85LKmqsBehbK577Kntit2E',3,1,'Canva images can blur or get blocked in email.','Two or three newsletter designs to pick from',['Each shown in a sample newsletter','On a computer and a phone','In light and dark mode'],'The code, and steps to add it to their email tool.','The look you want and which email tool they use.','Account manager or designer, week 2','','hubspot email']];
+const $=i=>document.getElementById(i);let by=2;
+const card=d=>`<article><div class="b"><div><h3>${d[0]}</h3><p class="why">${d[4]}</p></div>${d[10]?`<p class="hold">${d[10]}</p>`:''}<div class="get"><b>${d[12]||'Your client gets'}</b><p>${d[5]}</p><ul>${m(d[6],x=>`<li>${x}</li>`)}</ul></div><dl><div><dt>You also get</dt><dd>${d[7]}</dd></div><div><dt>You bring</dt><dd>${d[8]}</dd></div><div><dt>Who and when</dt><dd>${d[9]}</dd></div></dl><a class="go" href="${U(d[1])}" aria-label="Open ${d[0]}">Open the prompt</a></div></article>`;
+const draw=()=>{const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),hit=D.filter(d=>{const s=[...d,S[d[2]],W[d[3]]].join(' ').replace(/<[^>]+>/g,' ').toLowerCase();return w.every(x=>s.includes(x))});
+$('t').innerHTML=(by===2?S:W).map((g,i)=>{const h=hit.filter(d=>d[by]===i);return h.length?`<h2>${g}</h2><div class="grid">${m(h,card)}</div>`:''}).join('');
+$('n').textContent=w.length?(hit.length?`${hit.length} of ${D.length} shown`:'Nothing matches. Try a shorter word.'):''};
+const set=b=>{by=b;$('bs').setAttribute('aria-pressed',b===2);$('bw').setAttribute('aria-pressed',b===3);draw()};
+$('bs').addEventListener('click',()=>set(2));$('bw').addEventListener('click',()=>set(3));$('q').addEventListener('input',draw);draw();
+}</script></body></html>
