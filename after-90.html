@@ -41,52 +41,113 @@ dd a{color:var(--blue)}dl{margin:0;display:grid;gap:10px}dd{margin:0}dt{color:va
 .end{margin:40px 0 52px;background:var(--bluebg);border-radius:14px;padding:20px 22px}.end h2{margin:0 0 6px;color:var(--ink);font-size:24px}.end li{margin-top:8px}.end a{color:var(--blue)}
 @media print{.tools{display:none}article{break-inside:avoid}}
 .end li{overflow-wrap:anywhere}
-nav.top{background:#1a2b4a;border-bottom:3px solid #8c4d78}nav.top a{display:inline-flex;align-items:center;min-height:46px;padding:0 max(2vw,12px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none}nav.top a.on{color:#bfe6d2}
-header p.lede{max-width:760px;margin:12px 0 0;color:#dfe7f2;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
-.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:600;background:var(--greenbg);color:var(--green);margin-right:6px}
+nav.top{background:#1a2b4a}nav.top a{display:inline-flex;align-items:center;min-height:46px;padding:0 max(2vw,12px);color:#fff;font:600 15px Poppins,system-ui,sans-serif;text-decoration:none}nav.top a.on{color:#bfe6d2}
+header{padding-block:22px 26px}header p{margin:8px 0 0;color:#dfe7f2;max-width:720px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .in{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 16px;color:var(--soft);font-weight:600;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-selected=true]{color:var(--ink);border-color:var(--green)}
+.tabs small{font-weight:500;background:var(--bluebg);color:var(--blue);border-radius:999px;padding:0 8px;font-size:13px}
+section[hidden]{display:none}
+main{padding-block:24px 60px}
+.intro{color:var(--soft);max-width:760px;margin:0 0 18px}
+.wk{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
+@media(max-width:820px){.wk{grid-template-columns:1fr}}
+.svc{position:sticky;top:70px;display:flex;flex-direction:column;gap:4px}
+@media(max-width:820px){.svc{position:static;flex-direction:row;flex-wrap:wrap}}
+.svc button{display:flex;justify-content:space-between;gap:8px;text-align:left;min-height:42px;border:0;border-radius:10px;padding:6px 12px;color:var(--ink);font-size:15.5px}
+.svc button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+.svc button span{opacity:.75}
+.opt{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--greenbg);font-size:15px;cursor:pointer}
+.opt input{flex:none;width:20px;height:20px;min-height:0;accent-color:#2e6e3a}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.card h3{font-size:22px;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3 small{font:500 14px Poppins,sans-serif;color:var(--soft)}
+.row{display:grid;grid-template-columns:1fr 150px 170px 92px;gap:12px;padding:11px 18px;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}.row.hd{background:var(--bluebg);font-size:13.5px;font-weight:600;color:var(--soft);padding-block:7px}
+.row .t b{font-weight:600}.row .t small{display:block;color:var(--soft);font-size:14px}
+.pill{display:inline-block;font-size:13.5px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--bluebg);color:var(--blue)}
+.ad{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--greenbg);color:var(--green)}
+.no{color:var(--soft);font-size:14px}
+@media(max-width:820px){.row{grid-template-columns:1fr auto}.row.hd{display:none}.row .who{grid-column:1}.row .often{grid-row:1;grid-column:2}}
+details.auto{background:var(--paper);border:1px dashed var(--mid);border-radius:14px;padding:4px 18px}
+details.auto summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+details.auto ul li{margin:6px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar input{flex:1 1 240px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px;padding:4px 14px;font-size:15px}
+.il{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.il h4{margin:0;padding:10px 18px;background:var(--bluebg);font:600 14px Poppins,sans-serif;color:var(--blue);letter-spacing:.02em}
+.il details{border-top:1px solid var(--line)}
+.il summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px;cursor:pointer;list-style:none}
+.il summary::-webkit-details-marker{display:none}
+.il summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--blue)}.il details[open] summary::after{content:"\2212"}
+.il summary b{font-weight:600}
+.il .body{padding:0 18px 14px 18px;display:grid;gap:6px;color:var(--ink)}.il .body p{margin:0}.il .body .k{color:var(--soft)}
+.tag{flex:none;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--greenbg);color:var(--green)}
 .tag.rem{background:var(--bluebg);color:var(--blue)}.tag.meet{background:light-dark(#f4e8f0,#3a2434);color:var(--mauve)}
-.idea{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-.idea h3{font-size:21px;line-height:1.2}.idea p{margin:0}.idea .when{color:var(--soft);font-size:15.5px}
-.idea .pr a{color:var(--blue);font-weight:600}.idea .pr{font-size:15.5px}
-.grid.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.keep{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;margin:0;padding:0}
-.keep li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;margin:0}
-.keep li::before{left:14px;top:12px}.keep small{display:block;color:var(--soft);font-size:14px}
-table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bluebg);font-size:15px;color:var(--soft)}
-.sub{color:var(--soft);margin:-6px 0 16px;max-width:780px}.sub a,.end a{color:var(--blue)}
-.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none;margin-top:6px}
-.cta:hover{text-decoration:underline}
-pre.tpl{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.6 Poppins,sans-serif;margin:0}
-.play{background:var(--paper);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px}.play p{margin:4px 0 0}.play a{color:var(--blue)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.bk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:5px solid var(--blue)}
+.bk:nth-child(2){border-top-color:var(--green)}.bk:nth-child(3){border-top-color:var(--mid)}.bk:nth-child(4){border-top-color:var(--mauve)}
+.bk h3{font-size:20px;margin-bottom:8px}.bk dl{margin:0;display:grid;gap:10px}.bk dt{font-weight:600}.bk dd{margin:0;color:var(--soft);font-size:15px}
+.first{background:var(--greenbg);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:500}
+.end{margin-top:26px;padding:16px 18px;border-radius:14px;background:var(--bluebg)}.end a{color:var(--blue);font-weight:600}
 </style></head><body>
 <nav class="top"><div class="in"><a href="/">All prompts</a><a href="/after-90" class=on aria-current=page>After 90 days</a><a href="/ideas-and-wins">Ideas and wins</a></div></nav>
-<header><div class="in"><h1>After the first 90 days</h1><ol><li><b>1</b>Check the standard work is on track</li><li><b>2</b>Bring one fresh idea a month</li><li><b>3</b>Quote the usual turnaround</li></ol></div></header>
-<main class="in"><section><h2>1. Keep up with the standard work first</h2>
-<p class="sub">These already run for every established client. If one has slipped, fix it before pitching anything new. The client page in the task app will show each as a tick or an x.</p>
-<ul class="keep"><li>Weekly update sent<small>Every week</small></li><li>Check-in held on their cadence<small>Weekly or every other week</small></li><li>Blogs and social batches delivered per plan<small>Monthly</small></li><li>AI visibility shown in the meeting<small>Weekly, if they have it</small></li><li>Light check and cost per lead flags looked at<small>Weekly, if they have Google Ads</small></li><li>A fresh idea brought this month<small>Monthly</small></li></ul></section>
-<section><h2>2. Bring one fresh idea a month</h2>
-<p class="sub">Ideas that go past the usual monthly work, each with when to bring it up and the prompt that does it. Not sure which one? Use <a href="/after90-fresh-idea">Pick this month's fresh idea</a>.</p>
-<div class="tools" style="padding-top:0"><input id="q" type="search" placeholder="Search ideas, such as meta or team page" aria-label="Search ideas"></div>
-<div class="chips seg" id="gs" role="group" aria-label="Filter by group"></div>
-<p id="n" role="status"></p><div id="ideas"><p>Loading ideas…</p></div></section>
-<section><h2>3. Turnaround times to quote</h2>
-<p class="sub">What to tell an established client when they ask how fast. Leads or a broken site always come first.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Request</th><th>What we quote</th></tr></thead><tbody><tr><td><b>Reply to a client message</b></td><td>1 business day. Same day if leads or the site are down.</td></tr><tr><td><b>Form or tracking fix</b></td><td>2 business days</td></tr><tr><td><b>Add a clinician or bio</b></td><td>1 week</td></tr><tr><td><b>Website edit or new page</b></td><td>Small edit: 3 business days. New page: 2 weeks.</td></tr><tr><td><b>Landing page</b></td><td>1 week</td></tr><tr><td><b>New ad group or campaign</b></td><td>1 to 2 weeks, plus Google&#x27;s ad review</td></tr><tr><td><b>Audit (SEO, ads or Google profile)</b></td><td>1 week</td></tr><tr><td><b>Report or review</b></td><td>1 week</td></tr><tr><td><b>Blog post</b></td><td>2 weeks from the approved topic</td></tr><tr><td><b>Newsletter</b></td><td>2 weeks before the send date</td></tr><tr><td><b>Social batch</b></td><td>2 weeks; requests join the next batch</td></tr><tr><td><b>Google Business Profile work</b></td><td>1 week</td></tr><tr><td><b>Graphic or design piece</b></td><td>2 weeks</td></tr><tr><td><b>Technical SEO fix</b></td><td>2 to 3 weeks</td></tr><tr><td><b>Website revamp</b></td><td>Quoted per project after the page merge plan</td></tr></tbody></table></div></section>
-<section class="end" style="background:var(--greenbg)"><h2>New ideas come from the team</h2><p style="margin:0">Twice a month everyone brings a win or an idea. They land here, marked with the meeting date. <a href="/ideas-and-wins">Ideas and wins meeting</a></p></section></main>
+<header><div class="in"><h1>After the first 90 days</h1><p>For established clients: the work that repeats each week and month, one fresh idea a month, and the turnaround times to quote.</p></div></header>
+<div class="tabs" role="tablist" aria-label="Sections"><div class="in">
+<a href="#work" role="tab" id="t-work" aria-controls="work">Weekly and monthly work <small id="c-work"></small></a>
+<a href="#ideas" role="tab" id="t-ideas" aria-controls="ideas">Fresh ideas <small id="c-ideas"></small></a>
+<a href="#times" role="tab" id="t-times" aria-controls="times">Turnaround times <small>15</small></a>
+</div></div>
+<main class="in">
+<section id="work" role="tabpanel" aria-labelledby="t-work">
+<p class="intro">The work that repeats for each service, who does it, and what goes to the AD. Things the apps already remind us about are left off and listed at the bottom. Owners are suggestions to settle together.</p>
+<div class="wk"><div><div class="svc" id="svc" role="group" aria-label="Service"></div>
+<label class="opt"><input type="checkbox" id="adonly"> Only what goes to the AD</label></div>
+<div><div id="wl"><p>Loading…</p></div>
+<details class="auto" id="auto"><summary>Already handled by the apps, so left off this list</summary><ul id="al"></ul></details></div></div>
+</section>
+<section id="ideas" role="tabpanel" aria-labelledby="t-ideas" hidden>
+<p class="intro">Ideas that go past the usual monthly work. Open one to see when to bring it up and the prompt that does it. Not sure which? <a href="/after90-fresh-idea">Pick this month's fresh idea</a>.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search ideas, such as meta or team page" aria-label="Search ideas"><div class="chips" id="gs" role="group" aria-label="Filter by group"></div></div>
+<p id="n" role="status"></p><div id="il"><p>Loading…</p></div>
+<p class="end">New ideas come from the twice-monthly <a href="/ideas-and-wins">ideas and wins meeting</a> and show here with the meeting date.</p>
+</section>
+<section id="times" role="tabpanel" aria-labelledby="t-times" hidden>
+<p class="first">Leads not coming in, or a broken site, always come first and the same day.</p>
+<div class="bks"><div class="bk"><h3>Within 3 business days</h3><dl><div><dt>Reply to a client message</dt><dd>1 business day. Same day if leads or the site are down.</dd></div><div><dt>Form or tracking fix</dt><dd>2 business days</dd></div></dl></div><div class="bk"><h3>1 to 2 weeks</h3><dl><div><dt>Add a clinician or bio</dt><dd>1 week</dd></div><div><dt>Website edit or new page</dt><dd>Small edit: 3 business days. New page: 2 weeks.</dd></div><div><dt>Landing page</dt><dd>1 week</dd></div><div><dt>New ad group or campaign</dt><dd>1 to 2 weeks, plus Google&#x27;s ad review</dd></div><div><dt>Audit (SEO, ads or Google profile)</dt><dd>1 week</dd></div><div><dt>Report or review</dt><dd>1 week</dd></div><div><dt>Google Business Profile work</dt><dd>1 week</dd></div></dl></div><div class="bk"><h3>2 weeks or more</h3><dl><div><dt>Blog post</dt><dd>2 weeks from the approved topic</dd></div><div><dt>Newsletter</dt><dd>2 weeks before the send date</dd></div><div><dt>Social batch</dt><dd>2 weeks; requests join the next batch</dd></div><div><dt>Graphic or design piece</dt><dd>2 weeks</dd></div><div><dt>Technical SEO fix</dt><dd>2 to 3 weeks</dd></div></dl></div><div class="bk"><h3>Quoted per project</h3><dl><div><dt>Website revamp</dt><dd>Quoted per project after the page merge plan</dd></div></dl></div></div>
+</section>
+</main>
 <script>{
 const $=i=>document.getElementById(i),m=(a,f)=>a.map(f).join(''),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const load=()=>fetch('/ideas.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const fmt=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
-const ideaCard=i=>`<div class="idea"><div>${i.source==='meeting'?`<span class="tag meet">From the ${e(fmt(i.date))} meeting${i.by?', '+e(i.by):''}</span>`:i.tag==='new'?'<span class="tag">New idea</span>':i.tag==='reminder'?'<span class="tag rem">Reminder</span>':''}</div><h3>${e(i.idea)}</h3><p class="when"><b>Bring it up when:</b> ${e(i.when)}</p><p class="pr"><b>Prompt:</b> ${i.prompts&&i.prompts.length?i.prompts.map(p=>`<a href="${e(p.href)}">${e(p.label)}</a>`).join(' then '):e(i.note||'Prompt to write')}</p></div>`;
+/* tabs */
+const tabs=['work','ideas','times'];
+const show=h=>{const k=tabs.includes(h)?h:'work';tabs.forEach(t=>{$(t).hidden=t!==k;$('t-'+t).setAttribute('aria-selected',t===k)})};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+/* work */
+let W=null,sv='all';
+const drawW=()=>{const only=$('adonly').checked;
+ const list=W.services.filter(s=>sv==='all'||s.key===sv);
+ $('wl').innerHTML=list.map(s=>{const ts=s.tasks.filter(t=>!only||t.ad);if(!ts.length)return'';
+  return `<div class="card"><h3>${e(s.name)}<small>${ts.filter(t=>t.ad).length} of ${ts.length} go to the AD</small></h3><div class="row hd"><span>Task</span><span>How often</span><span>Who</span><span>To the AD</span></div>${m(ts,t=>`<div class="row"><div class="t"><b>${e(t.task)}</b>${t.note?`<small>${e(t.note)}</small>`:''}</div><div class="often"><span class="pill">${e(t.often)}</span></div><div class="who">${e(t.who)}</div><div>${t.ad?'<span class="ad">&#10003; AD</span>':'<span class="no">No</span>'}</div></div>`)}</div>`}).join('')||'<p>Nothing goes to the AD for this service.</p>'};
+get('/work.json').then(d=>{W=d;const n=d.services.reduce((a,s)=>a+s.tasks.length,0);$('c-work').textContent=n;
+ $('svc').innerHTML=`<button data-k="all" aria-pressed="true">All services <span>${n}</span></button>`+m(d.services,s=>`<button data-k="${e(s.key)}" aria-pressed="false">${e(s.name)} <span>${s.tasks.length}</span></button>`);
+ $('svc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sv=b.dataset.k;$('svc').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawW()});
+ $('adonly').addEventListener('change',drawW);
+ $('al').innerHTML=m(d.automated,a=>`<li><b>${e(a.name)}</b>: ${e(a.what)}</li>`);drawW()}).catch(()=>{$('wl').innerHTML='<p>The work list did not load. Refresh the page.</p>'});
+/* ideas */
 let all=[],G=[],g='';
-const draw=()=>{const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+const row=i=>`<details><summary>${i.source==='meeting'?`<span class="tag meet">${e(fmt(i.date))} meeting</span>`:i.tag==='new'?'<span class="tag">New</span>':i.tag==='reminder'?'<span class="tag rem">Reminder</span>':''}<b>${e(i.idea)}</b></summary><div class="body"><p><span class="k">Bring it up when:</span> ${e(i.when)}</p><p>${i.prompts&&i.prompts.length?m(i.prompts,p=>`<a class="go" href="${e(p.href)}">${e(p.label)}</a> `):`<span class="k">Prompt:</span> ${e(i.note||'Prompt to write')}`}</p>${i.by?`<p class="k">From ${e(i.by)}</p>`:''}</div></details>`;
+const drawI=()=>{const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
  const hit=all.filter(i=>(!g||i.group===g)&&w.every(x=>JSON.stringify(i).toLowerCase().includes(x)));
  $('n').textContent=w.length||g?(hit.length?`${hit.length} of ${all.length} ideas`:'Nothing matches. Try a shorter word.'):'';
- $('ideas').innerHTML=m(G,gr=>{const h=hit.filter(i=>i.group===gr);return h.length?`<h3 style="font-size:24px;margin:22px 0 10px">${e(gr)}</h3><div class="grid sm">${m(h,ideaCard)}</div>`:''})};
-load().then(d=>{G=d.groups;all=[...d.ideas].sort((a,b)=>(b.source==='meeting')-(a.source==='meeting'));
+ $('il').innerHTML=m(G,gr=>{const h=hit.filter(i=>i.group===gr);return h.length?`<div class="il" style="margin-bottom:14px"><h4>${e(gr)}</h4>${m(h,row)}</div>`:''})};
+get('/ideas.json').then(d=>{G=d.groups;all=[...d.ideas].sort((a,b)=>(b.source==='meeting')-(a.source==='meeting'));$('c-ideas').textContent=all.length;
  $('gs').innerHTML=m(['',...G],x=>`<button data-g="${e(x)}" aria-pressed="${x===g}">${x?e(x):'All'}</button>`);
- $('gs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;g=b.dataset.g;$('gs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
- $('q').addEventListener('input',draw);draw()}).catch(()=>{$('ideas').innerHTML='<p>The ideas list did not load. Refresh the page.</p>'});
+ $('gs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;g=b.dataset.g;$('gs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawI()});
+ $('q').addEventListener('input',drawI);drawI()}).catch(()=>{$('il').innerHTML='<p>The ideas list did not load. Refresh the page.</p>'});
 }</script></body></html>
