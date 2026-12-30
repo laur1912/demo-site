@@ -1,0 +1,4 @@
+.hp .lgb-band{background:#fff;padding-top:clamp(28px,4vw,48px)}
+.hp .lgb-band img{width:100%;height:clamp(120px,17vw,230px);object-fit:cover;border-radius:28px}
+.hp .lgb-topics{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.hp .lgb-topics li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:14px 20px;font-weight:500;line-height:1.4}

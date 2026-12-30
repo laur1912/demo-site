@@ -1,0 +1,9 @@
+.hp .anx-b{display:grid;justify-items:center;gap:22px;text-align:center}
+.hp .anx-b__ring{position:relative;width:min(300px,76vw);aspect-ratio:1;border-radius:50%;border:3px dotted #a9c8ea;display:grid;place-items:center}
+.hp .anx-b__disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff3cd 0%,#fdd66c 60%,#fcb80e 100%);transform:scale(.56);transition:transform 4s ease-in-out}
+.hp .anx-b__disc.is-in{transform:scale(.96)}
+.hp .anx-b__disc.is-out{transition-duration:6s}
+.hp .anx-b__txt{position:relative;font-weight:700;font-size:19px;line-height:1.25;color:var(--plum);max-width:130px}
+@media(prefers-reduced-motion:reduce){.hp .anx-b__disc{transition:none;transform:scale(.8)!important}}
+.hp .anx-wide img{aspect-ratio:640/360}
+@media(max-width:640px){.hp .anx-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hp .anx-t :is(table,tbody,tr,th,td){display:block}.hp .anx-t tbody tr{padding:16px 18px;border-top:1px solid var(--line)}.hp .anx-t tbody tr:first-child{border-top:0}.hp .anx-t tbody :is(th,td){border:0;padding:3px 0}}

@@ -1,0 +1,25 @@
+/* Careers, apply and feedback pages */
+.hp .cr-glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;margin:0;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -46px rgba(34,11,67,.5)}
+.hp .cr-glance>div{padding:22px 24px;border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);margin:-1.5px 0 0 -1.5px}
+.hp .cr-glance dt{display:flex;gap:9px;align-items:center;font-weight:600;font-size:14.5px;color:var(--violet-d)}
+.hp .cr-glance dd{margin:8px 0 0;font-weight:600;font-size:17px;line-height:1.45}
+.hp .cr-side{display:grid;gap:18px;align-content:start}
+.hp .cr-pay{font-weight:700;font-size:22px;line-height:1.3;color:var(--violet-d)}
+.hp .cr-vids{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.hp .cr-vids h3{margin-top:14px;font-size:18px}
+.hp .cr-vid{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000}
+.hp .cr-vid button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.hp .cr-vid img{width:100%;height:100%;object-fit:cover}
+.hp .cr-vid button span{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.7)}
+.hp .cr-vid button span::before{content:"";margin-left:5px;border-left:19px solid var(--plum);border-block:12px solid transparent}
+.hp .cr-vid iframe{width:100%;height:100%;border:0}
+.hp .cr-vid button:focus-visible{outline-offset:-5px;border-radius:22px}
+.hp .cr-ph .fcard h2{font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:var(--violet-d);margin-bottom:18px}
+.hp .cr-ph .ph__in{align-items:start}
+.hp .cr-chips{padding:0!important}.hp .cr-chips li{margin:0!important}
+.hp .cr-form h3{font-size:21px;margin-bottom:18px}
+.hp .cr-form input[type=file]{padding:10px 12px;border-style:dashed;border-color:#cbb6ef;background:var(--lilac)}
+.hp .cr-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 48px}
+@media(max-width:860px){.hp .cr-two{grid-template-columns:minmax(0,1fr)}}
+.hp .cr-solo .ph__in{padding-bottom:clamp(64px,7vw,96px)}
+@media(max-width:860px){.hp .cr-solo .ph__in{padding-bottom:140px}}

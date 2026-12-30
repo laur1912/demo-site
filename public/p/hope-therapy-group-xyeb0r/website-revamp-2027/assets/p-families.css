@@ -1,0 +1,4 @@
+.hp .fam-tall img{aspect-ratio:1/1.12;object-position:50% 30%}
+.hp .fam-other{max-width:900px;margin:52px auto 0;text-align:center}
+.hp .fam-other .chips{justify-content:center;margin:22px 0}
+@media(min-width:1000px){.hp .fam-three .turns{grid-template-columns:repeat(3,minmax(0,1fr))}.hp .fam-three .turn{min-height:180px}}

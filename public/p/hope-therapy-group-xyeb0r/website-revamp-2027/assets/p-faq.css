@@ -1,0 +1,10 @@
+.hp .fq-in{display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hp .fq-side{position:sticky;top:96px}
+.hp .fq-side label{display:block;font-weight:600;margin-bottom:8px}
+.hp .fq-side input{width:100%;font:400 16px Poppins,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid var(--violet);background:#fff;color:var(--ink)}
+.hp .fq-side .chips{margin-top:20px}.hp .fq-side .chip{padding:10px 16px}
+.hp .fq-side p{margin-top:18px;font-size:15px;color:var(--mute)}
+.hp .fq-g+.fq-g{margin-top:44px}.hp .fq-g h2{font-size:clamp(25px,2.4vw,32px);margin-bottom:18px}
+.hp .fq-g:not(:has([data-item]:not([hidden]))){display:none}
+@media(max-width:960px){.hp .fq-in{grid-template-columns:minmax(0,1fr)}.hp .fq-side{position:static}}
+@media(max-width:640px){.hp .fq-sun{display:none}}

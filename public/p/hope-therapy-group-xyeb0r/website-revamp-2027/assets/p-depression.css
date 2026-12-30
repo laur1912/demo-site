@@ -1,0 +1,1 @@
+@media(max-width:640px){.hp .dep-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hp .dep-t :is(table,tbody,tr,th,td){display:block}.hp .dep-t tbody tr{padding:16px 18px;border-top:1px solid var(--line)}.hp .dep-t tbody tr:first-child{border-top:0}.hp .dep-t tbody :is(th,td){border:0;padding:3px 0}}

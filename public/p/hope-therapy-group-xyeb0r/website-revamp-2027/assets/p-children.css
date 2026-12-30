@@ -1,0 +1,13 @@
+.hp .kid-hero img{border:10px solid rgba(255,255,255,.9)}
+.hp .kid-hero::before,.hp .kid-hero::after{content:"";position:absolute;border-radius:50%;z-index:1}
+.hp .kid-hero::before{width:15%;aspect-ratio:1;right:4%;top:2%;background:var(--sun)}
+.hp .kid-hero::after{width:9%;aspect-ratio:1;right:-1%;top:24%;background:#8fd0dc}
+.hp .kid-h.kid-h{text-align:center;margin:48px 0 20px;color:var(--violet-d)}
+.hp .kid-tabs h4{font-size:18px;line-height:1.3;color:var(--violet-d)}
+.hp .kid-steps li:nth-child(2)::before{background:#8fd0dc}
+.hp .kid-steps li:nth-child(3)::before{background:#d7c3ff}
+.hp .kid-steps li:nth-child(4)::before{background:#a9cff5}
+.hp .kid-c{border:0;border-radius:34px}
+.hp .kid-c p{color:#443f58}.hp .kid-c .badge{background:#fff!important;border-radius:50%}
+.hp .kid-c.k1{background:#e4eefb}.hp .kid-c.k2{background:#fff0c4}.hp .kid-c.k3{background:#ffe4d6}
+.hp .kid-c.k4{background:#eee4ff}.hp .kid-c.k5{background:#dcf0f3}.hp .kid-c.k6{background:#e3f3dd}

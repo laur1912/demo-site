@@ -1,0 +1,27 @@
+.hp .mil-fig{margin:0}
+.hp .mil-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"copy form" "photo form";gap:32px clamp(28px,4.5vw,64px);align-items:start}
+.hp .mil-copy{grid-area:copy}.hp .mil-form{grid-area:form;align-self:center}.hp .mil-photo{grid-area:photo;align-self:stretch;margin:0;min-height:230px;position:relative}
+.hp .mil-copy h1{font-size:clamp(32px,3.7vw,50px)}
+.hp .mil-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 8%;border-radius:28px}
+.hp .mil-form h2{font-size:26px;line-height:1.2;color:var(--violet-d)}.hp .mil-form h2+p{margin:6px 0 18px}
+.hp .mil-intro{max-width:920px;margin:24px auto 0}
+.hp .mil-q{margin-top:clamp(36px,4vw,56px)}
+.hp .mil-tabs{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.hp .mil-tabs .tabs__l{display:grid;gap:12px;margin:0}
+.hp .mil-tabs .tabs__l button{display:flex;gap:14px;align-items:center;text-align:left;border-radius:20px;padding:20px 22px;font-size:17px}
+.hp .mil-tabs .tabs__l svg{flex:none}
+.hp .mil-tabs .tabs__p{background:var(--mist);border:0}
+.hp .mil-tabs .tabs__p p{margin-top:14px}.hp .mil-tabs h4{margin:24px 0 14px;font-size:17px;color:var(--violet-d)}
+.hp .mil-more{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;margin-top:34px}
+.hp .mil-steps{margin:0}.hp .mil-steps small{display:block;font-size:14.5px;font-weight:700;color:var(--sun-1);margin-bottom:2px}.hp .mil-steps>li:last-child{padding-bottom:0}
+.hp .mil-chairs{margin:28px 0 0}
+.hp .mil-turns{margin-top:40px}.hp .mil-turns .turn{min-height:140px}
+.hp .mil-off{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.hp .mil-off li:not(.mil-on){border-left:5px solid var(--sun-2);padding-left:18px}
+.hp .mil-off small{color:var(--mute);font-weight:600;font-size:14px}
+.hp .mil-on{grid-column:1/-1;background:var(--lilac);border-radius:20px;padding:22px 24px}.hp .mil-on p{margin:6px 0 14px}
+.hp .mil-rev{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.hp .mil-rev blockquote{margin:0;background:#fff;border-radius:26px;padding:28px 30px;font-size:18px;font-weight:500;line-height:1.55;display:flex;align-items:center}
+.hp .mil-rev blockquote:first-child{grid-row:span 2;background:var(--plum);color:#fff;font-size:clamp(20px,2.1vw,27px);font-weight:600;line-height:1.4;padding:clamp(28px,4vw,48px)}
+@media(max-width:860px){.hp .mil-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "form" "photo"}.hp .mil-tabs,.hp .mil-more,.hp .mil-rev{grid-template-columns:minmax(0,1fr)}.hp .mil-more .btn{justify-self:start}}
+@media(max-width:480px){.hp .mil-off{grid-template-columns:minmax(0,1fr)}}

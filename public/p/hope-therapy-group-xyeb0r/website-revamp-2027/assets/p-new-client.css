@@ -1,0 +1,10 @@
+.hp .nc-wide img{aspect-ratio:1.75/1}
+.hp .nc-step+.nc-step{margin-top:clamp(48px,6vw,88px)}
+.hp .nc-num{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--sun);color:var(--plum);font-weight:800;font-size:24px;margin-bottom:16px}
+.hp .nc-box{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.hp .nc-box p{flex:1 1 420px}
+.hp .nc-rate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+.hp .nc-rate div{border-radius:22px;padding:22px;background:var(--violet-d);color:#fff}
+.hp .nc-rate div+div{background:var(--sun);color:var(--ink)}
+.hp .nc-rate b{display:block;font-size:clamp(34px,4vw,50px);line-height:1.1}
+@media(max-width:860px){.hp .nc-wide{margin:0}.hp .nc-wide .ph__tag{position:static;max-width:none;margin:12px 0 0;box-shadow:none}}

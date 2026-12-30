@@ -1,0 +1,17 @@
+.hp .svx-hero .ph__sun{width:min(46vw,620px);height:min(46vw,620px);right:-60px;bottom:-26%}
+.hp .svx-hero .ph__in{padding-block:clamp(48px,7vw,104px)}
+.hp .svx-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px)}
+.hp .svx-duo .pic img{aspect-ratio:16/10}
+.hp .svx-duo .svx-low{object-position:50% 24%}
+.hp .svx-duo>*{scroll-margin-top:110px}
+.hp .svx-chips{justify-content:center}
+.hp .svx-n{text-align:center;margin:16px 0 26px}
+.hp .svx-g{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.hp .svx-g>[hidden]{display:none}
+.hp .svx-g .card{padding:20px;gap:8px;transition:border-color .2s}
+.hp .svx-g .card:hover{border-color:var(--violet)}
+.hp .svx-g .card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.hp .svx-g .badge{width:44px;height:44px;border-radius:14px}
+@media(max-width:860px){.hp .svx-duo{grid-template-columns:minmax(0,1fr)}.hp .svx-hero .ph__sun{width:240px;height:240px;bottom:-120px}}
+@media(max-width:560px){.hp .svx-g .card:not(.svx-more){display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px}.hp .svx-g .badge{grid-row:span 2}}
+@media(max-width:600px){.hp .svx-tbl thead{display:none}.hp .svx-tbl :is(tr,th,td){display:block;border:0;padding:0}.hp .svx-tbl tr{padding:16px 18px;border-top:1px solid var(--line)}.hp .svx-tbl td{margin-top:6px}}
