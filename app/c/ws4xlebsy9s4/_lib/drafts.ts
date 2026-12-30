@@ -141,88 +141,66 @@ export const couples: Draft = {
   seoTitle: "Couples Therapy & Marriage Counseling in Plano, TX",
   metaDescription:
     "Couples therapy and marriage counseling in Plano, near Dallas. Repair conflict and rebuild trust with Gergana Markov, LPC. In person or virtual in Texas.",
-  h1: "Couples Therapy & Marriage Counseling in Plano",
+  h1: "Couples Therapy & Marriage Counseling in Plano, TX",
   heroDescription:
-    "Couples therapy and marriage counseling in Plano, TX, at Willow & Stone Counseling offer partners a supportive space to navigate recurring conflict, rebuild trust, and strengthen emotional connection. Whether your relationship is at a crossroads or feels distant and quietly lonely, my trauma-informed, attachment-based approach creates space for understanding and meaningful repair.",
+    "Couples therapy and marriage counseling at Willow & Stone Counseling are for partners in Plano and the greater Dallas area navigating the complexities of modern intimacy. Whether your relationship is at a crossroads or has quietly grown distant, this is a place to slow down with intention, understand what has come between you, and explore a different way forward.",
   excerpt: "Rebuild trust, strengthen connection, and navigate conflict together.",
   heroAlt: "Smiling couple embracing outdoors – couples therapy at Willow & Stone Counseling in Plano, TX.",
   overviewHtml: `
 <h2>What Is Couples Therapy?</h2>
-<p>Couples therapy is a form of counseling that helps partners improve communication, navigate recurring conflict, rebuild trust, and strengthen emotional connection. At Willow &amp; Stone Counseling, I provide couples therapy and marriage counseling for partners in Plano and the greater Dallas area who want to create healthier, more fulfilling relationships.</p>
-<p>My approach combines trauma-informed and attachment-based therapy to help couples understand the underlying patterns that contribute to emotional distance, misunderstandings, and relationship distress. I specialize in working with couples navigating disconnection, recurring conflict, and trust injuries, including infidelity and betrayal.</p>
-<p>Relationships are not a zero-sum game. The goal is to cultivate connection, compassion, and collaboration so both partners feel seen, valued, and able to move forward with greater trust and intimacy.&#x200d;</p>
+<p>Couples therapy is a form of counseling that helps partners communicate better, work through recurring conflict, rebuild trust, and feel more secure with each other.</p>
+<p>At Willow &amp; Stone Counseling, I work with couples who feel disconnected, struggle with intimacy, or are recovering from a breach of trust, including infidelity and betrayal. Together, we look beneath the immediate difficulties to understand the emotions, unmet needs, and protective patterns that shape how you respond to each other.</p>
 <h2>What Are the Signs You Need Couples Therapy?</h2>
-<p>Couples therapy may be beneficial when recurring disagreements, communication difficulties, emotional distance, or unresolved hurt begin to affect your relationship. You don't have to wait until your relationship reaches a crisis to seek professional support.</p>
-<p>Common signs that couples counseling may be helpful include:</p>
+<p>You do not have to wait until your relationship reaches a crisis to seek professional support. Couples counseling can be helpful when you find yourselves struggling with:</p>
 <ul>
 <li>Repeated arguments that never seem to get resolved</li>
-<li>Difficulty communicating without criticism or defensiveness</li>
-<li>Feeling emotionally disconnected or lonely in your relationship</li>
-<li>Difficulty rebuilding trust after infidelity or betrayal</li>
+<li>Conversations that turn to criticism, defensiveness, stonewalling, or shutdown</li>
+<li>Feeling emotionally disconnected or lonely in the relationship</li>
+<li>Infidelity, secrecy, or other breaches of trust</li>
 <li>Changes in emotional or physical intimacy</li>
-<li>Difficulty navigating major life transitions</li>
+<li>The pressures of parenthood, demanding careers, or major life transitions</li>
 <li>Uncertainty about the future of your relationship</li>
 </ul>
-<p>At Willow &amp; Stone Counseling, I offer a supportive space where partners can move beyond blame, better understand each other's needs, and explore meaningful change.&#x200d;</p>
-<h2>What I help couples with</h2>
-<ul>
-<li>Healing after betrayal (infidelity, secrecy, broken trust, emotional betrayal)</li>
-<li>Recurring conflict that escalates quickly or never truly resolves</li>
-<li>Communication breakdown (shutdown, criticism, defensiveness, stonewalling)</li>
-<li>Emotional disconnection and loss of closeness</li>
-<li>Restoring intimacy—emotionally and physically</li>
-<li>Repair after rupture and learning to feel safe again</li>
-<li>Stress from life transitions (parenthood, work pressure, relocation, major decisions)</li>
-</ul>
+<p>In therapy, you can step out of blame, understand what each of you needs, and decide what you want to change.</p>
 <h2>How Does Couples Therapy Work?</h2>
-<p>Couples therapy works by helping partners recognize unhealthy relationship patterns, understand each other's emotional needs, and develop healthier ways to communicate and resolve conflict. Sessions provide a structured, supportive environment where both partners can express their experiences without feeling pressured to defend their perspectives.</p>
-<p>My approach is grounded in the belief that <strong>curiosity and compassion are central to thriving relationships.</strong> Rather than focusing on who is right or wrong, we explore what each partner feels, needs, fears, and protects.</p>
-<p>Through a <strong>trauma-informed, attachment-based approach</strong>, we examine how stress, past experiences, and protective patterns influence your relationship. When betrayal is part of your story, we approach trust rebuilding with care, accountability, and steady pacing.</p>
-<p>During sessions, we work together to:</p>
-<ul>
-<li>Recognize and interrupt recurring conflict patterns</li>
-<li>Develop healthier communication skills</li>
-<li>Understand underlying emotional needs</li>
-<li>Rebuild trust and emotional safety</li>
-<li>Strengthen emotional connection and intimacy</li>
-</ul>
-<p>Between sessions, you may receive simple, realistic practices that encourage collaboration and support meaningful relationship repair.&#x200d;</p>
+<p>Couples therapy at Willow &amp; Stone Counseling is trauma-informed and attachment-based. It helps you understand how past experiences, emotional needs, and protective responses shape the way you relate to each other. Sessions last 50 or 80 minutes, in person at my Plano office or online anywhere in Texas.</p>
+<p>I take an active role in sessions. I help you slow down difficult exchanges, recognize the patterns that repeat, and become more curious about each other's experience. We set aside who is right or wrong and look at how each of you responds when you feel hurt, misunderstood, or vulnerable.</p>
+<p>Relationships are not a zero-sum game. The goal is to foster compassion and collaboration without compromising either partner's individual needs or sense of self.</p>
+<p>When infidelity or betrayal is part of your story, we approach rebuilding trust with care, accountability, and attention to each partner's readiness.</p>
+<p>Between sessions, I may suggest practical ways to bring what we discover in therapy into your everyday life together.</p>
 <h2>What Happens in the First Couples Therapy Session?</h2>
-<p>The first couples therapy session focuses on understanding your relationship, identifying your concerns, and establishing shared goals for counseling. It is an opportunity for both partners to share their perspectives in a supportive, nonjudgmental environment.</p>
-<p>During your first session at Willow &amp; Stone Counseling, we may explore:</p>
+<p>The first couples therapy session is an opportunity for each of you to share what brought you to therapy, how you experience the relationship, and what you hope will change.</p>
+<p>During our first session, we explore:</p>
 <ul>
-<li>Your relationship history and current challenges</li>
-<li>Recurring conflict and communication patterns</li>
-<li>Each partner's emotional needs and expectations</li>
-<li>Concerns about trust, intimacy, or emotional connection</li>
-<li>Individual and shared goals for couples therapy</li>
+<li>Your relationship history and significant experiences</li>
+<li>Current challenges and how they affect each of you</li>
+<li>Each partner's expectations and concerns about therapy</li>
+<li>Individual and shared goals for our work together</li>
 </ul>
-<p>You do not need to have everything figured out before your first appointment. My role is to guide the conversation, create space for both perspectives, and work with you to establish a direction for therapy that respects each partner's needs and readiness.&#x200d;</p>
-<h2>Repair without forced reconciliation</h2>
-<p>Couples therapy here is not about pushing you to “make it work” at all costs. Sometimes the most loving choice is not to stay the same, but to change the shape of the relationship. Therapy can be a place to decide, carefully and respectfully, whether trust and intimacy can be rebuilt.</p>
-<p>If reconciliation isn’t possible or wise, we don’t treat that as failure. We focus on moving forward with integrity: reducing harm, clarifying boundaries, and finding healthier ways to relate during and after a transition. <strong>Endings, handled well, can become new beginnings</strong>, marked by loving intention, self-respect, and a steadier path forward.&#x200d;</p>
+<p>You do not need to arrive with the same perspective or have everything figured out. My role is to guide the conversation and help establish a direction for therapy that respects each partner's needs and readiness.</p>
 <h2>Does Couples Therapy Work?</h2>
-<p>Couples therapy can improve communication, strengthen emotional connection, and help partners develop healthier ways to navigate conflict. Progress depends on each partner's willingness to participate, the challenges affecting the relationship, and the commitment to practicing new skills outside of sessions.</p>
-<p>At Willow &amp; Stone Counseling, couples often work toward:</p>
+<p>Couples therapy can improve communication, strengthen connection, and help you handle conflict in healthier ways. Progress depends on your willingness to take part, the challenges you face, and practice between sessions.</p>
+<p>Clients often report:</p>
 <ul>
-<li>Fewer escalating arguments and more productive conversations</li>
-<li>A deeper understanding of each other's emotional needs</li>
-<li>Greater emotional safety and less criticism or defensiveness</li>
-<li>Healthier boundaries and agreements that both partners can trust</li>
-<li>Increased emotional and physical intimacy</li>
-<li>Meaningful repair following betrayal or broken trust</li>
+<li>Fewer fights that escalate and more productive conversations</li>
+<li>A deeper understanding of each other's inner world: needs, fears, and desires</li>
+<li>Greater emotional safety, with less criticism, defensiveness, or shutdown</li>
+<li>Boundaries and agreements both partners can trust</li>
+<li>Repair after ruptures, including a path forward after infidelity or betrayal when both are willing</li>
 </ul>
-<p>Successful couples therapy does not always mean staying together. It can also help partners gain clarity about their relationship, make thoughtful decisions, and move forward with mutual respect.</p>
+<p>Success in couples therapy does not always mean staying together.</p>
 <p><em>Note: Therapy is a personal process, and outcomes vary based on many factors, including individual circumstances, readiness, and commitment to the work.</em></p>
-<h2>Next steps</h2>
-<p>If you’re unsure whether couples therapy is the right step, I offer a <strong>free 15-minute consultation</strong>, a low-pressure way to ask questions, share what’s happening, and consider next steps.</p>
+<h2>Do We Have to Stay Together? Repair Without Forced Reconciliation.</h2>
+<p>No. You do not have to be sure you want to stay together to begin couples therapy. The work here is not about pushing you to "make it work" at all costs. Sometimes the most loving choice is not to stay the same, but to change the shape of the relationship. Therapy can be a place to decide, carefully and respectfully, whether trust and intimacy can be rebuilt.</p>
+<p>If reconciliation is not possible or wise, I do not treat that as failure. We focus on how to move forward with integrity: less harm, clear boundaries, and healthier ways to relate during and after a transition. Endings, handled well, can be marked by loving intention and self-respect.</p>
 `,
   ratesHtml: `
 <h2>How Much Does Couples Therapy Cost?</h2>
-<p>Couples therapy at Willow &amp; Stone Counseling costs $245 per 50-minute session. I offer transparent pricing so couples can make informed decisions about their care and financial commitment.</p>
+<p>Couples therapy at Willow &amp; Stone Counseling costs $245 per 50-minute session and $365 per 80-minute session. I offer transparent pricing so couples can make informed decisions about their care and financial commitment.</p>
 <h3>Session Fees &amp; Payment</h3>
 <ul>
 <li>$245 per 50-minute couples therapy session</li>
+<li>$365 per 80-minute couples therapy session</li>
 <li>Limited sliding-scale availability based on financial need</li>
 </ul>
 <h3>Is Couples Therapy Covered by Insurance?</h3>
