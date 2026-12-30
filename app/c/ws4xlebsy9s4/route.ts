@@ -1,7 +1,7 @@
 import { BASE, htmlResponse } from "./_lib/preview";
 
 const pages = [
-  { href: `${BASE}/home`, title: "Home", note: "As it is live today." },
+  { href: "/p/willow-and-stone-counseling-o5l9hc/w-and-s-home-page-demo/home.html", title: "Home", note: "Published on live site 12/30." },
   { href: `${BASE}/emdr-therapy`, title: "EMDR Therapy", note: "Draft copy, not live yet." },
   { href: `${BASE}/couples-therapy`, title: "Couples Therapy", note: "Draft copy, not live yet." },
   { href: `${BASE}/infidelity-heartbreak-recovery`, title: "Infidelity & Heartbreak Recovery", note: "Draft copy, not live yet." },
