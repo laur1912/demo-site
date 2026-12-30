@@ -47,8 +47,6 @@ body{margin:0;background:var(--troc-sand-lt);overflow-x:clip}
 .troc-scope .troc-hero__chip[aria-pressed="true"]{background:var(--troc-lake);border-color:var(--troc-lake);color:#fff!important}
 .lp-chip-note{font-size:15px;margin:14px 0 0!important;color:#2E5A57;min-height:1.5em}
 
-/* confirm tag (reviewed with the client before launch) */
-.lp-confirm{display:inline-block;background:#FFF1B8;color:#5A4500;border:1px solid #E9D27A;border-radius:6px;font:600 12.5px/1.4 var(--troc-body);letter-spacing:.02em;padding:2px 8px;margin:0 4px;vertical-align:middle;white-space:normal}
 
 /* forms */
 .lp-form{background:#fff;border:1px solid #E6DCCF;border-radius:28px;padding:34px 34px 30px;box-shadow:0 20px 50px rgba(30,58,64,.08)}
