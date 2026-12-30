@@ -63,6 +63,16 @@
       "index": false,
       "approvedBy": "approved",
       "liveSince": "Dec 23, 2026"
+    },
+    {
+      "slug": "tro-counseling",
+      "host": "start.trocounseling.com",
+      "client": "Tro Counseling",
+      "googleTagId": "AW-18627890943",
+      "hubspotPortalId": "248554887",
+      "index": false,
+      "approvedBy": "Jade",
+      "liveSince": "pending"
     }
   ]
 }
