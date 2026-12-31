@@ -55,7 +55,7 @@
   /* The quiz and the priority switch show the same plan, so they agree. New words ease in. */
   function planMoves() {
     if (still || !d.body.animate) return;
-    $$('#plan-road li > div, .day90 > div').forEach(function (el, i) {
+    $$('#plan-road li > div, .side90 > div').forEach(function (el, i) {
       el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: i * 60, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
     });
   }
@@ -64,21 +64,79 @@
   });
   $$('[data-q], [data-road]').forEach(function (b) { b.addEventListener('click', planMoves); });
 
-  /* Why LMR: the photo grows to the whole screen and stays, then darkens while the color cards rise over it. */
+  /* Why LMR: the photo opens clear with the headline on it and grows to the whole screen, then darkens while the color cards rise. */
   var why = $('.why5');
   if (why && !still) {
-    var inn = $('.why5-in', why), head = $('.why5-head', why), cards = $$('.why5-cards li', why), busy = false;
+    var inn = $('.why5-in', why), cards = $$('.why5-cards li', why), busy = false;
     var frame = function () {
       busy = false;
       var vh = window.innerHeight, r = why.getBoundingClientRect();
       if (r.bottom < -80 || r.top > vh + 80) return;
       why.style.setProperty('--a', (1 - Math.pow(1 - cl(1 - r.top / (vh * 0.9)), 3)).toFixed(3));
-      why.style.setProperty('--d', cl((vh * 1.02 - head.getBoundingClientRect().top) / (vh * 0.42)).toFixed(3));
-      var top = inn.getBoundingClientRect().top;
-      cards.forEach(function (c) { var p = cl((vh * 1.05 - top - c.offsetTop) / (vh * 0.62)); c.style.setProperty('--p', (1 - Math.pow(1 - p, 2)).toFixed(3)); });
+      var top = inn.getBoundingClientRect().top, dark = cl((vh * 1.02 - top - cards[0].offsetTop) / (vh * 0.36));
+      why.style.setProperty('--d', dark.toFixed(3)); why.classList.toggle('is-clear', dark < 0.6);
+      cards.forEach(function (c) { var p = cl((vh * 1.05 - top - c.offsetTop) / (vh * 0.5)); c.style.setProperty('--p', (1 - Math.pow(1 - p, 2)).toFixed(3)); });
     };
     var ask = function () { if (!busy) { busy = true; window.requestAnimationFrame(frame); } };
     frame(); window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', ask);
+  }
+
+  /* Why LMR: the headline runs exactly as wide as the three cards under it. */
+  var line = $('.why5 h2');
+  if (line) {
+    var span = function () {
+      line.style.fontSize = ''; line.style.whiteSpace = '';
+      if (window.innerWidth <= 900) return;
+      var room = line.clientWidth, size = parseFloat(getComputedStyle(line).fontSize), r = d.createRange();
+      line.style.whiteSpace = 'nowrap'; r.selectNodeContents(line);
+      line.style.fontSize = (size * room / r.getBoundingClientRect().width * 0.998).toFixed(2) + 'px';
+    };
+    span(); window.addEventListener('resize', span); if (d.fonts && d.fonts.ready) d.fonts.ready.then(span);
+  }
+
+  /* Marketing stuck: the right column ends level with the list, until a line is opened. */
+  var left = $('.stuck5l'), right = $('.stuck5r');
+  if (left && right) {
+    var level = function () { if (!$('.srow.on', left)) right.style.setProperty('--left', left.offsetHeight + 'px'); };
+    level(); window.addEventListener('resize', level); window.addEventListener('load', level);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(level);
+  }
+
+  /* The strategy call: the same steps as "Paid Advertising" on marketinglmr.com/marketing-for-mental-health/.
+     Card one fills the row, the row splits for card two, then for card three. It plays by itself while in view. */
+  var ol = $('.steps5');
+  if (ol && !still && canSee) {
+    var li = Array.prototype.slice.call(ol.children), dash5 = $$('.dash5 i'), pic = $('.call5-bg'), n = 0, clock = null, begun = false, inView = false;
+    var small = function () { return window.innerWidth <= 900; };
+    /* Keep the height of the finished row, so nothing around it moves while the cards open. */
+    var tall = function () {
+      var was = ol.classList.contains('play'); ol.classList.remove('play');
+      var h = ol.offsetHeight; if (was) ol.classList.add('play');
+      ol.style.setProperty('--tall', h + 'px');
+    };
+    var set = function (k) {
+      n = k;
+      li.forEach(function (x, i) {
+        x.classList.toggle('is-open', i <= k); x.classList.toggle('is-current', i === k); x.classList.toggle('is-done', i < k || (k === li.length - 1 && i === k));
+        x.setAttribute('aria-hidden', i <= k ? 'false' : 'true'); x.inert = i > k;
+      });
+      dash5.forEach(function (x, i) { x.classList.toggle('on', i <= k); });
+      pic.style.setProperty('--go', [4, 0, -4][k] + '%');
+    };
+    var go = function () {
+      clearTimeout(clock); set(n < li.length - 1 ? n + 1 : 0);
+      if (inView && !(small() && n === li.length - 1)) clock = setTimeout(go, n === li.length - 1 ? 6000 : 3400);
+    };
+    li.forEach(function (x, i) { x.addEventListener('click', function (e) {
+      if (e.target.closest('a') || !x.classList.contains('is-current')) return;
+      go(); track('call_step', 'step ' + (n + 1));
+    }); });
+    tall(); window.addEventListener('resize', tall); if (d.fonts && d.fonts.ready) d.fonts.ready.then(tall);
+    ol.classList.add('play'); set(0);
+    new IntersectionObserver(function (es) {
+      inView = es[es.length - 1].isIntersecting; clearTimeout(clock);
+      if (inView && !(small() && n === li.length - 1)) { clock = setTimeout(go, begun ? 2400 : 2600); begun = true; }
+    }, { threshold: 0.45 }).observe(ol);
   }
 
   /* Results: the cards start as one stacked hand, then fan out into their places. */
