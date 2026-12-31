@@ -59,7 +59,7 @@
   .lmrty-steps .is-now b{background:#061826;border-color:#061826;color:#BFE6D2;box-shadow:0 0 0 6px rgba(6,24,38,.1);}
   .lmrty-steps .is-now{color:#061826;}
   .lmrty-steps .is-next{opacity:.7;}
-  .lmrty-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.92fr 1.08fr;grid-template-areas:"intro cal" "more cal";column-gap:56px;row-gap:0;align-items:start;}
+  .lmrty-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"intro cal" "more cal";column-gap:56px;row-gap:0;grid-template-rows:auto 1fr;align-items:start;}
   .lmrty-intro{grid-area:intro;}
   .lmrty-more{grid-area:more;}
   .lmrty-cal{grid-area:cal;}
@@ -76,17 +76,10 @@
   .lmrty-why li::before{content:"";width:28px;height:28px;border-radius:50%;background:#BFE6D2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061826' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;}
   .lmrty-why strong{display:block;font-weight:600;}
   .lmrty-promise{font-size:14px;line-height:1.6;color:#2E3A59;border-left:3px solid #904C77;padding:2px 0 2px 14px;margin:0;}
-  .lmrty-cal{background:#fff;border-radius:26px;border:1px solid #061826;box-shadow:0 24px 60px rgba(6,24,38,.12);padding:22px 10px 6px;position:sticky;top:100px;}
+  .lmrty-cal{position:sticky;top:100px;}
   #lmrty-cal{scroll-margin-top:100px;}
-  .lmrty-cal-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px 10px;border-bottom:1px solid #EDE3DB;}
-  .lmrty-cal-h strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;color:#061826;}
-  .lmrty-cal-h span{font-size:12.5px;font-weight:600;color:#2E3A59;background:#EEEAF5;border-radius:30px;padding:6px 12px;white-space:nowrap;}
-  .lmrty-cal .calendly-inline-widget{min-width:300px!important;}
-  .lmrty-booked{display:none;margin:14px 16px 16px;background:#BFE6D2;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.55;color:#061826;}
-  .lmrty-booked strong{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:21px;}
-  .lmrty-cal.is-booked .lmrty-booked{display:block;animation:lmr-in .35s ease;}
-  @media (max-width:980px){.lmrty-grid{grid-template-columns:1fr;grid-template-areas:"intro" "cal" "more";row-gap:30px;}.lmrty-cal{position:static;}.lmrty-intro h1{font-size:42px;}}
-  @media (max-width:780px){.lmrty{padding:36px 5vw 64px;}.lmrty-steps{margin-bottom:30px;}.lmrty-steps li{font-size:0;gap:0;}.lmrty-steps li.is-now{font-size:12.5px;gap:8px;}.lmrty-steps li + li::before{width:28px;margin:0 8px;}.lmrty-intro h1{font-size:35px;}.lmrty-intro .lmrty-sub{font-size:21px;}.lmrty-tori{padding:14px 16px;}.lmrty-tori img{flex-basis:64px;width:64px;height:64px;}.lmrty-cal{padding:16px 0 0;border-radius:20px;}.lmrty-cal .calendly-inline-widget{height:1000px!important;}}
+  @media (max-width:980px){.lmrty-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "cal" "more";grid-template-rows:none;row-gap:30px;}.lmrty-cal{position:static;}.lmrty-intro h1{font-size:42px;}}
+  @media (max-width:780px){.lmrty{padding:36px 5vw 64px;}.lmrty-steps{margin-bottom:30px;}.lmrty-steps li{font-size:0;gap:0;}.lmrty-steps li.is-now{font-size:12.5px;gap:8px;}.lmrty-steps li + li::before{width:28px;margin:0 8px;}.lmrty-intro h1{font-size:35px;}.lmrty-intro .lmrty-sub{font-size:21px;}.lmrty-tori{padding:14px 16px;}.lmrty-tori img{flex-basis:64px;width:64px;height:64px;}}
   .lmrty2{background:#061826;color:#E8ECF2;}
   .lmrty2 .lmr-eyebrow{color:#BFE6D2;}
   .lmrty2 h2{font-size:40px;color:#fff;margin:0 0 34px;}
@@ -134,6 +127,7 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
 @media (max-width:780px){.lmrty3 h2{font-size:30px}}
 
 </style>
+<link rel="stylesheet" href="https://dashboard.marketinglmr.com/book/widget.css">
 <script>
 (function () {
   var LIVE_HOST = "hello.marketinglmr.com"; // must equal "host" in clients/sites.json
@@ -198,10 +192,10 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
         <h1>Schedule A Consult</h1>
         <p class="lmrty-sub">Got your info. Now pick a time to meet with Tori and see what your marketing could look like.</p>
         <div class="lmrty-tori">
-          <img src="assets/img/5-1-1-e93390.webp" alt="Tori Gilmore, Account Director at LMR Digital Marketing" width="320" height="320" fetchpriority="high">
+          <img src="assets/img/tori-gilmore-headshot.webp" alt="Tori Gilmore, Supervising Account Director at LMR Digital Marketing" width="500" height="500" fetchpriority="high">
           <div>
             <strong>Meet with the LMR Team!</strong>
-            <span>Tori Gilmore, Account Director</span>
+            <span>Tori Gilmore, Supervising Account Director</span>
             <p>Over a decade of experience helping businesses grow through content, social media, and advertising.</p>
           </div>
         </div>
@@ -213,11 +207,11 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
         <p class="lmrty-promise">Thirty minutes with Tori on how we would grow your practice, with time for every question.</p>
       </div>
       <div class="lmrty-cal" id="lmrty-cal">
-        <div class="lmrty-cal-h"><strong>Pick a time that works</strong><span>30 min · Free</span></div>
-        <div class="calendly-inline-widget" data-url="https://calendly.com/start-marketingbylmr/30min" style="min-width:320px;height:700px;"></div>
-        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-        <noscript><p style="padding:16px"><a href="https://calendly.com/start-marketingbylmr/30min">Open the calendar</a></p></noscript>
-        <div class="lmrty-booked" role="status"><strong>You’re booked. See you soon!</strong>Check your inbox for the calendar invite.</div>
+        <!-- LMR's own booking calendar (replaced Calendly Dec 31, 2026), the same one as marketinglmr.com/thank-you/.
+             It is served by the dashboard (repo marketing-dashboard-app) and books onto Tori's Google Calendar.
+             lmr-config.js on the landing pages saves who sent the form; the script below hands that over. -->
+        <div id="lmr-booking" data-api="https://dashboard.marketinglmr.com" data-form="./#start"></div>
+        <noscript><p>Please turn on JavaScript to see the open times.</p></noscript>
       </div>
     </div>
   </div>
@@ -265,21 +259,18 @@ body.ty .lmrty a.lmr-btn, body.ty .lmrty2 a.lmr-btn{text-decoration:none}
 </div></footer>
 <script>
 (function(){
-  var cal=document.getElementById('lmrty-cal');
-  if(!cal)return;
-  window.addEventListener('message',function(e){
-    if(e.origin!=='https://calendly.com')return;
-    var d=e.data;
-    if(!d||typeof d!=='object')return;
-    if(d.event==='calendly.event_scheduled'){
-      cal.classList.add('is-booked');
-      window.dataLayer=window.dataLayer||[];
-      window.dataLayer.push({event:'lmr_consult_booked'});
-      if(window.lmrTracking==='on'&&typeof window.gtag==='function')window.gtag('event','lmr_consult_booked',{lp_page:'thank-you'});
-    }
+  /* Who just sent the form on a landing page (saved by assets/lmr-config.js). Older than a day is ignored. */
+  try{
+    var l=JSON.parse(localStorage.getItem('lmr_lead')||'null');
+    if(l&&l.email&&Date.now()-(l.at||0)<864e5)window.LMR_LEAD=l;
+  }catch(e){}
+  /* The calendar pushes lmr_consult_booked to the dataLayer itself, so only the Google tag event is sent here. */
+  window.addEventListener('lmr:booked',function(){
+    if(window.lmrTracking==='on'&&typeof window.gtag==='function')window.gtag('event','lmr_consult_booked',{lp_page:'thank-you'});
   });
 })();
 </script>
+<script src="https://dashboard.marketinglmr.com/book/widget.js" defer></script>
 <script>
 (function () {
   var LIVE_HOST = "hello.marketinglmr.com";
