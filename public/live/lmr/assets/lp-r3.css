@@ -4,7 +4,7 @@
 .r3 .band.navy3 h2,.r3 .band.navy3 h3,.r3 .band.navy3 h4{color:#fff}
 .r3 .band.navy3 .eyebrow{color:var(--mi)}
 .r3 .band.navy3 .lede{color:#C9D4E2}.r3 .band.navy3 .lede b{color:#fff;font-weight:600}
-.r3 .band.mint3{background:linear-gradient(180deg,#E9F6EF,#DDF1E6)}
+.r3 .band.mint3{background:#E3F4EA}
 .r3 .eyebrow{color:var(--sl)}
 .r3 .eyebrow::before{background:var(--pl)}
 .r3 .flip .hint{color:var(--sl)}
@@ -89,7 +89,7 @@
 .res3 .svc{align-self:flex-start;background:var(--n);color:var(--mi);font:700 11px/1.2 var(--sans);letter-spacing:1.4px;text-transform:uppercase;border-radius:999px;padding:7px 12px}
 .res3 .story{font:400 19px/1.4 var(--serif);margin:0;color:var(--n)}
 .res3 .hit{margin:auto 0 0;padding-top:14px;border-top:2px solid rgba(6,24,38,.14);font-size:15.5px;line-height:1.4;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.res3 .hit b{font:400 34px/1 var(--serif);color:var(--n);background:linear-gradient(transparent 62%,rgba(255,255,255,.9) 62%);padding:0 4px}
+.res3 .hit b{font:400 34px/1 var(--serif);color:var(--n);padding:0}
 .res3 .hit span{font-weight:600}
 .res3 .who{font-size:13px;color:var(--sl)}
 @media(max-width:980px){.res3grid{grid-template-columns:repeat(2,minmax(0,1fr))}.res3head{grid-template-columns:1fr}}
@@ -224,8 +224,8 @@
 .r3 .faq3acc summary::after{right:16px;background:var(--mi);color:var(--n)}
 .faq3acc .qn{flex:none;width:38px;height:38px;border-radius:12px;background:var(--lv);display:grid;place-items:center;font:700 12.5px/1 var(--sans);color:var(--n)}
 .faq3acc details:nth-child(3n+2) .qn{background:#DDF1E6}.faq3acc details:nth-child(3n) .qn{background:#DCEDF2}
-.r3 .faq3acc .in{padding:0 22px 18px 70px}
-@media(max-width:900px){.faq3grid{grid-template-columns:1fr}.faq3side{position:static}.r3 .faq3acc .in{padding-left:22px}}
+.r3 .faq3acc summary+.in{padding:0 22px 18px 70px}
+@media(max-width:900px){.faq3grid{grid-template-columns:1fr}.faq3side{position:static}.r3 .faq3acc summary+.in{padding-left:22px}}
 
 /* notes table */
 .ntwrap{overflow-x:auto;margin-top:26px;background:#fff;border-radius:20px;border:1px solid var(--line)}

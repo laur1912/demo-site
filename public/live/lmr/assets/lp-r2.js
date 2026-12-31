@@ -67,7 +67,7 @@
       steps.forEach(function (s, i) { s.hidden = i !== n; });
       bar.style.width = ((n + 1) / steps.length * 100) + '%';
       lab.textContent = n < 3 ? 'Question ' + (n + 1) + ' of 3' : 'Your plan is ready';
-      var h = $('h3, legend', steps[n]); if (h && n > 0) { h.setAttribute('tabindex', '-1'); h.focus(); }
+      var h = $('h3, legend', steps[n]); if (h && n > 0) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     }
     function render() {
       var r = data.roads[state.goal || data.defaultGoal];
@@ -94,8 +94,9 @@
         $$('[data-q="' + q + '"]', pb).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         render();
         var idx = ['who', 'goal', 'now'].indexOf(q);
-        show(idx + 1);
-        if (idx === 2) { var t = $('#plan'); if (t && window.innerWidth < 900) t.scrollIntoView({ behavior: 'smooth' }); }
+        /* the chosen answer shows for a moment before the next question */
+        setTimeout(function () { show(idx + 1); }, 320);
+        if (idx === 2) { var t = $('#plan-result') || $('#plan'); if (t && window.innerWidth < 900) t.scrollIntoView({ behavior: 'smooth' }); }
       });
     });
     $$('[data-back]', pb).forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-back')); }); });
