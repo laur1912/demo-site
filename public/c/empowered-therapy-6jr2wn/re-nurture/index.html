@@ -57,7 +57,7 @@ function mail(copy){
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${T.bg}" style="background:${T.bg};"><tr><td align="center" style="padding:28px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
 <tr><td bgcolor="${T.card}" style="background:${T.card};border-radius:${T.r}px;border-top:6px solid ${T.top};padding:32px 34px 30px 34px;">
-<a href="${C.site}" target="_blank"><img src="${logo}" width="${C.logow}" alt="${esc(C.name)}" style="display:block;width:${C.logow}px;max-width:75%;height:auto;border:0;margin:0 0 26px 0;"></a>
+${C.logobg?`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 26px 0;"><tr><td align="center" bgcolor="${C.logobg}" style="background:${C.logobg};padding:18px;">`:''}<a href="${C.site}" target="_blank" style="color:${C.logobg?'#FAF8F5':T.head};"><img src="${logo}" width="${C.logow}" alt="${esc(C.name)}" style="display:block;width:${C.logow}px;max-width:75%;height:auto;border:0;margin:0 0 ${C.logobg?0:26}px 0;"></a>${C.logobg?'</td></tr></table>':''}
 <h1 style="margin:0 0 18px 0;font-family:${T.hf};font-size:${T.hs}px;line-height:1.2;font-weight:${T.hw};color:${T.head};">${esc(cur.head)}</h1>
 ${P('Hi '+hi+',')}
 ${cur.paras.map(p=>P(esc(p))).join('\n')}
