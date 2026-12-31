@@ -19,9 +19,9 @@
     var el;
     if ((el = t.closest('[data-q]'))) return track('plan_question', el.getAttribute('data-q') + ': ' + el.textContent.trim());
     if ((el = t.closest('[data-road]'))) return track('plan_priority', el.textContent.trim());
-    if ((el = t.closest('[role=tab]'))) return track('tab', el.textContent.trim());
+    if ((el = t.closest('[role=tab]'))) return track('tab', el.getAttribute('data-label') || el.textContent.trim());
     if ((el = t.closest('.flip'))) return track('flip_card', ($('h3', el) || el).textContent.trim());
-    if ((el = t.closest('a[href="#start"]'))) return track('cta_click', secOf(el) + ': ' + el.textContent.trim());
+    if ((el = t.closest('a[href="#start"]'))) return track('cta_click', secOf(el) + ': ' + (el.getAttribute('data-label') || el.textContent.trim()));
     if ((el = t.closest('a[href="#plan"], a[href="#results"]'))) return track('jump_link', el.getAttribute('href'));
   });
   $$('.incl').forEach(function (li) {
@@ -35,14 +35,14 @@
     dt.addEventListener('toggle', function () { if (dt.open) track(secOf(dt) === 'faq' ? 'faq_open' : 'accordion_open', $('summary', dt).textContent.trim()); });
   });
 
-  /* Sound familiar: ticking a wide row opens its fix beside it, updates the line above and lights the call bar. */
+  /* Sound familiar: ticking a wide row opens its fix below it, updates the line above and lights the call bar. */
   var list = $('[data-stuck3]');
   if (list) {
     var rows = $$('.srow', list), msg = $('#stuck-msg'), cta = $('#stuck-cta'), none = msg.textContent;
     function upd(changed) {
       var on = rows.filter(function (r) { return $('input', r).checked; });
       rows.forEach(function (r) { var c = $('input', r).checked; r.classList.toggle('on', c); r.classList.toggle('dim', on.length > 0 && !c); });
-      msg.textContent = on.length === 0 ? none : on.length + (on.length === 1 ? ' of these sounds' : ' of these sound') + ' like your practice. ' + (on.length >= 4 ? 'That is common, and a strategy call sorts them into an order.' : 'The fix for each one is beside it.');
+      msg.textContent = on.length === 0 ? none : on.length + (on.length === 1 ? ' of these sounds' : ' of these sound') + ' like your practice. ' + (on.length >= 4 ? 'That is common, and a strategy call sorts them into an order.' : 'The fix for each one is below it.');
       if (window.LMRcarry) window.LMRcarry('stuck', on.length ? 'Stuck on: ' + on.map(function (r) { return $('input', r).getAttribute('data-short'); }).join(', ') : '');
       if (changed && cta) { cta.classList.remove('pop'); void cta.offsetWidth; if (on.length) cta.classList.add('pop'); }
     }
