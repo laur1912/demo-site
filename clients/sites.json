@@ -73,6 +73,17 @@
       "index": false,
       "approvedBy": "Jade",
       "liveSince": "Dec 30, 2026"
+    },
+    {
+      "slug": "mindwell",
+      "host": "start.mindwellnyc.com",
+      "client": "MindWell NYC",
+      "googleTagId": "AW-852573262",
+      "ga4Id": "G-97GRH5RWLX",
+      "hubspotPortalId": "46824683",
+      "index": false,
+      "approvedBy": "pending",
+      "liveSince": "pending"
     }
   ]
 }
