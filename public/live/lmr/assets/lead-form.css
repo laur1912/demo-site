@@ -1,0 +1,88 @@
+/* The LMR lead form on the landing pages. Same form as marketinglmr.com: copied from
+   src/_includes/shared/lead-form.html in the lmr-website repository, Dec 31, 2026. Change both together.
+   Load after lp-r3.css. */
+/* Redesign, Dec 30, 2026 (Lauren: "the taps are too big and aggressive yet plain and boring", "I want the check box within the pill").
+   Small light pills with the box inside, serif questions, and seven chairs that fill with the practice size. */
+.lmrlf{container:lmrlf/inline-size;font-family:Poppins,sans-serif;font-weight:400;color:#2E3A59;}
+.lmrlf [hidden]{display:none!important;}
+.lmrlf p.lmrlf-err{padding:0;}
+.lmrlf-test a{color:#2E3A59!important;text-decoration:underline;font-weight:600;}
+.lmrlf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+.lmrlf-f{margin:0 0 14px;min-width:0;}
+.lmrlf-f label{display:block;font-size:13.5px;font-weight:500;line-height:1.4;margin:0 0 5px;}
+.lmrlf-f label em{font-style:normal;font-weight:400;color:#5E6A80;}
+.lmrlf-f input,.lmrlf-f textarea{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #948C99;border-radius:10px;background:#FFFAF6;color:#2E3A59;font:400 16px/1.4 Poppins,sans-serif;padding:9px 13px;margin:0;transition:border-color .15s ease,background .15s ease;}
+.lmrlf-f textarea{display:block;min-height:76px;resize:vertical;}
+.lmrlf-f input:hover,.lmrlf-f textarea:hover{border-color:#904C77;}
+.lmrlf-f input:focus,.lmrlf-f textarea:focus{background:#fff;border-color:#904C77;outline:2px solid #904C77;outline-offset:0;}
+.lmrlf-f [aria-invalid=true]{border-color:#B3261E;background:#FFF6F4;}
+.lmrlf-err{font-size:13px;font-weight:400;line-height:1.4;color:#B3261E;margin:6px 0 0;}
+.lmrlf-set{border:0;padding:0;margin:24px 0 0;min-width:0;}
+.lmrlf-set legend{display:block;width:100%;font-family:"DM Serif Display",Georgia,serif;font-size:20px;font-weight:400;line-height:1.25;padding:0;margin:0;}
+.lmrlf-hint{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;font-size:13px;line-height:1.5;color:#5E6A80;margin:2px 0 10px;}
+.lmrlf-chairs{display:flex;gap:5px;}
+.lmrlf-chairs svg{display:block;width:21px;height:21px;fill:#fff;stroke:#B9AEBB;stroke-width:1.5;stroke-linejoin:round;transition:fill .25s ease,stroke .25s ease,transform .3s cubic-bezier(.3,1.6,.5,1);}
+.lmrlf-chairs svg.is-on{fill:#D9D3E8;stroke:#904C77;transform:translateY(-2px);}
+/* Every row fills the card, so no pill sits alone at the end of a line. */
+.lmrlf-taps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;}
+.lmrlf-taps>label{grid-column:span 6;}
+.lmrlf-size>label{grid-column:span 3;}
+.lmrlf-ins>label:nth-child(1){grid-column:span 5;}
+.lmrlf-ins>label:nth-child(2){grid-column:span 3;}
+.lmrlf-ins>label:nth-child(3){grid-column:span 4;}
+.lmrlf-taps label{position:relative;display:flex;cursor:pointer;}
+.lmrlf-taps input{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer;z-index:1;}
+.lmrlf-taps span{display:flex;align-items:center;gap:7px;width:100%;min-height:36px;box-sizing:border-box;padding:6px 11px 6px 10px;border:1px solid #DCD3DD;border-radius:18px;background:#fff;color:#2E3A59;font-size:13.5px;font-weight:400;line-height:1.3;text-align:left;transition:background .18s ease,border-color .18s ease,transform .12s ease;}
+.lmrlf-taps span::before{content:"";flex:0 0 16px;width:16px;height:16px;box-sizing:border-box;border:1.5px solid #857A88;border-radius:5px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/0 no-repeat;transition:background-color .15s ease,border-color .15s ease,background-size .2s cubic-bezier(.3,1.7,.5,1);}
+.lmrlf-taps input[type=radio]+span::before{border-radius:50%;background-image:radial-gradient(circle,#fff 0 38%,transparent 42%);}
+.lmrlf-taps label:hover span{border-color:#904C77;background-color:#FFFAF6;}
+.lmrlf-taps label:hover span::before{border-color:#904C77;}
+.lmrlf-taps label:active span{transform:scale(.97);}
+.lmrlf-taps input:checked+span{background:#DFF3E9;border-color:#8CC9AD;font-weight:500;}
+.lmrlf-taps input:checked+span::before{border-color:#904C77;background-color:#904C77;background-size:12px;}
+.lmrlf-taps input[aria-invalid=true]+span::before{border-color:#B3261E;}
+.lmrlf-taps input:focus-visible+span,.lmrlf button:focus-visible,.lmrlf-ok input:focus-visible{outline:2px solid #904C77;outline-offset:2px;}
+.lmrlf-set+.lmrlf-f{margin-top:24px;}
+.lmrlf-ok{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:12.5px;line-height:1.55;color:#4A5570;margin:0 0 20px;cursor:pointer;}
+.lmrlf-ok input{width:18px;height:18px;margin:1px 0 0;accent-color:#904C77;}
+.lmrlf-go{display:inline-block;min-height:46px;border:0;border-radius:23px;background:#2E3A59;color:#fff;font:500 15px/1.3 Poppins,sans-serif;padding:12px 26px;cursor:pointer;transition:background .18s ease,transform .12s ease;}
+.lmrlf-go:hover{background:#904C77;}
+.lmrlf-go:active{transform:scale(.98);}
+.lmrlf-go:disabled{opacity:.6;cursor:default;}
+.lmrlf-note{font-size:14px;line-height:1.55;margin:14px 0 0;}
+.lmrlf-test{background:#E4F4EB;border-radius:14px;padding:18px;font-size:14px;line-height:1.55;}
+.lmrlf-test pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px;margin:10px 0;}
+.lmrlf-taps b{font-weight:inherit;}
+.lmrlf-taps i.lmrlf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+/* Goes by the width of the card, so a narrow column on a tablet gets the phone layout too. */
+@container lmrlf (max-width:400px){
+  .lmrlf-row--wide{grid-template-columns:1fr;}
+  .lmrlf-size>label{grid-column:span 6;}
+  .lmrlf-taps span{padding:6px 8px;gap:6px;font-size:13px;}
+  .lmrlf-hint{white-space:nowrap;}
+  .lmrlf-chairs{gap:4px;}
+  .lmrlf-chairs svg{width:18px;height:18px;}
+  .lmrlf-ins>label:nth-child(1){grid-column:span 7;}
+  .lmrlf-ins>label:nth-child(2){grid-column:span 5;}
+  .lmrlf-ins>label:nth-child(3){grid-column:span 12;}
+  .lmrlf-set legend{font-size:18px;}
+  .lmrlf-go{width:100%;}
+}
+@container lmrlf (max-width:300px){.lmrlf-chairs{gap:1px;}.lmrlf-chairs svg{width:16px;height:16px;}}
+@media (prefers-reduced-motion:reduce){.lmrlf *,.lmrlf *::before{transition:none!important;}}
+
+/* Undo the landing pages' own label and input styles inside this form */
+.lmrlf-f input,.lmrlf-f textarea,.lmrlf-f input:focus,.lmrlf-f textarea:focus{box-shadow:none;}
+.lmrlf label{color:inherit;}
+.lmrlf-taps label{margin:0;}
+.lmrlf-ok{font-weight:400;}
+.lmrlf-ok a{color:#904C77;text-decoration:underline;}
+.lead{min-height:760px;}
+.lead.is-ready{min-height:0;}
+/* This card is a little narrower than the ones on marketinglmr.com, so two rows need more room here. */
+@container lmrlf (max-width:450px){
+  .lmrlf-ins>label:nth-child(1){grid-column:span 7;}
+  .lmrlf-ins>label:nth-child(2){grid-column:span 5;}
+  .lmrlf-ins>label:nth-child(3){grid-column:span 12;}
+}
+@container lmrlf (max-width:330px){.lmrlf-row{grid-template-columns:1fr;}}
