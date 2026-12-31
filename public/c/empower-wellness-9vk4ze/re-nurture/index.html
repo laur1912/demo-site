@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Re-nurture emails | Empower Wellness Therapy Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E7;--ink:#2F3A33;--soft:#5C675F;--head:#2E4A3B;--rule:#E3DECF;--hf:Fraunces,Georgia,'Times New Roman',serif;--bf:'DM Sans',Arial,Helvetica,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--bf)}
+header{padding:30px 28px 22px;border-bottom:1px solid var(--rule)}
+h1{font:500 clamp(27px,3.4vw,38px)/1.15 var(--hf);color:var(--head);margin:0 0 6px}
+header p{margin:0;max-width:44em;color:var(--soft)}
+.app{display:grid;grid-template-columns:330px 1fr;align-items:start}
+.side{padding:22px 24px 40px;position:sticky;top:0;max-height:100vh;overflow:auto}
+.side h2,.meta dt{font:600 14px/1.4 var(--bf);color:var(--soft);margin:0 0 8px}
+.vs{display:grid;gap:4px;margin:0 0 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+.vs button{text-align:left;border:0;background:none;padding:10px 14px;border-radius:8px;min-height:44px}
+.vs button:hover{background:var(--bg)}
+.vs button[aria-pressed=true]{background:var(--head);color:#fff}
+.sw{border:0;padding:0;margin:0 0 18px}.sw legend{font-weight:600;font-size:14px;color:var(--soft);padding:0;margin-bottom:4px}
+.sw label{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:var(--head);flex:none}
+.note{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);padding-top:16px;margin:0 0 12px}
+main{background:var(--bg);min-height:100vh;padding:24px 28px 60px}
+.meta{background:#fff;border-radius:12px;padding:18px 22px;margin:0 auto 16px;max-width:760px}
+.meta dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:8px 14px}.meta dt{margin:0;line-height:1.55}.meta dd{margin:0}
+.bar{max-width:760px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px}
+.bar button{border:1px solid var(--head);background:#fff;color:var(--head);border-radius:8px;padding:9px 16px;min-height:44px}
+.bar button:hover{background:var(--bg)}
+.bar button[aria-pressed=true]{background:var(--head);color:#fff}
+.bar .gap{flex:1}
+.frame{max-width:760px;margin:0 auto;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule);display:flex;justify-content:center}
+iframe{border:0;width:100%;height:900px;display:block}
+.phone .frame{max-width:392px}
+:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;max-height:none;padding:18px 18px 8px}header{padding:24px 18px 18px}main{padding:18px 12px 48px}.meta dl{grid-template-columns:1fr;gap:2px}.meta dd{margin-bottom:10px}.bar .gap{display:none}}
+</style></head><body>
+<header><h1>Re-nurture emails</h1><p>One email for each kind of request, for people who contacted Empower Wellness Therapy Services in November or December and never got connected. Pick a version, then match the options to their form answers.</p></header>
+<div class="app">
+<aside class="side"><h2>Email versions</h2><div class="vs" id="vs"></div><div id="sw"></div>
+<p class="note">The form has one question about what someone needs, &quot;What&#x27;s bringing you in for therapy?&quot;, and it&#x27;s an open text box. Read the answer, then choose the version that fits. If nothing fits clearly, use General.</p>
+<p class="note">Before sending, take out anyone who has booked since, asked not to be contacted, or mentioned a safety concern. That last group should hear from a person.</p></aside>
+<main id="main"><div class="meta"><dl><dt>Send to</dt><dd id="send"></dd><dt>Subject line</dt><dd id="subj"></dd><dt>Second option</dt><dd id="alt"></dd><dt>Preview text</dt><dd id="prev"></dd></dl></div>
+<div class="bar"><button id="desk" aria-pressed="true">Desktop</button><button id="phone" aria-pressed="false">Phone</button><span class="gap"></span><button id="chtml">Copy HTML for HubSpot</button><button id="ctext">Copy plain text</button></div>
+<div class="frame"><iframe id="f" title="Email preview"></iframe></div></main></div>
+<script>
+const C={"slug": "empower-wellness-9vk4ze", "host": "empower-wellness-renurture", "name": "Empower Wellness Therapy Services", "logo": "https://empowerwellnessts.com/wp-content/uploads/2026/10/1-4.png", "logow": 250, "site": "https://empowerwellnessts.com/", "sitelabel": "empowerwellnessts.com", "phone": "614.285.5431", "tel": "+16142855431", "email": "jordan.allen@empowerwellnessts.com", "addr": "Online therapy for adults across Ohio", "t": {"bg": "#F6F1E7", "card": "#FFFFFF", "ink": "#2F3A33", "soft": "#5C675F", "head": "#2E4A3B", "btn": "#2E4A3B", "btnink": "#FFFFFF", "link": "#2E4A3B", "rule": "#E3DECF", "note": "#FBF3CF", "r": 14, "br": 50, "hf": "Fraunces,Georgia,'Times New Roman',serif", "bf": "'DM Sans',Arial,Helvetica,sans-serif", "hw": 500, "hs": 29, "bs": 16, "gf": "DM+Sans:wght@400;600&family=Fraunces:wght@400;500", "top": "#A3B18A"}, "sign": ["Jordan Allen, LISW", "Empower Wellness Therapy Services", "Ohio license I.2002085"], "cta": "When you're ready, you can book a free 15-minute consult with the button below. It takes about a minute. You can also reply to this email or call {phone}.", "btn": ["Book a free consult", "https://empowerwellnessts.com/thank-you/"], "formnote": "The form has one question about what someone needs, \"What's bringing you in for therapy?\", and it's an open text box. Read the answer, then choose the version that fits. If nothing fits clearly, use General.", "swaps": [], "fixed": "After your free consult, sessions can usually start within days.", "versions": [{"id": "general", "name": "General", "send": "Anything that doesn't fit another version, or a very short answer", "subj": "Still here if you need us", "alt": "A quick hello from Empower Wellness", "prev": "No pressure and no perfect words required.", "head": "We saved you a seat", "paras": ["You reached out to Empower Wellness over the holiday season and we weren't able to connect. December asks a lot of people, so no explanation needed.", "If you're still thinking about therapy, we'd love to talk. We work online with adults anywhere in Ohio, which means your couch counts as a waiting room. We go at your pace, and we pay attention to how stress shows up in your body as well as in your thoughts."], "close": "If now isn't the time, that's okay. We'll be here later on, too."}, {"id": "anxdep", "name": "Anxiety or depression", "send": "Mentions worry, stress, panic, low mood, burnout or feeling stuck", "subj": "Still here if you need us", "alt": "Thinking of you this January", "prev": "Fifteen minutes, from wherever you're sitting.", "head": "You don't have to push through this alone", "paras": ["You reached out to Empower Wellness over the holiday season and we weren't able to connect. We wanted to check in now that the calendar has calmed down a little.", "When everything feels heavy or your mind won't stop running, finding a therapist can turn into one more thing on the pile. So we keep the start simple. Sessions are online, and we'll work on ways to feel steadier day to day as well as what's underneath it all. That can include practical tools from CBT, if you like having something to try between sessions."], "close": "Low on energy? Reply with one word and we'll take the next step from there."}, {"id": "trauma", "name": "Trauma", "send": "Mentions trauma, PTSD, abuse, a loss or something that happened to them", "subj": "Still here, at your pace", "alt": "A gentle hello from Empower Wellness", "prev": "You choose what to share and when.", "head": "We're still here, and there's no rush", "paras": ["You reached out to Empower Wellness over the holiday season and we weren't able to connect. We're glad you wrote, and the door is still open.", "You won't be asked to tell your whole story on day one. We start by helping you feel steady, and you decide what to share and when. Jordan is a certified trauma professional (CCTP-II), and sessions happen online so you can be somewhere that feels safe to you."], "close": "The consult is a chance to ask us questions. You can keep the hard parts to yourself."}, {"id": "chronic", "name": "Chronic illness", "send": "Mentions a health condition, pain, fatigue or a diagnosis", "subj": "Still here when you have the energy", "alt": "A quick hello from Empower Wellness", "prev": "Sessions from bed are welcome.", "head": "Whenever you have the energy, we're here", "paras": ["You reached out to Empower Wellness over the holiday season and we weren't able to connect. We know energy can be hard to come by, so please don't worry about the gap.", "Living in a body that doesn't always cooperate affects your plans, your relationships and how you see yourself. We understand that side of it, and you won't have to convince us that it's real. Sessions are online anywhere in Ohio, so there's no drive and no waiting room. Heating pads and pajamas are welcome."], "close": "If booking today is too much, save this email for a better day. The link will still work."}, {"id": "lgbtq", "name": "LGBTQ+ affirming", "send": "Mentions identity, coming out, gender, or asks for an affirming therapist", "subj": "Still here if you'd like to talk", "alt": "A quick hello from Empower Wellness", "prev": "Come as you are. We'll take it from there.", "head": "Come as you are", "paras": ["You reached out to Empower Wellness over the holiday season and we weren't able to connect. The holidays can bring their own kind of complicated, so we wanted to check in.", "Our practice is LGBTQ+ affirming, which means you won't spend your sessions explaining the basics. You can talk about identity as much or as little as you want. Plenty of the work is about ordinary life, like stress and relationships, with someone who already gets it."], "close": "Have questions about fit? Ask them on the consult. That's what it's for."}, {"id": "somatic", "name": "Somatic therapy", "send": "Asks for somatic or body-based therapy, or describes stress as physical", "subj": "Still curious? So are we", "alt": "A quick hello from Empower Wellness", "prev": "A short call to see whether it feels right.", "head": "Still curious about body-based therapy?", "paras": ["You reached out to Empower Wellness over the holiday season and we weren't able to connect. If you're still curious, we'd love to pick the conversation back up.", "Somatic therapy works with what your body is telling you, like a tight jaw or a breath you didn't know you were holding. In a session we might slow down and notice what's happening, then practice something that helps you settle. It works well over video, and you can ask us to pause at any point."], "close": "New to all of this? Most people are. Bring your questions and we'll walk you through it."}]},HOST="https://empower-wellness-renurture.clients.marketinglmr.com/c/empower-wellness-9vk4ze/re-nurture/";
+const $=i=>document.getElementById(i),T=C.t;let cur=C.versions[0],pick={};C.swaps.forEach(s=>pick[s.id]=0);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const lines=()=>C.fixed?[C.fixed]:C.swaps.filter(s=>!s.only||s.only.includes(cur.id)).map(s=>s.opts[pick[s.id]][1]).filter(Boolean);
+function mail(copy){
+ const f=`font-family:${T.bf.replace(/"/g,"'")};font-size:${T.bs}px;line-height:1.65;color:${T.ink};`,P=(h,x='')=>`<p style="margin:0 0 16px 0;${f}${x}">${h}</p>`,L=`color:${T.link};text-decoration:underline;`;
+ const ph=`<a href="tel:${C.tel}" style="${L}white-space:nowrap;">${C.phone}</a>`,logo=/^http/.test(C.logo)?C.logo:(copy?HOST+C.logo:C.logo);
+ const hi=copy?"{{ personalization_token('contact.firstname', 'there') }}":'[First name]',ls=lines();
+ return `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${esc(cur.prev)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${T.bg}" style="background:${T.bg};"><tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr><td bgcolor="${T.card}" style="background:${T.card};border-radius:${T.r}px;border-top:6px solid ${T.top};padding:32px 34px 30px 34px;">
+<a href="${C.site}" target="_blank"><img src="${logo}" width="${C.logow}" alt="${esc(C.name)}" style="display:block;width:${C.logow}px;max-width:75%;height:auto;border:0;margin:0 0 26px 0;"></a>
+<h1 style="margin:0 0 18px 0;font-family:${T.hf};font-size:${T.hs}px;line-height:1.2;font-weight:${T.hw};color:${T.head};">${esc(cur.head)}</h1>
+${P('Hi '+hi+',')}
+${cur.paras.map(p=>P(esc(p))).join('\n')}
+${ls.length?`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px 0;"><tr><td bgcolor="${T.note}" style="background:${T.note};border-radius:${Math.min(T.r,12)}px;padding:16px 20px;">${ls.map((l,i)=>`<p style="margin:0${i<ls.length-1?' 0 10px 0':''};${f}">${esc(l)}</p>`).join('')}</td></tr></table>`:''}
+${P(esc(C.cta).replace('{phone}',ph))}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px 0;"><tr><td bgcolor="${T.btn}" style="background:${T.btn};border-radius:${T.br}px;mso-padding-alt:14px 28px;"><a href="${C.btn[1]}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:${T.bf};font-size:16px;line-height:1.2;font-weight:600;color:${T.btnink};text-decoration:none;border-radius:${T.br}px;">${C.btn[0]}</a></td></tr></table>
+${P(esc(cur.close))}
+<p style="margin:0;${f}">Warmly,<br><strong style="font-weight:600;color:${T.head};">${C.sign[0]}</strong>${C.sign.slice(1).map(x=>'<br>'+x).join('')}</p>
+</td></tr>
+<tr><td align="center" style="padding:20px 20px 0 20px;font-family:${T.bf};font-size:13px;line-height:1.6;color:${T.soft};">
+<a href="${C.site}" style="color:${T.soft};">${C.sitelabel}</a> &nbsp;|&nbsp; <a href="tel:${C.tel}" style="color:${T.soft};">${C.phone}</a> &nbsp;|&nbsp; <a href="mailto:${C.email}" style="color:${T.soft};">${C.email}</a><br>${C.addr}<br><br>
+We don't monitor this inbox for emergencies. If you're in crisis, call or text <a href="tel:988" style="color:${T.soft};">988</a>. If you're in immediate danger, call 911.</td></tr>
+</table></td></tr></table>`}
+function text(){const ls=lines();return ['Hi [First name],',...cur.paras,...(ls.length?[ls.join(' ')]:[]),C.cta.replace('{phone}',C.phone).replace('with the button below','here: '+C.btn[1]).replace('request a first appointment online.','request a first appointment here: '+C.btn[1]),cur.close,'Warmly,\n'+C.sign.join('\n'),"If you're in crisis, call or text 988. If you're in immediate danger, call 911."].join('\n\n')}
+const f=$('f');function fit(){try{f.style.height=f.contentDocument.body.scrollHeight+'px'}catch(e){}}
+f.addEventListener('load',()=>{fit();setTimeout(fit,600)});addEventListener('resize',fit);
+function show(){f.srcdoc=`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><base target="_blank"><link href="https://fonts.googleapis.com/css2?family=${T.gf}&display=swap" rel="stylesheet"></head><body style="margin:0">${mail(false)}</body></html>`;
+ for(const k of ['send','subj','alt','prev'])$(k).textContent=cur[k]}
+function side(){$('vs').innerHTML='';C.versions.forEach(v=>{const b=document.createElement('button');b.textContent=v.name;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{cur=v;side();show();$('vs').querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<901)$('main').scrollIntoView()};$('vs').append(b)});
+ $('sw').innerHTML='';C.swaps.filter(s=>!s.only||s.only.includes(cur.id)).forEach(s=>{const x=document.createElement('fieldset');x.className='sw';x.innerHTML='<legend>'+esc(s.label)+'</legend>'+s.opts.map((o,i)=>`<label><input type="radio" name="${s.id}" value="${i}" ${pick[s.id]===i?'checked':''}>${esc(o[0])}</label>`).join('');x.onchange=e=>{pick[s.id]=+e.target.value;show()};$('sw').append(x)})}
+function size(p){document.body.classList.toggle('phone',p);$('phone').setAttribute('aria-pressed',p);$('desk').setAttribute('aria-pressed',!p);setTimeout(fit,60)}
+$('phone').onclick=()=>size(true);$('desk').onclick=()=>size(false);
+function cp(b,t){const o=b.dataset.l||(b.dataset.l=b.textContent);navigator.clipboard.writeText(t).then(()=>b.textContent='Copied',()=>b.textContent='Copy failed').finally(()=>setTimeout(()=>b.textContent=o,1600))}
+$('chtml').onclick=e=>cp(e.currentTarget,mail(true));$('ctext').onclick=e=>cp(e.currentTarget,text());side();show();
+</script></body></html>
