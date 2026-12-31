@@ -55,7 +55,7 @@
   /* The quiz and the priority switch show the same plan, so they agree. New words ease in. */
   function planMoves() {
     if (still || !d.body.animate) return;
-    $$('#plan-road li > div, .day90 > div').forEach(function (el, i) {
+    $$('#plan-road li > div, .side90 > div').forEach(function (el, i) {
       el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: i * 60, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
     });
   }
@@ -79,6 +79,46 @@
     };
     var ask = function () { if (!busy) { busy = true; window.requestAnimationFrame(frame); } };
     frame(); window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', ask);
+  }
+
+  /* Why LMR: the headline runs exactly as wide as the three cards under it. */
+  var line = $('.why5 h2');
+  if (line) {
+    var span = function () {
+      line.style.fontSize = ''; line.style.whiteSpace = '';
+      if (window.innerWidth <= 900) return;
+      var room = line.clientWidth, size = parseFloat(getComputedStyle(line).fontSize), r = d.createRange();
+      line.style.whiteSpace = 'nowrap'; r.selectNodeContents(line);
+      line.style.fontSize = (size * room / r.getBoundingClientRect().width * 0.998).toFixed(2) + 'px';
+    };
+    span(); window.addEventListener('resize', span); if (d.fonts && d.fonts.ready) d.fonts.ready.then(span);
+  }
+
+  /* Marketing stuck: the right column ends level with the list, until a line is opened. */
+  var left = $('.stuck5l'), right = $('.stuck5r');
+  if (left && right) {
+    var level = function () { if (!$('.srow.on', left)) right.style.setProperty('--left', left.offsetHeight + 'px'); };
+    level(); window.addEventListener('resize', level); window.addEventListener('load', level);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(level);
+  }
+
+  /* The strategy call: step one is dealt, then two, then three, and the photo moves along with them. */
+  var call = $('[data-call5]');
+  if (call && !still && canSee) {
+    var steps = $$('.steps5 li', call), dashes = $$('.dash5 i', call), pic = $('.call5-bg', call), clock = null, WAIT = 2600;
+    var step = function (n) {
+      clearTimeout(clock);
+      steps.forEach(function (x, i) { x.classList.toggle('wait', i > n); x.classList.toggle('now', i === n); x.classList.toggle('past', i < n); });
+      pic.style.setProperty('--go', [5, 0, -5][n] + '%');
+      dashes.forEach(function (x, i) { x.className = i < n || n === 2 ? 'full' : ''; });
+      if (n === 2) return;
+      call.style.setProperty('--ms', WAIT + 'ms'); void dashes[n].offsetWidth; dashes[n].className = 'fill';
+      clock = setTimeout(function () { step(n + 1); }, WAIT);
+    };
+    call.classList.add('play');
+    steps.forEach(function (x, i) { if (i) x.classList.add('wait'); });
+    $$('button.go5', call).forEach(function (b, i) { b.addEventListener('click', function () { step(i + 1); track('call_step', 'step ' + (i + 2)); }); });
+    seen($('.steps5', call), function () { step(0); }, 0.35);
   }
 
   /* Results: the cards start as one stacked hand, then fan out into their places. */
