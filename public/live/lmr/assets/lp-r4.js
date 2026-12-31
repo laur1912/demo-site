@@ -18,7 +18,7 @@
 
   /* Cards that sit side by side arrive one after another. */
   $$('.r4 ul, .r4 ol, .r4 .d3grid, .r4 .grid3, .rev4').forEach(function (g) {
-    var k = 0; Array.prototype.forEach.call(g.children, function (c) { if (c.classList.contains('rv')) c.style.setProperty('--n', Math.min(k++, 5)); });
+    var k = 0; Array.prototype.forEach.call(g.children, function (c) { if (c.classList.contains('rv')) c.style.setProperty('--k4', Math.min(k++, 5)); });
   });
 
   /* Choices: every row is full and no label wraps. Then a mint pill slides to whatever is chosen. */

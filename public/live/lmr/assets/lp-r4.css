@@ -286,12 +286,7 @@
 
 /* ---------- People, AI, team ---------- */
 .r4 .ai-col{border:0}
-.r4 .ai-col .tag{background:none!important;border:0;padding:0;font-size:12.5px;letter-spacing:1.6px;color:var(--plum)}
 .r4 .ai-col h3{margin-top:12px}
-.r4 .ai-col.tools{background:#C3E0E7;color:var(--navy-d)}
-.r4 .ai-col.tools h3,.r4 .ai-col.tools .checks li{color:var(--navy-d)}
-.r4 .ai-col.tools .tag{color:var(--navy-d)}
-.r4 .ai-col .checks li::before{width:8px;height:8px;margin-top:9px;background:var(--plum)}
 .r4 .exp{gap:8px 32px;margin-top:24px}
 .r4 .exp li{background:none;box-shadow:none;border-radius:0;padding:0;font-size:16px;font-weight:500}
 .r4 .tg:not(:last-child)::after{content:none}
@@ -305,17 +300,13 @@
 .r4 .fan{max-width:440px}
 
 /* ---------- 2026 data and the call: light grounds ---------- */
-.r4 .band.data3{background:#D9D3E8;color:var(--navy-d)}
+/* The people and AI cards and the 2026 graphs keep their navy and mint (Lauren, Dec 31 2026: "the coloring was better before"). */
 .r4 .band.call3{background:#C3E0E7;color:var(--navy-d)}
-.r4 .data3 h2,.r4 .call3 h2,.r4 .call3 h4,.r4 .data3 .d3k{color:var(--navy-d)}
-.r4 .data3 .eyebrow,.r4 .call3 .eyebrow{color:var(--slate)}
-.r4 .data3 .lede,.r4 .data3 .lede b{color:var(--navy-d)}
-.r4 .d3{background:#fff;border:0}
-.r4 .d3 p:last-child{color:var(--body);margin-top:24px}
-.r4 .bars2{height:184px;gap:20px;padding:0 12px;border-bottom-color:#CFC7D2}
+.r4 .call3 h2,.r4 .call3 h4{color:var(--navy-d)}
+.r4 .call3 .eyebrow{color:var(--slate)}
+.r4 .d3 p:last-child{margin-top:24px}
+.r4 .bars2{height:184px;gap:20px;padding:0 12px}
 .r4 .bars2 .b{max-width:none;padding-top:16px}
-.r4 .bars2 .b.old{background:#C3E0E7;color:var(--navy-d)}
-.r4 .bars2 .b.new{background:var(--plum);color:#fff}
 .r4 .bars2 .b span{font-size:12px;letter-spacing:1.2px}
 .r4 .call3head .btn{box-shadow:none}
 .r4 .csteps::before{background:var(--sl);opacity:.35}
@@ -461,7 +452,7 @@ fq-i{display:inline-block;transform-origin:0 100%}
 @media(max-width:780px){.line4 .wrap{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;align-items:start}.line4 img{width:72px;height:72px;grid-row:1/span 2}.line4 .st{grid-column:2;grid-row:1}.line4 .w{grid-column:2;grid-row:2}}
 
 /* ---------- Motion ---------- */
-.r4 .rv{transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n,0)*90ms)}
+.r4 .rv{transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k4,0)*90ms)}
 .r4 .rv.in{transform:none}
 .r4 .works li:hover,.r4 .tg:hover,.r4 .ai-col:hover,.r4 .card.lift:hover{transform:none;box-shadow:none}
 @media(prefers-reduced-motion:reduce){
