@@ -104,7 +104,7 @@
       var vh = window.innerHeight || d.documentElement.clientHeight;
       grows.forEach(function (el) {
         var r = el.getBoundingClientRect();
-        var from = vh * 0.98, to = vh * 0.62; /* bottom edge of the chart: starts as it enters the screen, full height before it reaches the middle */
+        var from = vh * 1.14, to = vh * 0.84; /* bottom edge of the chart: full height by the time the whole card is in view */
         var g = (from - r.bottom) / (from - to);
         g = g < 0 ? 0 : g > 1 ? 1 : g;
         el.style.setProperty('--g', g.toFixed(3));
