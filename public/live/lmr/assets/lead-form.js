@@ -3,7 +3,7 @@
    Change both together. The form id and the thank-you address come from lmr-config.js. */
 (function(){
   var HTML=`<div class="lmrlf" id="lmrlf">
-  <form novalidate hidden>
+  <form data-hs-do-not-collect="true" novalidate hidden>
     <div class="lmrlf-row">
       <div class="lmrlf-f"><label for="lmrlf-first">First name</label><input id="lmrlf-first" name="firstname" autocomplete="given-name" required data-need="Please add your first name."></div>
       <div class="lmrlf-f"><label for="lmrlf-last">Last name <em>(optional)</em></label><input id="lmrlf-last" name="lastname" autocomplete="family-name"></div>
