@@ -64,7 +64,7 @@
   });
   $$('[data-q], [data-road]').forEach(function (b) { b.addEventListener('click', planMoves); });
 
-  /* Why LMR: the headline and photo arrive together and the photo stays. The color cards rise over it. */
+  /* Why LMR: the photo opens clear with the headline on it and grows to the whole screen, then darkens while the color cards rise. */
   var why = $('.why5');
   if (why && !still) {
     var inn = $('.why5-in', why), cards = $$('.why5-cards li', why), busy = false;
@@ -72,11 +72,10 @@
       busy = false;
       var vh = window.innerHeight, r = why.getBoundingClientRect();
       if (r.bottom < -80 || r.top > vh + 80) return;
-      var top = inn.getBoundingClientRect().top;
-      cards.forEach(function (c, i) {
-        var p = cl((vh * 1.05 - top - c.offsetTop) / (vh * 0.4)), e = 1 - Math.pow(1 - p, 2);
-        c.style.setProperty('--p', e.toFixed(3)); if (!i) why.style.setProperty('--d', e.toFixed(3));
-      });
+      why.style.setProperty('--a', (1 - Math.pow(1 - cl(1 - r.top / (vh * 0.9)), 3)).toFixed(3));
+      var top = inn.getBoundingClientRect().top, dark = cl((vh * 1.02 - top - cards[0].offsetTop) / (vh * 0.36));
+      why.style.setProperty('--d', dark.toFixed(3)); why.classList.toggle('is-clear', dark < 0.6);
+      cards.forEach(function (c) { var p = cl((vh * 1.05 - top - c.offsetTop) / (vh * 0.5)); c.style.setProperty('--p', (1 - Math.pow(1 - p, 2)).toFixed(3)); });
     };
     var ask = function () { if (!busy) { busy = true; window.requestAnimationFrame(frame); } };
     frame(); window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', ask);
