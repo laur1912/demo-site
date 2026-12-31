@@ -73,7 +73,7 @@
       var vh = window.innerHeight, r = why.getBoundingClientRect();
       if (r.bottom < -80 || r.top > vh + 80) return;
       why.style.setProperty('--a', (1 - Math.pow(1 - cl(1 - r.top / (vh * 0.9)), 3)).toFixed(3));
-      var top = inn.getBoundingClientRect().top, dark = cl((vh * 1.02 - top - cards[0].offsetTop) / (vh * 0.36));
+      var top = inn.getBoundingClientRect().top, dark = cl((vh * 0.94 - top - cards[0].offsetTop) / (vh * 0.34));
       why.style.setProperty('--d', dark.toFixed(3)); why.classList.toggle('is-clear', dark < 0.6);
       cards.forEach(function (c) { var p = cl((vh * 1.05 - top - c.offsetTop) / (vh * 0.5)); c.style.setProperty('--p', (1 - Math.pow(1 - p, 2)).toFixed(3)); });
     };
@@ -81,15 +81,23 @@
     frame(); window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', ask);
   }
 
-  /* Why LMR: the headline runs exactly as wide as the three cards under it. */
-  var line = $('.why5 h2');
-  if (line) {
+  /* Why LMR: a big two-line headline whose longest line runs exactly as wide as the three cards. The cards come to rest just under it. */
+  var line = $('.why5 h2'), row = $('.why5-cards');
+  if (line && row) {
     var span = function () {
-      line.style.fontSize = ''; line.style.whiteSpace = '';
+      line.style.fontSize = '';
       if (window.innerWidth <= 900) return;
-      var room = line.clientWidth, size = parseFloat(getComputedStyle(line).fontSize), r = d.createRange();
-      line.style.whiteSpace = 'nowrap'; r.selectNodeContents(line);
-      line.style.fontSize = (size * room / r.getBoundingClientRect().width * 0.998).toFixed(2) + 'px';
+      var room = line.clientWidth, cs = getComputedStyle(line), pen = d.createElement('canvas').getContext('2d'), best = 0;
+      var cap = Math.min(73, window.innerHeight * 0.084), words = line.textContent.trim().split(/\s+/);
+      pen.font = cs.fontWeight + ' 100px ' + cs.fontFamily;
+      for (var i = 1; i < words.length; i++) {
+        var wide = Math.max(pen.measureText(words.slice(0, i).join(' ')).width, pen.measureText(words.slice(i).join(' ')).width);
+        best = Math.max(best, Math.min(cap, 99.6 * room / wide));
+      }
+      line.style.fontSize = best.toFixed(2) + 'px';
+      var rest = row.children[0].offsetHeight + 56;
+      row.parentNode.style.setProperty('--m', rest + 'px');
+      row.parentNode.style.setProperty('--pt', Math.max(56, Math.round(window.innerHeight * 0.84 - 88 - line.parentNode.offsetHeight - rest)) + 'px');
     };
     span(); window.addEventListener('resize', span); if (d.fonts && d.fonts.ready) d.fonts.ready.then(span);
   }
