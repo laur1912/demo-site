@@ -595,24 +595,30 @@ button.go5{display:none}
 .r4 .seg.uneven{grid-template-columns:repeat(var(--cols),auto)}
 .r4 .seg.uneven>button{padding-inline:14px}
 
-/* Services tabs: the person who works on it. The photo changes with the tab. */
-.r4 .svx-grid{align-items:stretch}
-.r4 .svx-copy{display:flex;flex-direction:column;align-items:flex-start}
-.r4 .svx-copy .svx-best{align-self:stretch}
-.who5{align-self:stretch;flex:1 1 auto;display:flex;align-items:flex-end;gap:24px;min-height:248px;margin:56px 0 0;padding:0 32px;border-radius:24px;background:var(--tc);color:var(--navy-d);container-type:inline-size}
-.who5 img{flex:none;align-self:center;width:264px;height:264px;margin:-32px 0 24px;border-radius:50%;border:6px solid #fff;box-sizing:border-box;object-fit:cover}
-.who5 figcaption{padding-bottom:32px;font-size:15px;line-height:1.45}
-.who5 b{display:block;font:400 27px/1.12 var(--serif);margin:0 0 8px}
-/* tabs that already have a paragraph get a smaller photo */
-.svx-copy p~.who5{min-height:0;margin-top:48px}
-.svx-copy p~.who5 img{width:184px;height:184px;margin:-24px 0 16px}
-.svx-copy p~.who5 figcaption{padding-bottom:28px}
-@media(max-width:1100px) and (min-width:901px){.who5{padding-inline:20px;gap:16px}.who5 img{width:200px;height:200px}.who5 b{font-size:23px}}
-@media(max-width:900px){.who5{min-height:0;margin-top:48px}}
-@media(max-width:480px){.who5,.svx-copy p~.who5{align-items:center;padding-inline:16px;gap:16px}.who5 img,.svx-copy p~.who5 img{width:136px;height:136px;margin:-24px 0 16px;border-width:5px}.who5 figcaption,.svx-copy p~.who5 figcaption{padding:16px 0;font-size:14px}.who5 b,.svx-copy p~.who5 b{font-size:20px;margin-bottom:4px}}
+/* Services tabs: one card layout for every tab. Left: label, outcome, one or two
+   sentences, button, who does it. Right: what is included, in two or three groups. */
+.r4 .svx-panel>.card6{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:start;animation:in6 .25s ease-out}
+@keyframes in6{from{opacity:.25}to{opacity:1}}
+.r4 .card6 .lab6,.r4 .card6 .svx-inc h4{font:600 12.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--plum);margin:0 0 16px}
+.r4 .card6 h3{font-size:clamp(28px,2.8vw,38px);line-height:1.14;color:var(--navy-d);margin:0 0 16px;text-wrap:balance}
+.r4 .card6 .sup6{font-size:16px;line-height:1.65;margin:0 0 28px}
+.who6{display:flex;align-items:center;gap:16px;margin:32px 0 0;color:var(--navy-d)}
+.who6 img{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover}
+.who6 figcaption{font-size:14.5px;line-height:1.45}
+.who6 b{display:block;font-weight:600;font-size:16px}
+.inc6-g{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:28px;padding:24px 0;border-top:1px solid #f3e3da}
+.r4 .card6 h4+.inc6-g{border-top:0;padding-top:0}
+.inc6-g:last-child{padding-bottom:0}
+.inc6-g h5{font:400 20px/1.2 var(--serif);color:var(--navy-d);margin:0}
+.inc6-g ul{display:grid;gap:18px}
+.r4 .card6 .svx-inc li{display:block;padding:0;border:0}
 @media(min-width:901px){
-  /* the list runs as tall as the left side, so neither column ends in empty space */
-  .r4 .svx-inc{display:flex;flex-direction:column}
-  .r4 .svx-inc ul{flex:1;display:flex;flex-direction:column}
-  .r4 .svx-inc li{flex:1 1 auto}
+  /* every card is as tall as the tallest one, so the page below stays put when the tab changes */
+  .r4 [data-tabs]:has(.card6){display:grid;grid-template-columns:minmax(0,1fr)}
+  .r4 [data-tabs]:has(.card6)>.svx-panel{grid-area:2/1}
+  .r4 [data-tabs]:has(.card6)>.svx-panel[hidden]{display:block!important;visibility:hidden}
 }
+@media(max-width:1100px) and (min-width:901px){.inc6-g{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:20px}}
+@media(max-width:900px){.r4 .svx-panel>.card6{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:600px){.inc6-g{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(prefers-reduced-motion:reduce){.r4 .svx-panel>.card6{animation:none}}
