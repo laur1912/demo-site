@@ -8,9 +8,9 @@
 .dor-msg{position:absolute;inset:auto 0 0;padding-bottom:64px}
 .r4 .dor-big{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;color:#fff;font-size:clamp(32px,4.6vw,64px);line-height:1.12;max-width:17em;margin:0;text-wrap:balance}
 .dor-big b{font-weight:400;color:var(--mint)}
-.r4 .dor-sub{color:#fff;font-size:18px;line-height:1.6;margin:24px 0 32px}
+.r4 .dor-msg .btn{margin-top:32px}
 .dor .wup{display:inline-block;transform:translateY(calc((1 - var(--u,1))*.7em));opacity:var(--u,1)}
-.dor-sub.wup{display:block!important}.dor .btn.wup{display:inline-flex}
+.dor .btn.wup{display:inline-flex}
 /* computers: the section holds still while the cards open */
 .dor.is-held{height:290vh}
 .is-held .dor-pin{position:sticky;top:0;height:100vh}
@@ -21,7 +21,7 @@
 .is-held .ai-col{transition:none;will-change:transform}
 @media(max-width:860px){.dor-bg img{object-position:var(--dm,50% 50%)}.dor-top{padding-block:64px 48px}.dor-msg{padding-bottom:48px}}
 /* preview only: switch the section's background color */
-.dor-sw{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px 4px 4px 16px;box-shadow:0 8px 24px rgba(6,24,38,.25);font:600 14px/1 var(--sans);color:#061826}
-.dor-sw span{margin-right:4px}.dor-sw button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:inherit;color:inherit;cursor:pointer}
+.dor-sw{position:fixed;right:16px;bottom:16px;z-index:90;display:grid;gap:4px;background:#fff;border-radius:24px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(6,24,38,.25);font:600 14px/1 var(--sans);color:#061826}
+.dor-sw>div{display:flex;align-items:center;gap:2px}.dor-sw span{width:88px}.dor-sw button{min-height:36px;min-width:36px;padding:0 10px;border:0;border-radius:999px;background:transparent;font:inherit;color:inherit;cursor:pointer}
 .dor-sw button[aria-pressed=true]{background:var(--mint)}.dor-sw button:hover{outline:2px solid #061826}
 @media(max-width:780px){.dor-sw{bottom:auto;top:76px;right:12px}}

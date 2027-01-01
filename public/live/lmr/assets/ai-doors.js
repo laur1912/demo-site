@@ -4,11 +4,12 @@
   var $=function(s){return sec.querySelector(s)},top=$('.dor-top'),hd=$('.dor-hd'),grid=$('.ai-grid'),bg=$('.dor-bg'),msg=$('.dor-msg'),cols=sec.querySelectorAll('.ai-col'),big=$('.dor-big');
   function clamp(x){return Math.max(0,Math.min(1,x))}function ease(x){x=clamp(x);return x*x*(3-2*x)}function part(p,a,b){return clamp((p-a)/(b-a))}
   function set(e,k,v){e.style.setProperty(k,v)}
-  (function split(el){[].slice.call(el.childNodes).forEach(function(c){
+  function split(el){[].slice.call(el.childNodes).forEach(function(c){
     if(c.nodeType!==3)return split(c);
     var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}
-      var s=document.createElement('span');s.className='wup';s.textContent=t;f.append(s)});c.replaceWith(f)})})(big);
-  var ups=[].slice.call(big.querySelectorAll('.wup')).concat([$('.dor-sub'),msg.querySelector('.btn')]);ups.slice(-2).forEach(function(u){u.classList.add('wup')});
+      var s=document.createElement('span');s.className='wup';s.textContent=t;f.append(s)});c.replaceWith(f)})}
+  split(big);
+  var ups=[].slice.call(big.querySelectorAll('.wup')).concat([msg.querySelector('.btn')]);ups[ups.length-1].classList.add('wup');
   function words(q){var n=ups.length;ups.forEach(function(u,i){set(u,'--u',ease(q*(1+8/n)*n/8-i/8))});msg.style.visibility=q>0?'':'hidden'}
   var D=parseFloat(getComputedStyle(sec).getPropertyValue('--dark'))||.62;
   function held(){return sec.classList.contains('is-held')}
@@ -29,5 +30,7 @@
     if(innerWidth>860&&innerHeight-bh>=top.offsetHeight-80)sec.classList.add('is-held');frame()}
   var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;frame()})},{passive:true});
   var lw=0;addEventListener('resize',function(){if(innerWidth!==lw||innerWidth>860){lw=innerWidth;size()}});
+  /* preview only: try another sentence */
+  sec.addEventListener('dor:line',function(e){var b=big.querySelector('b');big.textContent='';b.textContent='The most important part:';big.append(b,' '+e.detail);split(big);ups=[].slice.call(big.querySelectorAll('.wup')).concat([ups[ups.length-1]]);frame()});
   size();addEventListener('load',size);if(document.fonts)document.fonts.ready.then(size);
 })();
