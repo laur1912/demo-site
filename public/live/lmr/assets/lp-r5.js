@@ -179,8 +179,10 @@
     }); });
     tall(); window.addEventListener('resize', tall); if (d.fonts && d.fonts.ready) d.fonts.ready.then(tall);
     ol.classList.add('play'); set(0);
+    if (pic.hasAttribute('data-lit')) pic.classList.add('lit'); /* a bright photo starts lighter, then darkens as the cards arrive */
     new IntersectionObserver(function (es) {
       inView = es[es.length - 1].isIntersecting; clearTimeout(clock);
+      if (inView) pic.classList.remove('lit');
       if (inView && !(small() && n === li.length - 1)) { clock = setTimeout(go, begun ? 2400 : 2600); begun = true; }
     }, { threshold: 0.45 }).observe(ol);
   }
@@ -360,3 +362,28 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.lmrs-logo');
   if (b && window.LMRtrack) window.LMRtrack('review_logo', b.querySelector('img').alt);
 });
+/* Services tabs: each card is as tall as its content, so ease from one height to the next */
+(function () {
+  if (!window.ResizeObserver || !Element.prototype.animate) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  [].forEach.call(document.querySelectorAll('[data-tabs]'), function (root) {
+    var panels = [].filter.call(root.children, function (p) { return p.matches('.svx-panel') && p.querySelector('.card6'); });
+    if (!panels.length) return;
+    var open = null, height = 0, run = null;
+    function seen() { return panels.filter(function (p) { return !p.hidden; })[0]; }
+    new MutationObserver(function () {
+      var p = seen(); if (!p || p === open) return;
+      var from = height;
+      if (run) run.cancel();
+      open = p; height = p.offsetHeight;
+      if (!from || from === height || still.matches) return;
+      p.style.overflow = 'hidden';
+      run = p.animate([{ height: from + 'px' }, { height: height + 'px' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      run.onfinish = run.oncancel = function () { p.style.overflow = ''; };
+    }).observe(root, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    var size = new ResizeObserver(function () {
+      var p = seen(); if (p && (!run || run.playState !== 'running')) { open = p; height = p.offsetHeight; }
+    });
+    panels.forEach(function (p) { size.observe(p); });
+  });
+})();
