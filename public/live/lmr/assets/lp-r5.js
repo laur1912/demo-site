@@ -42,7 +42,10 @@
       w = box.offsetWidth;
       for (var i = 0; i < tries.length; i++) {
         box.style.setProperty('--cols', tries[i]); box.setAttribute('data-cols', tries[i]);
+        box.classList.remove('uneven');
         if (items.every(function (b) { return b.scrollWidth <= b.clientWidth; })) break;
+        /* One long label: the row stays one row, and each option is as wide as its words need. */
+        if (tries[i] === n && w > 600) { box.classList.add('uneven'); if (box.scrollWidth <= box.clientWidth && items.every(function (b) { return b.scrollWidth <= b.clientWidth; })) break; box.classList.remove('uneven'); }
       }
       first = true; place();
     }

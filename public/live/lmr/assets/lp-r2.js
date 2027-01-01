@@ -61,7 +61,7 @@
   var pb = $('[data-planbuilder]');
   if (pb) {
     var data = JSON.parse($('#plan-data').textContent);
-    var state = { who: null, goal: null, now: null };
+    var state = { who: null, goal: null, now: null }, said = null; /* said: the goal picked in the quiz. Looking at another plan is not an answer. */
     var steps = $$('[data-step]', pb), bar = $('.progress i', pb), lab = $('.steplabel', pb);
     function show(n) {
       steps.forEach(function (s, i) { s.hidden = i !== n; });
@@ -83,14 +83,14 @@
       var live = $('#plan-live'); if (live) live.textContent = 'Plan updated: ' + r.title;
       var parts = [];
       if (state.who) parts.push(data.who[state.who]);
-      if (state.goal) parts.push('Goal: ' + r.short);
+      if (said) parts.push('Goal: ' + data.roads[said].short);
       if (state.now) parts.push('Now: ' + data.now[state.now][0]);
       setCarry('plan', parts.join(', '));
     }
     $$('[data-q]', pb).forEach(function (b) {
       b.addEventListener('click', function () {
         var q = b.getAttribute('data-q'), v = b.getAttribute('data-v');
-        state[q] = v;
+        state[q] = v; if (q === 'goal') said = v;
         $$('[data-q="' + q + '"]', pb).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         render();
         var idx = ['who', 'goal', 'now'].indexOf(q);
@@ -105,7 +105,6 @@
       b.addEventListener('click', function () {
         state.goal = b.getAttribute('data-road');
         $$('[data-road]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        $$('[data-q="goal"]', pb).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === state.goal ? 'true' : 'false'); });
         render();
       });
     });

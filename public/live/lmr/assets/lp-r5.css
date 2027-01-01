@@ -590,3 +590,35 @@ button.go5{display:none}
 .r4 .mbar .btn.ghost:focus-visible{color:var(--navy-d)}
 .go5:hover,.go5:focus-visible{background:var(--plum);color:#fff}
 .r4 .call5 :is(.btn,.go5):focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* A choice row with one long label: one row, with each option as wide as its words need */
+.r4 .seg.uneven{grid-template-columns:repeat(var(--cols),auto)}
+.r4 .seg.uneven>button{padding-inline:14px}
+
+/* Services tabs: one card layout for every tab. Left: label, outcome, one or two
+   sentences, button, who does it. Right: what is included, in two or three groups. */
+.r4 .svx-panel>.card6{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:start;animation:in6 .25s ease-out}
+@keyframes in6{from{opacity:.25}to{opacity:1}}
+.r4 .card6 .lab6,.r4 .card6 .svx-inc h4{font:600 12.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--plum);margin:0 0 16px}
+.r4 .card6 h3{font-size:clamp(28px,2.8vw,38px);line-height:1.14;color:var(--navy-d);margin:0 0 16px;text-wrap:balance}
+.r4 .card6 .sup6{font-size:16px;line-height:1.65;margin:0 0 28px}
+.who6{display:flex;align-items:center;gap:16px;margin:32px 0 0;color:var(--navy-d)}
+.who6 img{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover}
+.who6 figcaption{font-size:14.5px;line-height:1.45}
+.who6 b{display:block;font-weight:600;font-size:16px}
+.inc6-g{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:28px;padding:24px 0;border-top:1px solid #f3e3da}
+.r4 .card6 h4+.inc6-g{border-top:0;padding-top:0}
+.inc6-g:last-child{padding-bottom:0}
+.inc6-g h5{font:400 20px/1.2 var(--serif);color:var(--navy-d);margin:0}
+.inc6-g ul{display:grid;gap:18px}
+.r4 .card6 .svx-inc li{display:block;padding:0;border:0}
+@media(min-width:901px){
+  /* every card is as tall as the tallest one, so the page below stays put when the tab changes */
+  .r4 [data-tabs]:has(.card6){display:grid;grid-template-columns:minmax(0,1fr)}
+  .r4 [data-tabs]:has(.card6)>.svx-panel{grid-area:2/1}
+  .r4 [data-tabs]:has(.card6)>.svx-panel[hidden]{display:block!important;visibility:hidden}
+}
+@media(max-width:1100px) and (min-width:901px){.inc6-g{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:20px}}
+@media(max-width:900px){.r4 .svx-panel>.card6{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:600px){.inc6-g{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(prefers-reduced-motion:reduce){.r4 .svx-panel>.card6{animation:none}}
