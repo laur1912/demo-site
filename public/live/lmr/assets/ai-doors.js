@@ -22,15 +22,14 @@
     hd.style.opacity=1-h;hd.style.transform='translateY('+(-64*h)+'px)';
     cols[0].style.transform='translateX('+(-o*W*.52)+'px)';cols[1].style.transform='translateX('+(o*W*.52)+'px)';
     bg.style.clipPath='inset('+k*(t+24)+'px '+k*W/2+'px '+k*(b+24)+'px round '+k*24+'px)';
+    var v=part(o,.06,.16);bg.style.opacity=v;bg.style.visibility=v?'':'hidden'; // no photo until the cards are well apart, or a thin strip of it shows between them
     set(bg,'--z',1.3-.3*o);set(bg,'--dk',.12+(D-.12)*ease(part(p,.4,.62)));words(part(p,.5,.84))}
   function size(){
-    sec.classList.remove('is-held');[hd,cols[0],cols[1]].forEach(function(c){c.style.transform=''});hd.style.opacity='';
+    sec.classList.remove('is-held');[hd,cols[0],cols[1]].forEach(function(c){c.style.transform=''});hd.style.opacity=bg.style.opacity=bg.style.visibility='';
     var bar=document.querySelector('header.top,.top'),bh=bar&&/sticky|fixed/.test(getComputedStyle(bar).position)?bar.offsetHeight:0;
     set(sec,'--bar',bh+'px');
     if(innerWidth>860&&innerHeight-bh>=top.offsetHeight-80)sec.classList.add('is-held');frame()}
   var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;frame()})},{passive:true});
   var lw=0;addEventListener('resize',function(){if(innerWidth!==lw||innerWidth>860){lw=innerWidth;size()}});
-  /* preview only: try another sentence */
-  sec.addEventListener('dor:line',function(e){var b=big.querySelector('b');big.textContent='';b.textContent='The most important part:';big.append(b,' '+e.detail);split(big);ups=[].slice.call(big.querySelectorAll('.wup')).concat([ups[ups.length-1]]);frame()});
   size();addEventListener('load',size);if(document.fonts)document.fonts.ready.then(size);
 })();

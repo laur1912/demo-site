@@ -20,8 +20,3 @@
 .is-held .dor-msg{z-index:3}
 .is-held .ai-col{transition:none;will-change:transform}
 @media(max-width:860px){.dor-bg img{object-position:var(--dm,50% 50%)}.dor-top{padding-block:64px 48px}.dor-msg{padding-bottom:48px}}
-/* preview only: switch the section's background color */
-.dor-sw{position:fixed;right:16px;bottom:16px;z-index:90;display:grid;gap:4px;background:#fff;border-radius:24px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(6,24,38,.25);font:600 14px/1 var(--sans);color:#061826}
-.dor-sw>div{display:flex;align-items:center;gap:2px}.dor-sw span{width:88px}.dor-sw button{min-height:36px;min-width:36px;padding:0 10px;border:0;border-radius:999px;background:transparent;font:inherit;color:inherit;cursor:pointer}
-.dor-sw button[aria-pressed=true]{background:var(--mint)}.dor-sw button:hover{outline:2px solid #061826}
-@media(max-width:780px){.dor-sw{bottom:auto;top:76px;right:12px}}
