@@ -187,31 +187,31 @@
 .r4 .logos{padding-block:32px;border-bottom:0}
 .r4 .marquee{-webkit-mask-image:none;mask-image:none;border-radius:16px}
 
-/* ---------- Why LMR: the photo opens clear and grows to the whole screen as the headline rises in word by word, then falls back out of focus and darkens while see-through color cards rise ---------- */
-.why5{position:relative;isolation:isolate;overflow:clip;background:#fff;--a:1;--d:1;--z:.24}
+/* ---------- Why LMR: the photo opens clear and grows to the whole screen with the headline already on it, then darkens while see-through color cards rise ---------- */
+.why5{position:relative;isolation:isolate;overflow:clip;background:#fff;--a:1;--d:1}
 .why5-bg{position:sticky;top:0;height:100vh;height:100svh;margin:0 0 -100vh;margin-bottom:-100svh;z-index:0;overflow:hidden;background:var(--bg,#2E3A59);clip-path:inset(calc((1 - var(--a))*7vh) calc((1 - var(--a))*6vw) round calc((1 - var(--a))*28px))}
-.why5-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%);transform:scale(calc(1 + (1 - var(--d))*var(--z)));transform-origin:50% 0;will-change:transform}
-.why5-bg .soft{position:absolute;inset:0;opacity:var(--d)}
-.why5-bg::after{content:"";position:absolute;inset:0;background:#061826;opacity:calc(var(--d)*.68)}
-.why5-in{position:relative;z-index:1;padding-block:104px 10vh}
+.why5-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%);transform:scale(calc(1 + (1 - var(--a))*.14));transform-origin:50% 45%}
+.why5-bg::after{content:"";position:absolute;inset:0;background:#061826;opacity:calc(var(--d)*.64)}
+.why5-in{position:relative;z-index:1;padding-block:12vh 14vh}
 /* the headline stays at the top of the photo until the cards are in place under it */
-.why5-head{position:sticky;top:104px;margin-bottom:var(--m,44vh)}
-.r4 .why5 h2{color:#fff;max-width:none;font-size:clamp(36px,9.8vw,54px);line-height:1.08;text-wrap:wrap;margin:0;text-shadow:0 1px 18px rgba(6,24,38,calc(var(--d)*.45))}
-.why5 .w5{display:inline-block;will-change:transform;padding:.14em 0;margin:-.14em 0}
-/* each word is dark up to --c5 and light before it, so no letter ever fades to the gray behind it */
-@supports((background-clip:text) or (-webkit-background-clip:text)){.why5 .w5{--on:#fff;--off:var(--navy-d);color:transparent;text-shadow:none;background:linear-gradient(90deg,var(--on) var(--c5,100%),var(--off) var(--c5,100%));-webkit-background-clip:text;background-clip:text}.why5 .swash .w5{--on:var(--mint);--off:#7A3D64;--off:color-mix(in srgb,#061826 calc(var(--d)*100%),#7A3D64)}}
+.why5-head{position:sticky;top:12vh;margin-bottom:58vh}
+.r4 .why5 :is(.eyebrow,h2,.swash){transition:color .25s ease,text-shadow .25s ease}
+.r4 .why5 .eyebrow{color:var(--mint)}
+.r4 .why5 h2{color:#fff;max-width:none;font-size:clamp(32px,3.6vw,46px);line-height:1.15;margin:0;text-shadow:0 1px 18px rgba(6,24,38,.45)}
 .r4 .why5 .swash{background:none;color:var(--mint);padding:0;margin:0}
-.why5-cards{list-style:none;margin:0;padding:var(--pt,12vh) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+/* while the photo is still clear, the words are dark */
+.r4 .why5.is-clear h2{color:var(--navy-d);text-shadow:none}
+.r4 .why5.is-clear :is(.eyebrow,.swash){color:#7A3D64}
+.why5-cards{list-style:none;margin:0;padding:34vh 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .why5-cards li{background:color-mix(in srgb,var(--c) 80%,transparent);color:var(--navy-d);border-radius:24px;padding:32px;transform:translateY(calc((1 - var(--p,1))*var(--from,60px)));will-change:transform}
 .why5-cards li:nth-child(2){--from:140px}.why5-cards li:nth-child(3){--from:220px}
 .r4 .why5-cards h3{font-size:25px;color:var(--navy-d);margin:0 0 12px}
 .why5-cards p{margin:0;font-size:16px;line-height:1.65}
 @media(max-width:900px){
   .why5-bg img{object-position:var(--pos-m,var(--pos,50% 40%))}
-  .why5{--z:.13}
-  .why5-in{padding-block:104px 10vh}
+  .why5-in{padding-block:11vh 14vh}
   .why5-head{position:static;margin-bottom:0}
-  .why5-cards{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:40vh;max-width:560px}
+  .why5-cards{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:76vh;max-width:560px}
   .why5-cards li,.why5-cards li:nth-child(n){--from:48px;padding:24px}
   .r4 .why5-cards h3{font-size:23px;margin-bottom:8px}
 }

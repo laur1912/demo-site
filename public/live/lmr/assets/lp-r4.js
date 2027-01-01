@@ -64,75 +64,32 @@
   });
   $$('[data-q], [data-road]').forEach(function (b) { b.addEventListener('click', planMoves); });
 
-  /* Why LMR: the photo opens clear and close while the headline rises in word by word. Then the photo falls back, softens and
-     darkens, and the light color sweeps across the headline from left to right as the color cards rise.
-     Every value glides toward the scroll position instead of jumping to it, so a mouse wheel looks as smooth as a trackpad. */
+  /* Why LMR: the photo opens clear with the headline on it and grows to the whole screen, then darkens while the color cards rise. */
   var why = $('.why5');
-  if (why && !still) (function () {
-    var inn = $('.why5-in', why), cards = $$('.why5-cards li', why), words = [], now = null, running = false;
-    var ease = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
-    $$('.why5 h2, .why5 h2 .swash').forEach(function (box) {
-      Array.prototype.slice.call(box.childNodes).forEach(function (n) {
-        if (n.nodeType !== 3) return;
-        var f = d.createDocumentFragment();
-        n.nodeValue.split(/(\s+)/).forEach(function (t) {
-          if (!t.trim()) { f.appendChild(d.createTextNode(t)); return; }
-          var w = d.createElement('span'); w.className = 'w5'; w.textContent = t; f.appendChild(w);
-        });
-        box.replaceChild(f, n);
-      });
-    });
-    $$('.why5 .w5').forEach(function (w) {
-      words.push({ el: w });
-    });
-    var goal = function () {
-      var vh = window.innerHeight, r = why.getBoundingClientRect(), top = inn.getBoundingClientRect().top;
-      return [1 - r.top / vh, (vh * 1.02 - top - cards[0].offsetTop) / (vh * 0.56)].concat(cards.map(function (c) { return cl((vh * 1.05 - top - c.offsetTop) / (vh * 0.56)); }))
-        .map(function (v) { return Math.max(-0.2, Math.min(1.4, v)); });
+  if (why && !still) {
+    var inn = $('.why5-in', why), cards = $$('.why5-cards li', why), busy = false;
+    var frame = function () {
+      busy = false;
+      var vh = window.innerHeight, r = why.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      why.style.setProperty('--a', (1 - Math.pow(1 - cl(1 - r.top / (vh * 0.9)), 3)).toFixed(3));
+      var top = inn.getBoundingClientRect().top, dark = cl((vh * 1.02 - top - cards[0].offsetTop) / (vh * 0.36));
+      why.style.setProperty('--d', dark.toFixed(3)); why.classList.toggle('is-clear', dark < 0.6);
+      cards.forEach(function (c) { var p = cl((vh * 1.05 - top - c.offsetTop) / (vh * 0.5)); c.style.setProperty('--p', (1 - Math.pow(1 - p, 2)).toFixed(3)); });
     };
-    var draw = function () {
-      var t = now[0], dark = ease(now[1]), n = words.length;
-      why.style.setProperty('--a', (1 - Math.pow(1 - cl(t / 0.9), 3)).toFixed(4));
-      why.style.setProperty('--d', dark.toFixed(4));
-      words.forEach(function (w, i) {
-        var k = i / Math.max(1, n - 1), up = cl((t - 0.16 - k * 0.14) / 0.42), e = 1 - Math.pow(1 - up, 2.4), c = cl((dark - 0.48) / 0.28 * n - i) * 100;
-        w.el.style.transform = e < 1 ? 'translateY(' + ((1 - e) * 130).toFixed(1) + 'px)' : 'none';
-        w.el.style.opacity = cl(e * 1.25).toFixed(3);
-        w.el.style.setProperty('--c5', c.toFixed(1) + '%');
-      });
-      cards.forEach(function (c, i) { c.style.setProperty('--p', (1 - Math.pow(1 - cl(now[i + 2]), 2)).toFixed(4)); });
-    };
-    var last = 0;
-    var glide = function (ts) {
-      var g = goal(), k = 1 - Math.pow(0.86, Math.min(50, ts - last || 16) / 16), far = false; last = ts;
-      now = now.map(function (v, i) { var x = g[i] - v; if (Math.abs(x) < 0.0008) return g[i]; far = true; return v + x * k; });
-      draw(); running = far; if (far) window.requestAnimationFrame(glide);
-    };
-    var ask = function () {
-      var r = why.getBoundingClientRect(), near = r.bottom > -200 && r.top < window.innerHeight + 200;
-      if (!near) { now = goal(); return; }
-      if (!running) { running = true; last = 0; window.requestAnimationFrame(glide); }
-    };
-    now = goal(); draw(); window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', ask);
-  })();
+    var ask = function () { if (!busy) { busy = true; window.requestAnimationFrame(frame); } };
+    frame(); window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', ask);
+  }
 
-  /* Why LMR: a big two-line headline whose longest line runs exactly as wide as the three cards. The cards come to rest just under it. */
-  var line = $('.why5 h2'), row = $('.why5-cards');
-  if (line && row) {
+  /* Why LMR: the headline runs exactly as wide as the three cards under it. */
+  var line = $('.why5 h2');
+  if (line) {
     var span = function () {
-      line.style.fontSize = '';
+      line.style.fontSize = ''; line.style.whiteSpace = '';
       if (window.innerWidth <= 900) return;
-      var room = line.clientWidth, cs = getComputedStyle(line), pen = d.createElement('canvas').getContext('2d'), best = 0;
-      var cap = Math.min(73, window.innerHeight * 0.084), words = line.textContent.trim().split(/\s+/);
-      pen.font = cs.fontWeight + ' 100px ' + cs.fontFamily;
-      for (var i = 1; i < words.length; i++) {
-        var wide = Math.max(pen.measureText(words.slice(0, i).join(' ')).width, pen.measureText(words.slice(i).join(' ')).width);
-        best = Math.max(best, Math.min(cap, 99.6 * room / wide));
-      }
-      line.style.fontSize = best.toFixed(2) + 'px';
-      var rest = row.children[0].offsetHeight + 56;
-      row.parentNode.style.setProperty('--m', rest + 'px');
-      row.parentNode.style.setProperty('--pt', Math.max(56, Math.round(window.innerHeight * 0.84 - 104 - line.parentNode.offsetHeight - rest)) + 'px');
+      var room = line.clientWidth, size = parseFloat(getComputedStyle(line).fontSize), r = d.createRange();
+      line.style.whiteSpace = 'nowrap'; r.selectNodeContents(line);
+      line.style.fontSize = (size * room / r.getBoundingClientRect().width * 0.998).toFixed(2) + 'px';
     };
     span(); window.addEventListener('resize', span); if (d.fonts && d.fonts.ready) d.fonts.ready.then(span);
   }
